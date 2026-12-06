@@ -1,4 +1,4 @@
-"""Pentatoon Test Reel #1. Explicitly gated alternative to retired Veo API."""
+"""Pentatoon Test Reel #1. Approved Omni 1.2 Flash pipeline; manual paid dispatch only."""
 import argparse
 import base64
 import json
@@ -99,12 +99,14 @@ def generate(session, number, last_frame):
         inputs.append(image_part(last_frame))
         prompt += "\nFourth reference is the exact final frame of the previous clip; match its composition and pose at the start, then perform this new scene. Keep both original character references and the background locked."
     inputs.append({"type":"text", "text":prompt})
+    log(f"Scene {number}: {len(inputs)-1} image references, 8s, 9:16, 720p")
     body = {"model":MODEL, "input":inputs, "store":True, "background":False,
             "response_format":{"type":"video","duration":"8s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
-    log(f"Scene {number}: submitting one paid generation request; no automatic POST retry")
+    log(f"Scene {number}: {MODEL}; submitting one paid generation request; no automatic POST retry")
     res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900)), f"Scene {number} create").json()
     iid = res.get("id")
     if iid:
+        (OUT / f"scene_{number}_interaction_id.txt").write_text(iid+"\n", encoding="utf-8")
         log(f"Scene {number}: interaction {iid}")
     deadline = time.monotonic()+900
     while res.get("status") in ("in_progress","queued","pending","running"):
@@ -171,12 +173,13 @@ def stinger(path):
         f.writeframes(samples)
 
 def assemble(paths, final):
-    tune = OUT / "original_stinger.wav"
+    work = final.parent
+    tune = work / "original_stinger.wav"
     stinger(tune)
     normalized = []
     for n,path in enumerate(paths,1):
         validate(path,8)
-        target = OUT / f"scene_{n}.mp4"
+        target = work / f"scene_{n}.mp4"
         args = ["ffmpeg","-hide_banner","-loglevel","error","-y","-i",path]
         if n in (2,3):
             delay = 6500 if n==2 else 6200
@@ -187,10 +190,12 @@ def assemble(paths, final):
         run(*args)
         validate(target,8)
         normalized.append(target)
-    manifest = OUT / "concat.txt"
+    manifest = work / "concat.txt"
     manifest.write_text("".join(f"file '{p.name}'\n" for p in normalized),encoding="utf-8")
-    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","1","-i",manifest,"-c","copy","-movflags","+faststart",final)
+    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","1","-i",manifest,"-t","24","-vf","fps=24","-c:v","libx264","-preset","fast","-crf","20","-pix_fmt","yuv420p","-af","aresample=48000,apad","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",final)
     validate(final,24)
+    if abs(float(inspect(final)["format"]["duration"]) - 24) > .05:
+        raise RuntimeError("Final duration deviates from 24 seconds")
 
 def telegram_preflight(token, chat):
     url = f"https://api.telegram.org/bot{token}"
@@ -219,15 +224,18 @@ def main():
     args=parser.parse_args()
     preflight()
     OUT.mkdir(exist_ok=True)
+    # Test local FFmpeg assembly before any paid model call.
+    fixture_dir = OUT / "preflight"
+    fixture_dir.mkdir(exist_ok=True)
+    p = fixture_dir / "fixture.mp4"
+    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",p)
+    assemble([p,p,p],fixture_dir/"preflight_only.mp4")
+    shutil.rmtree(fixture_dir)
+    log("Local FFmpeg preflight OK. No paid API calls or Telegram delivery yet.")
     if args.mode=="preflight":
-        # Synthetic, local-only assembly smoke test; never send or call paid APIs.
-        p=OUT/"preflight_fixture.mp4"
-        run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",p)
-        assemble([p,p,p],OUT/"preflight_only.mp4")
-        log("Local preflight OK. No paid API calls or Telegram delivery. Fixture is not a reel.")
         return
     if not args.approve_paid:
-        raise RuntimeError("Explicit paid Omni approval required. Veo 3.1 Gemini API retired 2026-10-22.")
+        raise RuntimeError("Manual approved paid dispatch required.")
     key,token,chat=(secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
     telegram_preflight(token,chat)
     session=requests.Session()
