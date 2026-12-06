@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: First run stalled in local FFmpeg preflight; bounded audio mix fix committed; cancel old run and validate fix.
+Status: FFmpeg preflight passed with verified 24-second synthetic output; approved paid Test Reel #1 generation is next.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -126,3 +126,10 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 ## 14. Cancellation and next preflight (2026-12-06 IST)
 - VERIFIED: Old run 47620448293 build job cancelled.
 - NEXT: Manual new workflow dispatch on main, mode=preflight. Confirm corrected FFmpeg assembly succeeds before any new paid generation. No new paid run initiated.
+
+
+## 15. Verified preflight success (2026-12-06 IST)
+- VERIFIED: Run 47625469907, job 146005854830, attempt 1, conclusion success, mode=preflight. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47625469907. Total run elapsed 68 seconds.
+- VERIFIED LOGS: All three PNG assets passed. Three synthetic 720x1280 8.000s clips validated with audio; bounded audio mixing succeeded for each. Final preflight_only.mp4 validated at 720x1280, 24.000s, audio present. Local FFmpeg preflight OK. No paid API calls or Telegram delivery.
+- VERIFIED: Previous FFmpeg hang fix passed execution. Intermediate run 47625426075 was cancelled; no paid generation evidenced, mode/logs not inspected for that cancelled run.
+- NEXT: User can manually dispatch new workflow on main with mode=omni-approved (previously explicitly approved for Test Reel #1). Do not rerun previous job or preflight run. Verify actual API generation, costs, video quality, and Telegram delivery from new run. No paid dispatch initiated in this turn.
