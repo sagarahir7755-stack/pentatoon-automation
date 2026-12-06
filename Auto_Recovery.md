@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel #1 approved; Reel 2+ eye contact, boundary pose continuity and local seamless-stitching QA rules committed. Exact API start-frame conditioning remains blocked/unverified for existing references; free integrated preflight pending.
+Status: Reel #1 approved; Reel 2+ production continuity and quality-preserving Telegram document delivery locked. Exact API start-frame conditioning remains blocked/unverified; integrated free preflight and live document delivery verification pending.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -256,3 +256,10 @@ Canonical filenames ripmami.png, saminobrien.png and solocholo.png were correcte
 - LOCAL COMPONENT TEST: Equivalent FFmpeg commands and boundary sampling/trim logic tested on three 8.125s silent synthetic color clips (blue, blue, red) using FFmpeg 7.1.5. Each trimmed 2 frames (0.083333s) with 192 selected samples; six QA PNGs created; normalized eight-second outputs passed; scores 0.0 and 168.3333 exercised match-cut and fallback decisions. This is not a full integrated script/runner test or proof of real dialogue/visual quality. Integrated free preflight pending.
 - COMMITTED: PRODUCTION_RULES.md 637abafead650cdc0201aeef9919988adbca019a, new Reel 2+ continuity rules and current constraints. No changes to approved Reel #1 output, no workflow dispatch or new paid API call.
 - NEXT: Free integrated preflight to validate new QA and uploaded watermark, then build general Reel 2 story/scene manifest workflow. Inspect real boundary poses, continuity, frozen frames, and lip-sync before approving upload. Do not claim exact first-frame conditioning is active.
+
+
+## 26. Mandatory original-quality Telegram document delivery (2026-12-06 IST)
+- USER REQUIREMENT: Deliver every new final MP4 as a Telegram document/file, not a normal video message, to avoid Telegram video compression. Permanent rule for all future production and automation workflows.
+- COMMITTED: generate_test_reel.py 6ab3de51ccbbe0040f01b0fc4a6bd2af7311b723 replaces sendVideo with sendDocument, multipart document, disable_content_type_detection=true, existing caption, original rendered file bytes, no redirects, bounded timeouts, 49,000,000-byte conservative cap, response document and file-size checks. No automatic compression/downscale or duplicate retry. Retain GitHub artifact on failure.
+- COMMITTED: PRODUCTION_RULES.md d53c5b42261f4a283c5bb4ccca145a22ee11d9c7. All future workflows must preserve document-only delivery; historical sendVideo records remain historical. Original approved Reel #1 unchanged.
+- No workflow dispatch, new paid API call or live Telegram upload made for this change. Actual document delivery verification pending on next authorized production run. Free local preflight does not contact Telegram.
