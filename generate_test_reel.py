@@ -34,7 +34,10 @@ def log(message):
 def run(*args):
     command = [str(a) for a in args]
     if command[0] == "ffmpeg":
-        command.insert(1, "-nostdin")
+        if "-nostdin" not in command:
+            command.insert(1, "-nostdin")
+        if "-y" not in command:
+            command.insert(1, "-y")
     log(f"Starting local command: {command[0]} -> {Path(command[-1]).name}")
     try:
         subprocess.run(command, check=True, timeout=180)
@@ -180,32 +183,91 @@ def stinger(path):
         f.setparams((1,2,rate,0,"NONE","not compressed"))
         f.writeframes(samples)
 
+def mix_scene_audio(path, tune, target, number):
+    """Decode a finite PCM buffer and mix the original stinger in Python."""
+    from array import array
+    rate, channels, seconds = 48000, 2, 8
+    count = rate * channels * seconds
+    raw = target.with_suffix('.pcm')
+    run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error','-i',path,
+        '-map','0:a:0','-vn','-t','8','-ar',str(rate),'-ac',str(channels),
+        '-c:a','pcm_s16le','-f','s16le',raw)
+    samples = array('h')
+    samples.frombytes(raw.read_bytes()[:count * 2])
+    raw.unlink()
+    if sys.byteorder != 'little':
+        samples.byteswap()
+    if len(samples) < count:
+        samples.extend(array('h', [0]) * (count - len(samples)))
+    if number in (2, 3):
+        with wave.open(str(tune), 'rb') as f:
+            if (f.getframerate(), f.getnchannels(), f.getsampwidth()) != (rate, 1, 2):
+                raise RuntimeError('Unexpected stinger PCM format')
+            notes = array('h')
+            notes.frombytes(f.readframes(f.getnframes()))
+        if sys.byteorder != 'little':
+            notes.byteswap()
+        start = int(rate * (6.5 if number == 2 else 6.2))
+        for i, value in enumerate(notes):
+            offset = (start + i) * channels
+            if offset + 1 >= count:
+                break
+            for channel in range(channels):
+                k = offset + channel
+                samples[k] = max(-32768, min(32767, samples[k] + round(value * 0.25)))
+    if sys.byteorder != 'little':
+        samples.byteswap()
+    with wave.open(str(target), 'wb') as f:
+        f.setparams((channels, 2, rate, 0, 'NONE', 'not compressed'))
+        f.writeframes(samples.tobytes())
+    return target
+
+
 def assemble(paths, final):
+    if len(paths) != 3:
+        raise RuntimeError('Exactly three scene files required')
     work = final.parent
-    tune = work / "original_stinger.wav"
+    tune = work / 'original_stinger.wav'
     stinger(tune)
-    normalized = []
-    for n,path in enumerate(paths,1):
-        validate(path,8)
-        target = work / f"scene_{n}.mp4"
-        log(f"Mixing and normalizing local clip {n}/3: {path.name}")
-        args = ["ffmpeg","-hide_banner","-loglevel","error","-y","-filter_complex_threads","1","-i",path]
-        if n in (2,3):
-            delay = 6500 if n==2 else 6200
-            args += ["-i",tune,"-filter_complex",f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=8,atrim=duration=8[a];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.25,adelay={delay}:all=1,apad=whole_dur=8,atrim=duration=8[s];[a][s]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.95:latency=1,atrim=duration=8[mix]","-map","0:v:0","-map","[mix]"]
-        else:
-            args += ["-map","0:v:0","-map","0:a:0","-af","aresample=48000,apad=whole_dur=8,atrim=duration=8"]
-        args += ["-vf","scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25","-t","8","-c:v","libx264","-threads","2","-preset","fast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",target]
-        log(f"FFmpeg: normalizing scene {n}, bounded audio mix")
-        run(*args)
-        validate(target,8)
-        normalized.append(target)
-    manifest = work / "concat.txt"
-    manifest.write_text("".join(f"file '{p.name}'\n" for p in normalized),encoding="utf-8")
-    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","1","-i",manifest,"-t","24","-vf","fps=24","-c:v","libx264","-threads","2","-preset","fast","-crf","20","-pix_fmt","yuv420p","-af","aresample=48000,apad=whole_dur=24,atrim=duration=24","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",final)
-    validate(final,24)
-    if abs(float(inspect(final)["format"]["duration"]) - 24) > .05:
-        raise RuntimeError("Final duration deviates from 24 seconds")
+    normalized, tracks = [], []
+    for n, path in enumerate(paths, 1):
+        started = time.monotonic()
+        validate(path, 8)
+        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n)
+        target = work / f'scene_{n}.mp4'
+        log(f'FFmpeg: normalizing scene {n}, finite WAV audio (no amix)')
+        run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
+            '-filter_threads','1','-i',path,'-i',track,'-map','0:v:0','-map','1:a:0',
+            '-vf','scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25',
+            '-t','8','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20',
+            '-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
+            '-movflags','+faststart',target)
+        validate(target, 8)
+        video_only = work / f'scene_{n}_video.mp4'
+        run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
+            '-i',target,'-map','0:v:0','-an','-c:v','copy',video_only)
+        log(f'Scene {n} local processing finished in {time.monotonic()-started:.2f}s')
+        normalized.append(video_only)
+        tracks.append(track)
+    manifest = work / 'concat.txt'
+    manifest.write_text(''.join(f"file '{p.name}'\nduration 8.000\n" for p in normalized), encoding='utf-8')
+    audio = work / 'final_audio.wav'
+    with wave.open(str(audio), 'wb') as f:
+        f.setparams((2, 2, 48000, 0, 'NONE', 'not compressed'))
+        for track in tracks:
+            with wave.open(str(track), 'rb') as source:
+                f.writeframes(source.readframes(source.getnframes()))
+    run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
+        '-f','concat','-safe','1','-i',manifest,'-i',audio,'-map','0:v:0','-map','1:a:0',
+        '-t','24','-c:v','copy','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
+        '-movflags','+faststart',final)
+    validate(final, 24)
+    info = inspect(final)
+    if abs(float(info['format']['duration']) - 24) > .05:
+        raise RuntimeError('Final duration deviates from 24 seconds')
+    for stream in info['streams']:
+        if stream['codec_type'] in ('video', 'audio') and abs(float(stream['duration']) - 24) > .05:
+            raise RuntimeError(f"Final {stream['codec_type']} stream duration deviates from 24 seconds")
 
 def telegram_preflight(token, chat):
     url = f"https://api.telegram.org/bot{token}"
