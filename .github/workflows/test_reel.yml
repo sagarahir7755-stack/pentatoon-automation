@@ -1,0 +1,61 @@
+name: Pentatoon Test Reel 1
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Preflight is free of model charges; omni-approved selects replacement model'
+        required: true
+        type: choice
+        default: preflight
+        options:
+          - preflight
+          - omni-approved
+      approve_paid:
+        description: 'Approve paid Omni generation and Telegram delivery (three clips)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-test-reel-1
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Validate Python
+        run: python -m py_compile generate_test_reel.py
+      - name: Generate or preflight
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODE: ${{ inputs.mode }}
+          APPROVE_PAID: ${{ inputs.approve_paid }}
+        run: |
+          if [ "$MODE" = "omni-approved" ] && [ "$APPROVE_PAID" = "true" ]; then
+            python generate_test_reel.py --mode omni-approved --approve-paid
+          elif [ "$MODE" = "preflight" ]; then
+            python generate_test_reel.py --mode preflight
+          else
+            echo "Paid model change and generation need explicit approval."
+            exit 1
+          fi
+      - name: Preserve outputs for review and troubleshooting
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-test-reel-1-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 7
