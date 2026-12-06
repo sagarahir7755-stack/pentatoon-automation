@@ -1,6 +1,6 @@
 # Reel 2 — Leader-giri vs TRP
 
-Status: Plan approved by user; dedicated runner configured. No paid dispatch initiated. New runner free preflight required; manual paid dispatch is a separate action.
+Status: Original Reel 2 delivered; user approved Scene 3-only revision. Reuse original Scenes 1/2 from run 47669441986. New paid dispatch pending.
 
 ## Locked inputs
 - Model: gemini-omni-1.2-flash; 3 × 8 seconds, 9:16, 720x1280, final 24 seconds.
@@ -24,10 +24,10 @@ Opening boundary A: reproduce Scene 1's planned ending pose, same fixed camera, 
 "Yahan hamra raj chalta hai samjhe? Hamse pooche bina kisi ko invite nahi karna, samjha budbak?!"
 End boundary B: Seminobren left, right hand lowered to side, stern expression; Kodibhai right, relaxed hands, closed-mouth cheeky smirk, both still facing each other. Natural reaction, not a frozen pose.
 
-## Scene 3 (16–24s)
-Opening boundary B: reproduce Scene 2's planned ending pose. Kodibhai raises one hand in a small casual shrug, gives a relaxed funny comeback, laughs lightly at Seminobren. Seminobren silently reacts with comically offended expression. ONLY Kodibhai says:
-"Arey leader-giri ka patta toh tere jeb mein pada tha, main toh bas guest bula ke TRP badha raha tha... ab zyada bhaav mat kha, hehehe!"
-Finish laugh within eight seconds. No camera glance or extra dialogue. End on natural reaction.
+## Scene 3 (16–24s) — user-approved revision
+Opening boundary B: match Scene 2's planned ending pose, fixed marks, camera, scale, outfits and background. Seminobren stays LEFT with right hand lowered at his side and a stern, angry expression. Kodibhai stays RIGHT, faces Seminobren throughout, and delivers a confident swag-filled mocking taunt with a small natural hand gesture. Only Kodibhai speaks and laughs; he never looks at the camera. Seminobren remains angry, irritated, stern and visibly offended from 0.0s to 8.0s: furrowed brows, tense expression, closed mouth while listening. Absolutely NO smile, NO smirk, NO laughter, NO friendly reaction from Seminobren, even during Kodibhai's hehehe. Preserve exact words and pronunciation, speak quickly but clearly with a brief mocking hehehe, complete all words within eight seconds. ONLY Kodibhai says:
+"Teri inhi betuki harkato ki vajah se mene pentabro ko teri klass lene ke liye invite kia tha ...hehehe...bada aya khudko king kehne wala"
+End with Kodibhai's taunting attitude and Seminobren still angry. Both maintain mutual eye contact; no extra dialogue, camera glance, pose reset or new character.
 
 ## Execution plan
 1. First integrated preflight verified green on run 47666737747; post-rename free run 47666950445 also verified green.
@@ -36,3 +36,6 @@ Finish laugh within eight seconds. No camera glance or extra dialogue. End on na
 4. Proposed subtle original stinger only on Scene 3 final punchline, not Scene 2 warning. Preserve dialogue intelligibility. Apply official watermark once after assembly.
 5. Verify 720x1280, 24fps, 24.000s video/audio, upload original MP4 via Telegram sendDocument, preserve artifacts; no auto-social posting.
 6. Scene 1 and 3 dialogue density is high for eight seconds; keep exact user words and use quick clear speech. Do not silently shorten or retry paid calls. Prompt-based continuity, likeness eligibility and lip-sync require actual QA; no guarantee.
+
+## Revision execution
+- User authorized Scene 3 only. Use omni-scene3, never omni-approved for this request. Original manifest and both clips must validate before any new paid request. New filename pentatoon_reel_2_v2.mp4. No extracted-frame API references. Reassemble with approved continuity QA, stinger, logo and Telegram document delivery. Original scene 1/2 raw clips unchanged; final encoding is reassembled.

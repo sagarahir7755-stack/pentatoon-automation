@@ -31,8 +31,8 @@
     {
       "number": 3,
       "speaker": "Kodibhai",
-      "dialogue": "Arey leader-giri ka patta toh tere jeb mein pada tha, main toh bas guest bula ke TRP badha raha tha... ab zyada bhaav mat kha, hehehe!",
-      "prompt": "Opening boundary B: reproduce Scene 2's planned ending pose. Kodibhai raises one hand in a small casual shrug, gives a relaxed funny comeback, laughs lightly at Seminobren. Seminobren silently reacts with comically offended expression. ONLY Kodibhai says:\n\"Arey leader-giri ka patta toh tere jeb mein pada tha, main toh bas guest bula ke TRP badha raha tha... ab zyada bhaav mat kha, hehehe!\"\nFinish laugh within eight seconds. No camera glance or extra dialogue. End on natural reaction."
+      "dialogue": "Teri inhi betuki harkato ki vajah se mene pentabro ko teri klass lene ke liye invite kia tha ...hehehe...bada aya khudko king kehne wala",
+      "prompt": "Opening boundary B: match Scene 2's planned ending pose, fixed marks, camera, scale, outfits and background. Seminobren stays LEFT with right hand lowered at his side and a stern, angry expression. Kodibhai stays RIGHT, faces Seminobren throughout, and delivers a confident swag-filled mocking taunt with a small natural hand gesture. Only Kodibhai speaks and laughs; he never looks at the camera. Seminobren remains angry, irritated, stern and visibly offended from 0.0s to 8.0s: furrowed brows, tense expression, closed mouth while listening. Absolutely NO smile, NO smirk, NO laughter, NO friendly reaction from Seminobren, even during Kodibhai's hehehe. Preserve exact words and pronunciation, speak quickly but clearly with a brief mocking hehehe, complete all words within eight seconds. ONLY Kodibhai says:\n\"Teri inhi betuki harkato ki vajah se mene pentabro ko teri klass lene ke liye invite kia tha ...hehehe...bada aya khudko king kehne wala\"\nEnd with Kodibhai's taunting attitude and Seminobren still angry. Both maintain mutual eye contact; no extra dialogue, camera glance, pose reset or new character."
     }
   ]
 }

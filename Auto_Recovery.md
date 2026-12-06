@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 2 plan approved, integrated assets passed, dedicated runner and manual paid workflow configured; new runner free CI pending. No paid generation dispatched.
+Status: Original Reel 2 delivered; Scene 3-only revision approved and configured; free artifact restore preflight pending, manual paid dispatch required.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -279,3 +279,9 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - Added reel_2_manifest.json from exact approved REEL_2_PLAN.md (three unchanged dialogues, fixed cast and background, speaker/eye-contact/costume/boundary locks). generate_reel_2.py uses shared original generation, finite PCM assembly, local continuity QA, watermark and sendDocument functions. Shared helpers accept explicit refs/prompt/output directory, stinger scenes and caption; Test Reel 1 defaults preserved. Reel 2 stinger only Scene 3.
 - Added .github/workflows/reel_2.yml, automatic non-billable push preflight with no API secrets, manual paid omni-approved only with approve_paid=true and first attempt. Paid path repeats preflight before network generation. Separate output_reel_2 folder. All raw/output artifacts retained; no extracted frames passed to Gemini.
 - Earlier integrated preflights 47666737747 and 47666950445 passed. New runner preflight pending. No paid calls or Telegram upload initiated. Next: verify new push preflight green; then user manually dispatches Pentatoon Reel 2 on main with mode omni-approved and approve_paid checked. No automatic paid retries. Exact visual continuity and lip-sync require review.
+
+
+## 29. Reel 2 original delivery and approved Scene 3 revision
+- Verified successful original production run 47669441986, job 146144883196; three raw clips validated 720x1280 8.043s; final 24.000s MP4 delivered as Telegram document message_id=5, 6764519 bytes. Artifact pentatoon-reel-2-47669441986 ID 15995059787, 50336312 bytes, expires 2026-12-13T15:54:55Z. Both joins used short dip, require review. Actual raw ZIP contents to be validated in revision preflight.
+- User explicitly approved one new Scene 3 generation: exact line "Teri inhi betuki harkato ki vajah se mene pentabro ko teri klass lene ke liye invite kia tha ...hehehe...bada aya khudko king kehne wala". Kodibhai swag/taunts, Seminobren angry/stern throughout, no smile/laugh, no camera stare, match planned Scene 2 pose. Scenes 1/2 unchanged; do not regenerate them.
+- Updated reel_2_manifest.json, REEL_2_PLAN.md, generate_reel_2.py and workflow atomically. New omni-scene3 mode requires original source manifest matching unchanged first two scenes and reference/config fields, validates and copies both raw clips, logs SHA256 and reuses them. Fail closed before paid calls on missing/invalid files; no fallback. Automatic push preflight restores original artifact and validates clips without secrets; manual paid mode requires approve_paid and first attempt. Output pentatoon_reel_2_v2.mp4, Telegram document. No API last-frame references. No automatic paid call; connector does not expose workflow dispatch. User must use manual workflow after green preflight. No additional confirmation required beyond authorized manual dispatch. Visual continuity/line timing must be reviewed.

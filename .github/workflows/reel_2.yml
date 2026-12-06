@@ -11,18 +11,19 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Free preflight or explicitly approved paid Reel 2'
+        description: 'Free preflight, Scene 3-only revision, or full paid Reel 2'
         type: choice
         required: true
         default: preflight
-        options: [preflight, omni-approved]
+        options: [preflight, omni-scene3, omni-approved]
       approve_paid:
-        description: 'Authorize three new paid 8-second generation calls'
+        description: 'Authorize selected paid mode (Scene 3 only = one call; full reel = three calls)'
         type: boolean
         required: true
         default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: pentatoon-reel-2
   cancel-in-progress: false
@@ -44,15 +45,30 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Validate Python
         run: python -m py_compile asset_catalog.py generate_test_reel.py generate_reel_2.py
-      - name: Free Reel 2 preflight
+      - name: Restore original Reel 2 artifact
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'preflight' || (inputs.mode == 'omni-scene3' && inputs.approve_paid && github.run_attempt == 1) }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pentatoon-reel-2-47669441986
+          run-id: '47669441986'
+          github-token: ${{ github.token }}
+          path: resume_reel_2/
+      - name: Free Reel 2 revision preflight
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'preflight' }}
-        run: python generate_reel_2.py --mode preflight
+        run: python generate_reel_2.py --mode preflight --restore-dir resume_reel_2
       - name: Reject unapproved paid dispatch
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'omni-approved' && (!inputs.approve_paid || github.run_attempt != 1) }}
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'omni-approved' || inputs.mode == 'omni-scene3') && (!inputs.approve_paid || github.run_attempt != 1) }}
         run: |
           echo 'Paid execution requires explicit approval and a new dispatch.'
           exit 1
-      - name: Approved Reel 2 generation and document delivery
+      - name: Approved Scene 3-only regeneration and document delivery
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'omni-scene3' && inputs.approve_paid && github.run_attempt == 1 }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_2.py --mode omni-scene3 --approve-paid --restore-dir resume_reel_2
+      - name: Approved full Reel 2 generation and document delivery
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'omni-approved' && inputs.approve_paid && github.run_attempt == 1 }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
