@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Asset inventory verified; automation implementation pending.
+Status: Test Reel #1 conditional Omni MVP committed; preflight and model-change approval pending; Veo 3.1 Gemini API unavailable.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -55,7 +55,7 @@ Date: 2026-12-06 IST.
 - Attempt to list Actions workflows via connector collection URL was not supported; absence of workflow directory was verified by root listing, not Actions history.
 - No API secret validation, visual asset QA, actual generation, costs or delivery verified.
 
-## 6. Next steps (in order; update as completed)
+## 6. Historical initial next steps (superseded by latest checkpoint below)
 1. Verify live repository contents and current official Gemini/Veo API documentation and constraints; establish supported approach for vertical 8-second reference-based scenes with fixed cast/background and audio.
 2. Determine input schema, consistency/continuity plan, safe cost estimates and dry-run design.
 3. Implement Python orchestration, FFmpeg assembly and Telegram delivery with appropriate validation and secret handling; create manual GitHub Actions workflow and documentation.
@@ -79,3 +79,14 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - REQUESTED: Create root Auto_Recovery.md and maintain it in every subsequent chat; provide reusable new-chat master prompt.
 - PENDING: Technical feasibility research, implementation, preflight and approved paid testing. No paid run initiated.
 - NEXT ACTION: Verify current Veo 3.1 API capabilities against the required 9:16 / 8-second / multi-character / fixed-background workflow before implementation.
+
+
+## 9. Latest checkpoint — Test Reel #1 build (2026-12-06 IST)
+- VERIFIED: Official Gemini API docs https://aistudio.google.com/docs/video confirm Veo 3.1 preview shutdown on 2026-10-22. Strict Veo 3.1 via GEMINI_API_KEY is blocked. Enterprise Veo requires separate cloud setup; no silent model switch authorized.
+- VERIFIED (documentation, not live generation): https://aistudio.google.com/docs/omni documents gemini-omni-1.2-flash, 9:16, 8s duration, up to six image references and native audio. Hindi/Bhojpuri speech, speaker lock, exact dialogue, identity and continuity are not guaranteed; manual QA required. Last frame is guidance, not guaranteed first-frame lock. Respect provider safety filters.
+- USER-APPROVED creative input: Test Reel #1, Romanbhau LEFT and Pentabro RIGHT, fixed backgrounds/village_bg.png; 3x8s (boss attitude, chai credit roast, panic and laugh). Exact user dialogues, gestures and distinct voice directions preserved in generate_test_reel.py SCENES and COMMON. Scene 2 and 3 original synthesized 1.4s comedy stingers mixed locally at approximate end times, not guaranteed exact punchline sync; manual review required.
+- VERIFIED main commits: requirements.txt 2b450a4ca9bd37611bca0446e4c57791cbc0b521; generate_test_reel.py 2ce062b54e47582df6d359f8c46af30eb7c4a165; .github/workflows/test_reel.yml 3a3e286b9044bcb4be361f029e805db91fbd6dad. All three read back from main.
+- IMPLEMENTED, NOT EXECUTED: Optional Omni REST generation, three original references every scene, FFmpeg extracted last frame as fourth reference on scenes 2 and 3, native audio, prompt-based speaker assignments, portrait/duration/audio validation, normalization and concat, local original stinger, Telegram admin check and sendVideo with requested caption, artifacts retained on failure. No automatic paid retries. 720p chosen for initial cost control. Local synthetic fixture preflight implemented.
+- Workflow: Pentatoon Test Reel 1. Manual workflow_dispatch only. mode=preflight (default), approve_paid=false runs local synthetic assembly only, no API or Telegram. mode=omni-approved with approve_paid=true explicitly authorizes switching to Omni and three paid generations plus Telegram delivery. Do not use until user approves model substitution and cost. Estimated 24s 720p output ~$1.68 plus input/other token charges; actual cost unverified. Source https://aistudio.google.com/docs/pricing. No workflow run, paid API call, or Telegram delivery occurred during build.
+- PENDING: Run default preflight; verify logs and artifact. Obtain explicit Omni approval or plan separate Enterprise Veo setup. Verify secrets through safe runtime tests. Paid run only with approval, then inspect actual visual/audio quality and Telegram delivery. Never blindly rerun a paid failed workflow (duplicate charges possible).
+- EXACT NEXT ACTION: Actions > Pentatoon Test Reel 1 > Run workflow on main, select preflight, leave approve_paid unchecked. Report result and update recovery after each milestone.
