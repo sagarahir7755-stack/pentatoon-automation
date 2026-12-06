@@ -1,0 +1,256 @@
+"""Pentatoon Test Reel #1. Explicitly gated alternative to retired Veo API."""
+import argparse
+import base64
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import wave
+from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "output"
+MODEL = "gemini-omni-1.2-flash"
+BASE = "https://generativelanguage.googleapis.com/v1beta"
+ASSETS = [ROOT / p for p in ("characters/romanbhau.png", "characters/pentabro.png", "backgrounds/village_bg.png")]
+CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
+COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: permanent sunny Indian village dirt road, use its exact layout, colors and lighting. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
+SCENES = [
+    """Scene 1: Romanbhau puffs chest and raises one index finger high with boss attitude. Pentabro silently listens, raised eyebrow and closed-mouth cheeky smirk. ONLY Romanbhau says: "Ae Pentabro! Wo Kodibhai aur Cenabhai toh bas hawa hain, ee poora gaon ke asli Chief hum hain! Chup-chaap izzat da, bujhla?" Finish the line before the cut.""",
+    """Scene 2: Pentabro puts one hand on his hip, leans toward Romanbhau, gestures mockingly. Romanbhau silent, closed mouth, proud expression becomes shocked and embarrassed. ONLY Pentabro says: "Arre hat re Chief-wa! Kal raat ke hi toh tu Solo Sikha Hua se chhup ke chacha ke tapri pe das rupaiya ke chai udhaar maangat rahla!" Finish the punchline before the cut; shocked reaction at the end with room for a subtle comedy stinger.""",
+    """Scene 3: At 0–3s, Romanbhau panics, looks around, raises a finger to shush; Pentabro silently smirks, mouth closed. ONLY Romanbhau says in a hushed panicked voice: "Ae... chup! Dheere bol re, sab sun lega!" At 3–8s Romanbhau freezes embarrassed, mouth completely closed; ONLY Pentabro points at him, leans back and laughs loudly: "He he he he he! Bada aaya Chief-wa! He he he he!" Do not overlap voices; finish laughing at the end. Leave room for a subtle comedy stinger during the final laugh."""
+]
+
+def log(message):
+    print(message, flush=True)
+
+def run(*args):
+    subprocess.run([str(a) for a in args], check=True)
+
+def inspect(path):
+    return json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)]))
+
+def validate(path, duration):
+    info = inspect(path)
+    video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
+    audio = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
+    length = float(info["format"]["duration"])
+    if not video or not audio or abs(video["width"] / video["height"] - 9/16) > .015 or abs(length-duration) > .25:
+        raise RuntimeError(f"{path.name}: expected portrait {duration}s with audio; got duration {length:.3f}s")
+    log(f"Validated {path.name}: {video['width']}x{video['height']}, {length:.3f}s, audio present")
+
+def preflight():
+    for cmd in ("ffmpeg", "ffprobe"):
+        if not shutil.which(cmd):
+            raise RuntimeError(f"Missing {cmd}")
+    for p in ASSETS:
+        with p.open("rb") as f:
+            if f.read(8) != b"\x89PNG\r\n\x1a\n":
+                raise RuntimeError(f"Invalid PNG: {p.name}")
+        info = inspect(p)
+        if not any(s["codec_type"] == "video" for s in info["streams"]):
+            raise RuntimeError(f"Invalid image: {p.name}")
+        log(f"Asset OK: {p.relative_to(ROOT)}")
+    if len(SCENES) != 3:
+        raise RuntimeError("Exactly three scenes required")
+
+def secret(name):
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"Missing repository secret: {name}")
+    return value
+
+def checked(response, stage):
+    if not response.ok:
+        try:
+            data = response.json()
+            error = data.get("error", {})
+            if not isinstance(error, dict):
+                error = {}
+            status = error.get("status") or data.get("error_code") or "unknown"
+        except ValueError:
+            status = "non-JSON response"
+        # Never print URLs, raw response bodies or credentials.
+        raise RuntimeError(f"{stage}: HTTP {response.status_code}, status {status}")
+    return response
+
+def image_part(path):
+    return {"type":"image", "mime_type":"image/png", "data":base64.b64encode(path.read_bytes()).decode("ascii")}
+
+def video_output(data):
+    for step in reversed(data.get("steps", [])):
+        if step.get("type") == "model_output":
+            for part in step.get("content", []):
+                if part.get("type") == "video":
+                    return part
+    return data.get("output_video") or {}
+
+def generate(session, number, last_frame):
+    inputs = [image_part(p) for p in ASSETS]
+    prompt = COMMON + "\n" + SCENES[number-1]
+    if last_frame:
+        inputs.append(image_part(last_frame))
+        prompt += "\nFourth reference is the exact final frame of the previous clip; match its composition and pose at the start, then perform this new scene. Keep both original character references and the background locked."
+    inputs.append({"type":"text", "text":prompt})
+    body = {"model":MODEL, "input":inputs, "store":True, "background":False,
+            "response_format":{"type":"video","duration":"8s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
+    log(f"Scene {number}: submitting one paid generation request; no automatic POST retry")
+    res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900)), f"Scene {number} create").json()
+    iid = res.get("id")
+    if iid:
+        log(f"Scene {number}: interaction {iid}")
+    deadline = time.monotonic()+900
+    while res.get("status") in ("in_progress","queued","pending","running"):
+        if not iid or time.monotonic()>deadline:
+            raise RuntimeError(f"Scene {number}: interaction polling timed out")
+        time.sleep(10)
+        res = checked(session.get(BASE+"/interactions/"+iid,timeout=60), f"Scene {number} poll").json()
+    if res.get("status") not in (None,"completed"):
+        raise RuntimeError(f"Scene {number}: interaction status {res.get('status')}")
+    part = video_output(res)
+    path = OUT / f"scene_{number}_raw.mp4"
+    if part.get("data"):
+        path.write_bytes(base64.b64decode(part["data"], validate=True))
+    elif part.get("uri"):
+        uri = part["uri"]
+        parsed = urlparse(uri)
+        if parsed.scheme and (parsed.scheme != "https" or parsed.hostname != "generativelanguage.googleapis.com"):
+            raise RuntimeError("Unexpected output URI host")
+        match = re.search(r"(?:^|/)files/([A-Za-z0-9_-]+)", parsed.path)
+        if not match:
+            raise RuntimeError("Unexpected output file identifier")
+        name = match.group(1)
+        deadline = time.monotonic()+600
+        while True:
+            meta = checked(session.get(BASE+"/files/"+name,timeout=60),f"Scene {number} file status").json()
+            state = meta.get("state")
+            if state == "ACTIVE":
+                break
+            if state == "FAILED" or time.monotonic()>deadline:
+                raise RuntimeError(f"Scene {number}: output file {state}, or timed out")
+            time.sleep(5)
+        with checked(session.get(BASE+"/files/"+name+":download",params={"alt":"media"},stream=True,timeout=(30,300)),f"Scene {number} download") as response:
+            with path.open("wb") as f:
+                for chunk in response.iter_content(1024*1024):
+                    f.write(chunk)
+    else:
+        raise RuntimeError(f"Scene {number}: no video output (possibly filtered or unsupported)")
+    validate(path,8)
+    return path
+
+def extract_last(path, number):
+    # Decode every frame and retain the last, rather than guessing the final timestamp.
+    target = OUT / f"scene_{number}_last.png"
+    run("ffmpeg","-hide_banner","-loglevel","error","-y","-i",path,"-an","-update","1",target)
+    return target
+
+def stinger(path):
+    # Original synthesized plucky cartoon notes, no external recordings.
+    import struct
+    rate = 48000
+    notes = [(0,.15,523.25),(.19,.17,659.25),(.39,.22,392),(.69,.27,783.99),(.98,.30,523.25)]
+    samples = bytearray()
+    for i in range(int(rate*1.4)):
+        t = i/rate
+        x = 0.0
+        for start,length,freq in notes:
+            u = t-start
+            if 0 <= u < length:
+                envelope = min(1,u/.012)*math.exp(-9*u)
+                x += .19*envelope*(math.sin(2*math.pi*freq*u)+.2*math.sin(4*math.pi*freq*u))
+        samples.extend(struct.pack("<h",int(max(-1,min(1,x))*32767)))
+    with wave.open(str(path),"wb") as f:
+        f.setparams((1,2,rate,0,"NONE","not compressed"))
+        f.writeframes(samples)
+
+def assemble(paths, final):
+    tune = OUT / "original_stinger.wav"
+    stinger(tune)
+    normalized = []
+    for n,path in enumerate(paths,1):
+        validate(path,8)
+        target = OUT / f"scene_{n}.mp4"
+        args = ["ffmpeg","-hide_banner","-loglevel","error","-y","-i",path]
+        if n in (2,3):
+            delay = 6500 if n==2 else 6200
+            args += ["-i",tune,"-filter_complex",f"[0:a]aresample=48000,apad[a];[1:a]volume=0.25,adelay={delay}:all=1[s];[a][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[mix]","-map","0:v:0","-map","[mix]"]
+        else:
+            args += ["-map","0:v:0","-map","0:a:0","-af","aresample=48000,apad"]
+        args += ["-vf","scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25","-t","8","-c:v","libx264","-preset","fast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",target]
+        run(*args)
+        validate(target,8)
+        normalized.append(target)
+    manifest = OUT / "concat.txt"
+    manifest.write_text("".join(f"file '{p.name}'\n" for p in normalized),encoding="utf-8")
+    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","1","-i",manifest,"-c","copy","-movflags","+faststart",final)
+    validate(final,24)
+
+def telegram_preflight(token, chat):
+    url = f"https://api.telegram.org/bot{token}"
+    me = checked(requests.get(url+"/getMe",timeout=30),"Telegram getMe").json()
+    if not me.get("ok"):
+        raise RuntimeError("Telegram bot verification failed")
+    member = checked(requests.post(url+"/getChatMember",data={"chat_id":chat,"user_id":me["result"]["id"]},timeout=30),"Telegram channel access").json()
+    role = member.get("result",{})
+    if not member.get("ok") or role.get("status") not in ("creator","administrator") or (role.get("status")=="administrator" and role.get("can_post_messages") is False):
+        raise RuntimeError("Telegram bot must be an administrator allowed to post to channel")
+    log("Telegram channel posting permission preflight OK")
+
+def send(final, token, chat):
+    if final.stat().st_size > 49_000_000:
+        raise RuntimeError("Final file exceeds conservative Telegram upload limit; artifact retained")
+    with final.open("rb") as f:
+        r=checked(requests.post(f"https://api.telegram.org/bot{token}/sendVideo",data={"chat_id":chat,"caption":CAPTION,"supports_streaming":"true"},files={"video":(final.name,f,"video/mp4")},timeout=(30,300)),"Telegram sendVideo").json()
+    if not r.get("ok"):
+        raise RuntimeError("Telegram returned unsuccessful delivery")
+    log(f"Telegram delivered: message_id={r['result']['message_id']}")
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--mode",choices=("preflight","omni-approved"),default="preflight")
+    parser.add_argument("--approve-paid",action="store_true")
+    args=parser.parse_args()
+    preflight()
+    OUT.mkdir(exist_ok=True)
+    if args.mode=="preflight":
+        # Synthetic, local-only assembly smoke test; never send or call paid APIs.
+        p=OUT/"preflight_fixture.mp4"
+        run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",p)
+        assemble([p,p,p],OUT/"preflight_only.mp4")
+        log("Local preflight OK. No paid API calls or Telegram delivery. Fixture is not a reel.")
+        return
+    if not args.approve_paid:
+        raise RuntimeError("Explicit paid Omni approval required. Veo 3.1 Gemini API retired 2026-10-22.")
+    key,token,chat=(secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
+    telegram_preflight(token,chat)
+    session=requests.Session()
+    session.headers.update({"x-goog-api-key":key})
+    last=None
+    paths=[]
+    for n in range(1,4):
+        path=generate(session,n,last)
+        paths.append(path)
+        if n<3:
+            last=extract_last(path,n)
+    final=OUT/"test_reel_1.mp4"
+    assemble(paths,final)
+    send(final,token,chat)
+    log("Test reel delivered. Manual visual, dialogue and lip-sync review still required.")
+
+if __name__=="__main__":
+    try:
+        main()
+    except Exception as exc:
+        # Requests exceptions can contain the bot token or API URL, suppress them.
+        if isinstance(exc,requests.RequestException):
+            log(f"FAILED: network/API transport error ({type(exc).__name__}); do not rerun paid jobs blindly.")
+        else:
+            log(f"FAILED: {type(exc).__name__}: {exc}")
+        sys.exit(1)
