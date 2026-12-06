@@ -21,10 +21,10 @@ MODEL = "gemini-omni-1.2-flash"
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 ASSETS = [ROOT / p for p in ("characters/romanbhau.png", "characters/pentabro.png", "backgrounds/village_bg.png")]
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
-COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: the original sunny Indian village dirt road in scene 1, or the preceding scene's last frame in scenes 2 and 3. Preserve the exact village road layout, colors and lighting shown in this third reference. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
+COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: the original sunny Indian village dirt road, the same reference in all three scenes. Preserve its exact layout, colors and lighting. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
 SCENES = [
     """Scene 1: Romanbhau puffs chest and raises one index finger high with boss attitude. Pentabro silently listens, raised eyebrow and closed-mouth cheeky smirk. ONLY Romanbhau says: "Ae Pentabro! Wo Kodibhai aur Cenabhai toh bas hawa hain, ee poora gaon ke asli Chief hum hain! Chup-chaap izzat da, bujhla?" Finish the line before the cut.""",
-    """Scene 2: Pentabro puts one hand on his hip, leans toward Romanbhau, gestures mockingly. Romanbhau silent, closed mouth, proud expression becomes shocked and embarrassed. ONLY Pentabro says: "Arre hat re Chief-wa! Kal raat ke hi toh tu Solo Sikha Hua se chhup ke chacha ke tapri pe das rupaiya ke chai udhaar maangat rahla!" Finish the punchline before the cut; shocked reaction at the end with room for a subtle comedy stinger.""",
+    """Scene 2: Pentabro puts one hand on his hip, leans toward Romanbhau, gestures mockingly. Romanbhau silent, closed mouth, proud expression becomes shocked and embarrassed. ONLY Pentabro says: "Arre hat re Chief-wa! Kal raat ke hi toh tu sabse chhup ke chacha ke tapri pe das rupaiya ke chai udhaar maangat rahla!" Finish the punchline before the cut; shocked reaction at the end with room for a subtle comedy stinger.""",
     """Scene 3: At 0–3s, Romanbhau panics, looks around, raises a finger to shush; Pentabro silently smirks, mouth closed. ONLY Romanbhau says in a hushed panicked voice: "Ae... chup! Dheere bol re, sab sun lega!" At 3–8s Romanbhau freezes embarrassed, mouth completely closed; ONLY Pentabro points at him, leans back and laughs loudly: "He he he he he! Bada aaya Chief-wa! He he he he!" Do not overlap voices; finish laughing at the end. Leave room for a subtle comedy stinger during the final laugh."""
 ]
 
@@ -101,14 +101,10 @@ def checked(response, stage):
     return response
 
 
-def reference_paths(number, last_frame):
-    if number == 1:
-        if last_frame is not None:
-            raise RuntimeError('Scene 1 must use the original village background')
-        return [ASSETS[0], ASSETS[1], ASSETS[2]]
-    if number not in (2, 3) or last_frame is None:
-        raise RuntimeError('Scene 2/3 require the preceding scene last frame')
-    return [ASSETS[0], ASSETS[1], last_frame]
+def reference_paths(number):
+    if number not in (1, 2, 3):
+        raise RuntimeError('Unknown scene number')
+    return list(ASSETS)
 
 
 def image_part(path):
@@ -122,14 +118,14 @@ def video_output(data):
                     return part
     return data.get("output_video") or {}
 
-def generate(session, number, last_frame):
-    refs = reference_paths(number, last_frame)
+def generate(session, number):
+    refs = reference_paths(number)
     if len(refs) != 3:
         raise RuntimeError("Exactly three image references required")
     inputs = [image_part(p) for p in refs]
     prompt = COMMON + "\n" + SCENES[number-1]
     if number > 1:
-        prompt += "\nThird reference is the exact final frame of the previous clip, including both characters and the village background. Match its composition and pose at the start, then perform this new scene. Preserve both original character identities and the same village."
+        prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Use only the three original reference images."
     log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
     inputs.append({"type":"text", "text":prompt})
     log(f"Scene {number}: {len(inputs)-1} image references, 8s, 9:16, 720p")
@@ -180,11 +176,6 @@ def generate(session, number, last_frame):
     validate(path,8)
     return path
 
-def extract_last(path, number):
-    # Decode every frame and retain the last, rather than guessing the final timestamp.
-    target = OUT / f"scene_{number}_last.png"
-    run("ffmpeg","-hide_banner","-loglevel","error","-y","-i",path,"-an","-update","1",target)
-    return target
 
 def stinger(path):
     # Original synthesized plucky cartoon notes, no external recordings.
@@ -342,18 +333,14 @@ def main():
     telegram_preflight(token,chat)
     session=requests.Session()
     session.headers.update({"x-goog-api-key":key})
-    last=None
     paths=[]
     first_scene=1
     if args.resume_scene1 is not None:
         paths.append(OUT / "scene_1_raw.mp4")
-        last=extract_last(paths[0],1)
         first_scene=2
     for n in range(first_scene,4):
-        path=generate(session,n,last)
+        path=generate(session,n)
         paths.append(path)
-        if n<3:
-            last=extract_last(path,n)
     final=OUT/"test_reel_1.mp4"
     assemble(paths,final)
     send(final,token,chat)
