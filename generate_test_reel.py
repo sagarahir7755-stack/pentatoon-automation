@@ -23,9 +23,9 @@ ASSETS = [ROOT / p for p in ("characters/romanbhau.png", "characters/pentabro.pn
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
 COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: the original sunny Indian village dirt road, the same reference in all three scenes. Preserve its exact layout, colors and lighting. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
 SCENES = [
-    """Scene 1: Romanbhau puffs chest and raises one index finger high with boss attitude. Pentabro silently listens, raised eyebrow and closed-mouth cheeky smirk. ONLY Romanbhau says: "Ae Pentabro! Wo Kodibhai aur Cenabhai toh bas hawa hain, ee poora gaon ke asli Chief hum hain! Chup-chaap izzat da, bujhla?" Finish the line before the cut.""",
+    """Scene 1: Both characters MUST face each other at a 45-degree angle and maintain direct eye contact with each other throughout the entire 8 seconds. NEVER look into the camera or break the fourth wall. Romanbhau (left) turns his head and body toward Pentabro (right), talking directly to Pentabro with bossy attitude while Pentabro (right) looks back at Romanbhau with a cheeky smirk. Romanbhau puffs chest and raises one index finger high with boss attitude. Pentabro silently listens, raised eyebrow and closed-mouth cheeky smirk. ONLY Romanbhau says: "Ae Pentabro! Wo Kodibhai aur Cenabhai toh bas hawa hain, ee poora gaon ke asli Chief hum hain! Chup-chaap izzat da, bujhla?" Finish the line before the cut.""",
     """Scene 2: Pentabro puts one hand on his hip, leans toward Romanbhau, gestures mockingly. Romanbhau silent, closed mouth, proud expression becomes shocked and embarrassed. ONLY Pentabro says: "Arre hat re Chief-wa! Kal raat ke hi toh tu sabse chhup ke chacha ke tapri pe das rupaiya ke chai udhaar maangat rahla!" Finish the punchline before the cut; shocked reaction at the end with room for a subtle comedy stinger.""",
-    """Scene 3: At 0–3s, Romanbhau panics, looks around, raises a finger to shush; Pentabro silently smirks, mouth closed. ONLY Romanbhau says in a hushed panicked voice: "Ae... chup! Dheere bol re, sab sun lega!" At 3–8s Romanbhau freezes embarrassed, mouth completely closed; ONLY Pentabro points at him, leans back and laughs loudly: "He he he he he! Bada aaya Chief-wa! He he he he!" Do not overlap voices; finish laughing at the end. Leave room for a subtle comedy stinger during the final laugh."""
+    """Scene 3: COSTUME LOCK: From the very first frame (0.0s) to the final frame (8.0s), Pentabro (right) MUST wear his complete black, white, and red patterned wrestling singlet/bodysuit fully covering his chest and torso — NEVER bare-chested or shirtless at any moment. Both characters face and look at each other (never stare into the camera) as Romanbhau shushes Pentabro and Pentabro laughs. At 0–3s, Romanbhau panics, looks nervously at Pentabro, raises a finger to shush; Pentabro silently smirks, mouth closed. ONLY Romanbhau says in a hushed panicked voice: "Ae... chup! Dheere bol re, sab sun lega!" At 3–8s Romanbhau freezes embarrassed, mouth completely closed; ONLY Pentabro points at him, leans back and laughs loudly: "He he he he he! Bada aaya Chief-wa! He he he he!" Do not overlap voices; finish laughing at the end. Leave room for a subtle comedy stinger during the final laugh."""
 ]
 
 def log(message):
@@ -196,6 +196,23 @@ def stinger(path):
         f.setparams((1,2,rate,0,"NONE","not compressed"))
         f.writeframes(samples)
 
+def dip_audio(samples, number, rate=48000, channels=2):
+    """Two-frame (at 24 fps) gentle audio dip on each side of a cut.
+    No overlap, dropped samples, or retiming: dialogue remains in its original slot.
+    """
+    edge = round(rate * 2 / 24)
+    total = len(samples) // channels
+    for i in range(edge):
+        gain = 0.45 + 0.55 * i / (edge - 1)
+        for channel in range(channels):
+            if number > 1:
+                k = i * channels + channel
+                samples[k] = round(samples[k] * gain)
+            if number < 3:
+                k = (total - 1 - i) * channels + channel
+                samples[k] = round(samples[k] * gain)
+
+
 def mix_scene_audio(path, tune, target, number):
     """Decode a finite PCM buffer and mix the original stinger in Python."""
     from array import array
@@ -228,6 +245,7 @@ def mix_scene_audio(path, tune, target, number):
             for channel in range(channels):
                 k = offset + channel
                 samples[k] = max(-32768, min(32767, samples[k] + round(value * 0.25)))
+    dip_audio(samples, number, rate, channels)
     if sys.byteorder != 'little':
         samples.byteswap()
     with wave.open(str(target), 'wb') as f:
@@ -248,10 +266,17 @@ def assemble(paths, final):
         validate(path, 8)
         track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n)
         target = work / f'scene_{n}.mp4'
-        log(f'FFmpeg: normalizing scene {n}, finite WAV audio (no amix)')
+        # A four-frame (~0.167s) dip across each join, centered at 8s/16s.
+        # Non-overlapping fades preserve the exact 24s runtime and all dialogue samples.
+        vf = 'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25'
+        if n > 1:
+            vf += ',fade=t=in:s=0:n=2'
+        if n < 3:
+            vf += ',fade=t=out:s=189:n=2'
+        log(f'FFmpeg: normalizing scene {n}, finite WAV audio and short boundary dip')
         run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
             '-filter_threads','1','-i',path,'-i',track,'-map','0:v:0','-map','1:a:0',
-            '-vf','scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25',
+            '-vf',vf,
             '-t','8','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20',
             '-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
             '-movflags','+faststart',target)
@@ -306,7 +331,9 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--mode",choices=("preflight","omni-approved"),default="preflight")
     parser.add_argument("--approve-paid",action="store_true")
-    parser.add_argument("--resume-scene1",type=Path,default=None,help="Reuse Scene 1 from the prior saved artifact; never silently regenerate it")
+    resume = parser.add_mutually_exclusive_group()
+    resume.add_argument("--resume-scene1", type=Path, default=None, help="Reuse saved Scene 1")
+    resume.add_argument("--resume-scene2", type=Path, default=None, help="Reuse approved Scene 2; regenerate only Scenes 1 and 3")
     args=parser.parse_args()
     preflight()
     OUT.mkdir(exist_ok=True)
@@ -323,23 +350,27 @@ def main():
         return
     if not args.approve_paid:
         raise RuntimeError("Manual approved paid dispatch required.")
-    if args.resume_scene1 is not None:
-        if not args.resume_scene1.is_file():
-            raise RuntimeError("Resume Scene 1 artifact missing; refusing to generate a replacement")
-        validate(args.resume_scene1,8)
-        shutil.copyfile(args.resume_scene1, OUT / "scene_1_raw.mp4")
-        log("Resume: validated and restored Scene 1; no paid Scene 1 generation")
+    reused = {}
+    for number, source in ((1, args.resume_scene1), (2, args.resume_scene2)):
+        if source is not None:
+            if not source.is_file():
+                raise RuntimeError(f"Resume Scene {number} artifact missing; refusing silent paid regeneration")
+            validate(source, 8)
+            target = OUT / f"scene_{number}_raw.mp4"
+            shutil.copyfile(source, target)
+            reused[number] = target
+            log(f"Resume: validated and restored Scene {number}; no paid Scene {number} generation")
     key,token,chat=(secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
     telegram_preflight(token,chat)
     session=requests.Session()
     session.headers.update({"x-goog-api-key":key})
-    paths=[]
-    first_scene=1
-    if args.resume_scene1 is not None:
-        paths.append(OUT / "scene_1_raw.mp4")
-        first_scene=2
-    for n in range(first_scene,4):
-        path=generate(session,n)
+    paths = []
+    for n in range(1, 4):
+        if n in reused:
+            path = reused[n]
+            log(f"Scene {n}: using saved raw clip; skipping Gemini generation")
+        else:
+            path = generate(session, n)
         paths.append(path)
     final=OUT/"test_reel_1.mp4"
     assemble(paths,final)
