@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Test Reel #1 polished version delivered and user-approved for upload; permanent production baseline locked. Ready to plan Reel #2 or daily workflow; no paid run authorized in this turn.
+Status: Reel #1 remains approved; expanded 28-character / 7-background catalog and watermark overlay committed; next reusable production script and branded preflight pending.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -17,13 +17,13 @@ You are Pentatoon's lead developer and automation architect. The user is creativ
 ## 2. Permanent creative core
 - Brand: PENTATOON, standalone desi comedy parody short videos for YouTube Shorts, Instagram Reels and Facebook Reels.
 - Vertical 9:16; total 24 seconds; exactly three connected scenes of 8 seconds each.
-- 3D Pixar-style animated comedy aesthetic; 2–4 selected original parody wrestler characters per story; fixed village background for maximum continuity.
+- 3D animated comedy aesthetic; select approved original fictional characters, currently two per scene with a strict three-reference cap including one of seven village backgrounds. Same background within each reel; vary between reels.
 - Hindi/tapori comedy with Bhojpuri, Bihari, Gujarati or Punjabi tones/slang as appropriate to the user's script.
 - User supplies finalized cast, storyline and exact dialogue. Never invent or alter scripts, dialogue, characters or ending without explicit approval. Preserve speaker assignments, pronunciation, timing, scene order, appearance, voices, position, scale, lighting and visual continuity as closely as the generation system allows.
 - Original parody only: no official wrestling names, trademarks, logos, copied music or endorsement claims in generated content/prompts/code/metadata. Locked designs are intended to reduce infringement risk; parody or redesign is not a guarantee of legal clearance. Avoid unauthorized voice imitation.
 - No automatic social media posting at this stage. Deliver final reel to Telegram; user controls publishing.
 
-## 3. Locked asset inventory
+## 3. Historical initial asset inventory (superseded by current inventory in section 23)
 Verified via GitHub directory listing on 2026-12-06: all ten PNG paths exist and have nonzero sizes. User brief describes full-body 3D character reference images on plain white backgrounds. Image bytes/visual QA not performed in this recovery setup.
 - characters/cenabhai.png
 - characters/gandurollins.png
@@ -38,7 +38,7 @@ Verified via GitHub directory listing on 2026-12-06: all ten PNG paths exist and
 - backgrounds/village_bg.png (verified present; fixed permanent empty desi village stage)
 Use exact filenames; do not rename, regenerate or overwrite locked references without explicit approval. Existing .gitkeep files can remain. No permanent voice assignments have been verified yet.
 
-## 4. Approved target architecture (not yet implemented)
+## 4. Historical initial target architecture (superseded by current Omni pipeline and PRODUCTION_RULES.md)
 User-approved creative input (cast, storyline, exact dialogues) -> GitHub Actions manual workflow_dispatch -> Python orchestration -> Gemini API / Veo 3.1 reference-to-video generation for three 8-second scenes -> Python + FFmpeg validation and assembly -> final 24-second vertical video -> Telegram delivery.
 - Expected GitHub Actions secret names per project brief: GEMINI_API_KEY, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. Names recorded only; existence, validity and access not verified. Never put real secret values, tokens or private signed URLs in this file, code, commits, logs or chat.
 - Before implementing, verify official current Veo 3.1 model identifiers, endpoint, reference image limits, aspect-ratio/duration combinations, audio/dialogue support, continuity strategy, polling, quotas, pricing and Telegram delivery constraints. Do not assume all desired options can be used together, especially 2–4 characters plus background or portrait reference generation. If required, propose a compatible compositing/reference-frame strategy for approval; do not silently change the creative requirements.
@@ -46,7 +46,7 @@ User-approved creative input (cast, storyline, exact dialogues) -> GitHub Action
 - No paid API generation, paid retries or new paid services without explicit user approval for that run/scope. Do not dispatch a workflow that could incur generation charges just to verify setup. Prefer non-billable validation first. Report known costs and unknowns accurately.
 - Keep user informed about actual results, failures and necessary next actions. If manual GitHub workflow dispatch is needed, provide exact workflow name, inputs and safe steps; do not claim to have dispatched it without evidence.
 
-## 5. Current verified checkpoint
+## 5. Historical initial checkpoint
 Date: 2026-12-06 IST.
 - Private repository confirmed accessible through GitHub connector, with push permission reported. Default branch main.
 - Before creation of this file, root listing showed README.md, characters/ and backgrounds/ only. No .github/workflows directory or automation scripts were listed.
@@ -189,3 +189,55 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - PERMANENT CANONICAL RULES: Read PRODUCTION_RULES.md on every future chat before planning or building any reel. This supersedes any earlier conflicting model/reference/continuity rules. Approved Omni 1.2 Flash, max 3 original approved cartoon PNGs, never extracted frames, every scene eye contact and full costume lock 0.0–8.0s, strictly fictional names and original non-infringing designs, respect provider refusals, finite WAV mixing, bounded timeouts, unbuffered logs, no automatic retries, no paid run without explicit approval. Keep approved short transition implementation (~0.167s dip/gentle audio ramp, approximately 0.2s, not overlapping crossfade) to retain exact 24s and dialogue slots.
 - COMMITS: generate_test_reel.py 4fa151ab52158ea185dda9eecb7b18e94779a6be (shared production prompt lock applied to ALL generated scenes, approved PNG path/signature/count checks, explicit no-retry adapter and no paid POST redirect, local preflight checks); .github/workflows/test_reel.yml 5d9644471c8ef3690fb03a6f873f9b72994a6f37 (PYTHONUNBUFFERED=1, safe default preflight now that Reel #1 approved); PRODUCTION_RULES.md 1c73ff5396091df16a02c3a5d98f9000ae620cb7. Existing approved dip implementation and original dialogues preserved. Latest lock changes not executed on GitHub yet; no paid run dispatched or authorized in this turn.
 - NEXT: User chooses Reel #2 story/cast/exact lines or daily workflow architecture, schedule and approval/budget rules. Build general reusable inputs/production workflow from proven baseline without reusing old test story; free preflight before any approved generation. Do not auto-post or schedule paid calls until explicitly approved.
+
+
+## 23. Expanded asset catalog and watermark (2026-12-06 IST)
+- USER-REQUESTED: 28 character PNGs, seven rotating/story-selected village backgrounds, mandatory transparent PentaToon logo on all new reels in platform safe zone. No paid generation requested.
+- VERIFIED: main directory listings contain 28 character PNGs, seven background PNGs, and assets/logo.png (4,982,302 bytes); .gitkeep ignored. Three requested filenames differ from actual; preserve uploaded files and resolve aliases as below.
+## Expanded asset inventory — verified 2026-12-06 IST
+The 28 original character PNG filenames actually present on main are (ignore .gitkeep):
+- `characters/albelenait.png`
+- `characters/bekli.png`
+- `characters/broklibadsha.png`
+- `characters/chachachaboss.png`
+- `characters/dutidutidomdom.png`
+- `characters/gandurollins.png`
+- `characters/goliguntha.png`
+- `characters/jakofattu.png`
+- `characters/jogiuso.png`
+- `characters/khandarmaker.png`
+- `characters/kodibhai.png`
+- `characters/lokandkeys.png`
+- `characters/menghusen.png`
+- `characters/obadoba.png`
+- `characters/ortanwa.png`
+- `characters/pankwa.png`
+- `characters/pentabro.png`
+- `characters/remistabhai.png`
+- `characters/ripimamli.png`
+- `characters/rogiuso.png`
+- `characters/roktaklu.png`
+- `characters/romanbhau.png`
+- `characters/seminobren.png`
+- `characters/sinabhai.png`
+- `characters/solodholo.png`
+- `characters/tiffinwali.png`
+- `characters/tublestayar.png`
+- `characters/vakuri.png`
+
+Seven background PNG paths:
+- `backgrounds/village_bg.png`
+- `backgrounds/village_bg2.png`
+- `backgrounds/village_bg3.png`
+- `backgrounds/village_bg4.png`
+- `backgrounds/village_bg5.png`
+- `backgrounds/village_bg6.png`
+- `backgrounds/village_bg7.png`
+
+Brand asset: `assets/logo.png`.
+User-supplied labels ripmami, saminobrien and solocholo differ from actual GitHub filenames ripimamli, seminobren and solodholo respectively. The catalog resolves these three labels to existing paths; no PNG renamed or overwritten. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+
+- COMMITS: asset_catalog.py cd01b9d34ea7649b6efd87eb58ca6f7f2d0d4b9a; generate_test_reel.py 9c6d734cb324db815dc3a607853342abb5923b8d; workflow dd6b29d73b746618e30a3517f9a0886beb2af474. Catalog includes exact paths, alias mapping, explicit/rotation/random background choice, three-reference helper and PNG preflight. Test Reel #1 remains fixed to original story/cast/background. Existing raw/final video unchanged.
+- Watermark implemented once at final assembly using bounded FFmpeg overlay (96px max bounding box, x48 y180 on 720x1280), copy audio, revalidate 24s. Local synthetic test with substitute transparent PNG and audio verified 720x1280, 576 frames, 24.000s container/audio/video and visible logo at 0, 12 and 23 seconds. Actual uploaded logo appearance/alpha and runner execution pending. Safe-zone position is conservative, not universal UI guarantee. New free preflight retains branded dummy video as output/watermark_preflight.mp4.
+- Production rules updated. No paid run or workflow dispatch initiated by assistant.
+- NEXT: Run free preflight only if desired to verify actual uploaded assets and watermark appearance; then build general reusable story/cast/background/scene input workflow with manifest, review and approval controls. No automatic scheduler or paid Reel #2 yet.
