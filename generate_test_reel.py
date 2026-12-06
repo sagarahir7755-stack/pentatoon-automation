@@ -460,13 +460,25 @@ def telegram_preflight(token, chat):
     log("Telegram channel posting permission preflight OK")
 
 def send(final, token, chat):
-    if final.stat().st_size > 49_000_000:
-        raise RuntimeError("Final file exceeds conservative Telegram upload limit; artifact retained")
+    """Deliver the original rendered MP4 as a Telegram file, never as a compressed video message."""
+    size = final.stat().st_size
+    if size > 49_000_000:
+        raise RuntimeError("Final file exceeds conservative Telegram document upload limit; artifact retained")
     with final.open("rb") as f:
-        r=checked(requests.post(f"https://api.telegram.org/bot{token}/sendVideo",data={"chat_id":chat,"caption":CAPTION,"supports_streaming":"true"},files={"video":(final.name,f,"video/mp4")},timeout=(30,300)),"Telegram sendVideo").json()
+        r = checked(requests.post(
+            f"https://api.telegram.org/bot{token}/sendDocument",
+            data={"chat_id": chat, "caption": CAPTION, "disable_content_type_detection": "true"},
+            files={"document": (final.name, f, "video/mp4")},
+            timeout=(30, 300), allow_redirects=False), "Telegram sendDocument").json()
     if not r.get("ok"):
-        raise RuntimeError("Telegram returned unsuccessful delivery")
-    log(f"Telegram delivered: message_id={r['result']['message_id']}")
+        raise RuntimeError("Telegram returned unsuccessful document delivery")
+    document = r.get("result", {}).get("document")
+    if not document:
+        raise RuntimeError("Telegram did not confirm document delivery; check channel before retrying")
+    if document.get("file_size") is not None and document["file_size"] != size:
+        raise RuntimeError("Telegram document size differs from local MP4; check channel and retained artifact")
+    log(f"Telegram delivered as document: message_id={r['result']['message_id']}, bytes={size}")
+
 
 def main():
     parser=argparse.ArgumentParser()
