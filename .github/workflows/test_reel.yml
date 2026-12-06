@@ -3,17 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Preflight is free of model charges; omni-approved selects replacement model'
+        description: 'Generate and send reel (paid) or local preflight only'
         required: true
         type: choice
-        default: preflight
+        default: omni-approved
         options:
-          - preflight
           - omni-approved
-      approve_paid:
-        description: 'Approve paid Omni generation and Telegram delivery (three clips)'
-        type: boolean
-        default: false
+          - preflight
 permissions:
   contents: read
 concurrency:
@@ -41,14 +37,18 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ inputs.mode }}
-          APPROVE_PAID: ${{ inputs.approve_paid }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
-          if [ "$MODE" = "omni-approved" ] && [ "$APPROVE_PAID" = "true" ]; then
+          if [ "$MODE" = "omni-approved" ]; then
+            if [ "$RUN_ATTEMPT" != "1" ]; then
+              echo "Paid workflow rerun blocked to avoid duplicate charges. Review prior run first."
+              exit 1
+            fi
             python generate_test_reel.py --mode omni-approved --approve-paid
           elif [ "$MODE" = "preflight" ]; then
             python generate_test_reel.py --mode preflight
           else
-            echo "Paid model change and generation need explicit approval."
+            echo "Unknown workflow mode."
             exit 1
           fi
       - name: Preserve outputs for review and troubleshooting
