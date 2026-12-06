@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel #1 approved; Reel 2+ production continuity and quality-preserving Telegram document delivery locked. Exact API start-frame conditioning remains blocked/unverified; integrated free preflight and live document delivery verification pending.
+Status: Reel 2 requested; first integrated free preflight passed; Seminobren canonical path corrected; post-rename free preflight and user approval of Reel 2 plan pending.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -218,7 +218,7 @@ The 28 original character PNG filenames actually present on main are (ignore .gi
 - `characters/rogiuso.png`
 - `characters/roktaklu.png`
 - `characters/romanbhau.png`
-- `characters/saminobrien.png`
+- `characters/seminobren.png`
 - `characters/sinabhai.png`
 - `characters/solocholo.png`
 - `characters/tiffinwali.png`
@@ -235,7 +235,7 @@ Seven background PNG paths:
 - `backgrounds/village_bg7.png`
 
 Brand asset: `assets/logo.png`.
-Canonical filenames ripmami.png, saminobrien.png and solocholo.png were corrected by user-authorized rename; original image bytes preserved. Legacy spellings remain input aliases only. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confirmed; original image bytes preserved. Seminobren was renamed back to seminobren.png at the user's latest request. Legacy spellings remain input aliases only. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
 
 - COMMITS: asset_catalog.py cd01b9d34ea7649b6efd87eb58ca6f7f2d0d4b9a; generate_test_reel.py 9c6d734cb324db815dc3a607853342abb5923b8d; workflow dd6b29d73b746618e30a3517f9a0886beb2af474. Catalog includes exact paths, alias mapping, explicit/rotation/random background choice, three-reference helper and PNG preflight. Test Reel #1 remains fixed to original story/cast/background. Existing raw/final video unchanged.
 - Watermark implemented once at final assembly using bounded FFmpeg overlay (96px max bounding box, x48 y180 on 720x1280), copy audio, revalidate 24s. Local synthetic test with substitute transparent PNG and audio verified 720x1280, 576 frames, 24.000s container/audio/video and visible logo at 0, 12 and 23 seconds. Actual uploaded logo appearance/alpha and runner execution pending. Safe-zone position is conservative, not universal UI guarantee. New free preflight retains branded dummy video as output/watermark_preflight.mp4.
@@ -263,3 +263,9 @@ Canonical filenames ripmami.png, saminobrien.png and solocholo.png were correcte
 - COMMITTED: generate_test_reel.py 6ab3de51ccbbe0040f01b0fc4a6bd2af7311b723 replaces sendVideo with sendDocument, multipart document, disable_content_type_detection=true, existing caption, original rendered file bytes, no redirects, bounded timeouts, 49,000,000-byte conservative cap, response document and file-size checks. No automatic compression/downscale or duplicate retry. Retain GitHub artifact on failure.
 - COMMITTED: PRODUCTION_RULES.md d53c5b42261f4a283c5bb4ccca145a22ee11d9c7. All future workflows must preserve document-only delivery; historical sendVideo records remain historical. Original approved Reel #1 unchanged.
 - No workflow dispatch, new paid API call or live Telegram upload made for this change. Actual document delivery verification pending on next authorized production run. Free local preflight does not contact Telegram.
+
+
+## 27. Reel 2 request and final Seminobren filename (2026-12-06 IST)
+- VERIFIED: First integrated free preflight run 47666737747, job 146136317557, success. All 36 PNGs decoded (28 character images, 7 backgrounds, 1 logo); all backgrounds within 9:16 tolerance, village_bg3.png 941x1672, logo.png 5016x5016 RGBA. Synthetic continuity joins matched, actual uploaded watermark applied, final 720x1280 24.000s audio/video validated. No Gemini or Telegram calls. Artifact pentatoon-free-preflight-47666737747, ID 15995206794.
+- Latest user instruction supersedes section 24 for this one character: rename characters/saminobrien.png back to characters/seminobren.png; retain identical blob c12a7846b20890c5b1714236d2407f7c92191d4a. Canonical catalog name seminobren, legacy alias saminobrien. Update integrated free preflight path assertion; its push trigger will test new main without paid calls.
+- Reel 2 selected assets: characters/seminobren.png, characters/kodibhai.png, backgrounds/village_bg3.png; post-production assets/logo.png. User supplied three exact dialogues. Prepare plan/prompts for approval, no paid generation until explicit confirmation. Existing approved Test Reel 1 story and outputs remain unchanged.

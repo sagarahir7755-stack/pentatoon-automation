@@ -37,7 +37,7 @@ jobs:
           validate_catalog()
           assert len(CHARACTERS) == 28 and len(BACKGROUNDS) == 7
           refs = reference_set("seminobren", "kodibhai", choose_background(filename="village_bg3.png"))
-          assert len(refs) == 3 and refs[0].name == "saminobrien.png"
+          assert len(refs) == 3 and refs[0].name == "seminobren.png"
           report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs]}
           for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
               result = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name,pix_fmt", "-of", "json", str(path)], timeout=30)
