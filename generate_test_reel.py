@@ -21,7 +21,7 @@ MODEL = "gemini-omni-1.2-flash"
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 ASSETS = [ROOT / p for p in ("characters/romanbhau.png", "characters/pentabro.png", "backgrounds/village_bg.png")]
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
-COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: permanent sunny Indian village dirt road, use its exact layout, colors and lighting. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
+COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: the original sunny Indian village dirt road in scene 1, or the preceding scene's last frame in scenes 2 and 3. Preserve the exact village road layout, colors and lighting shown in this third reference. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
 SCENES = [
     """Scene 1: Romanbhau puffs chest and raises one index finger high with boss attitude. Pentabro silently listens, raised eyebrow and closed-mouth cheeky smirk. ONLY Romanbhau says: "Ae Pentabro! Wo Kodibhai aur Cenabhai toh bas hawa hain, ee poora gaon ke asli Chief hum hain! Chup-chaap izzat da, bujhla?" Finish the line before the cut.""",
     """Scene 2: Pentabro puts one hand on his hip, leans toward Romanbhau, gestures mockingly. Romanbhau silent, closed mouth, proud expression becomes shocked and embarrassed. ONLY Pentabro says: "Arre hat re Chief-wa! Kal raat ke hi toh tu Solo Sikha Hua se chhup ke chacha ke tapri pe das rupaiya ke chai udhaar maangat rahla!" Finish the punchline before the cut; shocked reaction at the end with room for a subtle comedy stinger.""",
@@ -78,19 +78,38 @@ def secret(name):
         raise RuntimeError(f"Missing repository secret: {name}")
     return value
 
+def redact_api_error(text):
+    # Retain provider diagnostics, never expose credentials or signed query strings.
+    for name in ('GEMINI_API_KEY', 'TELEGRAM_TOKEN', 'TELEGRAM_CHAT_ID', 'GITHUB_TOKEN'):
+        value = os.getenv(name, '').strip()
+        if value:
+            text = text.replace(value, '[REDACTED]')
+    text = re.sub(r'AIza[A-Za-z0-9_-]{20,}', '[REDACTED_API_KEY]', text)
+    text = re.sub(r'\b\d{5,}:[A-Za-z0-9_-]{20,}\b', '[REDACTED_BOT_TOKEN]', text)
+    text = re.sub(r'(https?://[^\s"<>?]+)\?[^\s"<>]+', r'\1?[REDACTED_QUERY]', text)
+    text = re.sub(r'(?i)(bearer\s+)[A-Za-z0-9._~+/-]+', r'\1[REDACTED]', text)
+    return text
+
+
 def checked(response, stage):
-    if not response.ok:
-        try:
-            data = response.json()
-            error = data.get("error", {})
-            if not isinstance(error, dict):
-                error = {}
-            status = error.get("status") or data.get("error_code") or "unknown"
-        except ValueError:
-            status = "non-JSON response"
-        # Never print URLs, raw response bodies or credentials.
-        raise RuntimeError(f"{stage}: HTTP {response.status_code}, status {status}")
+    if not 200 <= response.status_code < 300:
+        body = redact_api_error(response.text or '(empty response body)')
+        # Prefix each line to avoid interpreting provider text as workflow commands.
+        for line in body.splitlines():
+            log(f'API error response | {line}')
+        raise RuntimeError(f'{stage}: HTTP {response.status_code}; see API error response above')
     return response
+
+
+def reference_paths(number, last_frame):
+    if number == 1:
+        if last_frame is not None:
+            raise RuntimeError('Scene 1 must use the original village background')
+        return [ASSETS[0], ASSETS[1], ASSETS[2]]
+    if number not in (2, 3) or last_frame is None:
+        raise RuntimeError('Scene 2/3 require the preceding scene last frame')
+    return [ASSETS[0], ASSETS[1], last_frame]
+
 
 def image_part(path):
     return {"type":"image", "mime_type":"image/png", "data":base64.b64encode(path.read_bytes()).decode("ascii")}
@@ -104,11 +123,14 @@ def video_output(data):
     return data.get("output_video") or {}
 
 def generate(session, number, last_frame):
-    inputs = [image_part(p) for p in ASSETS]
+    refs = reference_paths(number, last_frame)
+    if len(refs) != 3:
+        raise RuntimeError("Exactly three image references required")
+    inputs = [image_part(p) for p in refs]
     prompt = COMMON + "\n" + SCENES[number-1]
-    if last_frame:
-        inputs.append(image_part(last_frame))
-        prompt += "\nFourth reference is the exact final frame of the previous clip; match its composition and pose at the start, then perform this new scene. Keep both original character references and the background locked."
+    if number > 1:
+        prompt += "\nThird reference is the exact final frame of the previous clip, including both characters and the village background. Match its composition and pose at the start, then perform this new scene. Preserve both original character identities and the same village."
+    log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
     inputs.append({"type":"text", "text":prompt})
     log(f"Scene {number}: {len(inputs)-1} image references, 8s, 9:16, 720p")
     body = {"model":MODEL, "input":inputs, "store":True, "background":False,
@@ -293,6 +315,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--mode",choices=("preflight","omni-approved"),default="preflight")
     parser.add_argument("--approve-paid",action="store_true")
+    parser.add_argument("--resume-scene1",type=Path,default=None,help="Reuse Scene 1 from the prior saved artifact; never silently regenerate it")
     args=parser.parse_args()
     preflight()
     OUT.mkdir(exist_ok=True)
@@ -309,13 +332,24 @@ def main():
         return
     if not args.approve_paid:
         raise RuntimeError("Manual approved paid dispatch required.")
+    if args.resume_scene1 is not None:
+        if not args.resume_scene1.is_file():
+            raise RuntimeError("Resume Scene 1 artifact missing; refusing to generate a replacement")
+        validate(args.resume_scene1,8)
+        shutil.copyfile(args.resume_scene1, OUT / "scene_1_raw.mp4")
+        log("Resume: validated and restored Scene 1; no paid Scene 1 generation")
     key,token,chat=(secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
     telegram_preflight(token,chat)
     session=requests.Session()
     session.headers.update({"x-goog-api-key":key})
     last=None
     paths=[]
-    for n in range(1,4):
+    first_scene=1
+    if args.resume_scene1 is not None:
+        paths.append(OUT / "scene_1_raw.mp4")
+        last=extract_last(paths[0],1)
+        first_scene=2
+    for n in range(first_scene,4):
         path=generate(session,n,last)
         paths.append(path)
         if n<3:
