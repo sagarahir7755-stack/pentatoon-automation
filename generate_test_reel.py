@@ -21,6 +21,8 @@ MODEL = "gemini-omni-1.2-flash"
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 ASSETS = [ROOT / p for p in ("characters/romanbhau.png", "characters/pentabro.png", "backgrounds/village_bg.png")]
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
+MAX_IMAGE_REFERENCES = 3
+PRODUCTION_LOCK = """EYE-CONTACT LOCK: Both characters face each other and maintain direct eye contact from 0.0s to 8.0s — NEVER look into the camera or break the fourth wall, even briefly. Keep natural 45-degree conversational poses, with the silent character reacting to the speaking character. COSTUME LOCK: Every character must wear their complete reference outfit from the first frame (0.0s) to the final frame (8.0s). Preserve every garment, mask, color, pattern and coverage; never remove, replace or temporarily lose costume pieces. Pentabro must retain his complete black, white and red patterned wrestling singlet/bodysuit covering his chest and torso. All characters are fictional original cartoon characters; no real-person names, likenesses, trademarks, or impersonation. Only approved fictional names in the story and dialogue. Respect the original approved cartoon PNG references; do not use generated video frames as references."""
 COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: the original sunny Indian village dirt road, the same reference in all three scenes. Preserve its exact layout, colors and lighting. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
 SCENES = [
     """Scene 1: Both characters MUST face each other at a 45-degree angle and maintain direct eye contact with each other throughout the entire 8 seconds. NEVER look into the camera or break the fourth wall. Romanbhau (left) turns his head and body toward Pentabro (right), talking directly to Pentabro with bossy attitude while Pentabro (right) looks back at Romanbhau with a cheeky smirk. Romanbhau puffs chest and raises one index finger high with boss attitude. Pentabro silently listens, raised eyebrow and closed-mouth cheeky smirk. ONLY Romanbhau says: "Ae Pentabro! Wo Kodibhai aur Cenabhai toh bas hawa hain, ee poora gaon ke asli Chief hum hain! Chup-chaap izzat da, bujhla?" Finish the line before the cut.""",
@@ -104,7 +106,18 @@ def checked(response, stage):
 def reference_paths(number):
     if number not in (1, 2, 3):
         raise RuntimeError('Unknown scene number')
-    return list(ASSETS)
+    refs = list(ASSETS)
+    if len(refs) != MAX_IMAGE_REFERENCES or len(set(refs)) != len(refs):
+        raise RuntimeError("Test reel requires three distinct approved PNG references")
+    approved = {ROOT / "characters/romanbhau.png", ROOT / "characters/pentabro.png",
+                ROOT / "backgrounds/village_bg.png"}
+    for ref in refs:
+        if ref not in approved or ref.suffix.lower() != ".png" or ref.is_symlink():
+            raise RuntimeError("Only original approved cartoon/background PNGs may be used")
+        with ref.open("rb") as source:
+            if source.read(8) != b"\x89PNG\r\n\x1a\n":
+                raise RuntimeError(f"Invalid PNG reference: {ref.name}")
+    return refs
 
 
 def image_part(path):
@@ -118,12 +131,18 @@ def video_output(data):
                     return part
     return data.get("output_video") or {}
 
+def build_scene_prompt(number):
+    if number not in (1, 2, 3):
+        raise RuntimeError("Unknown scene number")
+    return "\n".join((COMMON, PRODUCTION_LOCK, SCENES[number-1]))
+
+
 def generate(session, number):
     refs = reference_paths(number)
-    if len(refs) != 3:
-        raise RuntimeError("Exactly three image references required")
+    if len(refs) > MAX_IMAGE_REFERENCES:
+        raise RuntimeError("Maximum three image references permitted")
     inputs = [image_part(p) for p in refs]
-    prompt = COMMON + "\n" + SCENES[number-1]
+    prompt = build_scene_prompt(number)
     if number > 1:
         prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Use only the three original reference images."
     log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
@@ -132,7 +151,7 @@ def generate(session, number):
     body = {"model":MODEL, "input":inputs, "store":True, "background":False,
             "response_format":{"type":"video","duration":"8s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
     log(f"Scene {number}: {MODEL}; submitting one paid generation request; no automatic POST retry")
-    res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900)), f"Scene {number} create").json()
+    res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900), allow_redirects=False), f"Scene {number} create").json()
     iid = res.get("id")
     if iid:
         (OUT / f"scene_{number}_interaction_id.txt").write_text(iid+"\n", encoding="utf-8")
@@ -339,6 +358,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     log("Starting LOCAL synthetic preflight only; no Gemini or Telegram requests yet.")
     # Test local FFmpeg assembly before any paid model call.
+    for number in (1, 2, 3):
+        reference_paths(number)
+        prompt = build_scene_prompt(number)
+        if PRODUCTION_LOCK not in prompt:
+            raise RuntimeError("Production prompt lock missing")
+    log("Production reference and prompt locks verified for all three scenes")
     fixture_dir = OUT / "preflight"
     fixture_dir.mkdir(exist_ok=True)
     p = fixture_dir / "fixture.mp4"
@@ -363,6 +388,8 @@ def main():
     key,token,chat=(secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
     telegram_preflight(token,chat)
     session=requests.Session()
+    # No automatic retries on paid POSTs (or any other Gemini request).
+    session.mount("https://", requests.adapters.HTTPAdapter(max_retries=0))
     session.headers.update({"x-goog-api-key":key})
     paths = []
     for n in range(1, 4):
