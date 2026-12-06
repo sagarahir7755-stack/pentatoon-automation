@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Test Reel #1 first manual workflow in progress; setup and Python validation passed; generation/preflight step running.
+Status: Test Reel #1 first workflow still in progress at ~45 minutes; live logs unavailable via connector; scene progress unverified.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -107,3 +107,10 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - VERIFIED: Run 47620448293, attempt 1, status in_progress, created 2026-12-06 12:27:26 IST, head a17a8ad72231be65c9d7c746fe054fca5b291887. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47620448293
 - VERIFIED: Job build ID 145990118433. Set up job, checkout, Python setup, dependency installation, and Validate Python all completed successfully. Generate or preflight currently in_progress; artifact upload pending.
 - PENDING: No confirmation yet that paid model requests have started or completed, actual charges, final output or Telegram delivery. Check current run status and logs on next user request; do not dispatch duplicate paid runs. Record final outcome and review artifacts.
+
+
+## 12. Progress check — long-running first generation (2026-12-06 13:12 IST)
+- VERIFIED: Run 47620448293 / job 145990118433 remains in_progress; setup, checkout, Python, dependencies and validation succeeded; Generate or preflight remains in_progress; artifact upload pending.
+- BLOCKER: GitHub job logs endpoint returned 404 BlobNotFound while running; exact scene status, paid request progress and any error inside generation are not observable yet via connector. User reports 43 minutes elapsed.
+- DESIGN: Three clips generated sequentially for last-frame references; per-request read timeout 900s, additional interaction polling deadline 900s, file readiness deadline 600s, workflow timeout 90 min. These limits are not expected duration or proof that generation is progressing.
+- NEXT: Inspect the latest visible lines of Generate or preflight in GitHub live UI (user screenshot if necessary); diagnose before cancelling or repeating a paid run. No duplicate dispatch or additional paid request initiated. Final generation, delivery and cost remain unverified.
