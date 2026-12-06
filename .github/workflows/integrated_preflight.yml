@@ -1,0 +1,70 @@
+name: Pentatoon Integrated Free Preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/integrated_preflight.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-integrated-free-preflight
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Verify catalog, image decoding, and Reel 2 assets
+        run: |
+          python -m py_compile asset_catalog.py generate_test_reel.py
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          from asset_catalog import CHARACTERS, BACKGROUNDS, WATERMARK, ROOT, validate_catalog, reference_set, choose_background
+          validate_catalog()
+          assert len(CHARACTERS) == 28 and len(BACKGROUNDS) == 7
+          refs = reference_set("seminobren", "kodibhai", choose_background(filename="village_bg3.png"))
+          assert len(refs) == 3 and refs[0].name == "saminobrien.png"
+          report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs]}
+          for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
+              result = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name,pix_fmt", "-of", "json", str(path)], timeout=30)
+              image = json.loads(result)["streams"][0]
+              assert image["codec_name"] == "png" and image["width"] > 0 and image["height"] > 0
+              subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-threads", "1", "-i", str(path), "-frames:v", "1", "-f", "null", "-"], check=True, timeout=30)
+              row = {"path": str(path.relative_to(ROOT)), **image}
+              if path in BACKGROUNDS:
+                  row["portrait"] = image["height"] > image["width"]
+                  row["exact_9_16"] = abs(image["width"]/image["height"] - 9/16) < .005
+                  assert row["portrait"], f"Landscape background: {path}"
+              if path == WATERMARK:
+                  row["alpha_channel"] = image["pix_fmt"].startswith(("rgba", "bgra", "argb", "abgr", "ya", "gbrap")) or image["pix_fmt"] == "pal8"
+                  assert row["alpha_channel"], "Logo lacks alpha-capable PNG format"
+              report["assets"].append(row)
+              print("ASSET_OK", json.dumps(row), flush=True)
+          Path("output").mkdir(exist_ok=True)
+          Path("output/asset_preflight.json").write_text(json.dumps(report, indent=2))
+          print("REEL2_REFERENCE_OK", report["reel2_references"])
+          PY
+      - name: Integrated FFmpeg preflight (no network generation)
+        run: python generate_test_reel.py --mode preflight
+      - name: Preserve diagnostic outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-free-preflight-${{ github.run_id }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 7
