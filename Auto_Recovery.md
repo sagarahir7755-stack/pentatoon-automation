@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Approved Test Reel #1 generation workflow started after successful FFmpeg preflight; outcome pending.
+Status: First paid-mode run failed before model calls during intermittent FFmpeg filter hang; filter-free finite PCM fix locally tested and committed; GitHub preflight retest pending.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -139,3 +139,11 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - USER-REPORTED: User started actual reel generation after successful local preflight.
 - VERIFIED: New run 47625734232, status in_progress, created 2026-12-06 13:31:37 IST, head dc8616fca6c5adad0ba39420d558d5dea79af56b. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47625734232.
 - PENDING: Confirm runtime mode, model responses, actual generation, final 24-second output, Telegram delivery, costs and visual/audio QA. Do not start duplicate paid runs.
+
+
+## 17. Intermittent FFmpeg Scene 2 hang — definitive filter removal (2026-12-06 IST)
+- VERIFIED FAILED RUN: 47625734232, job 146006645924, mode=omni-approved. Logs confirm LOCAL synthetic preflight began, scene 1 normalized, scene 2 FFmpeg timed out after 180 seconds. No Gemini submission or Telegram call was reached. Actual billing dashboard not checked. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47625734232.
+- ROOT CAUSE assessment: intermittent stall in multi-input FFmpeg audio filter scheduling; previous finite apad/atrim/amix settings passed one run but did not reliably resolve it. Exact internal FFmpeg deadlock mechanism not proven.
+- FIX VERIFIED COMMIT: generate_test_reel.py 6b8e1916b5a1118e7184e5ea0412d6397c3263cf. Removed amix, apad, adelay, alimiter and filter_complex from assembly. FFmpeg decodes each audio stream to finite 48kHz stereo PCM, Python standard-library mixing pads/trims to precisely 384000 stereo frames per scene and applies the original stinger at 6.5s/6.2s at 25% volume with saturated sample addition. Finite WAV mapped to video, -nostdin -y -t 8, veryfast H.264 encode; video-only remux avoids AAC timestamp shift, final PCM concatenation and single AAC encode. 180s safety timeout retained. Per-scene timing logs added. Original prompts, model, assets, delivery and manual approval unchanged.
+- LOCAL TEST EVIDENCE: Executed matching replacement assembly functions on FFmpeg 7.1.5, with three synthetic silent 720x1280 8s clips and mixed moving video/44.1kHz mono shorter audio fixtures. Both tests passed; final output 24.000000s with audio/video. Latest individual scene timings synthetic 2.50/2.30/2.59s, mixed 3.85/1.99/2.46s; total assembly 8.16s/9.40s. Local timing is not a GitHub runner guarantee. No live Gemini request or Telegram call.
+- NEXT: New dispatch on main, mode=preflight, verify GitHub green and final timing. Then new manual dispatch mode=omni-approved for approved Test Reel #1 (do not rerun previous failed job). Automatic local preflight remains in production mode. Actual API and Telegram integration still unverified.
