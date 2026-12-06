@@ -1,12 +1,10 @@
-name: Pentatoon Reel 2
+name: Pentatoon Reel 2 (Legacy 24s)
 on:
   push:
     branches: [main]
     paths:
       - 'generate_reel_2.py'
       - 'reel_2_manifest.json'
-      - 'generate_test_reel.py'
-      - 'asset_catalog.py'
       - '.github/workflows/reel_2.yml'
   workflow_dispatch:
     inputs:

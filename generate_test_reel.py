@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-from asset_catalog import (WATERMARK, choose_background, reference_set, validate_catalog)
+from asset_catalog import (CHARACTERS, BACKGROUNDS, WATERMARK, choose_background, reference_set, validate_catalog)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
@@ -23,6 +23,16 @@ BASE = "https://generativelanguage.googleapis.com/v1beta"
 ASSETS = list(reference_set("romanbhau", "pentabro", choose_background(filename="village_bg.png")))
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
 MAX_IMAGE_REFERENCES = 3
+DEFAULT_CLIP_SECONDS = 10
+LEGACY_CLIP_SECONDS = 8
+SCENE_COUNT = 3
+FPS = 24
+DEFAULT_REEL_SECONDS = DEFAULT_CLIP_SECONDS * SCENE_COUNT
+
+def validate_clip_seconds(seconds):
+    if type(seconds) is not int or seconds not in (DEFAULT_CLIP_SECONDS, LEGACY_CLIP_SECONDS):
+        raise ValueError("Only 10s production or explicitly selected 8s legacy clips are supported")
+    return seconds
 EYE_CONTACT_RULE = "Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall."
 CONTINUITY_RULE = "Locked continuous shot: maintain identical camera height, lens, framing, scale, lighting, background and screen positions. At the beginning of each follow-on clip, continue the preceding scene ending pose and action naturally, without teleporting, resetting the pose or introducing a frozen opening. End with natural live motion; no artificial freeze, title, cutaway or camera movement. Match the planned boundary poses exactly."
 PRODUCTION_LOCK = """EYE-CONTACT LOCK: Both characters face each other and maintain direct eye contact from 0.0s to 8.0s — NEVER look into the camera or break the fourth wall, even briefly. Keep natural 45-degree conversational poses, with the silent character reacting to the speaking character. COSTUME LOCK: Every character must wear their complete reference outfit from the first frame (0.0s) to the final frame (8.0s). Preserve every garment, mask, color, pattern and coverage; never remove, replace or temporarily lose costume pieces. Pentabro must retain his complete black, white and red patterned wrestling singlet/bodysuit covering his chest and torso. All characters are fictional original cartoon characters; no real-person names, likenesses, trademarks, or impersonation. Only approved fictional names in the story and dialogue. Respect the original approved cartoon PNG references; do not use generated video frames as references."""
@@ -152,7 +162,23 @@ def build_scene_prompt(number):
                       BOUNDARY_POSES[number-1], SCENES[number-1]))
 
 
-def generate(session, number, *, refs=None, prompt=None, output_dir=None):
+def generation_body(refs, prompt, *, clip_seconds=DEFAULT_CLIP_SECONDS):
+    validate_clip_seconds(clip_seconds)
+    refs = list(refs)
+    if len(refs) != 3 or len(set(refs)) != 3 or any(p.is_symlink() or not p.is_file() for p in refs):
+        raise RuntimeError("Exactly three distinct readable original PNG references required")
+    if any(p not in CHARACTERS.values() for p in refs[:2]) or refs[2] not in BACKGROUNDS:
+        raise RuntimeError("References must be two approved characters and one approved background")
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise RuntimeError("Approved scene prompt required")
+    return {"model": MODEL, "input": [image_part(p) for p in refs] + [{"type":"text","text":prompt}], "store":True, "background":False,
+            "response_format":{"type":"video","duration":f"{clip_seconds}s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
+
+
+def generate(session, number, *, refs=None, prompt=None, output_dir=None, clip_seconds=DEFAULT_CLIP_SECONDS):
+    validate_clip_seconds(clip_seconds)
+    if clip_seconds != LEGACY_CLIP_SECONDS and (refs is None or prompt is None):
+        raise RuntimeError("10-second production requires explicit approved story references and prompt")
     refs = reference_paths(number) if refs is None else list(refs)
     output_dir = OUT if output_dir is None else Path(output_dir)
     if number not in (1, 2, 3):
@@ -161,15 +187,12 @@ def generate(session, number, *, refs=None, prompt=None, output_dir=None):
         raise RuntimeError('Exactly three distinct original PNG references required')
     if len(refs) > MAX_IMAGE_REFERENCES:
         raise RuntimeError("Maximum three image references permitted")
-    inputs = [image_part(p) for p in refs]
     prompt = build_scene_prompt(number) if prompt is None else prompt
     if number > 1:
         prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Start from the previous scene\'s planned ending pose; no repositioning or reset. Use only the three original reference images."
     log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
-    inputs.append({"type":"text", "text":prompt})
-    log(f"Scene {number}: {len(inputs)-1} image references, 8s, 9:16, 720p")
-    body = {"model":MODEL, "input":inputs, "store":True, "background":False,
-            "response_format":{"type":"video","duration":"8s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
+    body = generation_body(refs, prompt, clip_seconds=clip_seconds)
+    log(f"Scene {number}: {len(refs)} image references, {clip_seconds}s, 9:16, 720p")
     log(f"Scene {number}: {MODEL}; submitting one paid generation request; no automatic POST retry")
     res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900), allow_redirects=False), f"Scene {number} create").json()
     iid = res.get("id")
@@ -212,7 +235,7 @@ def generate(session, number, *, refs=None, prompt=None, output_dir=None):
                     f.write(chunk)
     else:
         raise RuntimeError(f"Scene {number}: no video output (possibly filtered or unsupported)")
-    validate(path,8)
+    validate(path,clip_seconds)
     return path
 
 
@@ -252,12 +275,12 @@ def dip_audio(samples, number, rate=48000, channels=2):
                 samples[k] = round(samples[k] * gain)
 
 
-def sample_frames(path):
+def sample_frames(path, clip_seconds=DEFAULT_CLIP_SECONDS):
     """Local-only, bounded RGB samples at the output frame rate; never sent to an API."""
     size = 64 * 64 * 3
     raw = subprocess.check_output(
         ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-an",
-         "-vf", "fps=24,scale=64:64,format=rgb24", "-t", "8.25",
+         "-vf", "fps=24,scale=64:64,format=rgb24", "-t", str(validate_clip_seconds(clip_seconds)+.25),
          "-f", "rawvideo", "-threads", "1", "pipe:1"], timeout=30)
     return [raw[i:i+size] for i in range(0, len(raw)-size+1, size)]
 
@@ -279,25 +302,26 @@ def silent_head(path, seconds):
     return bool(samples) and max(abs(x) for x in samples) <= 250
 
 
-def continuity_plan(paths, work):
+def continuity_plan(paths, work, clip_seconds=DEFAULT_CLIP_SECONDS):
     """Inspect boundary frames, remove only silent duplicate head frames with real source slack."""
-    offsets, endpoints, report = [], [], {"scenes": [], "joins": []}
+    frame_count = validate_clip_seconds(clip_seconds) * FPS
+    offsets, endpoints, report = [], [], {"clip_seconds": clip_seconds, "frames_per_clip": frame_count, "scenes": [], "joins": []}
     for n, path in enumerate(paths, 1):
-        frames = sample_frames(path)
+        frames = sample_frames(path, clip_seconds)
         if not frames:
             raise RuntimeError(f"Scene {n}: no decodable video frames")
         info = inspect(path)
         durations = [float(s.get("duration", info["format"]["duration"]))
                      for s in info["streams"] if s["codec_type"] in ("video", "audio")]
-        slack = max(0, min(durations)-8)
+        slack = max(0, min(durations)-clip_seconds)
         head = 0
         # At most two truly duplicate sampled frames; preserve all audible dialogue.
-        while head < 2 and head+192 < len(frames) and frames[head] == frames[head+1] and (head+1)/24 <= slack+1e-6:
+        while head < 2 and head+frame_count < len(frames) and frames[head] == frames[head+1] and (head+1)/24 <= slack+1e-6:
             if not silent_head(path, (head+1)/24):
                 break
             head += 1
         offset = head/24
-        selected = frames[head:head+192]
+        selected = frames[head:head+frame_count]
         remaining_head = 0
         for i in range(1, len(selected)):
             if selected[i] != selected[i-1]:
@@ -308,7 +332,7 @@ def continuity_plan(paths, work):
             if selected[i] != selected[i-1]:
                 break
             tail += 1
-        # The final normalization drops source surplus beyond the selected 8s window.
+        # The final normalization drops source surplus beyond the selected clip window.
         # Never remove an in-window tail freeze or audio merely to make a cut appear smoother.
         endpoints.append((selected[0], selected[-1]))
         offsets.append(offset)
@@ -316,7 +340,7 @@ def continuity_plan(paths, work):
                                  "source_slack_seconds": round(slack,6),
                                  "in_window_duplicate_head_frames": remaining_head,
                                  "in_window_duplicate_tail_frames": tail,
-                                 "review_required": bool(remaining_head or tail or len(selected)<192)})
+                                 "review_required": bool(remaining_head or tail or len(selected)<frame_count)})
         for label, index in (("first",head),("last",head+len(selected)-1)):
             png = work / f"scene_{n}_{label}_qa.png"
             run("ffmpeg","-nostdin","-y","-hide_banner","-loglevel","error",
@@ -337,14 +361,14 @@ def continuity_plan(paths, work):
     return offsets, joins
 
 
-def mix_scene_audio(path, tune, target, number, offset=0, stinger_scenes=(2, 3)):
+def mix_scene_audio(path, tune, target, number, offset=0, stinger_scenes=(2, 3), clip_seconds=DEFAULT_CLIP_SECONDS):
     """Decode a finite PCM buffer and mix the original stinger in Python."""
     from array import array
-    rate, channels, seconds = 48000, 2, 8
+    rate, channels, seconds = 48000, 2, validate_clip_seconds(clip_seconds)
     count = rate * channels * seconds
     raw = target.with_suffix('.pcm')
     run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error','-ss',f'{offset:.6f}','-i',path,
-        '-map','0:a:0','-vn','-t','8','-ar',str(rate),'-ac',str(channels),
+        '-map','0:a:0','-vn','-t',str(seconds),'-ar',str(rate),'-ac',str(channels),
         '-c:a','pcm_s16le','-f','s16le',raw)
     samples = array('h')
     samples.frombytes(raw.read_bytes()[:count * 2])
@@ -361,7 +385,7 @@ def mix_scene_audio(path, tune, target, number, offset=0, stinger_scenes=(2, 3))
             notes.frombytes(f.readframes(f.getnframes()))
         if sys.byteorder != 'little':
             notes.byteswap()
-        start = int(rate * (6.5 if number == 2 else 6.2))
+        start = int(rate * (seconds - (1.5 if number == 2 else 1.8)))
         for i, value in enumerate(notes):
             offset = (start + i) * channels
             if offset + 1 >= count:
@@ -378,7 +402,7 @@ def mix_scene_audio(path, tune, target, number, offset=0, stinger_scenes=(2, 3))
     return target
 
 
-def apply_watermark(source, target):
+def apply_watermark(source, target, clip_seconds=DEFAULT_CLIP_SECONDS):
     """Overlay the official logo on the final 720x1280 reel, leaving audio untouched."""
     if source == target:
         raise ValueError("Watermark output must differ from its source")
@@ -389,40 +413,43 @@ def apply_watermark(source, target):
     run("ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
         "-filter_complex_threads", "1", "-i", source, "-i", WATERMARK,
         "-filter_complex", graph, "-map", "[v]", "-map", "0:a:0",
-        "-t", "24", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
+        "-t", str(validate_clip_seconds(clip_seconds)*SCENE_COUNT), "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
         "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy",
         "-movflags", "+faststart", target)
     log("Watermark applied: assets/logo.png, upper-left interior (48,180), max 96px")
 
 
-def assemble(paths, final, *, stinger_scenes=(2, 3)):
-    if len(paths) != 3:
+def assemble(paths, final, *, stinger_scenes=(2, 3), clip_seconds=DEFAULT_CLIP_SECONDS):
+    seconds = validate_clip_seconds(clip_seconds)
+    total_seconds = seconds * SCENE_COUNT
+    frame_count = seconds * FPS
+    if len(paths) != SCENE_COUNT:
         raise RuntimeError('Exactly three scene files required')
     work = final.parent
     tune = work / 'original_stinger.wav'
     stinger(tune)
     normalized, tracks = [], []
-    offsets, matched_joins = continuity_plan(paths, work)
+    offsets, matched_joins = continuity_plan(paths, work, seconds)
     for n, path in enumerate(paths, 1):
         started = time.monotonic()
-        validate(path, 8)
-        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n, offsets[n-1], stinger_scenes=stinger_scenes)
+        validate(path, seconds)
+        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n, offsets[n-1], stinger_scenes=stinger_scenes, clip_seconds=seconds)
         target = work / f'scene_{n}.mp4'
-        # A four-frame (~0.167s) dip across each join, centered at 8s/16s.
-        # Non-overlapping fades preserve the exact 24s runtime and all dialogue samples.
+        # A four-frame (~0.167s) dip across each join, centered at scene boundaries.
+        # Non-overlapping fades preserve the exact configured runtime and all dialogue samples.
         vf = 'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25'
         if n > 1 and not matched_joins[n-2]:
             vf += ',fade=t=in:s=0:n=2'
         if n < 3 and not matched_joins[n-1]:
-            vf += ',fade=t=out:s=189:n=2'
+            vf += f',fade=t=out:s={frame_count-3}:n=2'
         log(f'FFmpeg: normalizing scene {n}, finite WAV audio and continuity-aware joins')
         run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
             '-filter_threads','1','-ss',f'{offsets[n-1]:.6f}','-i',path,'-i',track,'-map','0:v:0','-map','1:a:0',
             '-vf',vf,
-            '-t','8','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20',
+            '-t',str(seconds),'-c:v','libx264','-threads','2','-preset','veryfast','-crf','20',
             '-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
             '-movflags','+faststart',target)
-        validate(target, 8)
+        validate(target, seconds)
         video_only = work / f'scene_{n}_video.mp4'
         run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
             '-i',target,'-map','0:v:0','-an','-c:v','copy',video_only)
@@ -430,7 +457,7 @@ def assemble(paths, final, *, stinger_scenes=(2, 3)):
         normalized.append(video_only)
         tracks.append(track)
     manifest = work / 'concat.txt'
-    manifest.write_text(''.join(f"file '{p.name}'\nduration 8.000\n" for p in normalized), encoding='utf-8')
+    manifest.write_text(''.join(f"file '{p.name}'\nduration {seconds:.3f}\n" for p in normalized), encoding='utf-8')
     audio = work / 'final_audio.wav'
     with wave.open(str(audio), 'wb') as f:
         f.setparams((2, 2, 48000, 0, 'NONE', 'not compressed'))
@@ -440,18 +467,21 @@ def assemble(paths, final, *, stinger_scenes=(2, 3)):
     unbranded = work / 'assembled_unbranded.mp4'
     run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
         '-f','concat','-safe','1','-i',manifest,'-i',audio,'-map','0:v:0','-map','1:a:0',
-        '-t','24','-c:v','copy','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
+        '-t',str(total_seconds),'-c:v','copy','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
         '-movflags','+faststart',unbranded)
-    validate(unbranded, 24)
-    apply_watermark(unbranded, final)
+    validate(unbranded, total_seconds)
+    apply_watermark(unbranded, final, seconds)
     unbranded.unlink()
-    validate(final, 24)
+    validate(final, total_seconds)
     info = inspect(final)
-    if abs(float(info['format']['duration']) - 24) > .05:
-        raise RuntimeError('Final duration deviates from 24 seconds')
+    video = next(s for s in info["streams"] if s["codec_type"]=="video")
+    if (video["width"],video["height"]) != (720,1280) or video["r_frame_rate"] != "24/1" or int(video.get("nb_frames",0)) != frame_count * SCENE_COUNT:
+        raise RuntimeError("Final geometry/frame count mismatch")
+    if abs(float(info['format']['duration']) - total_seconds) > .05:
+        raise RuntimeError(f'Final duration deviates from {total_seconds} seconds')
     for stream in info['streams']:
-        if stream['codec_type'] in ('video', 'audio') and abs(float(stream['duration']) - 24) > .05:
-            raise RuntimeError(f"Final {stream['codec_type']} stream duration deviates from 24 seconds")
+        if stream['codec_type'] in ('video', 'audio') and abs(float(stream['duration']) - total_seconds) > .05:
+            raise RuntimeError(f"Final {stream['codec_type']} stream duration deviates from {total_seconds} seconds")
 
 def telegram_preflight(token, chat):
     url = f"https://api.telegram.org/bot{token}"
@@ -507,7 +537,7 @@ def main():
     fixture_dir.mkdir(exist_ok=True)
     p = fixture_dir / "fixture.mp4"
     run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac",p)
-    assemble([p,p,p],fixture_dir/"preflight_only.mp4")
+    assemble([p,p,p],fixture_dir/"preflight_only.mp4",clip_seconds=LEGACY_CLIP_SECONDS)
     if args.mode == "preflight":
         # Preserve the watermarked synthetic preview for inspection in GitHub artifacts.
         shutil.copyfile(fixture_dir / "preflight_only.mp4", OUT / "watermark_preflight.mp4")
@@ -540,10 +570,10 @@ def main():
             path = reused[n]
             log(f"Scene {n}: using saved raw clip; skipping Gemini generation")
         else:
-            path = generate(session, n)
+            path = generate(session, n, clip_seconds=LEGACY_CLIP_SECONDS)
         paths.append(path)
     final=OUT/"test_reel_1.mp4"
-    assemble(paths,final)
+    assemble(paths,final,clip_seconds=LEGACY_CLIP_SECONDS)
     send(final,token,chat)
     log("Test reel delivered. Manual visual, dialogue and lip-sync review still required.")
 

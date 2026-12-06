@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/integrated_preflight.yml'
+      - 'generate_reel.py'
+      - 'generate_test_reel.py'
+      - 'asset_catalog.py'
+      - 'characters/**'
+      - 'backgrounds/**'
+      - 'assets/logo.png'
 permissions:
   contents: read
 concurrency:
@@ -28,14 +34,14 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Verify catalog, image decoding, and Reel 2 assets
         run: |
-          python -m py_compile asset_catalog.py generate_test_reel.py
+          python -m py_compile asset_catalog.py generate_test_reel.py generate_reel.py generate_reel_2.py
           python - <<'PY'
           import json
           import subprocess
           from pathlib import Path
           from asset_catalog import CHARACTERS, BACKGROUNDS, WATERMARK, ROOT, validate_catalog, reference_set, choose_background
           validate_catalog()
-          assert len(CHARACTERS) == 28 and len(BACKGROUNDS) == 7
+          assert len(CHARACTERS) == 34 and len(BACKGROUNDS) == 7
           refs = reference_set("seminobren", "kodibhai", choose_background(filename="village_bg3.png"))
           assert len(refs) == 3 and refs[0].name == "seminobren.png"
           report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs]}
@@ -58,13 +64,17 @@ jobs:
           Path("output/asset_preflight.json").write_text(json.dumps(report, indent=2))
           print("REEL2_REFERENCE_OK", report["reel2_references"])
           PY
-      - name: Integrated FFmpeg preflight (no network generation)
+      - name: 30-second production preflight (no network generation)
+        run: python generate_reel.py --mode preflight
+      - name: Legacy 24-second regression (no network generation)
         run: python generate_test_reel.py --mode preflight
       - name: Preserve diagnostic outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pentatoon-free-preflight-${{ github.run_id }}
-          path: output/
+          path: |
+            output/
+            output_production/
           if-no-files-found: warn
           retention-days: 7

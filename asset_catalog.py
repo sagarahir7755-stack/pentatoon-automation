@@ -3,7 +3,7 @@ from pathlib import Path
 import random
 
 ROOT = Path(__file__).resolve().parent
-CHARACTER_NAMES = ["albelenait","bekli","broklibadsha","chachachaboss","dutidutidomdom","gandurollins","goliguntha","jakofattu","jogiuso","khandarmaker","kodibhai","lokandkeys","menghusen","obadoba","ortanwa","pankwa","pentabro","remistabhai","ripmami","rogiuso","roktaklu","romanbhau","seminobren","sinabhai","solocholo","tiffinwali","tublestayar","vakuri"]
+CHARACTER_NAMES = ["bearhabu","bekli","bombista","broklibadsha","chachachaboss","dutidutidomdom","edva","eledin","gandurollins","gatar","jakofattu","jedister","jogiuso","kenowins","khandarmaker","kodibhai","lokandkeys","menghusen","obadoba","ortanwa","pankwa","pentabro","remistabhai","ripmami","rogiuso","roktaklu","romanbhau","safedsand","seminobren","sinabhai","solocholo","tiffinwali","tublestayar","vakuri"]
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}
 BACKGROUNDS = tuple(ROOT / "backgrounds" / name for name in (
     "village_bg.png", "village_bg2.png", "village_bg3.png", "village_bg4.png",
@@ -16,6 +16,8 @@ CHARACTER_ALIASES = {
     "ripimamli": "ripmami",
     "saminobrien": "seminobren",
     "solodholo": "solocholo",
+    "bearbabu": "bearhabu",
+    "jedlister": "jedister",
 }
 
 def character_path(name):
@@ -50,6 +52,9 @@ def reference_set(left, right, background):
     return refs
 
 def validate_catalog():
+    if len(CHARACTERS) != 34 or len(BACKGROUNDS) != 7:
+        raise RuntimeError('Approved roster count mismatch')
+    # Extra files on disk are intentionally not eligible references.
     for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
         if path.is_symlink() or not path.is_file():
             raise RuntimeError(f"Missing or unsafe asset: {path.relative_to(ROOT)}")

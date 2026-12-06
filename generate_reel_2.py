@@ -58,7 +58,7 @@ def preflight(m, refs, prompts):
         core.run("ffmpeg","-hide_banner","-loglevel","error","-f","lavfi","-i",f"color=c={color}:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac",path)
         clips.append(path)
     final = fixture/"reel_2_preflight.mp4"
-    core.assemble(clips, final, stinger_scenes=(3,))
+    core.assemble(clips, final, stinger_scenes=(3,), clip_seconds=core.LEGACY_CLIP_SECONDS)
     info=core.inspect(final)
     video=next(s for s in info["streams"] if s["codec_type"]=="video")
     if (video["width"],video["height"])!=(720,1280) or video["r_frame_rate"]!="24/1":
@@ -117,9 +117,9 @@ def main():
                 paths.append(restored[n])
                 core.log(f"Scene {n}: reusing original raw clip; no paid generation")
             else:
-                paths.append(core.generate(session,n,refs=refs,prompt=prompt,output_dir=OUT))
+                paths.append(core.generate(session,n,refs=refs,prompt=prompt,output_dir=OUT,clip_seconds=core.LEGACY_CLIP_SECONDS))
     final=OUT/("pentatoon_reel_2_v2.mp4" if args.mode=="omni-scene3" else "pentatoon_reel_2.mp4")
-    core.assemble(paths,final,stinger_scenes=(3,))
+    core.assemble(paths,final,stinger_scenes=(3,), clip_seconds=core.LEGACY_CLIP_SECONDS)
     core.log("Final SHA256: "+hashlib.sha256(final.read_bytes()).hexdigest())
     core.send(final,token,chat,caption=("Pentatoon Reel #2 — Scene 3 revised | Ready for Review" if args.mode=="omni-scene3" else "Pentatoon Reel #2 — Leader-giri vs TRP | Ready for Review"))
     core.log("Reel 2 delivered as original MP4 document. Manual visual and dialogue review required.")

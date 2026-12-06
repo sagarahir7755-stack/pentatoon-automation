@@ -1,4 +1,4 @@
-name: Pentatoon Test Reel 1
+name: Pentatoon Test Reel 1 (Legacy 24s)
 on:
   workflow_dispatch:
     inputs:

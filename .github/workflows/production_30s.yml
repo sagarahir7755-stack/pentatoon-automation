@@ -1,0 +1,73 @@
+name: Pentatoon Production 30s
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Free preflight or approved new 30s reel'
+        type: choice
+        required: true
+        default: preflight
+        options: [preflight, omni-approved]
+      manifest:
+        description: 'Approved story JSON under reels/ (required for paid mode)'
+        type: string
+        required: false
+      approve_paid:
+        description: 'Authorize three new paid 10-second generation calls'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-production-30s
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Validate Python
+        run: python -m py_compile generate_reel.py generate_test_reel.py asset_catalog.py
+      - name: Free preflight
+        if: ${{ inputs.mode == 'preflight' }}
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          if [ -n "$MANIFEST" ]; then
+            python generate_reel.py --mode preflight --manifest "$MANIFEST"
+          else
+            python generate_reel.py --mode preflight
+          fi
+      - name: Reject unapproved paid dispatch
+        if: ${{ inputs.mode == 'omni-approved' && (!inputs.approve_paid || github.run_attempt != 1 || inputs.manifest == '') }}
+        run: |
+          echo 'New manual approval and approved manifest required.'
+          exit 1
+      - name: Approved 30s production
+        if: ${{ inputs.mode == 'omni-approved' && inputs.approve_paid && github.run_attempt == 1 && inputs.manifest != '' }}
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel.py --mode omni-approved --approve-paid --manifest "$MANIFEST"
+      - name: Retain artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-production-30s-${{ github.run_id }}
+          path: output_production/
+          if-no-files-found: warn
+          retention-days: 7
