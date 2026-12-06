@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 2 requested; first integrated free preflight passed; Seminobren canonical path corrected; post-rename free preflight and user approval of Reel 2 plan pending.
+Status: Reel 2 plan approved, integrated assets passed, dedicated runner and manual paid workflow configured; new runner free CI pending. No paid generation dispatched.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -272,3 +272,10 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 
 - VERIFIED rename commit 999912ffd5eee7109a636a42afe4b89878abd63c: 28 PNGs remain, seminobren.png matches original blob exactly, saminobrien.png absent. Legacy alias preserved. Post-rename run 47666950445 status=completed, conclusion=success. 2026-12-06T15:27:15.5604472Z Asset catalog OK: 28 characters, 7 backgrounds, 1 logo | 2026-12-06T15:27:23.9073921Z REEL2_REFERENCE_OK ['characters/seminobren.png', 'characters/kodibhai.png', 'backgrounds/village_bg3.png'] | 2026-12-06T15:27:24.0596187Z Asset catalog OK: 28 characters, 7 backgrounds, 1 logo | 2026-12-06T15:27:35.0789283Z Watermark applied: assets/logo.png, upper-left interior (48,180), max 96px | 2026-12-06T15:27:35.1238419Z Validated preflight_only.mp4: 720x1280, 24.000s, audio present | 2026-12-06T15:27:35.1716192Z Local FFmpeg preflight OK. No paid API calls or Telegram delivery yet.
 - Draft REEL_2_PLAN.md committed fd0b3d518670f686d8defc87583b3d2478cfa33b and read back; includes exact user dialogues, shared locks, planned matching poses, proposed original distinct voices and Scene 3 stinger. Await user approval; no production runner or paid generation initiated for Reel 2. The draft plan is not permission to run paid API.
+
+
+## 28. Reel 2 approved plan and dedicated execution (2026-12-06 IST)
+- User approved Reel 2 plan with "Ha karo"; latest request to use connected GitHub directly. Previous incorrect claim of unavailable access is corrected; read/write connector works.
+- Added reel_2_manifest.json from exact approved REEL_2_PLAN.md (three unchanged dialogues, fixed cast and background, speaker/eye-contact/costume/boundary locks). generate_reel_2.py uses shared original generation, finite PCM assembly, local continuity QA, watermark and sendDocument functions. Shared helpers accept explicit refs/prompt/output directory, stinger scenes and caption; Test Reel 1 defaults preserved. Reel 2 stinger only Scene 3.
+- Added .github/workflows/reel_2.yml, automatic non-billable push preflight with no API secrets, manual paid omni-approved only with approve_paid=true and first attempt. Paid path repeats preflight before network generation. Separate output_reel_2 folder. All raw/output artifacts retained; no extracted frames passed to Gemini.
+- Earlier integrated preflights 47666737747 and 47666950445 passed. New runner preflight pending. No paid calls or Telegram upload initiated. Next: verify new push preflight green; then user manually dispatches Pentatoon Reel 2 on main with mode omni-approved and approve_paid checked. No automatic paid retries. Exact visual continuity and lip-sync require review.

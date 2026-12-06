@@ -1,6 +1,6 @@
 # Reel 2 — Leader-giri vs TRP
 
-Status: DRAFT FOR USER APPROVAL. No paid generation authorized. Require green post-rename integrated preflight and explicit user approval before generation.
+Status: Plan approved by user; dedicated runner configured. No paid dispatch initiated. New runner free preflight required; manual paid dispatch is a separate action.
 
 ## Locked inputs
 - Model: gemini-omni-1.2-flash; 3 × 8 seconds, 9:16, 720x1280, final 24 seconds.
@@ -30,8 +30,8 @@ Opening boundary B: reproduce Scene 2's planned ending pose. Kodibhai raises one
 Finish laugh within eight seconds. No camera glance or extra dialogue. End on natural reaction.
 
 ## Execution plan
-1. First integrated preflight verified green on run 47666737747; post-rename free run 47666950445 must finish green.
-2. After user approval, wire a separate reusable Reel 2 manifest/runner using proven generation and assembly helpers; do not overwrite Reel 1 story or accidentally run its paid workflow. Verify exact current PNG paths and compiled prompts with a free check. Three sequential paid requests, one per scene, zero automatic retries/redirects. Respect provider refusals.
+1. First integrated preflight verified green on run 47666737747; post-rename free run 47666950445 also verified green.
+2. Dedicated Reel 2 manifest/runner configured using proven generation and assembly helpers; do not overwrite Reel 1 story or accidentally run its paid workflow. Verify exact current PNG paths and compiled prompts with a free check. Three sequential paid requests, one per scene, zero automatic retries/redirects. Respect provider refusals.
 3. Save raw clips; finite PCM/WAV normalization, local boundary frame QA, safe synchronized duplicate trim if source slack and near-silent audio permit. Tentative match cuts or proven short fallback dips; review actual continuity before upload. No generated frames sent to model. Maintain 24 seconds and audio sync.
 4. Proposed subtle original stinger only on Scene 3 final punchline, not Scene 2 warning. Preserve dialogue intelligibility. Apply official watermark once after assembly.
 5. Verify 720x1280, 24fps, 24.000s video/audio, upload original MP4 via Telegram sendDocument, preserve artifacts; no auto-social posting.

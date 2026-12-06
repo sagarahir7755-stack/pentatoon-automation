@@ -1,0 +1,38 @@
+{
+  "reel": 2,
+  "title": "Leader-giri vs TRP",
+  "model": "gemini-omni-1.2-flash",
+  "references": [
+    "characters/seminobren.png",
+    "characters/kodibhai.png",
+    "backgrounds/village_bg3.png"
+  ],
+  "watermark": "assets/logo.png",
+  "clip_seconds": 8,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "stinger_scenes": [
+    3
+  ],
+  "common_prompt": "One uninterrupted eight-second vertical 9:16 stylized 3D original fictional cartoon comedy medium two-shot. Reference 1 Seminobren stays LEFT, reference 2 Kodibhai stays RIGHT, reference 3 is the identical village setting throughout. Fixed eye-level camera, lens, framing, scale, ground contact, lighting and character positions. Natural 45-degree inward-facing conversational poses. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Maintain direct eye contact 0.0s–8.0s. Preserve complete original reference outfits, colors, patterns, garments, accessories, faces and proportions from first to last frame. No wardrobe changes, teleportation, reset, artificial freeze, camera movement, cutaway, or new character. Only designated speaker moves lips, tightly synchronized with exact quoted Hindi dialogue; silent listener keeps mouth closed and reacts naturally. Maintain distinct original voices: Seminobren deep, assertive, slightly gravelly Hindi/Bhojpuri; Kodibhai relaxed, lighter mischievous Hindi/Bhojpuri. Fast but intelligible natural delivery; no omitted, extra or overlapping words. Finish speech within eight seconds. No real-person names, likenesses, unauthorized logos, text, subtitles, music or narration. Pentabro is mentioned only, never visible. Low natural village ambience.",
+  "scenes": [
+    {
+      "number": 1,
+      "speaker": "Seminobren",
+      "dialogue": "Ae Kodibhai! Tu sasura aajkal bada leader bana phir raha hai... pichle shukravar ke episode mein Pentabro ko tune apne guest ke taur pe invite kiya tha!",
+      "prompt": "Seminobren angry with swagger, raises right index finger chest-high toward Kodibhai while staying on fixed marks. Kodibhai listens with a closed-mouth amused smirk. ONLY Seminobren says:\n\"Ae Kodibhai! Tu sasura aajkal bada leader bana phir raha hai... pichle shukravar ke episode mein Pentabro ko tune apne guest ke taur pe invite kiya tha!\"\nEnd boundary A: Seminobren left, right index finger chest-high pointing toward Kodibhai, brows furrowed; Kodibhai right, relaxed hands, closed-mouth half-smile. Both face each other, natural subtle movement, no frozen hold."
+    },
+    {
+      "number": 2,
+      "speaker": "Seminobren",
+      "dialogue": "Yahan hamra raj chalta hai samjhe? Hamse pooche bina kisi ko invite nahi karna, samjha budbak?!",
+      "prompt": "Opening boundary A: reproduce Scene 1's planned ending pose, same fixed camera, marks, outfit and background. Seminobren leans slightly toward Kodibhai, warns him with emphatic delivery, then lowers right hand. Kodibhai silently reacts. ONLY Seminobren says:\n\"Yahan hamra raj chalta hai samjhe? Hamse pooche bina kisi ko invite nahi karna, samjha budbak?!\"\nEnd boundary B: Seminobren left, right hand lowered to side, stern expression; Kodibhai right, relaxed hands, closed-mouth cheeky smirk, both still facing each other. Natural reaction, not a frozen pose."
+    },
+    {
+      "number": 3,
+      "speaker": "Kodibhai",
+      "dialogue": "Arey leader-giri ka patta toh tere jeb mein pada tha, main toh bas guest bula ke TRP badha raha tha... ab zyada bhaav mat kha, hehehe!",
+      "prompt": "Opening boundary B: reproduce Scene 2's planned ending pose. Kodibhai raises one hand in a small casual shrug, gives a relaxed funny comeback, laughs lightly at Seminobren. Seminobren silently reacts with comically offended expression. ONLY Kodibhai says:\n\"Arey leader-giri ka patta toh tere jeb mein pada tha, main toh bas guest bula ke TRP badha raha tha... ab zyada bhaav mat kha, hehehe!\"\nFinish laugh within eight seconds. No camera glance or extra dialogue. End on natural reaction."
+    }
+  ]
+}

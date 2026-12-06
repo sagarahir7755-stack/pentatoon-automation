@@ -152,12 +152,17 @@ def build_scene_prompt(number):
                       BOUNDARY_POSES[number-1], SCENES[number-1]))
 
 
-def generate(session, number):
-    refs = reference_paths(number)
+def generate(session, number, *, refs=None, prompt=None, output_dir=None):
+    refs = reference_paths(number) if refs is None else list(refs)
+    output_dir = OUT if output_dir is None else Path(output_dir)
+    if number not in (1, 2, 3):
+        raise RuntimeError('Unknown scene number')
+    if len(refs) != MAX_IMAGE_REFERENCES or len(set(refs)) != len(refs):
+        raise RuntimeError('Exactly three distinct original PNG references required')
     if len(refs) > MAX_IMAGE_REFERENCES:
         raise RuntimeError("Maximum three image references permitted")
     inputs = [image_part(p) for p in refs]
-    prompt = build_scene_prompt(number)
+    prompt = build_scene_prompt(number) if prompt is None else prompt
     if number > 1:
         prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Start from the previous scene\'s planned ending pose; no repositioning or reset. Use only the three original reference images."
     log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
@@ -169,7 +174,7 @@ def generate(session, number):
     res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900), allow_redirects=False), f"Scene {number} create").json()
     iid = res.get("id")
     if iid:
-        (OUT / f"scene_{number}_interaction_id.txt").write_text(iid+"\n", encoding="utf-8")
+        (output_dir / f"scene_{number}_interaction_id.txt").write_text(iid+"\n", encoding="utf-8")
         log(f"Scene {number}: interaction {iid}")
     deadline = time.monotonic()+900
     while res.get("status") in ("in_progress","queued","pending","running"):
@@ -180,7 +185,7 @@ def generate(session, number):
     if res.get("status") not in (None,"completed"):
         raise RuntimeError(f"Scene {number}: interaction status {res.get('status')}")
     part = video_output(res)
-    path = OUT / f"scene_{number}_raw.mp4"
+    path = output_dir / f"scene_{number}_raw.mp4"
     if part.get("data"):
         path.write_bytes(base64.b64decode(part["data"], validate=True))
     elif part.get("uri"):
@@ -332,7 +337,7 @@ def continuity_plan(paths, work):
     return offsets, joins
 
 
-def mix_scene_audio(path, tune, target, number, offset=0):
+def mix_scene_audio(path, tune, target, number, offset=0, stinger_scenes=(2, 3)):
     """Decode a finite PCM buffer and mix the original stinger in Python."""
     from array import array
     rate, channels, seconds = 48000, 2, 8
@@ -348,7 +353,7 @@ def mix_scene_audio(path, tune, target, number, offset=0):
         samples.byteswap()
     if len(samples) < count:
         samples.extend(array('h', [0]) * (count - len(samples)))
-    if number in (2, 3):
+    if number in stinger_scenes:
         with wave.open(str(tune), 'rb') as f:
             if (f.getframerate(), f.getnchannels(), f.getsampwidth()) != (rate, 1, 2):
                 raise RuntimeError('Unexpected stinger PCM format')
@@ -390,7 +395,7 @@ def apply_watermark(source, target):
     log("Watermark applied: assets/logo.png, upper-left interior (48,180), max 96px")
 
 
-def assemble(paths, final):
+def assemble(paths, final, *, stinger_scenes=(2, 3)):
     if len(paths) != 3:
         raise RuntimeError('Exactly three scene files required')
     work = final.parent
@@ -401,7 +406,7 @@ def assemble(paths, final):
     for n, path in enumerate(paths, 1):
         started = time.monotonic()
         validate(path, 8)
-        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n, offsets[n-1])
+        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n, offsets[n-1], stinger_scenes=stinger_scenes)
         target = work / f'scene_{n}.mp4'
         # A four-frame (~0.167s) dip across each join, centered at 8s/16s.
         # Non-overlapping fades preserve the exact 24s runtime and all dialogue samples.
@@ -459,7 +464,7 @@ def telegram_preflight(token, chat):
         raise RuntimeError("Telegram bot must be an administrator allowed to post to channel")
     log("Telegram channel posting permission preflight OK")
 
-def send(final, token, chat):
+def send(final, token, chat, *, caption=CAPTION):
     """Deliver the original rendered MP4 as a Telegram file, never as a compressed video message."""
     size = final.stat().st_size
     if size > 49_000_000:
@@ -467,7 +472,7 @@ def send(final, token, chat):
     with final.open("rb") as f:
         r = checked(requests.post(
             f"https://api.telegram.org/bot{token}/sendDocument",
-            data={"chat_id": chat, "caption": CAPTION, "disable_content_type_detection": "true"},
+            data={"chat_id": chat, "caption": caption, "disable_content_type_detection": "true"},
             files={"document": (final.name, f, "video/mp4")},
             timeout=(30, 300), allow_redirects=False), "Telegram sendDocument").json()
     if not r.get("ok"):
