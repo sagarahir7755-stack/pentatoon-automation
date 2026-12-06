@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Test Reel #1 first workflow still in progress at ~45 minutes; live logs unavailable via connector; scene progress unverified.
+Status: First run stalled in local FFmpeg preflight; bounded audio mix fix committed; cancel old run and validate fix.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -114,3 +114,10 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - BLOCKER: GitHub job logs endpoint returned 404 BlobNotFound while running; exact scene status, paid request progress and any error inside generation are not observable yet via connector. User reports 43 minutes elapsed.
 - DESIGN: Three clips generated sequentially for last-frame references; per-request read timeout 900s, additional interaction polling deadline 900s, file readiness deadline 600s, workflow timeout 90 min. These limits are not expected duration or proof that generation is progressing.
 - NEXT: Inspect the latest visible lines of Generate or preflight in GitHub live UI (user screenshot if necessary); diagnose before cancelling or repeating a paid run. No duplicate dispatch or additional paid request initiated. Final generation, delivery and cost remain unverified.
+
+
+## 13. First run stall diagnosis and fix (2026-12-06 IST)
+- USER SCREENSHOT: Run 47620448293 at ~52 min, Generate or preflight log ends after Asset OK for all three PNGs, Validated fixture.mp4, Validated scene_1.mp4, Validated fixture.mp4. No local preflight completion, Telegram preflight or paid generation submission logged. This is synthetic fixture scene 2, not AI generation.
+- LIKELY ROOT CAUSE: unbounded apad feeding amix duration=first in FFmpeg audio mixing. Exact cause not yet reproduced locally.
+- FIX COMMITTED: generate_test_reel.py a85e97a15c86d0b6e05d6f6d89c4f312ac691399; bounded 8s audio padding/trimming for both inputs, amix duration=shortest, finite padding elsewhere, 180s subprocess timeout and per-scene normalization log.
+- NEXT: User asked to cancel old run; cancellation not yet verified. Run new workflow in preflight mode first, confirm success before new paid dispatch. No paid generation evidenced by screenshot; actual billing not independently checked. No new paid run initiated.
