@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: FFmpeg preflight passed with verified 24-second synthetic output; approved paid Test Reel #1 generation is next.
+Status: Approved Test Reel #1 generation workflow started after successful FFmpeg preflight; outcome pending.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -133,3 +133,9 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - VERIFIED LOGS: All three PNG assets passed. Three synthetic 720x1280 8.000s clips validated with audio; bounded audio mixing succeeded for each. Final preflight_only.mp4 validated at 720x1280, 24.000s, audio present. Local FFmpeg preflight OK. No paid API calls or Telegram delivery.
 - VERIFIED: Previous FFmpeg hang fix passed execution. Intermediate run 47625426075 was cancelled; no paid generation evidenced, mode/logs not inspected for that cancelled run.
 - NEXT: User can manually dispatch new workflow on main with mode=omni-approved (previously explicitly approved for Test Reel #1). Do not rerun previous job or preflight run. Verify actual API generation, costs, video quality, and Telegram delivery from new run. No paid dispatch initiated in this turn.
+
+
+## 16. Approved generation run started (2026-12-06 IST)
+- USER-REPORTED: User started actual reel generation after successful local preflight.
+- VERIFIED: New run 47625734232, status in_progress, created 2026-12-06 13:31:37 IST, head dc8616fca6c5adad0ba39420d558d5dea79af56b. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47625734232.
+- PENDING: Confirm runtime mode, model responses, actual generation, final 24-second output, Telegram delivery, costs and visual/audio QA. Do not start duplicate paid runs.
