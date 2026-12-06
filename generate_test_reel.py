@@ -196,6 +196,7 @@ def assemble(paths, final):
         else:
             args += ["-map","0:v:0","-map","0:a:0","-af","aresample=48000,apad=whole_dur=8,atrim=duration=8"]
         args += ["-vf","scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25","-t","8","-c:v","libx264","-threads","2","-preset","fast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",target]
+        log(f"FFmpeg: normalizing scene {n}, bounded audio mix")
         run(*args)
         validate(target,8)
         normalized.append(target)
