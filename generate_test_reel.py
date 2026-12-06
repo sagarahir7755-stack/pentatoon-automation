@@ -14,12 +14,13 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
+from asset_catalog import (WATERMARK, choose_background, reference_set, validate_catalog)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 MODEL = "gemini-omni-1.2-flash"
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-ASSETS = [ROOT / p for p in ("characters/romanbhau.png", "characters/pentabro.png", "backgrounds/village_bg.png")]
+ASSETS = list(reference_set("romanbhau", "pentabro", choose_background(filename="village_bg.png")))
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
 MAX_IMAGE_REFERENCES = 3
 PRODUCTION_LOCK = """EYE-CONTACT LOCK: Both characters face each other and maintain direct eye contact from 0.0s to 8.0s — NEVER look into the camera or break the fourth wall, even briefly. Keep natural 45-degree conversational poses, with the silent character reacting to the speaking character. COSTUME LOCK: Every character must wear their complete reference outfit from the first frame (0.0s) to the final frame (8.0s). Preserve every garment, mask, color, pattern and coverage; never remove, replace or temporarily lose costume pieces. Pentabro must retain his complete black, white and red patterned wrestling singlet/bodysuit covering his chest and torso. All characters are fictional original cartoon characters; no real-person names, likenesses, trademarks, or impersonation. Only approved fictional names in the story and dialogue. Respect the original approved cartoon PNG references; do not use generated video frames as references."""
@@ -60,6 +61,11 @@ def validate(path, duration):
     log(f"Validated {path.name}: {video['width']}x{video['height']}, {length:.3f}s, audio present")
 
 def preflight():
+    validate_catalog()
+    logo = next((s for s in inspect(WATERMARK)["streams"] if s["codec_type"] == "video"), None)
+    if not logo or logo.get("codec_name") != "png":
+        raise RuntimeError("Watermark must be a readable PNG")
+    log("Watermark asset validated: assets/logo.png")
     for cmd in ("ffmpeg", "ffprobe"):
         if not shutil.which(cmd):
             raise RuntimeError(f"Missing {cmd}")
@@ -273,6 +279,23 @@ def mix_scene_audio(path, tune, target, number):
     return target
 
 
+def apply_watermark(source, target):
+    """Overlay the official logo on the final 720x1280 reel, leaving audio untouched."""
+    if source == target:
+        raise ValueError("Watermark output must differ from its source")
+    # Conservative upper-left interior position, away from the top and right UI.
+    # 96px maximum logo bounding box; preserve transparency and aspect ratio.
+    # Only a finite video stream drives the overlay; no audio filtering or looping.
+    graph = "[1:v]format=rgba,scale=96:96:force_original_aspect_ratio=decrease[logo];[0:v][logo]overlay=x=48:y=180:eof_action=repeat:repeatlast=1:shortest=0,format=yuv420p[v]"
+    run("ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
+        "-filter_complex_threads", "1", "-i", source, "-i", WATERMARK,
+        "-filter_complex", graph, "-map", "[v]", "-map", "0:a:0",
+        "-t", "24", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
+        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy",
+        "-movflags", "+faststart", target)
+    log("Watermark applied: assets/logo.png, upper-left interior (48,180), max 96px")
+
+
 def assemble(paths, final):
     if len(paths) != 3:
         raise RuntimeError('Exactly three scene files required')
@@ -314,10 +337,14 @@ def assemble(paths, final):
         for track in tracks:
             with wave.open(str(track), 'rb') as source:
                 f.writeframes(source.readframes(source.getnframes()))
+    unbranded = work / 'assembled_unbranded.mp4'
     run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
         '-f','concat','-safe','1','-i',manifest,'-i',audio,'-map','0:v:0','-map','1:a:0',
         '-t','24','-c:v','copy','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
-        '-movflags','+faststart',final)
+        '-movflags','+faststart',unbranded)
+    validate(unbranded, 24)
+    apply_watermark(unbranded, final)
+    unbranded.unlink()
     validate(final, 24)
     info = inspect(final)
     if abs(float(info['format']['duration']) - 24) > .05:
@@ -369,6 +396,9 @@ def main():
     p = fixture_dir / "fixture.mp4"
     run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac",p)
     assemble([p,p,p],fixture_dir/"preflight_only.mp4")
+    if args.mode == "preflight":
+        # Preserve the watermarked synthetic preview for inspection in GitHub artifacts.
+        shutil.copyfile(fixture_dir / "preflight_only.mp4", OUT / "watermark_preflight.mp4")
     shutil.rmtree(fixture_dir)
     log("Local FFmpeg preflight OK. No paid API calls or Telegram delivery yet.")
     if args.mode=="preflight":
