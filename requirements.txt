@@ -1,0 +1,3 @@
+requests>=2.32.4,<3
+# Gemini Interactions API is called via REST; SDK available for future integrations.
+google-genai>=1.55,<3
