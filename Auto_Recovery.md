@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Gemini Omni 1.2 Flash approved for Test Reel #1; direct manual generation workflow committed; first run and delivery pending.
+Status: Test Reel #1 first manual workflow in progress; setup and Python validation passed; generation/preflight step running.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -100,3 +100,10 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - ESTIMATE: prior estimated $1.68 video output cost at 720p plus applicable input charges, not a verified bill. GitHub Actions runner usage may count against plan limits.
 - PENDING: User manually dispatches the workflow. No workflow run, actual secret validation, API charge, generated video, visual QA or Telegram delivery has been observed yet. Do not claim production readiness. Inspect actual run logs and artifacts, confirm delivery and review user feedback; update recovery with actual run ID/status and any errors or fixes.
 - EXACT NEXT ACTION: https://github.com/sagarahir7755-stack/pentatoon-automation/actions/workflows/test_reel.yml > Run workflow > branch main > mode omni-approved (default) > Run workflow. If red, do not rerun blindly; diagnose first.
+
+
+## 11. Latest checkpoint — First Test Reel workflow started (2026-12-06 IST)
+- USER-REPORTED: User manually ran approved Test Reel #1 workflow.
+- VERIFIED: Run 47620448293, attempt 1, status in_progress, created 2026-12-06 12:27:26 IST, head a17a8ad72231be65c9d7c746fe054fca5b291887. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47620448293
+- VERIFIED: Job build ID 145990118433. Set up job, checkout, Python setup, dependency installation, and Validate Python all completed successfully. Generate or preflight currently in_progress; artifact upload pending.
+- PENDING: No confirmation yet that paid model requests have started or completed, actual charges, final output or Telegram delivery. Check current run status and logs on next user request; do not dispatch duplicate paid runs. Record final outcome and review artifacts.
