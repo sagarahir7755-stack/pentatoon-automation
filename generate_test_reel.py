@@ -32,10 +32,18 @@ def log(message):
     print(message, flush=True)
 
 def run(*args):
-    subprocess.run([str(a) for a in args], check=True)
+    command = [str(a) for a in args]
+    if command[0] == "ffmpeg":
+        command.insert(1, "-nostdin")
+    log(f"Starting local command: {command[0]} -> {Path(command[-1]).name}")
+    try:
+        subprocess.run(command, check=True, timeout=180)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"Local command timed out after 180 seconds: {Path(command[-1]).name}") from None
+    log(f"Finished local command: {Path(command[-1]).name}")
 
 def inspect(path):
-    return json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)]))
+    return json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)], timeout=30))
 
 def validate(path, duration):
     info = inspect(path)
@@ -180,19 +188,20 @@ def assemble(paths, final):
     for n,path in enumerate(paths,1):
         validate(path,8)
         target = work / f"scene_{n}.mp4"
-        args = ["ffmpeg","-hide_banner","-loglevel","error","-y","-i",path]
+        log(f"Mixing and normalizing local clip {n}/3: {path.name}")
+        args = ["ffmpeg","-hide_banner","-loglevel","error","-y","-filter_complex_threads","1","-i",path]
         if n in (2,3):
             delay = 6500 if n==2 else 6200
-            args += ["-i",tune,"-filter_complex",f"[0:a]aresample=48000,apad[a];[1:a]volume=0.25,adelay={delay}:all=1[s];[a][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[mix]","-map","0:v:0","-map","[mix]"]
+            args += ["-i",tune,"-filter_complex",f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=8,atrim=duration=8[a];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.25,adelay={delay}:all=1,apad=whole_dur=8,atrim=duration=8[s];[a][s]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.95:latency=1,atrim=duration=8[mix]","-map","0:v:0","-map","[mix]"]
         else:
-            args += ["-map","0:v:0","-map","0:a:0","-af","aresample=48000,apad"]
-        args += ["-vf","scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25","-t","8","-c:v","libx264","-preset","fast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",target]
+            args += ["-map","0:v:0","-map","0:a:0","-af","aresample=48000,apad=whole_dur=8,atrim=duration=8"]
+        args += ["-vf","scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25","-t","8","-c:v","libx264","-threads","2","-preset","fast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",target]
         run(*args)
         validate(target,8)
         normalized.append(target)
     manifest = work / "concat.txt"
     manifest.write_text("".join(f"file '{p.name}'\n" for p in normalized),encoding="utf-8")
-    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","1","-i",manifest,"-t","24","-vf","fps=24","-c:v","libx264","-preset","fast","-crf","20","-pix_fmt","yuv420p","-af","aresample=48000,apad","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",final)
+    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","1","-i",manifest,"-t","24","-vf","fps=24","-c:v","libx264","-threads","2","-preset","fast","-crf","20","-pix_fmt","yuv420p","-af","aresample=48000,apad=whole_dur=24,atrim=duration=24","-c:a","aac","-ar","48000","-ac","2","-b:a","128k","-movflags","+faststart",final)
     validate(final,24)
     if abs(float(inspect(final)["format"]["duration"]) - 24) > .05:
         raise RuntimeError("Final duration deviates from 24 seconds")
@@ -224,11 +233,12 @@ def main():
     args=parser.parse_args()
     preflight()
     OUT.mkdir(exist_ok=True)
+    log("Starting LOCAL synthetic preflight only; no Gemini or Telegram requests yet.")
     # Test local FFmpeg assembly before any paid model call.
     fixture_dir = OUT / "preflight"
     fixture_dir.mkdir(exist_ok=True)
     p = fixture_dir / "fixture.mp4"
-    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",p)
+    run("ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=blue:s=720x1280:r=24","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t","8","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac",p)
     assemble([p,p,p],fixture_dir/"preflight_only.mp4")
     shutil.rmtree(fixture_dir)
     log("Local FFmpeg preflight OK. No paid API calls or Telegram delivery yet.")
