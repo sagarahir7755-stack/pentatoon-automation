@@ -3,15 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Generate and send reel (paid) or local preflight only'
+        description: 'Resume saved Scene 1 (paid scenes 2/3), fresh reel (paid all 3), or local preflight'
         required: true
         type: choice
-        default: omni-approved
+        default: omni-resume
         options:
+          - omni-resume
           - omni-approved
           - preflight
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: pentatoon-test-reel-1
   cancel-in-progress: false
@@ -31,6 +33,14 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Validate Python
         run: python -m py_compile generate_test_reel.py
+      - name: Restore saved Scene 1 from prior run
+        if: ${{ inputs.mode == 'omni-resume' && github.run_attempt == 1 }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pentatoon-test-reel-1-47627712447
+          run-id: '47627712447'
+          github-token: ${{ github.token }}
+          path: resume_scene1/
       - name: Generate or preflight
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -39,12 +49,16 @@ jobs:
           MODE: ${{ inputs.mode }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
-          if [ "$MODE" = "omni-approved" ]; then
+          if [ "$MODE" = "omni-approved" ] || [ "$MODE" = "omni-resume" ]; then
             if [ "$RUN_ATTEMPT" != "1" ]; then
               echo "Paid workflow rerun blocked to avoid duplicate charges. Review prior run first."
               exit 1
             fi
-            python generate_test_reel.py --mode omni-approved --approve-paid
+            if [ "$MODE" = "omni-resume" ]; then
+              python generate_test_reel.py --mode omni-approved --approve-paid --resume-scene1 resume_scene1/scene_1_raw.mp4
+            else
+              python generate_test_reel.py --mode omni-approved --approve-paid
+            fi
           elif [ "$MODE" = "preflight" ]; then
             python generate_test_reel.py --mode preflight
           else
