@@ -3,7 +3,7 @@ from pathlib import Path
 import random
 
 ROOT = Path(__file__).resolve().parent
-CHARACTER_NAMES = ["albelenait","bekli","broklibadsha","chachachaboss","dutidutidomdom","gandurollins","goliguntha","jakofattu","jogiuso","khandarmaker","kodibhai","lokandkeys","menghusen","obadoba","ortanwa","pankwa","pentabro","remistabhai","ripimamli","rogiuso","roktaklu","romanbhau","seminobren","sinabhai","solodholo","tiffinwali","tublestayar","vakuri"]
+CHARACTER_NAMES = ["albelenait","bekli","broklibadsha","chachachaboss","dutidutidomdom","gandurollins","goliguntha","jakofattu","jogiuso","khandarmaker","kodibhai","lokandkeys","menghusen","obadoba","ortanwa","pankwa","pentabro","remistabhai","ripmami","rogiuso","roktaklu","romanbhau","saminobrien","sinabhai","solocholo","tiffinwali","tublestayar","vakuri"]
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}
 BACKGROUNDS = tuple(ROOT / "backgrounds" / name for name in (
     "village_bg.png", "village_bg2.png", "village_bg3.png", "village_bg4.png",
@@ -11,11 +11,11 @@ BACKGROUNDS = tuple(ROOT / "backgrounds" / name for name in (
 ))
 WATERMARK = ROOT / "assets" / "logo.png"
 
-# User-provided labels differ from the uploaded filenames. Never rename assets silently.
+# Legacy spellings resolve to the corrected canonical filenames.
 CHARACTER_ALIASES = {
-    "ripmami": "ripimamli",
-    "saminobrien": "seminobren",
-    "solocholo": "solodholo",
+    "ripimamli": "ripmami",
+    "seminobren": "saminobrien",
+    "solodholo": "solocholo",
 }
 
 def character_path(name):

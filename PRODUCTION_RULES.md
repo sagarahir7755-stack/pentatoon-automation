@@ -63,13 +63,13 @@ The 28 original character PNG filenames actually present on main are (ignore .gi
 - `characters/pankwa.png`
 - `characters/pentabro.png`
 - `characters/remistabhai.png`
-- `characters/ripimamli.png`
+- `characters/ripmami.png`
 - `characters/rogiuso.png`
 - `characters/roktaklu.png`
 - `characters/romanbhau.png`
-- `characters/seminobren.png`
+- `characters/saminobrien.png`
 - `characters/sinabhai.png`
-- `characters/solodholo.png`
+- `characters/solocholo.png`
 - `characters/tiffinwali.png`
 - `characters/tublestayar.png`
 - `characters/vakuri.png`
@@ -84,7 +84,7 @@ Seven background PNG paths:
 - `backgrounds/village_bg7.png`
 
 Brand asset: `assets/logo.png`.
-User-supplied labels ripmami, saminobrien and solocholo differ from actual GitHub filenames ripimamli, seminobren and solodholo respectively. The catalog resolves these three labels to existing paths; no PNG renamed or overwritten. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+Canonical filenames ripmami.png, saminobrien.png and solocholo.png were corrected by user-authorized rename; original image bytes preserved. Legacy spellings remain input aliases only. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
 
 ## Background variety and mandatory watermark
 - Choose a story-appropriate background explicitly, or use rotation/random selection from the seven catalog backgrounds. Choose once before generation and keep the same background for all three scenes; never silently replace the approved background when resuming raw clips. Avoid immediate repeat when previous background is supplied. Persist the selected background in the future reel manifest; automated history/rotation scheduling not yet implemented.

@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel #1 remains approved; expanded 28-character / 7-background catalog and watermark overlay committed; next reusable production script and branded preflight pending.
+Status: Reel #1 approved; 28-character catalog filenames corrected to user-approved spellings, seven backgrounds and watermark ready; reusable production script and branded preflight pending.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -193,7 +193,7 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 
 ## 23. Expanded asset catalog and watermark (2026-12-06 IST)
 - USER-REQUESTED: 28 character PNGs, seven rotating/story-selected village backgrounds, mandatory transparent PentaToon logo on all new reels in platform safe zone. No paid generation requested.
-- VERIFIED: main directory listings contain 28 character PNGs, seven background PNGs, and assets/logo.png (4,982,302 bytes); .gitkeep ignored. Three requested filenames differ from actual; preserve uploaded files and resolve aliases as below.
+- VERIFIED: main directory listings contain 28 character PNGs, seven background PNGs, and assets/logo.png (4,982,302 bytes); .gitkeep ignored. Three filename mismatches observed at initial upload; subsequently corrected per section 24.
 ## Expanded asset inventory — verified 2026-12-06 IST
 The 28 original character PNG filenames actually present on main are (ignore .gitkeep):
 - `characters/albelenait.png`
@@ -214,13 +214,13 @@ The 28 original character PNG filenames actually present on main are (ignore .gi
 - `characters/pankwa.png`
 - `characters/pentabro.png`
 - `characters/remistabhai.png`
-- `characters/ripimamli.png`
+- `characters/ripmami.png`
 - `characters/rogiuso.png`
 - `characters/roktaklu.png`
 - `characters/romanbhau.png`
-- `characters/seminobren.png`
+- `characters/saminobrien.png`
 - `characters/sinabhai.png`
-- `characters/solodholo.png`
+- `characters/solocholo.png`
 - `characters/tiffinwali.png`
 - `characters/tublestayar.png`
 - `characters/vakuri.png`
@@ -235,9 +235,15 @@ Seven background PNG paths:
 - `backgrounds/village_bg7.png`
 
 Brand asset: `assets/logo.png`.
-User-supplied labels ripmami, saminobrien and solocholo differ from actual GitHub filenames ripimamli, seminobren and solodholo respectively. The catalog resolves these three labels to existing paths; no PNG renamed or overwritten. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+Canonical filenames ripmami.png, saminobrien.png and solocholo.png were corrected by user-authorized rename; original image bytes preserved. Legacy spellings remain input aliases only. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
 
 - COMMITS: asset_catalog.py cd01b9d34ea7649b6efd87eb58ca6f7f2d0d4b9a; generate_test_reel.py 9c6d734cb324db815dc3a607853342abb5923b8d; workflow dd6b29d73b746618e30a3517f9a0886beb2af474. Catalog includes exact paths, alias mapping, explicit/rotation/random background choice, three-reference helper and PNG preflight. Test Reel #1 remains fixed to original story/cast/background. Existing raw/final video unchanged.
 - Watermark implemented once at final assembly using bounded FFmpeg overlay (96px max bounding box, x48 y180 on 720x1280), copy audio, revalidate 24s. Local synthetic test with substitute transparent PNG and audio verified 720x1280, 576 frames, 24.000s container/audio/video and visible logo at 0, 12 and 23 seconds. Actual uploaded logo appearance/alpha and runner execution pending. Safe-zone position is conservative, not universal UI guarantee. New free preflight retains branded dummy video as output/watermark_preflight.mp4.
 - Production rules updated. No paid run or workflow dispatch initiated by assistant.
 - NEXT: Run free preflight only if desired to verify actual uploaded assets and watermark appearance; then build general reusable story/cast/background/scene input workflow with manifest, review and approval controls. No automatic scheduler or paid Reel #2 yet.
+
+
+## 24. Canonical character filename corrections (2026-12-06 IST)
+- USER-APPROVED: Rename characters/ripimamli.png to characters/ripmami.png; characters/seminobren.png to characters/saminobrien.png; characters/solodholo.png to characters/solocholo.png. Reuse original Git blobs byte-for-byte; no image regeneration or asset content edits.
+- Update asset_catalog.py canonical names and reverse legacy aliases; update PRODUCTION_RULES.md and current recovery inventory. Exactly 28 characters remain, with seven backgrounds and one logo. Existing Test Reel #1 script imports catalog and uses unchanged Romanbhau/Pentabro references; no workflow change necessary for filename correction.
+- NEXT: Non-billable branded preflight and universal production workflow when requested. No paid run initiated.
