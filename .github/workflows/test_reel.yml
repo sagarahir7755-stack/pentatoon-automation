@@ -3,11 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Resume saved Scene 1 (paid scenes 2/3), fresh reel (paid all 3), or local preflight'
+        description: 'Polish: reuse approved Scene 2 (paid scenes 1/3), fresh reel, legacy Scene 1 resume, or free preflight'
         required: true
         type: choice
-        default: omni-resume
+        default: omni-polish
         options:
+          - omni-polish
           - omni-resume
           - omni-approved
           - preflight
@@ -41,6 +42,14 @@ jobs:
           run-id: '47627712447'
           github-token: ${{ github.token }}
           path: resume_scene1/
+      - name: Restore approved Scene 2 from successful run
+        if: ${{ inputs.mode == 'omni-polish' && github.run_attempt == 1 }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pentatoon-test-reel-1-47630653150
+          run-id: '47630653150'
+          github-token: ${{ github.token }}
+          path: resume_scene2/
       - name: Generate or preflight
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -49,12 +58,14 @@ jobs:
           MODE: ${{ inputs.mode }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
-          if [ "$MODE" = "omni-approved" ] || [ "$MODE" = "omni-resume" ]; then
+          if [ "$MODE" = "omni-approved" ] || [ "$MODE" = "omni-resume" ] || [ "$MODE" = "omni-polish" ]; then
             if [ "$RUN_ATTEMPT" != "1" ]; then
               echo "Paid workflow rerun blocked to avoid duplicate charges. Review prior run first."
               exit 1
             fi
-            if [ "$MODE" = "omni-resume" ]; then
+            if [ "$MODE" = "omni-polish" ]; then
+              python generate_test_reel.py --mode omni-approved --approve-paid --resume-scene2 resume_scene2/scene_2_raw.mp4
+            elif [ "$MODE" = "omni-resume" ]; then
               python generate_test_reel.py --mode omni-approved --approve-paid --resume-scene1 resume_scene1/scene_1_raw.mp4
             else
               python generate_test_reel.py --mode omni-approved --approve-paid
