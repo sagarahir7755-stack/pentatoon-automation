@@ -293,6 +293,11 @@ def continuity_plan(paths, work):
             head += 1
         offset = head/24
         selected = frames[head:head+192]
+        remaining_head = 0
+        for i in range(1, len(selected)):
+            if selected[i] != selected[i-1]:
+                break
+            remaining_head += 1
         tail = 0
         for i in range(len(selected)-1, 0, -1):
             if selected[i] != selected[i-1]:
@@ -304,14 +309,15 @@ def continuity_plan(paths, work):
         offsets.append(offset)
         report["scenes"].append({"scene": n, "trim_head_frames": head,
                                  "source_slack_seconds": round(slack,6),
+                                 "in_window_duplicate_head_frames": remaining_head,
                                  "in_window_duplicate_tail_frames": tail,
-                                 "review_required": bool(tail or len(selected)<192)})
+                                 "review_required": bool(remaining_head or tail or len(selected)<192)})
         for label, index in (("first",head),("last",head+len(selected)-1)):
             png = work / f"scene_{n}_{label}_qa.png"
             run("ffmpeg","-nostdin","-y","-hide_banner","-loglevel","error",
                 "-i",path,"-an","-vf",f"fps=24,select=eq(n\\,{index})",
                 "-frames:v","1","-threads","1",png)
-        log(f"Continuity QA scene {n}: trimmed {head} silent duplicate head frames; in-window tail duplicates={tail}")
+        log(f"Continuity QA scene {n}: trimmed {head} silent duplicate head frames; in-window head/tail duplicates={remaining_head}/{tail}")
     joins=[]
     for i in range(2):
         score = frame_distance(endpoints[i][1],endpoints[i+1][0])
@@ -404,7 +410,7 @@ def assemble(paths, final):
             vf += ',fade=t=in:s=0:n=2'
         if n < 3 and not matched_joins[n-1]:
             vf += ',fade=t=out:s=189:n=2'
-        log(f'FFmpeg: normalizing scene {n}, finite WAV audio and short boundary dip')
+        log(f'FFmpeg: normalizing scene {n}, finite WAV audio and continuity-aware joins')
         run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
             '-filter_threads','1','-ss',f'{offsets[n-1]:.6f}','-i',path,'-i',track,'-map','0:v:0','-map','1:a:0',
             '-vf',vf,
