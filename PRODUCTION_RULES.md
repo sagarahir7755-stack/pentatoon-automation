@@ -7,11 +7,11 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - Test Reel #1 polished run 47631752038: https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47631752038
 - Verified final 720x1280, 24.000s, audio present, Telegram message_id=4. User approved it as upload-ready, including Scene 1 eye contact, Scene 3 costume, transitions and delivery; reused Scene 2 still had a brief camera glance (~0.5s, user-reported).
 - Preserve approved creative decisions and existing code reliability. Do not regenerate this approved reel unless expressly requested.
-- All future reels: standalone vertical 9:16, three 8-second scenes, 24-second output, vibrant stylized 3D fictional cartoon comedy, Hindi/regional desi dialogue, fixed village setting, user-approved scripts and review before publishing.
+- All future reels: standalone vertical 9:16, three 8-second scenes, 24-second output, vibrant stylized 3D fictional cartoon comedy, Hindi/regional desi dialogue, one consistent village background per reel, varied across reels, user-approved scripts and review before publishing.
 
 ## 2. Model and original reference policy
 - Approved model: gemini-omni-1.2-flash via existing GEMINI_API_KEY. Any change of provider/model requires approval.
-- Hard maximum 3 distinct approved original cartoon PNG references per scene. Current two-character template uses exactly three: two character PNGs and backgrounds/village_bg.png.
+- Hard maximum 3 distinct approved original cartoon PNG references per scene. Current two-character template uses exactly three: two approved character PNGs and one of seven approved village background PNGs; Test Reel #1 retains its original village_bg.png.
 - Never send extracted video frames, generated last frames, screenshots of prior output, or unapproved reference images. No fourth reference, no silent substitution or asset overwrite.
 - Future cast/reference plans must fit this cap (with background); if a larger cast needs a different genuinely original asset strategy, obtain approval before building it. The current two-character template is not a general multi-character implementation.
 - Use the same approved reference assets across the reel. Continuity is guided by original PNGs and prompts, not previous-frame conditioning.
@@ -19,7 +19,7 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 ## 3. Permanent prompt locks — every scene, every frame
 - EYE-CONTACT LOCK: Both characters face each other and maintain direct eye contact from 0.0s to 8.0s — NEVER look into the camera or break the fourth wall, even briefly. Use natural conversational 45-degree poses. For a future approved larger cast, characters look at their current conversation partner.
 - COSTUME LOCK: Every character wears the complete approved reference outfit continuously from 0.0s to 8.0s. Preserve garment coverage, mask, colors, patterns, body proportions and design. Never remove or temporarily lose clothing or accessories. Pentabro specifically retains his full black/white/red patterned torso-covering singlet/bodysuit.
-- Preserve fixed screen positions and camera framing, lighting and scale; no camera-facing speech, unintended character swaps, new characters, text or logos.
+- Preserve fixed screen positions and camera framing, lighting and scale; no camera-facing speech, unintended character swaps, new characters, text or model-generated logos. Add the official watermark only during post-production.
 - Speaker lock: only the speaking character moves lips; silent listeners keep mouths closed and react naturally. Maintain distinct character voice descriptions, exact approved dialogues, clear fast comedy timing, no overlapping dialogue. Do not modify user-approved lines without permission.
 - Prompt locks guide generation; they do not guarantee eye contact, costume, voice or lip-sync compliance. Review actual clips before user upload.
 
@@ -40,5 +40,54 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 ## 6. Workflow/template maintenance
 - generate_test_reel.py is the proven two-character Test Reel #1 implementation and includes the permanent common prompt lock, approved reference selection and finite assembly. Do not reuse its old dialogue/asset IDs as if they were Reel #2.
 - .github/workflows/test_reel.yml remains manual, with safe default preflight; historical resume modes are for Test Reel #1 artifacts only. Paid modes must be explicitly selected and approved.
-- Every future production builder must import or reproduce these locked settings and pass a free preflight. New input validation, general scene schema and daily scheduler are future work, not yet built.
+- Every future production builder must import or reproduce these locked settings and pass a free preflight. Shared asset selection/validation is implemented in asset_catalog.py; general story input schema, full reusable production runner and daily scheduler are future work, not yet built.
 - Update Auto_Recovery.md on every meaningful milestone, with commits, runs, errors, actual billing if known, approval and exact next action. Verify every write.
+
+## Expanded asset inventory — verified 2026-12-06 IST
+The 28 original character PNG filenames actually present on main are (ignore .gitkeep):
+- `characters/albelenait.png`
+- `characters/bekli.png`
+- `characters/broklibadsha.png`
+- `characters/chachachaboss.png`
+- `characters/dutidutidomdom.png`
+- `characters/gandurollins.png`
+- `characters/goliguntha.png`
+- `characters/jakofattu.png`
+- `characters/jogiuso.png`
+- `characters/khandarmaker.png`
+- `characters/kodibhai.png`
+- `characters/lokandkeys.png`
+- `characters/menghusen.png`
+- `characters/obadoba.png`
+- `characters/ortanwa.png`
+- `characters/pankwa.png`
+- `characters/pentabro.png`
+- `characters/remistabhai.png`
+- `characters/ripimamli.png`
+- `characters/rogiuso.png`
+- `characters/roktaklu.png`
+- `characters/romanbhau.png`
+- `characters/seminobren.png`
+- `characters/sinabhai.png`
+- `characters/solodholo.png`
+- `characters/tiffinwali.png`
+- `characters/tublestayar.png`
+- `characters/vakuri.png`
+
+Seven background PNG paths:
+- `backgrounds/village_bg.png`
+- `backgrounds/village_bg2.png`
+- `backgrounds/village_bg3.png`
+- `backgrounds/village_bg4.png`
+- `backgrounds/village_bg5.png`
+- `backgrounds/village_bg6.png`
+- `backgrounds/village_bg7.png`
+
+Brand asset: `assets/logo.png`.
+User-supplied labels ripmami, saminobrien and solocholo differ from actual GitHub filenames ripimamli, seminobren and solodholo respectively. The catalog resolves these three labels to existing paths; no PNG renamed or overwritten. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+
+## Background variety and mandatory watermark
+- Choose a story-appropriate background explicitly, or use rotation/random selection from the seven catalog backgrounds. Choose once before generation and keep the same background for all three scenes; never silently replace the approved background when resuming raw clips. Avoid immediate repeat when previous background is supplied. Persist the selected background in the future reel manifest; automated history/rotation scheduling not yet implemented.
+- `asset_catalog.py` is the machine-readable source of actual filenames, aliases, background chooser, and two-character reference selection. Validate catalog PNG signatures and readable logo before any paid generation. Test Reel #1 remains tied to its original approved cast, dialogue and background, not randomized.
+- Mandatory `assets/logo.png` transparent PNG watermark on each NEW assembled reel: FFmpeg final-video-only overlay, preserve alpha/aspect ratio, maximum 96x96 px at 720x1280, upper-left interior x=48, y=180. This is a conservative starting safe-zone placement away from right-side actions and lower captions; app UI and artwork vary, so visually verify on Shorts/Reels before publishing. Do not embed the watermark in Gemini references or raw scenes. Preserve dialogue/audio unchanged by copying the audio stream. No logo animation, no duplicate watermark. The existing approved Reel #1 file remains unchanged.
+- Non-billable preflight creates `output/watermark_preflight.mp4` as a synthetic branded preview for inspection; no Telegram message or paid request.
