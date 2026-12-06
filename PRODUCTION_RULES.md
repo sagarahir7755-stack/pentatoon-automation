@@ -1,0 +1,44 @@
+# PENTATOON — Permanent Production Rules
+
+Status: LOCKED by user on 2026-12-06 (IST).
+Applies to every future reel, production template, script, GitHub Actions workflow and daily automation. Do not weaken these rules or switch models without explicit user approval. Read alongside Auto_Recovery.md.
+
+## 1. Approved production baseline
+- Test Reel #1 polished run 47631752038: https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/47631752038
+- Verified final 720x1280, 24.000s, audio present, Telegram message_id=4. User approved it as upload-ready, including Scene 1 eye contact, Scene 3 costume, transitions and delivery; reused Scene 2 still had a brief camera glance (~0.5s, user-reported).
+- Preserve approved creative decisions and existing code reliability. Do not regenerate this approved reel unless expressly requested.
+- All future reels: standalone vertical 9:16, three 8-second scenes, 24-second output, vibrant stylized 3D fictional cartoon comedy, Hindi/regional desi dialogue, fixed village setting, user-approved scripts and review before publishing.
+
+## 2. Model and original reference policy
+- Approved model: gemini-omni-1.2-flash via existing GEMINI_API_KEY. Any change of provider/model requires approval.
+- Hard maximum 3 distinct approved original cartoon PNG references per scene. Current two-character template uses exactly three: two character PNGs and backgrounds/village_bg.png.
+- Never send extracted video frames, generated last frames, screenshots of prior output, or unapproved reference images. No fourth reference, no silent substitution or asset overwrite.
+- Future cast/reference plans must fit this cap (with background); if a larger cast needs a different genuinely original asset strategy, obtain approval before building it. The current two-character template is not a general multi-character implementation.
+- Use the same approved reference assets across the reel. Continuity is guided by original PNGs and prompts, not previous-frame conditioning.
+
+## 3. Permanent prompt locks — every scene, every frame
+- EYE-CONTACT LOCK: Both characters face each other and maintain direct eye contact from 0.0s to 8.0s — NEVER look into the camera or break the fourth wall, even briefly. Use natural conversational 45-degree poses. For a future approved larger cast, characters look at their current conversation partner.
+- COSTUME LOCK: Every character wears the complete approved reference outfit continuously from 0.0s to 8.0s. Preserve garment coverage, mask, colors, patterns, body proportions and design. Never remove or temporarily lose clothing or accessories. Pentabro specifically retains his full black/white/red patterned torso-covering singlet/bodysuit.
+- Preserve fixed screen positions and camera framing, lighting and scale; no camera-facing speech, unintended character swaps, new characters, text or logos.
+- Speaker lock: only the speaking character moves lips; silent listeners keep mouths closed and react naturally. Maintain distinct character voice descriptions, exact approved dialogues, clear fast comedy timing, no overlapping dialogue. Do not modify user-approved lines without permission.
+- Prompt locks guide generation; they do not guarantee eye contact, costume, voice or lip-sync compliance. Review actual clips before user upload.
+
+## 4. Fictional character and provider safety
+- Use genuinely original fictional parody names and designs, never real wrestler/person names, identifiable real-person likenesses, trademarks, official logos, copied music, or unauthorized voice imitation. Review proposed scripts and references for this before any paid call. Do not claim copyright or likeness clearance solely because art is cartoon or a name is fictional.
+- Honor provider content restrictions. On content_blocked or similar safety refusal, stop and review eligibility; request provider feedback or obtain approval for genuinely original redesign. Do not disguise, obfuscate or otherwise attempt to bypass restrictions. No automatic retry.
+- Original approved synthetic comedy stingers only; keep dialogue intelligible.
+
+## 5. Approved FFmpeg and reliability
+- Preserve finite 48kHz stereo WAV/PCM normalization and Python stinger mixing. No amix/apad infinite stream or complex unbounded audio filters. Keep finite -t 8 and -t 24, -nostdin -y, bounded subprocess and probe timeouts.
+- Preserve the user-approved short ~0.2s transition treatment: current implementation is a four-frame (~0.167s at 24fps) dip at each boundary with gentle audio gain ramps, not overlapping xfade/acrossfade. It retains the exact 24-second duration and original audio sample slots. Do not replace with overlapping crossfades that shorten or retime dialogue without explicit agreement and testing.
+- Keep 720x1280 H.264/AAC, 24fps, exactly 24 seconds, verify audio/video durations, keep original raw clips and artifacts; no duplicate paid generation when an approved reusable scene exists.
+- PYTHONUNBUFFERED=1, explicit flushed logs, detailed HTTP error text with credentials/signed URLs redacted. Never disclose secrets.
+- No automatic retries or redirects on paid generation POST requests; explicit timeout/poll limits, 180s local FFmpeg timeout, 30s ffprobe timeout, 90min workflow limit. Fail loudly and preserve outputs. Review failed jobs before a new manual dispatch.
+- Use a non-billable local preflight before paid work; verify Telegram posting rights, approved inputs, and exact reference count. No paid calls, paid retries, or new paid services without explicit user approval for that run/scope. No scheduled generation until the user approves the schedule and spending policy.
+- Send final verified MP4 to Telegram for user review. User controls social publication; do not auto-post unless separately approved.
+
+## 6. Workflow/template maintenance
+- generate_test_reel.py is the proven two-character Test Reel #1 implementation and includes the permanent common prompt lock, approved reference selection and finite assembly. Do not reuse its old dialogue/asset IDs as if they were Reel #2.
+- .github/workflows/test_reel.yml remains manual, with safe default preflight; historical resume modes are for Test Reel #1 artifacts only. Paid modes must be explicitly selected and approved.
+- Every future production builder must import or reproduce these locked settings and pass a free preflight. New input validation, general scene schema and daily scheduler are future work, not yet built.
+- Update Auto_Recovery.md on every meaningful milestone, with commits, runs, errors, actual billing if known, approval and exact next action. Verify every write.
