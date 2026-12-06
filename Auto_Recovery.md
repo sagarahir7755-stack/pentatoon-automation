@@ -121,3 +121,8 @@ After EVERY meaningful project event, in this or any future chat, update this sa
 - LIKELY ROOT CAUSE: unbounded apad feeding amix duration=first in FFmpeg audio mixing. Exact cause not yet reproduced locally.
 - FIX COMMITTED: generate_test_reel.py a85e97a15c86d0b6e05d6f6d89c4f312ac691399; bounded 8s audio padding/trimming for both inputs, amix duration=shortest, finite padding elsewhere, 180s subprocess timeout and per-scene normalization log.
 - NEXT: User asked to cancel old run; cancellation not yet verified. Run new workflow in preflight mode first, confirm success before new paid dispatch. No paid generation evidenced by screenshot; actual billing not independently checked. No new paid run initiated.
+
+
+## 14. Cancellation and next preflight (2026-12-06 IST)
+- VERIFIED: Old run 47620448293 build job cancelled.
+- NEXT: Manual new workflow dispatch on main, mode=preflight. Confirm corrected FFmpeg assembly succeeds before any new paid generation. No new paid run initiated.
