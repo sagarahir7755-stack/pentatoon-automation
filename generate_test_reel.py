@@ -23,6 +23,8 @@ BASE = "https://generativelanguage.googleapis.com/v1beta"
 ASSETS = list(reference_set("romanbhau", "pentabro", choose_background(filename="village_bg.png")))
 CAPTION = "Pentatoon Test Reel #1 - Ready for Review"
 MAX_IMAGE_REFERENCES = 3
+EYE_CONTACT_RULE = "Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall."
+CONTINUITY_RULE = "Locked continuous shot: maintain identical camera height, lens, framing, scale, lighting, background and screen positions. At the beginning of each follow-on clip, continue the preceding scene ending pose and action naturally, without teleporting, resetting the pose or introducing a frozen opening. End with natural live motion; no artificial freeze, title, cutaway or camera movement. Match the planned boundary poses exactly."
 PRODUCTION_LOCK = """EYE-CONTACT LOCK: Both characters face each other and maintain direct eye contact from 0.0s to 8.0s — NEVER look into the camera or break the fourth wall, even briefly. Keep natural 45-degree conversational poses, with the silent character reacting to the speaking character. COSTUME LOCK: Every character must wear their complete reference outfit from the first frame (0.0s) to the final frame (8.0s). Preserve every garment, mask, color, pattern and coverage; never remove, replace or temporarily lose costume pieces. Pentabro must retain his complete black, white and red patterned wrestling singlet/bodysuit covering his chest and torso. All characters are fictional original cartoon characters; no real-person names, likenesses, trademarks, or impersonation. Only approved fictional names in the story and dialogue. Respect the original approved cartoon PNG references; do not use generated video frames as references."""
 COMMON = """One uninterrupted medium two-shot, vertical 9:16, exactly eight seconds. Vibrant polished stylized 3D animated family comedy. First reference: Romanbhau, always LEFT. Second: Pentabro, always RIGHT. Third: the original sunny Indian village dirt road, the same reference in all three scenes. Preserve its exact layout, colors and lighting. Preserve faces, mask, outfits, proportions, scale, camera and positions. No new characters, logos, text, cuts, or narration. Natural expressive body language. Romanbhau has a deep heavy dramatic bossy Hindi-Bhojpuri male voice. Pentabro has a lighter sharp energetic cheeky tapori Hindi-Bhojpuri male voice. Use the exact quoted words, fluent quick natural delivery, never omit or add words. Only the named active speaker moves lips in sync; the other keeps mouth closed and reacts silently. No overlapping speech. Clean dialogue, quiet ambient village sound, no music (original comedy stinger will be mixed in post). Finish all dialogue within this eight-second shot."""
 SCENES = [
@@ -30,6 +32,12 @@ SCENES = [
     """Scene 2: Pentabro puts one hand on his hip, leans toward Romanbhau, gestures mockingly. Romanbhau silent, closed mouth, proud expression becomes shocked and embarrassed. ONLY Pentabro says: "Arre hat re Chief-wa! Kal raat ke hi toh tu sabse chhup ke chacha ke tapri pe das rupaiya ke chai udhaar maangat rahla!" Finish the punchline before the cut; shocked reaction at the end with room for a subtle comedy stinger.""",
     """Scene 3: COSTUME LOCK: From the very first frame (0.0s) to the final frame (8.0s), Pentabro (right) MUST wear his complete black, white, and red patterned wrestling singlet/bodysuit fully covering his chest and torso — NEVER bare-chested or shirtless at any moment. Both characters face and look at each other (never stare into the camera) as Romanbhau shushes Pentabro and Pentabro laughs. At 0–3s, Romanbhau panics, looks nervously at Pentabro, raises a finger to shush; Pentabro silently smirks, mouth closed. ONLY Romanbhau says in a hushed panicked voice: "Ae... chup! Dheere bol re, sab sun lega!" At 3–8s Romanbhau freezes embarrassed, mouth completely closed; ONLY Pentabro points at him, leans back and laughs loudly: "He he he he he! Bada aaya Chief-wa! He he he he!" Do not overlap voices; finish laughing at the end. Leave room for a subtle comedy stinger during the final laugh."""
 ]
+
+BOUNDARY_POSES = (
+    "End pose for the next clip: Romanbhau left, chest proud, raised index finger; Pentabro right, listening with a closed-mouth smirk. Both face one another.",
+    "Opening pose: Romanbhau left, proud with raised index finger; Pentabro right, listening with a closed-mouth smirk. Then Pentabro begins the roast. End pose: Pentabro has one hand on his hip, Romanbhau looks shocked and embarrassed; both still face one another.",
+    "Opening pose: Pentabro right has one hand on his hip, Romanbhau left looks shocked and embarrassed. Then Romanbhau begins shushing. Keep both facing one another."
+)
 
 def log(message):
     print(message, flush=True)
@@ -140,7 +148,8 @@ def video_output(data):
 def build_scene_prompt(number):
     if number not in (1, 2, 3):
         raise RuntimeError("Unknown scene number")
-    return "\n".join((COMMON, PRODUCTION_LOCK, SCENES[number-1]))
+    return "\n".join((COMMON, PRODUCTION_LOCK, EYE_CONTACT_RULE, CONTINUITY_RULE,
+                      BOUNDARY_POSES[number-1], SCENES[number-1]))
 
 
 def generate(session, number):
@@ -150,7 +159,7 @@ def generate(session, number):
     inputs = [image_part(p) for p in refs]
     prompt = build_scene_prompt(number)
     if number > 1:
-        prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Use only the three original reference images."
+        prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Start from the previous scene\'s planned ending pose; no repositioning or reset. Use only the three original reference images."
     log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
     inputs.append({"type":"text", "text":prompt})
     log(f"Scene {number}: {len(inputs)-1} image references, 8s, 9:16, 720p")
@@ -238,13 +247,92 @@ def dip_audio(samples, number, rate=48000, channels=2):
                 samples[k] = round(samples[k] * gain)
 
 
-def mix_scene_audio(path, tune, target, number):
+def sample_frames(path):
+    """Local-only, bounded RGB samples at the output frame rate; never sent to an API."""
+    size = 64 * 64 * 3
+    raw = subprocess.check_output(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-an",
+         "-vf", "fps=24,scale=64:64,format=rgb24", "-t", "8.25",
+         "-f", "rawvideo", "-threads", "1", "pipe:1"], timeout=30)
+    return [raw[i:i+size] for i in range(0, len(raw)-size+1, size)]
+
+
+def frame_distance(a, b):
+    return sum(abs(x-y) for x, y in zip(a,b)) / len(a)
+
+
+def silent_head(path, seconds):
+    from array import array
+    data = subprocess.check_output(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-map", "0:a:0",
+         "-vn", "-t", f"{seconds:.6f}", "-ac", "2", "-ar", "48000",
+         "-c:a", "pcm_s16le", "-f", "s16le", "pipe:1"], timeout=30)
+    samples = array("h")
+    samples.frombytes(data)
+    if sys.byteorder != "little":
+        samples.byteswap()
+    return bool(samples) and max(abs(x) for x in samples) <= 250
+
+
+def continuity_plan(paths, work):
+    """Inspect boundary frames, remove only silent duplicate head frames with real source slack."""
+    offsets, endpoints, report = [], [], {"scenes": [], "joins": []}
+    for n, path in enumerate(paths, 1):
+        frames = sample_frames(path)
+        if not frames:
+            raise RuntimeError(f"Scene {n}: no decodable video frames")
+        info = inspect(path)
+        durations = [float(s.get("duration", info["format"]["duration"]))
+                     for s in info["streams"] if s["codec_type"] in ("video", "audio")]
+        slack = max(0, min(durations)-8)
+        head = 0
+        # At most two truly duplicate sampled frames; preserve all audible dialogue.
+        while head < 2 and head+192 < len(frames) and frames[head] == frames[head+1] and (head+1)/24 <= slack+1e-6:
+            if not silent_head(path, (head+1)/24):
+                break
+            head += 1
+        offset = head/24
+        selected = frames[head:head+192]
+        tail = 0
+        for i in range(len(selected)-1, 0, -1):
+            if selected[i] != selected[i-1]:
+                break
+            tail += 1
+        # The final normalization drops source surplus beyond the selected 8s window.
+        # Never remove an in-window tail freeze or audio merely to make a cut appear smoother.
+        endpoints.append((selected[0], selected[-1]))
+        offsets.append(offset)
+        report["scenes"].append({"scene": n, "trim_head_frames": head,
+                                 "source_slack_seconds": round(slack,6),
+                                 "in_window_duplicate_tail_frames": tail,
+                                 "review_required": bool(tail or len(selected)<192)})
+        for label, index in (("first",head),("last",head+len(selected)-1)):
+            png = work / f"scene_{n}_{label}_qa.png"
+            run("ffmpeg","-nostdin","-y","-hide_banner","-loglevel","error",
+                "-i",path,"-an","-vf",f"fps=24,select=eq(n\\,{index})",
+                "-frames:v","1","-threads","1",png)
+        log(f"Continuity QA scene {n}: trimmed {head} silent duplicate head frames; in-window tail duplicates={tail}")
+    joins=[]
+    for i in range(2):
+        score = frame_distance(endpoints[i][1],endpoints[i+1][0])
+        # A conservative heuristic only; close pixel values do not prove pose continuity.
+        matched = score <= 2.0
+        joins.append(matched)
+        report["joins"].append({"after_scene": i+1,"mean_rgb_difference": round(score,4),
+                                "transition": "match_cut" if matched else "approved_short_dip",
+                                "review_required": not matched})
+        log(f"Continuity QA join {i+1}: RGB difference {score:.2f}; {'match cut' if matched else 'short dip; manual review required'}")
+    (work/"continuity_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    return offsets, joins
+
+
+def mix_scene_audio(path, tune, target, number, offset=0):
     """Decode a finite PCM buffer and mix the original stinger in Python."""
     from array import array
     rate, channels, seconds = 48000, 2, 8
     count = rate * channels * seconds
     raw = target.with_suffix('.pcm')
-    run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error','-i',path,
+    run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error','-ss',f'{offset:.6f}','-i',path,
         '-map','0:a:0','-vn','-t','8','-ar',str(rate),'-ac',str(channels),
         '-c:a','pcm_s16le','-f','s16le',raw)
     samples = array('h')
@@ -303,21 +391,22 @@ def assemble(paths, final):
     tune = work / 'original_stinger.wav'
     stinger(tune)
     normalized, tracks = [], []
+    offsets, matched_joins = continuity_plan(paths, work)
     for n, path in enumerate(paths, 1):
         started = time.monotonic()
         validate(path, 8)
-        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n)
+        track = mix_scene_audio(path, tune, work / f'scene_{n}_audio.wav', n, offsets[n-1])
         target = work / f'scene_{n}.mp4'
         # A four-frame (~0.167s) dip across each join, centered at 8s/16s.
         # Non-overlapping fades preserve the exact 24s runtime and all dialogue samples.
         vf = 'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=0.25'
-        if n > 1:
+        if n > 1 and not matched_joins[n-2]:
             vf += ',fade=t=in:s=0:n=2'
-        if n < 3:
+        if n < 3 and not matched_joins[n-1]:
             vf += ',fade=t=out:s=189:n=2'
         log(f'FFmpeg: normalizing scene {n}, finite WAV audio and short boundary dip')
         run('ffmpeg','-nostdin','-y','-hide_banner','-loglevel','error',
-            '-filter_threads','1','-i',path,'-i',track,'-map','0:v:0','-map','1:a:0',
+            '-filter_threads','1','-ss',f'{offsets[n-1]:.6f}','-i',path,'-i',track,'-map','0:v:0','-map','1:a:0',
             '-vf',vf,
             '-t','8','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20',
             '-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','2','-b:a','128k',
@@ -399,6 +488,7 @@ def main():
     if args.mode == "preflight":
         # Preserve the watermarked synthetic preview for inspection in GitHub artifacts.
         shutil.copyfile(fixture_dir / "preflight_only.mp4", OUT / "watermark_preflight.mp4")
+        shutil.copyfile(fixture_dir / "continuity_report.json", OUT / "continuity_preflight.json")
     shutil.rmtree(fixture_dir)
     log("Local FFmpeg preflight OK. No paid API calls or Telegram delivery yet.")
     if args.mode=="preflight":
