@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 combined reference strategy approved; free-only sheet builder and manifest committed; actual sheet/payload preflight pending. No paid generation authorized.
+Status: Reel 3 approved split dialogue and manual paid workflow configured; updated free preflight pending; no paid calls initiated.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -304,3 +304,8 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 ## 32. Reel 3 approved reference packing and free-only setup (2026-12-07 IST)
 - User approved Jogiuso LEFT + Rogiuso RIGHT static paired sheet, clear gap, original pixels/colors untouched, mapping in every clip, free validation before paid confirmation. Full Clip 3 dialogue retained; no shortening approved.
 - Run 47782615835 succeeded (integrated source-asset preflight). Added generate_reel_3.py, reels/reel_3_manifest.json, .github/workflows/reel_3_preflight.yml and updated REEL_3_PLAN.md. Builder pastes RGB originals unscaled onto white sheet with 160px gap and 48px margins; checks original hashes, crop pixel equality, color metadata, gap and mapping. Local proposed payloads contain three image parts and one text part, 10s each. Existing local 30s stitching preflight reused. No credentials or paid step. Shared generation restrictions unchanged. New free CI pending. Need actual sheet review and explicit paid approval including Clip 3 timing before enabling paid runner.
+
+
+## 33. Reel 3 approved action-dialogue split and manual production
+- VERIFIED free run 47783858868 success, artifact 16042992696. Sheet 2304x1632 RGB, 160px white gap, 48px margins, original pixel equality and unchanged source hashes; three local payloads and synthetic 30s assembly passed. Not live model validation.
+- User approved new exact Clip 3 parts: "Hehehe... Oye suno duplicate copies! Aajkal main waise hi bada pareshan hoon..." then "...toh zyada uljho mat, warna patak ke itna maarunga ki koi pehchan nahi payega kaun Jogi aur kaun Rogi!" with simultaneous lift/patak, no camera eye contact, same reference mapping and safe cartoon action. Clips 1/2 unchanged. Timing still QA risk. Updated manifest and prompts, shared payload builder accepts only verified exact Reel 3 reference set with explicit strategy; fixed old two-character follow-on wording for this mode. No arbitrary references, no frame uploads. Unified runner defaults free; paid requires first manual dispatch and checkbox, repeats same free preflight, one call per clip, original 30s document delivery. Added .github/workflows/reel_3.yml. No paid dispatch performed; new free validation pending. User only needs Run workflow after green; no copy/paste code. Prior assistant access denial/patch instructions superseded by actual direct repository changes.

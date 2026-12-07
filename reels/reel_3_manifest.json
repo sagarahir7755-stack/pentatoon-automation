@@ -1,7 +1,7 @@
 {
   "reel": 3,
   "title": "Duplicate Copies vs Obadoba",
-  "status": "preflight_only",
+  "status": "approved_for_manual_dispatch",
   "paid_authorized": false,
   "model": "gemini-omni-1.2-flash",
   "clip_seconds": 10,
@@ -49,8 +49,12 @@
     {
       "number": 3,
       "speaker": "obadoba",
-      "dialogue": "Oye suno duplicate copies! Tum logon ne sahi suna hai, aur aajkal main bada pareshan rehta hoon isliye mere se ulajhna nahi zyada — warna main toh kaale se peela padun ya nahi, par tum logon ko log pehchan nahi payenge ki kaun Jogi hai aur kaun Rogi!",
-      "prompt": "Opening: match boundary B. Obadoba looks between the two opponents, gives a short mocking hehehe, then ONLY Obadoba says:\n\"Oye suno duplicate copies! Tum logon ne sahi suna hai, aur aajkal main bada pareshan rehta hoon isliye mere se ulajhna nahi zyada — warna main toh kaale se peela padun ya nahi, par tum logon ko log pehchan nahi payenge ki kaun Jogi hai aur kaun Rogi!\"\nProposed end: after the line, quick non-graphic exaggerated double cartoon lift-and-soft-bounce patak onto a stylized dust puff, both opponents immediately sit up bewildered but unharmed, no realistic fighting technique. Camera stays fixed, nobody looks at lens."
+      "dialogue": "Hehehe... Oye suno duplicate copies! Aajkal main waise hi bada pareshan hoon... ...toh zyada uljho mat, warna patak ke itna maarunga ki koi pehchan nahi payega kaun Jogi aur kaun Rogi!",
+      "prompt": "Opening: exactly match boundary B from Clip 2: Obadoba left, weight forward and raised brows, hands relaxed; Jogiuso center-right and Rogiuso far right facing Obadoba, hands lowered. Keep the same fixed medium-wide camera, background, lighting and outfits. ONLY Obadoba speaks. 0–4s: Obadoba looks at the opponents, begins a short mocking laugh and speaks WHILE lifting both in an exaggerated cartoon wrestling gag, not after speaking. Part 1, exact words:\n\"Hehehe... Oye suno duplicate copies! Aajkal main waise hi bada pareshan hoon...\"\n4–10s: Obadoba continues speaking DURING the comic patak and soft bounce action; no pause waiting for the action to finish. Part 2, exact words:\n\"...toh zyada uljho mat, warna patak ke itna maarunga ki koi pehchan nahi payega kaun Jogi aur kaun Rogi!\"\nBrisk clear expressive delivery; complete both parts within 10 seconds, with overlapping physical action rather than simultaneous speakers. Jogiuso and Rogiuso remain separate, silent and surprised; end with both bewildered but unharmed. Exaggerated non-graphic slapstick, elastic cartoon physics, soft comic impact and dust puff, no realistic injury or fighting technique. Obadoba looks toward his opponents; nobody looks at the camera. No added dialogue, extra characters or camera cuts.",
+      "dialogue_parts": [
+        "Hehehe... Oye suno duplicate copies! Aajkal main waise hi bada pareshan hoon...",
+        "...toh zyada uljho mat, warna patak ke itna maarunga ki koi pehchan nahi payega kaun Jogi aur kaun Rogi!"
+      ]
     }
   ],
   "clip3_timing_review_required": true

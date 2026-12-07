@@ -1,6 +1,6 @@
 # Reel 3 — Duplicate Copies vs Obadoba
 
-Status: Combined sheet strategy approved; free-only setup implemented; paid generation not authorized. Original Clip 3 dialogue retained; timing choice pending final approval.
+Status: User-approved Clip 3 split and combined sheet; manual production configured; new free validation pending. No paid calls initiated.
 
 ## Format and references
 - Gemini Omni 1.2 Flash, three 10s clips, exact 30s vertical 9:16, 720x1280, 24fps.
@@ -23,14 +23,12 @@ Opening: match boundary A. Rogiuso swagger, playful open-palm air gesture toward
 "Tu apni power kahin aur dikhana samjha Obadoba, hamse panga na laiyo warna maar-maar ke kaale se peela kar denge tujhe, samjha budbak?!"
 Finish line and gesture before end. Boundary B: Obadoba left shifts weight forward and raises brows, hands relaxed; Jogiuso center-right, Rogiuso far right lower their hands, facing Obadoba. No new movement after boundary other than natural breathing.
 
-## Clip 3 (20–30s) — Double patak
-Opening: match boundary B. Obadoba looks between the two opponents, gives a short mocking hehehe, then ONLY Obadoba says:
-"Oye suno duplicate copies! Tum logon ne sahi suna hai, aur aajkal main bada pareshan rehta hoon isliye mere se ulajhna nahi zyada — warna main toh kaale se peela padun ya nahi, par tum logon ko log pehchan nahi payenge ki kaun Jogi hai aur kaun Rogi!"
-Proposed end: after the line, quick non-graphic exaggerated double cartoon lift-and-soft-bounce patak onto a stylized dust puff, both opponents immediately sit up bewildered but unharmed, no realistic fighting technique. Camera stays fixed, nobody looks at lens. Timing risk: original line is 48 whitespace-separated words plus laugh and action; cannot reliably fit natural delivery and the gag within 10s. Do NOT silently shorten or run paid with unrealistic timing; approval required for shorter alternative or user's insistence on full text with acknowledged risk.
-
-## Suggested shorter Clip 3 (not approved)
-"Arey duplicate copies! Sahi suna! Mere se ulajhna mat, warna log pehchan nahi payenge kaun Jogi hai aur kaun Rogi! Hehehe!"
-Suggested timing: 0–7.5s punchline, 7.5–10s comic double patak and reaction. Original dialogue preserved above; do not substitute without user approval.
+## Clip 3 (20–30s) — approved action-dialogue split
+Opening: exactly match boundary B from Clip 2: Obadoba left, weight forward and raised brows, hands relaxed; Jogiuso center-right and Rogiuso far right facing Obadoba, hands lowered. Keep the same fixed medium-wide camera, background, lighting and outfits. ONLY Obadoba speaks. 0–4s: Obadoba looks at the opponents, begins a short mocking laugh and speaks WHILE lifting both in an exaggerated cartoon wrestling gag, not after speaking. Part 1, exact words:
+"Hehehe... Oye suno duplicate copies! Aajkal main waise hi bada pareshan hoon..."
+4–10s: Obadoba continues speaking DURING the comic patak and soft bounce action; no pause waiting for the action to finish. Part 2, exact words:
+"...toh zyada uljho mat, warna patak ke itna maarunga ki koi pehchan nahi payega kaun Jogi aur kaun Rogi!"
+Brisk clear expressive delivery; complete both parts within 10 seconds, with overlapping physical action rather than simultaneous speakers. Jogiuso and Rogiuso remain separate, silent and surprised; end with both bewildered but unharmed. Exaggerated non-graphic slapstick, elastic cartoon physics, soft comic impact and dust puff, no realistic injury or fighting technique. Obadoba looks toward his opponents; nobody looks at the camera. No added dialogue, extra characters or camera cuts.
 
 ## Execution and approval
 1. Integrated run 47683624274 passed all 42 approved PNGs, including the three chosen characters, village_bg6 (941x1672), logo (5016x5016 RGBA), 10s payload, 30s/720 frames/48k stereo synthetic output and legacy regression. Fresh Reel 3 asset verification preflight triggered by draft commit, no paid API.
@@ -40,3 +38,6 @@ Suggested timing: 0–7.5s punchline, 7.5–10s comic double patak and reaction.
 
 ## Approved free setup
 - generate_reel_3.py and reels/reel_3_manifest.json: exact source pixel comparisons, no resize/crop/recolor, 160px gap and 48px margins. Explicit mapping compiled in all three prompts. No model calls. Paid runner remains disabled. Original 47-word Clip 3 line unchanged; no shortening approved. User must accept timing risk or approve a shorter line before paid execution.
+
+## Current execution (supersedes draft-only instructions above)
+- Run 47783858868 passed pixel equality, 2304x1632 sheet with 160px gap, three local payloads and 30s assembly. The new split dialogue replaces prior long text. Shared payload builder explicitly supports only the verified Reel 3 static sheet as an exception to the original two-character references, with no arbitrary composites. No generated frame references. Free push preflight runs updated actual payload builder before manual generation. After green, user opens Pentatoon Reel 3 workflow, branch main, mode omni-approved, approve_paid checked, then Run workflow. No other inputs. No automatic paid calls/retries. Timing and identity consistency still require actual output review.

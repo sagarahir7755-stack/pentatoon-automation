@@ -1,0 +1,64 @@
+name: Pentatoon Reel 3
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Free preflight or approved paid Reel 3'
+        type: choice
+        required: true
+        default: preflight
+        options: [preflight, omni-approved]
+      approve_paid:
+        description: 'Authorize exactly three new paid 10-second generation calls'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-reel-3-production
+  cancel-in-progress: false
+jobs:
+  reel3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt 'Pillow>=11,<13'
+      - name: Validate Python
+        run: python -m py_compile asset_catalog.py generate_test_reel.py generate_reel.py generate_reel_3.py
+      - name: Free preflight
+        if: ${{ inputs.mode == 'preflight' }}
+        run: python generate_reel_3.py --mode preflight
+      - name: Reject unapproved paid dispatch
+        if: ${{ inputs.mode == 'omni-approved' && (!inputs.approve_paid || github.run_attempt != 1) }}
+        run: |
+          echo 'Explicit approval and first manual dispatch required.'
+          exit 1
+      - name: Approved Reel 3 generation and document delivery
+        if: ${{ inputs.mode == 'omni-approved' && inputs.approve_paid && github.run_attempt == 1 }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_3.py --mode omni-approved --approve-paid
+      - name: Retain artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-reel-3-${{ github.run_id }}
+          path: |
+            output_reel_3/
+            output_reel_3_preflight/
+            output_production/preflight/
+          if-no-files-found: warn
+          retention-days: 7

@@ -162,20 +162,28 @@ def build_scene_prompt(number):
                       BOUNDARY_POSES[number-1], SCENES[number-1]))
 
 
-def generation_body(refs, prompt, *, clip_seconds=DEFAULT_CLIP_SECONDS):
+def generation_body(refs, prompt, *, clip_seconds=DEFAULT_CLIP_SECONDS, reference_strategy=None):
     validate_clip_seconds(clip_seconds)
     refs = list(refs)
     if len(refs) != 3 or len(set(refs)) != 3 or any(p.is_symlink() or not p.is_file() for p in refs):
         raise RuntimeError("Exactly three distinct readable original PNG references required")
-    if any(p not in CHARACTERS.values() for p in refs[:2]) or refs[2] not in BACKGROUNDS:
-        raise RuntimeError("References must be two approved characters and one approved background")
+    if reference_strategy == "reel3_static_pair":
+        if clip_seconds != DEFAULT_CLIP_SECONDS:
+            raise RuntimeError("Reel 3 reference strategy requires 10s")
+        from generate_reel_3 import verify_pair_references
+        verify_pair_references(refs)
+    elif reference_strategy is None:
+        if any(p not in CHARACTERS.values() for p in refs[:2]) or refs[2] not in BACKGROUNDS:
+            raise RuntimeError("References must be two approved characters and one approved background")
+    else:
+        raise RuntimeError("Unapproved reference strategy")
     if not isinstance(prompt, str) or not prompt.strip():
         raise RuntimeError("Approved scene prompt required")
     return {"model": MODEL, "input": [image_part(p) for p in refs] + [{"type":"text","text":prompt}], "store":True, "background":False,
             "response_format":{"type":"video","duration":f"{clip_seconds}s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
 
 
-def generate(session, number, *, refs=None, prompt=None, output_dir=None, clip_seconds=DEFAULT_CLIP_SECONDS):
+def generate(session, number, *, refs=None, prompt=None, output_dir=None, clip_seconds=DEFAULT_CLIP_SECONDS, reference_strategy=None):
     validate_clip_seconds(clip_seconds)
     if clip_seconds != LEGACY_CLIP_SECONDS and (refs is None or prompt is None):
         raise RuntimeError("10-second production requires explicit approved story references and prompt")
@@ -188,10 +196,12 @@ def generate(session, number, *, refs=None, prompt=None, output_dir=None, clip_s
     if len(refs) > MAX_IMAGE_REFERENCES:
         raise RuntimeError("Maximum three image references permitted")
     prompt = build_scene_prompt(number) if prompt is None else prompt
-    if number > 1:
+    if number > 1 and reference_strategy == "reel3_static_pair":
+        prompt += "\nContinue the same three-character story from the preceding planned boundary pose, with identical camera, scale, outfits and background. Use the three approved references, never prior video frames."
+    elif number > 1:
         prompt += "\nContinue the same fictional cartoon story with the same two character positions, camera framing, scale, background and lighting. Start from the previous scene\'s planned ending pose; no repositioning or reset. Use only the three original reference images."
     log(f"Scene {number}: reference files: {', '.join(p.name for p in refs)}")
-    body = generation_body(refs, prompt, clip_seconds=clip_seconds)
+    body = generation_body(refs, prompt, clip_seconds=clip_seconds, reference_strategy=reference_strategy)
     log(f"Scene {number}: {len(refs)} image references, {clip_seconds}s, 9:16, 720p")
     log(f"Scene {number}: {MODEL}; submitting one paid generation request; no automatic POST retry")
     res = checked(session.post(BASE+"/interactions", json=body, timeout=(30,900), allow_redirects=False), f"Scene {number} create").json()

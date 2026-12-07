@@ -1,4 +1,8 @@
-"""Reel 3 free-only preparation. No API requests, credentials or paid mode."""
+"""Reel 3 approved static reference preparation; default free, paid only on explicit manual dispatch."""
+import argparse
+import os
+import sys
+import requests
 import base64
 import hashlib
 import json
@@ -8,6 +12,7 @@ import generate_test_reel as core
 from generate_reel import synthetic_preflight
 
 OUT = ROOT / "output_reel_3_preflight"
+PAID_OUT = ROOT / "output_reel_3"
 MANIFEST = ROOT / "reels" / "reel_3_manifest.json"
 GAP, MARGIN = 160, 48
 WHITE = (255,255,255)
@@ -69,9 +74,21 @@ def build_and_verify_sheet():
     core.log("REEL3_SHEET_OK "+json.dumps(report))
     return target
 
+def verify_pair_references(refs):
+    """Only the approved static sheet at the exact path, reproduced from original PNGs."""
+    expected = [character_path("obadoba"), OUT/"jogiuso_rogiuso_combined.png",
+                choose_background(filename="village_bg6.png")]
+    if list(refs) != expected or any(p.is_symlink() or not p.is_file() for p in expected):
+        raise RuntimeError("Unapproved Reel 3 reference paths")
+    # Reconstruct from approved pixels every time; never accept an arbitrary composite.
+    existing = sha256(expected[1])
+    if sha256(build_and_verify_sheet()) != existing:
+        raise RuntimeError("Combined sheet bytes differ from verified source construction")
+
+
 def validate_prompts(sheet):
     m=json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert m["status"]=="preflight_only" and m["paid_authorized"] is False
+    assert m["status"]=="approved_for_manual_dispatch" and m["paid_authorized"] is False
     assert m["reel"]==3 and m["model"]==core.MODEL and m["clip_seconds"]==10 and m["scene_count"]==3
     assert m["aspect_ratio"]=="9:16" and m["resolution"]=="720p"
     assert m["cast"]==["obadoba","jogiuso","rogiuso"] and m["reference_strategy"]=="reel3_static_pair"
@@ -90,13 +107,20 @@ def validate_prompts(sheet):
     assert [s["number"] for s in m["scenes"]]==[1,2,3]
     assert [s["speaker"] for s in m["scenes"]]==["jogiuso","rogiuso","obadoba"]
     summaries=[]
+    prompts=[]
     for s in m["scenes"]:
-        assert '"'+s["dialogue"]+'"' in s["prompt"]
+        if s["number"] == 3:
+            parts=s["dialogue_parts"]
+            assert len(parts)==2 and " ".join(parts)==s["dialogue"]
+            assert all('"'+p+'"' in s["prompt"] for p in parts)
+            assert s["prompt"].index(parts[0]) < s["prompt"].index(parts[1])
+        else:
+            assert '"'+s["dialogue"]+'"' in s["prompt"]
         prompt="\n".join((mapping,m["common_prompt"],core.EYE_CONTACT_RULE,core.CONTINUITY_RULE,voices,s["prompt"]))
         assert "strictly NO looking at the camera" in prompt and "10-second" in prompt
-        body={"model":core.MODEL,"input":[core.image_part(p) for p in refs]+[{"type":"text","text":prompt}],
-              "store":True,"background":False,
-              "response_format":{"type":"video","duration":"10s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}}
+        body=core.generation_body(refs,prompt,clip_seconds=10,reference_strategy="reel3_static_pair")
+        assert body["model"]==core.MODEL and body["response_format"]=={"type":"video","duration":"10s","aspect_ratio":"9:16","resolution":"720p","delivery":"uri"}
+        prompts.append(prompt)
         assert [i["type"] for i in body["input"]]==["image","image","image","text"]
         for part,path in zip(body["input"][:3],refs):
             assert hashlib.sha256(base64.b64decode(part["data"],validate=True)).hexdigest()==sha256(path)
@@ -106,14 +130,45 @@ def validate_prompts(sheet):
     (OUT/"payload_validation.json").write_text(json.dumps({"references":[str(p.relative_to(ROOT)) for p in refs],"clips":summaries,"network_requests":0,"paid_authorized":False},ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"manifest_snapshot.json").write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding="utf-8")
     core.log("REEL3_PAYLOAD_OK: all three prompts, exactly three image inputs, 10s; locally constructed only")
+    return refs,prompts
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--mode",choices=("preflight","omni-approved"),default="preflight")
+    parser.add_argument("--approve-paid",action="store_true")
+    args=parser.parse_args()
+    if args.mode=="omni-approved" and (not args.approve_paid or os.getenv("GITHUB_EVENT_NAME")!="workflow_dispatch" or os.getenv("GITHUB_RUN_ATTEMPT")!="1"):
+        raise RuntimeError("Paid Reel 3 requires explicitly approved first manual dispatch")
     validate_catalog()
     OUT.mkdir(parents=True,exist_ok=True)
     sheet=build_and_verify_sheet()
-    validate_prompts(sheet)
+    refs,prompts=validate_prompts(sheet)
     synthetic_preflight()
-    core.log("REEL3_FREE_PREFLIGHT_OK: sheet pixel checks, local payloads and 30s synthetic stitching; paid execution disabled")
+    core.log("REEL3_FREE_PREFLIGHT_OK: exact source pixels, shared payload builder and 30s synthetic stitching; no paid calls yet")
+    if args.mode=="preflight":
+        return
+    PAID_OUT.mkdir(parents=True,exist_ok=True)
+    key,token,chat=(core.secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
+    core.telegram_preflight(token,chat)
+    with requests.Session() as session:
+        session.mount("https://",requests.adapters.HTTPAdapter(max_retries=0))
+        session.headers.update({"x-goog-api-key":key})
+        paths=[]
+        for n,prompt in enumerate(prompts,1):
+            paths.append(core.generate(session,n,refs=refs,prompt=prompt,output_dir=PAID_OUT,
+                                       clip_seconds=10,reference_strategy="reel3_static_pair"))
+    final=PAID_OUT/"pentatoon_reel_3.mp4"
+    core.assemble(paths,final,stinger_scenes=(3,),clip_seconds=10)
+    core.log("Final SHA256: "+sha256(final))
+    core.send(final,token,chat,caption="Pentatoon Reel #3 — Duplicate Copies vs Obadoba | Ready for Review")
+    core.log("Reel 3 original MP4 document delivered; manual visual and dialogue review required")
 
 if __name__=="__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        if isinstance(exc,requests.RequestException):
+            core.log("FAILED: network/API transport error ("+type(exc).__name__+"); inspect previous run before retry")
+        else:
+            core.log(f"FAILED: {type(exc).__name__}: {exc}")
+        sys.exit(1)
