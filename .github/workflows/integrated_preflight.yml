@@ -11,6 +11,7 @@ on:
       - 'characters/**'
       - 'backgrounds/**'
       - 'assets/logo.png'
+      - 'REEL_3_PLAN.md'
 permissions:
   contents: read
 concurrency:
@@ -32,19 +33,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install -r requirements.txt
-      - name: Verify catalog, image decoding, and Reel 2 assets
+      - name: Verify catalog, image decoding, and selected Reel 3 assets
         run: |
           python -m py_compile asset_catalog.py generate_test_reel.py generate_reel.py generate_reel_2.py
           python - <<'PY'
           import json
           import subprocess
           from pathlib import Path
-          from asset_catalog import CHARACTERS, BACKGROUNDS, WATERMARK, ROOT, validate_catalog, reference_set, choose_background
+          from asset_catalog import CHARACTERS, BACKGROUNDS, WATERMARK, ROOT, validate_catalog, reference_set, choose_background, character_path
           validate_catalog()
           assert len(CHARACTERS) == 34 and len(BACKGROUNDS) == 7
           refs = reference_set("seminobren", "kodibhai", choose_background(filename="village_bg3.png"))
           assert len(refs) == 3 and refs[0].name == "seminobren.png"
-          report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs]}
+          reel3 = [character_path(n) for n in ("obadoba", "jogiuso", "rogiuso")] + [choose_background(filename="village_bg6.png"), WATERMARK]
+          assert len(set(reel3)) == 5
+          report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs], "reel3_source_assets": [str(p.relative_to(ROOT)) for p in reel3]}
           for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
               result = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name,pix_fmt", "-of", "json", str(path)], timeout=30)
               image = json.loads(result)["streams"][0]
@@ -63,6 +66,7 @@ jobs:
           Path("output").mkdir(exist_ok=True)
           Path("output/asset_preflight.json").write_text(json.dumps(report, indent=2))
           print("REEL2_REFERENCE_OK", report["reel2_references"])
+          print("REEL3_SOURCE_ASSETS_OK", report["reel3_source_assets"])
           PY
       - name: 30-second production preflight (no network generation)
         run: python generate_reel.py --mode preflight
