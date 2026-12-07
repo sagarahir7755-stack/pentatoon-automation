@@ -1,0 +1,57 @@
+{
+  "reel": 3,
+  "title": "Duplicate Copies vs Obadoba",
+  "status": "preflight_only",
+  "paid_authorized": false,
+  "model": "gemini-omni-1.2-flash",
+  "clip_seconds": 10,
+  "scene_count": 3,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "background": "village_bg6.png",
+  "watermark": "assets/logo.png",
+  "reference_strategy": "reel3_static_pair",
+  "cast": [
+    "obadoba",
+    "jogiuso",
+    "rogiuso"
+  ],
+  "sheet": {
+    "left": "jogiuso",
+    "right": "rogiuso",
+    "gap_px": 160,
+    "margin_px": 48,
+    "background_rgb": [
+      255,
+      255,
+      255
+    ]
+  },
+  "voices": {
+    "obadoba": "deep dry bass Hindi/Bhojpuri",
+    "jogiuso": "mischievous quick higher-pitched Hindi/Bhojpuri",
+    "rogiuso": "punchy slightly nasal Hindi/Bhojpuri"
+  },
+  "common_prompt": "One uninterrupted 10-second vertical 9:16 stylized original fictional 3D animated village wrestling comedy, fixed medium-wide three-shot, same exact village_bg6 environment, light, camera, scale and costumes. Reference 1 Obadoba on screen left; reference 2 two distinct original characters Jogiuso (left member of sheet, screen center-right) and Rogiuso (right member of sheet, screen far right); reference 3 village background. Preserve every character identity, clothing and distinct proportions; no swaps, duplicates or extra people. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Maintain eye contact with current opponent, natural inward-facing angles. Same screen marks and boundary poses at clip joins; movement only as scripted, no teleporting, resetting, freezing or changing camera. Only designated speaker moves lips during speech; named characters may laugh only after the line finishes where scripted. Exact approved words, distinct original voices, quick intelligible delivery, no overlapping dialogue. Harmless exaggerated cartoon wrestling and slapstick, elastic comic physics, no blood, injury, realistic impact or distress. No real-person likenesses, names, trademarks, copied music, text, logo or narration. Natural village ambience, short original comic sound cues only, no distracting music. Finish action and line within ten seconds.",
+  "scenes": [
+    {
+      "number": 1,
+      "speaker": "jogiuso",
+      "dialogue": "Oye Obadoba, hamne suna hai ki tu sasura pehalwan ko aise patakta hai ki aadmi uthta nahi, uth jata hai!",
+      "prompt": "Opening: Obadoba left, arms relaxed, unimpressed; Jogiuso center-right and Rogiuso far right, facing him.\n0–7.5s: ONLY Jogiuso says:\n\"Oye Obadoba, hamne suna hai ki tu sasura pehalwan ko aise patakta hai ki aadmi uthta nahi, uth jata hai!\"\n7.5–10s: Jogiuso and Rogiuso laugh toward each other and Obadoba. A quick exaggerated air-slap gag between the two friends (cartoon whoosh and playful head bob, no harmful contact); Obadoba remains unimpressed. Boundary A: all on original marks, Jogiuso lowering hand, Rogiuso puffing chest, Obadoba stern with arms relaxed, everyone facing opponents. No abrupt reset."
+    },
+    {
+      "number": 2,
+      "speaker": "rogiuso",
+      "dialogue": "Tu apni power kahin aur dikhana samjha Obadoba, hamse panga na laiyo warna maar-maar ke kaale se peela kar denge tujhe, samjha budbak?!",
+      "prompt": "Opening: match boundary A. Rogiuso swagger, playful open-palm air gesture toward Obadoba while staying on marks; Jogiuso silently smirks and Obadoba listens sternly. ONLY Rogiuso says:\n\"Tu apni power kahin aur dikhana samjha Obadoba, hamse panga na laiyo warna maar-maar ke kaale se peela kar denge tujhe, samjha budbak?!\"\nFinish line and gesture before end. Boundary B: Obadoba left shifts weight forward and raises brows, hands relaxed; Jogiuso center-right, Rogiuso far right lower their hands, facing Obadoba. No new movement after boundary other than natural breathing."
+    },
+    {
+      "number": 3,
+      "speaker": "obadoba",
+      "dialogue": "Oye suno duplicate copies! Tum logon ne sahi suna hai, aur aajkal main bada pareshan rehta hoon isliye mere se ulajhna nahi zyada — warna main toh kaale se peela padun ya nahi, par tum logon ko log pehchan nahi payenge ki kaun Jogi hai aur kaun Rogi!",
+      "prompt": "Opening: match boundary B. Obadoba looks between the two opponents, gives a short mocking hehehe, then ONLY Obadoba says:\n\"Oye suno duplicate copies! Tum logon ne sahi suna hai, aur aajkal main bada pareshan rehta hoon isliye mere se ulajhna nahi zyada — warna main toh kaale se peela padun ya nahi, par tum logon ko log pehchan nahi payenge ki kaun Jogi hai aur kaun Rogi!\"\nProposed end: after the line, quick non-graphic exaggerated double cartoon lift-and-soft-bounce patak onto a stylized dust puff, both opponents immediately sit up bewildered but unharmed, no realistic fighting technique. Camera stays fixed, nobody looks at lens."
+    }
+  ],
+  "clip3_timing_review_required": true
+}

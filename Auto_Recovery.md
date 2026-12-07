@@ -4,7 +4,7 @@ Last updated: 2026-12-06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: 30-second integrated preflight passed; Reel 3 draft awaiting approval of three-character reference strategy and Clip 3 timing; fresh source-asset preflight triggered. No paid generation authorized.
+Status: Reel 3 combined reference strategy approved; free-only sheet builder and manifest committed; actual sheet/payload preflight pending. No paid generation authorized.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -299,3 +299,8 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - Verified run 47683624274 job 146190120447 success, 42 approved PNGs decoded, 34 characters/7 backgrounds/logo, selected Obadoba/Jogiuso/Rogiuso 1024x1536 RGB, village_bg6 941x1672, logo 5016x5016 RGBA. 10s payload, 30.000s 720x1280 720 frames 48k stereo and watermark, legacy 24s regression passed. No paid calls. Legacy Reel 2 regression run 47683624206 success.
 - User requests Reel 3 with three original characters, slapstick and exact three dialogues. REEL_3_PLAN.md contains draft prompts, fixed marks, original voices, explicit harmless cartoon actions and original dialogue; proposed static Jogiuso/Rogiuso paired sheet plus Obadoba and background fits 3-input cap but is NOT yet implemented or approved. Current two-character runner cannot execute this plan. Clip 3 long dialogue timing risk; shorter alternative is draft only. User must approve reference strategy and dialogue choice before building paid-capable manifest. No paid authorization or call.
 - Integrated workflow now records selected Reel 3 source asset paths, triggers free validation on draft plan commit. Fresh run result pending. No changes to shared generation logic or permanent reference policy.
+
+
+## 32. Reel 3 approved reference packing and free-only setup (2026-12-07 IST)
+- User approved Jogiuso LEFT + Rogiuso RIGHT static paired sheet, clear gap, original pixels/colors untouched, mapping in every clip, free validation before paid confirmation. Full Clip 3 dialogue retained; no shortening approved.
+- Run 47782615835 succeeded (integrated source-asset preflight). Added generate_reel_3.py, reels/reel_3_manifest.json, .github/workflows/reel_3_preflight.yml and updated REEL_3_PLAN.md. Builder pastes RGB originals unscaled onto white sheet with 160px gap and 48px margins; checks original hashes, crop pixel equality, color metadata, gap and mapping. Local proposed payloads contain three image parts and one text part, 10s each. Existing local 30s stitching preflight reused. No credentials or paid step. Shared generation restrictions unchanged. New free CI pending. Need actual sheet review and explicit paid approval including Clip 3 timing before enabling paid runner.

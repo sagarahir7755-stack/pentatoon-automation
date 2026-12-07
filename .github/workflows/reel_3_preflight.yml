@@ -1,0 +1,49 @@
+name: Pentatoon Reel 3 Free Preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'generate_reel_3.py'
+      - 'reels/reel_3_manifest.json'
+      - '.github/workflows/reel_3_preflight.yml'
+      - 'characters/jogiuso.png'
+      - 'characters/rogiuso.png'
+      - 'characters/obadoba.png'
+      - 'backgrounds/village_bg6.png'
+      - 'assets/logo.png'
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-reel-3-free-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local validation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt 'Pillow>=11,<13'
+      - name: Validate sheet, prompts and 30s pipeline
+        run: |
+          python -m py_compile generate_reel_3.py generate_reel.py generate_test_reel.py asset_catalog.py
+          python generate_reel_3.py
+      - name: Retain combined sheet and validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-reel-3-free-preflight-${{ github.run_id }}
+          path: |
+            output_reel_3_preflight/
+            output_production/preflight/
+          if-no-files-found: warn
+          retention-days: 7

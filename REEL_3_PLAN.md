@@ -1,11 +1,11 @@
 # Reel 3 — Duplicate Copies vs Obadoba
 
-Status: DRAFT FOR APPROVAL. No paid generation authorized; not an executable manifest. Three-character reference strategy requires explicit approval before implementation.
+Status: Combined sheet strategy approved; free-only setup implemented; paid generation not authorized. Original Clip 3 dialogue retained; timing choice pending final approval.
 
 ## Format and references
 - Gemini Omni 1.2 Flash, three 10s clips, exact 30s vertical 9:16, 720x1280, 24fps.
 - Original assets: characters/obadoba.png, characters/jogiuso.png, characters/rogiuso.png, backgrounds/village_bg6.png, post-production assets/logo.png.
-- Proposed three-input strategy: reference 1 original Obadoba PNG, reference 2 a newly composed static two-character sheet of the unchanged original Jogiuso and Rogiuso PNGs side by side (no new generated frame or identity modification), reference 3 original village_bg6.png. This is NOT yet built, approved, or proven compatible with model; do not send 4 inputs or bypass provider restrictions. Existing production runner supports only two individual characters; must add explicit approved three-character mode and validate composite locally before paid execution. If provider refuses, stop.
+- Proposed three-input strategy: reference 1 original Obadoba PNG, reference 2 a newly composed static two-character sheet of the unchanged original Jogiuso and Rogiuso PNGs side by side (no new generated frame or identity modification), reference 3 original village_bg6.png. Static sheet approved and builder implemented; model compatibility remains unproven; do not send 4 inputs or bypass provider restrictions. Existing production runner supports only two individual characters; dedicated free-only runner validates the composite and constructs proposed payloads locally; paid path remains disabled. If provider refuses, stop.
 - Screen blocking: Obadoba left, Jogiuso center-right, Rogiuso far right, in a medium-wide fixed eye-level three-shot with room for exaggerated action. Proposed original voices: Obadoba deep dry bass, Jogiuso mischievous quick higher-pitched Hindi/Bhojpuri, Rogiuso punchy slightly nasal Hindi/Bhojpuri. No real-person voice imitation.
 - Watermark once in post, x48 y180, max 96px at 720x1280; original MP4 Telegram sendDocument.
 
@@ -37,3 +37,6 @@ Suggested timing: 0–7.5s punchline, 7.5–10s comic double patak and reaction.
 2. Obtain user approval of reference-sheet strategy and Clip 3 dialogue choice. Build only static composite of original assets and explicit three-character mode; verify exact 3 inputs and roles, original asset provenance, local prompt and payload, no generated last-frame inputs. Inspect reference sheet and original character designs for eligibility; no guarantee of provider acceptance.
 3. After explicit paid approval and manual dispatch, sequentially generate 3 × 10s, no retries, save raw clips and local QA frames. Stop on provider refusal. Review lip-sync, exact lines, roles, costumes, action and continuity. No extra paid retries.
 4. FFmpeg exact 30s, 720 frames, 48k stereo; safe duplicate trim, direct match cut when suitable, short fallback dip if mismatch with manual review; no generated frames sent to API. Add logo once; send original document to Telegram, retain artifacts. No social auto-post.
+
+## Approved free setup
+- generate_reel_3.py and reels/reel_3_manifest.json: exact source pixel comparisons, no resize/crop/recolor, 160px gap and 48px margins. Explicit mapping compiled in all three prompts. No model calls. Paid runner remains disabled. Original 47-word Clip 3 line unchanged; no shortening approved. User must accept timing risk or approve a shorter line before paid execution.
