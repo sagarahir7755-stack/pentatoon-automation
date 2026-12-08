@@ -12,6 +12,8 @@ on:
       - 'backgrounds/**'
       - 'assets/logo.png'
       - 'REEL_3_PLAN.md'
+      - 'REEL_4_PLAN.md'
+      - 'reels/reel_4_manifest.json'
 permissions:
   contents: read
 concurrency:
@@ -33,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install -r requirements.txt
-      - name: Verify catalog, image decoding, and selected Reel 3 assets
+      - name: Verify catalog, image decoding, and selected Reel 3/4 assets
         run: |
           python -m py_compile asset_catalog.py generate_test_reel.py generate_reel.py generate_reel_2.py
           python - <<'PY'
@@ -47,7 +49,8 @@ jobs:
           assert len(refs) == 3 and refs[0].name == "seminobren.png"
           reel3 = [character_path(n) for n in ("obadoba", "jogiuso", "rogiuso")] + [choose_background(filename="village_bg6.png"), WATERMARK]
           assert len(set(reel3)) == 5
-          report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs], "reel3_source_assets": [str(p.relative_to(ROOT)) for p in reel3]}
+          reel4 = reference_set("ortanwa", "sinabhai", choose_background(filename="village_bg4.png"))
+          report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs], "reel3_source_assets": [str(p.relative_to(ROOT)) for p in reel3], "reel4_references": [str(p.relative_to(ROOT)) for p in reel4]}
           for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
               result = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name,pix_fmt", "-of", "json", str(path)], timeout=30)
               image = json.loads(result)["streams"][0]
@@ -67,9 +70,24 @@ jobs:
           Path("output/asset_preflight.json").write_text(json.dumps(report, indent=2))
           print("REEL2_REFERENCE_OK", report["reel2_references"])
           print("REEL3_SOURCE_ASSETS_OK", report["reel3_source_assets"])
+          assert any(row["path"]=="backgrounds/village_bg4.png" and row.get("exact_9_16") for row in report["assets"])
+          print("REEL4_REFERENCE_OK", report["reel4_references"])
           PY
-      - name: 30-second production preflight (no network generation)
-        run: python generate_reel.py --mode preflight
+      - name: Optional fal.ai secret presence only (no provider call)
+        env:
+          FAL_KEY_PRESENT: ${{ secrets.FAL_KEY != '' }}
+          FAL_API_KEY_PRESENT: ${{ secrets.FAL_API_KEY != '' }}
+          FAL_AI_API_KEY_PRESENT: ${{ secrets.FAL_AI_API_KEY != '' }}
+        run: |
+          python - <<'PY'
+          import os
+          names = ("FAL_KEY", "FAL_API_KEY", "FAL_AI_API_KEY")
+          present = [n for n in names if os.environ.get(n+"_PRESENT","").lower()=="true"]
+          print("FAL_CONFIG_PRESENT: " + (", ".join(present) if present else "not found under checked names; optional and disabled"))
+          print("FAL_PROVIDER_REQUESTS: 0; authentication and balance not tested")
+          PY
+      - name: 30-second Reel 4 prompt and production preflight (no network generation)
+        run: python generate_reel.py --mode preflight --manifest reels/reel_4_manifest.json
       - name: Legacy 24-second regression (no network generation)
         run: python generate_test_reel.py --mode preflight
       - name: Preserve diagnostic outputs

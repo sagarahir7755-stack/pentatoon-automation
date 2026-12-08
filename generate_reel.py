@@ -90,6 +90,8 @@ def main():
         return
     if not args.approve_paid or args.manifest is None or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":
         raise RuntimeError("Explicit new paid dispatch and approved manifest required")
+    if m.get("status") == "draft_pending_approval":
+        raise RuntimeError("Draft manifest is not authorized for paid generation")
     key,token,chat=(core.secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
     core.telegram_preflight(token,chat)
     with requests.Session() as session:
