@@ -1,4 +1,4 @@
-name: Pentatoon Reel 5 Fresh Google Production
+name: Pentatoon Reel 5 Revised Google Production
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
         default: preflight
         options: [preflight, omni-approved]
       approve_paid:
-        description: 'Confirm up to three paid 10-second Google clips, no retry'
+        description: 'Confirm three new paid 10-second clips for revised Reel 5, no retry'
         type: boolean
         required: true
         default: false

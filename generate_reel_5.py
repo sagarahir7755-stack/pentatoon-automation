@@ -14,7 +14,7 @@ from generate_reel import load_plan, synthetic_preflight
 OUT = ROOT / "output_reel_5"
 MANIFEST = ROOT / "reels/reel_5_manifest.json"
 EXPECTED = [["characters/pankwa.png","e3901502e8d4d95140640ffb0ec278cf8582db07"],["characters/gandurollins.png","4800a6125779b9b585fcd07831cde655cfddf22e"],["backgrounds/village_bg4.png","520c9fc17040def864b7e591508e61c65ab7fe10"]]
-DIALOGUES = ["Ae Rollins, ka ho? Tohar hawaa zyada tez chalat ba ka, aaj ham tohke naap debe!","Arey ka naapba be? Ek thappad mein tohar bhoot utar jaai, aur patak deb ta dharti mein dhas jaiba!","Le pakad! Ee rahe tohar taare... ab jaake aaram kara, na ta phir se patak deb!"]
+DIALOGUES = ["Rollins bhai, aaj zyada hawa mein mat udo, warna tohar saari akad abhi nikal dega!","Oye overacting ke dukaan! Ek thappad mein tohar bhoot utar jaayega, dekh abhi kaise naap deb!","Le pakad! Yeh lo tohar taare, ab thoda zameen par aaram kar le!"]
 LOGO_SHA = "4437211c459dadf8997d754d8f80e34cef343218"
 
 def blob(path):
@@ -29,7 +29,9 @@ def checked_ref(path, sha):
 
 def plan():
     m, refs, prompts = load_plan(MANIFEST)
-    if (m["reel"], m["status"], m["model"], m["clip_seconds"], m["scene_count"], m["aspect_ratio"], m["resolution"], m["left"], m["right"], m["background"], m["provider_acceptance"]) != (5, "approved_story_pending_paid_confirmation", core.MODEL, 10, 3, "9:16", "720p", "pankwa", "gandurollins", "village_bg4.png", "untested"):
+    if m.get("revision") != 2:
+        raise RuntimeError("Expected corrected Reel 5 revision 2")
+    if (m["reel"], m["status"], m["model"], m["clip_seconds"], m["scene_count"], m["aspect_ratio"], m["resolution"], m["left"], m["right"], m["background"], m["provider_acceptance"]) != (5, "approved_story_pending_paid_confirmation", core.MODEL, 10, 3, "9:16", "720p", "pankwa", "gandurollins", "village_bg4.png", "previous_revision_success_revised_output_untested"):
         raise RuntimeError("Unexpected Reel 5 settings")
     if [[r["path"],r["git_blob"]] for r in m["references"]] != EXPECTED or list(refs) != [ROOT/p for p,_ in EXPECTED]:
         raise RuntimeError("Reference mapping changed")
@@ -42,7 +44,7 @@ def plan():
     if m["watermark"]!="assets/logo.png" or m["watermark_git_blob"]!=LOGO_SHA:
         raise RuntimeError("Watermark mapping changed")
     checked_ref(ROOT/m["watermark"],LOGO_SHA)
-    if [s["dialogue"] for s in m["scenes"]] != DIALOGUES or [s["speaker"] for s in m["scenes"]] != ["pankwa"]*3:
+    if [s["dialogue"] for s in m["scenes"]] != DIALOGUES or [s["speaker"] for s in m["scenes"]] != ["pankwa","gandurollins","gandurollins"]:
         raise RuntimeError("Approved dialogue or speaker changed")
     return refs,prompts
 
@@ -80,7 +82,7 @@ def main():
     final=OUT/"pentatoon_reel_5.mp4"
     core.assemble(paths,final,stinger_scenes=())
     core.log("Final SHA256: "+hashlib.sha256(final.read_bytes()).hexdigest())
-    core.send(final,token,chat,caption="Pentatoon Reel #5 | Ready for Review")
+    core.send(final,token,chat,caption="Pentatoon Reel #5 | Revised Fast Banter | Ready for Review")
 
 if __name__=="__main__":
     try:
