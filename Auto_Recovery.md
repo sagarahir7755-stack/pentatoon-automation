@@ -1,10 +1,10 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-Last updated: 2026-12-06 (IST)
+Last updated: 2026-12-08 17:02 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 draft configured, integrated free preflight pending; no paid Reel 4 generation authorized.
+Status: Reel 3 delivered (verified); Reel 4 Clip 1 provider content_blocked; paid manifest HOLD, latest integrated free preflight green. See section 39.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -16,7 +16,7 @@ You are Pentatoon's lead developer and automation architect. The user is creativ
 
 ## 2. Permanent creative core
 - Brand: PENTATOON, standalone desi comedy parody short videos for YouTube Shorts, Instagram Reels and Facebook Reels.
-- Vertical 9:16; total 24 seconds; exactly three connected scenes of 8 seconds each.
+- Vertical 9:16; historical Reel 1/2: 24 seconds, three 8-second scenes. Latest approved Reel 3 onward: 30 seconds, exactly three 10-second scenes (section 30 and PRODUCTION_RULES.md supersede the old 24-second brief).
 - 3D animated comedy aesthetic; select approved original fictional characters, currently two per scene with a strict three-reference cap including one of seven village backgrounds. Same background within each reel; vary between reels.
 - Hindi/tapori comedy with Bhojpuri, Bihari, Gujarati or Punjabi tones/slang as appropriate to the user's script.
 - User supplies finalized cast, storyline and exact dialogue. Never invent or alter scripts, dialogue, characters or ending without explicit approval. Preserve speaker assignments, pronunciation, timing, scene order, appearance, voices, position, scale, lighting and visual continuity as closely as the generation system allows.
@@ -330,3 +330,12 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 
 ## 38. Reel 4 visual diagnosis and paid hold (2026-12-08 IST)
 - Reopened exact failed-commit character PNGs: sinabhai blob 4580224b3125cbfec787c281cb51ca5f83afd6c7; ortanwa blob 12dfb7286c86a8a92b3c74ebf553a31ef73586e4. Both visually reviewed; distinctive human facial features and attire/gestures/tattoos create plausible recognizable-likeness risk. Actual Clip 1 prompt already excludes franchise names and asks original fictional animation. Cannot isolate exact trigger without provider per-asset diagnostics; village_bg4 previously passed decoding, visual retrieval failed. No repeated API request. Do not claim definitive single offending asset. Official provider feedback or genuinely new independent fictional designs for both roles; user must approve designs and any paid test. Manifest status blocked_pending_original_asset_review, existing paid guard fails closed. Original PNGs and exact dialogue/prompts untouched, fal disabled. No paid calls. REEL_4_PLAN updated with diagnosis.
+
+
+## 39. New-chat recovery and verified post-hold checkpoint (2026-12-08 IST)
+- USER-REQUESTED: Continue exclusively in this repository via authenticated GitHub connector after prior chat limit; maintain this file automatically with verified commits and milestones. New-chat prompt repeats historical 24s format; latest approved 30s production rules recovered and retained, not reset. No change to creative decisions, locked images, dialogues, provider or spending permission.
+- VERIFIED current main before this documentation update: e8f1df1cf48c84f4ebf32c524ca5825e81126fab. Read Auto_Recovery.md (333 lines), PRODUCTION_RULES.md, REEL_4_PLAN.md, reels/reel_4_manifest.json, generate_reel.py, dedicated Reel 4 and integrated workflow files. Root, character, background and workflow directories confirmed: 34 approved character PNGs plus one excluded PNG, seven village backgrounds, seven workflow YAML files. No code or asset changes in this recovery turn.
+- VERIFIED latest run 48049349358, job 147418707625, completed success at e8f1df1cf48c84f4ebf32c524ca5825e81126fab. Logs confirm catalog 34 characters/7 backgrounds/1 logo, exact Reel 4 references, local 10s payload construction, 30.000s 720x1280 720 frames 48kHz stereo with logo, legacy 24.000s regression, FAL_KEY presence only. Zero paid provider/Telegram calls. Artifact 16162209761 (479912 bytes), expires 2026-12-15T11:25:28Z. Free pass does not establish provider acceptance.
+- REVERIFIED Reel 3 run 47786882591 job 146519187133: three 10.027s raw clips, final 30.000s, Telegram document message_id=7, 9970826 bytes. Last successful production. Actual creative QA not newly performed.
+- REVERIFIED Reel 4 run 48045256126 job 147404694888 failure: local preflight and Telegram posting permission passed; exactly one Scene 1 request using ortanwa.png, sinabhai.png, village_bg4.png rejected HTTP 400 content_blocked (real people's names or likenesses); no Scene 2/3 requests or final delivery. Artifact 16159842962 (424319 bytes), expires 2026-12-15T11:00:39Z. Exact individual trigger and billing unknown. Current manifest status blocked_pending_original_asset_review; paid runner requires approved_for_manual_dispatch, so hold is active. No paid retry or fallback.
+- EXACT NEXT ACTION: Offer official Google feedback if believed false positive, or prepare genuinely original independent character concepts for user review before any new asset adoption. Preserve the existing assets and exact lines. Do not dispatch the rejected inputs, route to fal, or silently change cast/dialogue. Any new eligible references and paid generation require explicit user approval. No new workflow dispatch, paid calls or social posting in this recovery turn.
