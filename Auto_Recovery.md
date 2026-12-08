@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 independent original redesign authorized; see section 54.
+Status: Reel 3 delivered (verified); Reel 4 updated dialogue candidate setup, paid hold remains; see section 55.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -419,3 +419,7 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 ## 54. Original independent character redesign authorized — 2026-12-08 IST
 - USER accepts original designs for both Reel 4 roles. Proceed with genuinely independent stylized fictional reference art, not minor edits of held images. Design direction from section 45: Sinabhai role, broad pear-shaped cartoon brawler, round face, short curly hair, mustard sleeveless village top, olive trousers, plain brown fabric wrist wraps; Ortanwa role, tall angular cartoon brawler, square stylized face, swept wavy hair, teal sleeveless kurta, charcoal loose trousers, cloth sash, no tattoos or branded accessories. Full-body neutral pose on white for each, no copied real-person face/voice. Old assets retained. Preserve original exact dialogue, role assignments, story, background, 3x10s and existing production rules.
 - NEXT: create and review separate new original PNG references, upload under new unique filenames, record actual blob SHAs, then adapt manifest and run free validation before fresh Google production. Previous full paid authorization recorded; no additional paid service or old rejected-reference retry. No new paid generation or manifest activation yet.
+
+## 55. Updated character-name dialogue and direct repository setup — 2026-12-08 19:11 IST
+- USER approved exact updated character names in dialogue (Bhindimortan and Goncheena), same 3x10s story and Google-only plan; requests direct repository edits instead of pasted code. Latest request specifically uses existing committed goncheena.png and bhindimortan.png, not silent substitution of separately generated original concepts. Previous turn gave manifest text only; no paid setup was committed then.
+- Updated offline candidate JSON and runner to compile renamed story prompts, verify exact approved lines and unchanged third dialogue, check pinned candidate PNGs and logo blob, preserve left/right and original action/continuity. Original production manifest and paid guard unchanged, previous assets retained. New push triggers offline-only CI. No new paid calls. Existing proposed pair SHA unchanged since prior review; eligibility unresolved. Separately generated independent concepts have not been uploaded or adopted. Next verify new CI; genuinely independent reference adoption or provider feedback remains necessary before paid path. User can manually dispatch only eligible paid workflow after it is ready; no direct dispatch action.

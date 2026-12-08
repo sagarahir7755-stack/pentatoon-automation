@@ -18,11 +18,20 @@ def main():
     if git_blob(source) != c["source_manifest_git_blob"]:
         raise RuntimeError("Story manifest changed; review candidate against new source")
     m, _, prompts = load_plan(source)
-    if c["scenes"] != [{k: s[k] for k in ("number", "speaker", "dialogue")} for s in m["scenes"]]:
-        raise RuntimeError("Exact story/dialogue mismatch")
+    def renamed(s):
+        return s.replace("Ortanwa", "Bhindimortan").replace("Sinabhai", "Goncheena").replace("ortanwa", "bhindimortan").replace("sinabhai", "goncheena")
+    expected = [{"number": s["number"], "speaker": renamed(s["speaker"]), "dialogue": renamed(s["dialogue"]), "prompt": renamed(s["prompt"])} for s in m["scenes"]]
+    if c["scenes"] != expected or any(s["dialogue"] not in s["prompt"] for s in c["scenes"]):
+        raise RuntimeError("Approved renamed dialogue/story mismatch")
+    prompts = [renamed(p) for p in prompts]
+    if any(s["dialogue"] not in p for s, p in zip(c["scenes"], prompts)):
+        raise RuntimeError("Compiled dialogue mismatch")
+    logo = ROOT / c["watermark"]
+    if logo.is_symlink() or not logo.is_file() or git_blob(logo) != c["watermark_git_blob"]:
+        raise RuntimeError("Watermark changed or missing")
     if [r["path"] for r in c["references"]] != ["characters/bhindimortan.png", "characters/goncheena.png", "backgrounds/village_bg4.png"]:
         raise RuntimeError("Unexpected candidate reference paths")
-    if [r["role"] for r in c["references"]] != [m["left"], m["right"], "background"]:
+    if [r["role"] for r in c["references"]] != [c["left"], c["right"], "background"]:
         raise RuntimeError("Role mapping mismatch")
     report = []
     for r in c["references"]:
@@ -41,7 +50,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     for number, prompt in enumerate(prompts, 1):
         (output / f"scene_{number}_prompt.txt").write_text(prompt, encoding="utf-8")
-    (output / "reference_review.json").write_text(json.dumps({"references": report, "story_preserved": True, "provider_eligibility": "not_established", "provider_requests": 0}, indent=2), encoding="utf-8")
+    (output / "reference_review.json").write_text(json.dumps({"references": report, "story_preserved": True, "approved_updated_dialogues": [s["dialogue"] for s in c["scenes"]], "provider_eligibility": "not_established", "provider_requests": 0}, indent=2), encoding="utf-8")
     synthetic_preflight()
     print("CANDIDATE_REVIEW_OK: exact story, proposed PNGs, local 30s assembly; no provider or Telegram calls; not provider clearance", flush=True)
 
