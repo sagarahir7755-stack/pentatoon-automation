@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 updated dialogue candidate setup, paid hold remains; see section 55.
+Status: Reel 3 delivered (verified); Reel 4 updated dialogue offline preflight passed, paid hold remains; see section 56.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -424,3 +424,7 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - USER approved exact updated character names in dialogue (Bhindimortan and Goncheena), same 3x10s story and Google-only plan; requests direct repository edits instead of pasted code. Latest request specifically uses existing committed goncheena.png and bhindimortan.png, not silent substitution of separately generated original concepts. Previous turn gave manifest text only; no paid setup was committed then.
 - Updated offline candidate JSON and runner to compile renamed story prompts, verify exact approved lines and unchanged third dialogue, check pinned candidate PNGs and logo blob, preserve left/right and original action/continuity. Original production manifest and paid guard unchanged, previous assets retained. New push triggers offline-only CI. No new paid calls. Existing proposed pair SHA unchanged since prior review; eligibility unresolved. Separately generated independent concepts have not been uploaded or adopted. Next verify new CI; genuinely independent reference adoption or provider feedback remains necessary before paid path. User can manually dispatch only eligible paid workflow after it is ready; no direct dispatch action.
 - VERIFIED commit bad4beb0d550a2a94d0c9b9de1ea75f09b8567cf on main; new dialogue JSON, runner and recovery read back. New offline push run 48073140521, job 147501011390, status in_progress, conclusion pending. https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/48073140521 . No manual duplicate preflight needed while active. Final CI outcome not yet verified.
+
+## 56. Updated dialogue candidate preflight passed — 2026-12-08 IST
+- VERIFIED run 48073140521 / job 147501011390 completed success; logs CANDIDATE_PNG_OK for bhindimortan.png, goncheena.png and village_bg4.png; PRODUCTION_30S_PREFLIGHT_OK (720 frames, 30s, stereo, watermark), CANDIDATE_REVIEW_OK (updated exact dialogues and original story preserved, offline assembly). Artifact 16173821022, 423349 bytes, not expired. No provider or Telegram calls. This is technical validation, not provider clearance.
+- Production guard remains held; no paid run or asset changes. Prior independent redesign approval and separately generated concept art remain recorded; concepts not uploaded or adopted. Next resolve reference eligibility via genuinely independent original designs or provider feedback before paid setup; no duplicate offline preflight required on unchanged inputs.
