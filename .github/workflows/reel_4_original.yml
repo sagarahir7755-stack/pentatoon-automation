@@ -16,8 +16,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'characters/bhindimortan_original.png'
-      - 'characters/goncheena_original.png'
+      - 'characters/bhindimortan.png'
+      - 'characters/goncheena.png'
 permissions:
   contents: read
 concurrency:

@@ -14,8 +14,8 @@ from generate_reel import synthetic_preflight
 OUT = ROOT / "output_reel_4_original"
 MANIFEST = ROOT / "reels/reel_4_original_manifest.json"
 EXPECTED = [
-    ("characters/bhindimortan_original.png", "60d88ba6669064b4c84b0f9524213a2e8ffb5b49"),
-    ("characters/goncheena_original.png", "ca6f7ff4e165c16e77725de20ffe43f4a9962c71"),
+    ("characters/bhindimortan.png", "60d88ba6669064b4c84b0f9524213a2e8ffb5b49"),
+    ("characters/goncheena.png", "ca6f7ff4e165c16e77725de20ffe43f4a9962c71"),
     ("backgrounds/village_bg4.png", "520c9fc17040def864b7e591508e61c65ab7fe10"),
 ]
 

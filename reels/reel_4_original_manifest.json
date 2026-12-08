@@ -13,12 +13,12 @@
   "right_voice": "original energetic boastful Bhojpuri-Hindi male comic voice, distinct from Bhindimortan",
   "references": [
     {
-      "path": "characters/bhindimortan_original.png",
+      "path": "characters/bhindimortan.png",
       "git_blob": "60d88ba6669064b4c84b0f9524213a2e8ffb5b49",
       "sha256": "f4978f553d52d3bf38bded8f41e48a937232ef6405e698634be291a59fd922e0"
     },
     {
-      "path": "characters/goncheena_original.png",
+      "path": "characters/goncheena.png",
       "git_blob": "ca6f7ff4e165c16e77725de20ffe43f4a9962c71",
       "sha256": "cd6a227dbbdaf85dd676d27a8f2bcf221428a1f73bf295a7a82e3cf6e88f07f9"
     },
