@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 canonical filename setup, original reference bytes pending; see section 58.
+Status: Reel 3 delivered (verified); Reel 4 manual original workflow in progress, reference mismatch expected; see section 59.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -436,3 +436,7 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 ## 58. Canonical filename alignment — 2026-12-08 IST
 - USER requests canonical filenames goncheena.png and bhindimortan.png in the Google paid workflow. Updated the independent-original-design manifest, runner expected paths, and free push trigger to use exactly characters/bhindimortan.png and characters/goncheena.png; original-design byte pins unchanged. No existing character image overwritten or removed.
 - VERIFIED existing canonical file blob SHAs still 8ad55e71c5c3bc14bf13771e054f9fba8c0b5988 and 8c62f22aa191b96a90adb0929cd05fdf085edde0 (the previously reviewed, held candidate pair), not the independent new PNG blobs 60d88ba6669064b4c84b0f9524213a2e8ffb5b49 and ca6f7ff4e165c16e77725de20ffe43f4a9962c71. Filename alone does not resolve outstanding likeness concern. New workflow will stop before credentials/provider calls until exact original-design bytes are available under canonical names. Existing old paid path remains held. No paid dispatch or provider calls; fresh preflight pending actual independent originals, or provider feedback supporting existing pair. No guarantee of Google acceptance. User must explicitly adopt/upload independent design bytes (preserve old assets in Git history) if proceeding via this workflow.
+
+## 59. Manual original Google workflow dispatch observed — 2026-12-08 IST
+- USER reports pressing Run workflow. VERIFIED run 48075210282, job 147508264888, workflow_dispatch, head 9aa3cacf800f245af3d82f9af1c3f794e22b7b97, status in_progress; checkout in progress and validation/generation steps pending at inspection. URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/48075210282 . Selected mode and actual API calls not yet verified. Existing canonical PNG bytes at this commit differ from independently generated reference pins; expect local reference verification to stop before provider calls if run reaches it. Do not duplicate dispatch. Inspect final logs, record actual result, resolve mismatch with genuinely independent originals before fresh paid production.
+- Regression runs 48074405681 (integrated) and 48074405570 (Reel 3 free) completed success on 8f7a56b98585f74a02236dc1f1ed86c08e5cce42 per workflow collection; logs not newly reviewed. No new paid calls evidenced in current run snapshot.
