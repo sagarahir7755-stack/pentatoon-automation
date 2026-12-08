@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 full paid scope authorized, likeness hold remains; see section 50.
+Status: Reel 3 delivered (verified); Reel 4 full paid scope authorized, proposed references unchanged since review; see section 51.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -401,3 +401,8 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - USER explicitly authorizes direct full Reel 4 Google paid production (three 10s clips, same story/dialogues, no automatic retries or paid fallback). Spending authorization recorded; no additional spending confirmation needed for this unchanged scope once eligibility and preflight are resolved.
 - VERIFIED current Google manifest blob b89008d76505ad4413689dda94492fcba6c796cc still blocked_pending_original_asset_review, paid_authorized=false. Proposed goncheena.png and bhindimortan.png blob SHAs unchanged from sections 47–49. Latest run remains 48057622812 (free success on old pair); no fresh generation or preflight. No direct fresh workflow dispatch action exposed by connector.
 - HOLD remains: earlier Google likeness refusal unresolved, new pair not established eligible. No manifest guard modification, no paid run/charge initiated, no code or asset changes. Next: provider feedback or genuinely independent original references reviewed and approved; free preflight actual references, then fresh manual Google dispatch within existing authorization. Exact prior rejected-request billing unknown.
+
+## 51. Fresh production request and reference recheck — 2026-12-08 IST
+- USER requests fresh Google Reel 4 production using the renamed/changed character pair, not a rerun of the failed job. Prior full paid authorization remains recorded.
+- VERIFIED current character directory: goncheena.png and bhindimortan.png retain the exact previously reviewed blob SHAs from sections 47–50; no further image revision observed. Google manifest still blocked_pending_original_asset_review. Latest workflow collection still shows 48057622812 as latest run, with no fresh paid dispatch. Prior refusal was on the old pair; the proposed pair has not received a live provider decision. Its originality concern remains unresolved from prior review, not a confirmed Google rejection of the new files.
+- NEXT: genuinely independent original reference revision or provider feedback, then eligible-reference preflight and fresh manual dispatch, not old-job rerun. No new API call, production code or asset modification; no duplicate charge initiated. Connector lacks fresh dispatch action.
