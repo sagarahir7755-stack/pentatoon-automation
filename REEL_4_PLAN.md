@@ -1,6 +1,6 @@
 # Reel 4 — Naap Debe Ya Taare?
 
-Status: DRAFT — exact user dialogue retained; paid generation not authorized. Review this plan and the free preflight before approval.
+Status: USER APPROVED — manual Google-only paid production authorized for exactly three clips; no fal.ai requests. No generation has been triggered. Exact user dialogue unchanged.
 
 ## Locked references and output
 - Reference 1 characters/ortanwa.png: screen LEFT; reference 2 characters/sinabhai.png: screen RIGHT; reference 3 backgrounds/village_bg4.png. Exactly three original PNG references, no previous-video frame inputs, no generated reference, no fourth input. Post-only assets/logo.png x48 y180 max 96px.
@@ -30,3 +30,6 @@ Prompt: Original fictional stylized 3D desi cartoon action comedy, springy exagg
 1. Integrated free push preflight: validate 42 approved PNGs, exact selected references and portrait background; generate 30s synthetic output, legacy regression, compile Reel 4 prompts using existing runner in preflight mode; verify fal secret presence only. No Google/fal/Telegram requests. No paid workflow dispatch.
 2. Review the draft and actual free result with user. Explicit approval required before changing manifest to approved manual production and adding dedicated workflow. No automatic fallback/retry. 
 3. After authorization only: three Google paid calls, each 10s, retain raw clips. Stop on refusal/error. Inspect exact dialogue, sound, stars, pose, no camera look and costumes. FFmpeg local continuity QA match cuts where suitable, fallback short dip flagged for review, no exact frame match guarantee. Finite PCM, exact 30 seconds, final watermark, original Telegram document. If native audio insufficient, separately approve local impact enhancement after reviewing actual timing; fal only if specifically necessary and separately approved.
+
+## Approved manual production
+- Integrated run 48040401302 passed all assets, FAL_KEY presence (no provider call), local 10s payloads and synthetic 30s assembly. User approved production setup and will dispatch manually. Dedicated .github/workflows/reel_4.yml fixes manifest path, default preflight and explicit approve_paid checkbox, main only, first attempt. No fal.ai secrets injected or provider requests. Runner repeats local preflight before any API request. Native generated impact audio retained; no generic stinger added to Reel 4, to avoid unrelated or duplicated sound. If audio or stars need correction, review real output before local enhancement or new paid approval. Three Google calls maximum, no automatic retry, Telegram document and artifacts retained. Fresh integrated CI checks this commit. No paid dispatch by assistant.

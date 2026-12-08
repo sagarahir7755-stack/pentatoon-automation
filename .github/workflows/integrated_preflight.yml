@@ -14,6 +14,7 @@ on:
       - 'REEL_3_PLAN.md'
       - 'REEL_4_PLAN.md'
       - 'reels/reel_4_manifest.json'
+      - '.github/workflows/reel_4.yml'
 permissions:
   contents: read
 concurrency:

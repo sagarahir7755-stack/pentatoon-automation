@@ -90,7 +90,14 @@ def main():
         return
     if not args.approve_paid or args.manifest is None or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":
         raise RuntimeError("Explicit new paid dispatch and approved manifest required")
-    if m.get("status") == "draft_pending_approval":
+    if m.get("reel") == 4:
+        if (m.get("status") != "approved_for_manual_dispatch" or m.get("paid_authorized") is not False
+            or os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"
+            or m.get("fal_policy") != "disabled_for_reel_4_no_provider_requests"
+            or (m["left"],m["right"],m["background"]) != ("ortanwa","sinabhai","village_bg4.png")
+            or m.get("stinger_scenes") != []):
+            raise RuntimeError("Reel 4 requires approved Google-only first manual dispatch and locked manifest")
+    elif m.get("status") == "draft_pending_approval":
         raise RuntimeError("Draft manifest is not authorized for paid generation")
     key,token,chat=(core.secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
     core.telegram_preflight(token,chat)
@@ -99,7 +106,7 @@ def main():
         session.headers.update({"x-goog-api-key":key})
         paths=[core.generate(session,n,refs=refs,prompt=prompt,output_dir=OUT) for n,prompt in enumerate(prompts,1)]
     final=OUT/f"pentatoon_reel_{m['reel']}.mp4"
-    core.assemble(paths,final,stinger_scenes=(3,))
+    core.assemble(paths,final,stinger_scenes=() if m["reel"]==4 else (3,))
     core.log("Final SHA256: "+hashlib.sha256(final.read_bytes()).hexdigest())
     core.send(final,token,chat,caption=f"Pentatoon Reel #{m['reel']} | Ready for Review")
     core.log("30s reel delivered as original document; manual visual and lip-sync QA required")

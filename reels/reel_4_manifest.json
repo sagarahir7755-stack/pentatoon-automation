@@ -1,7 +1,7 @@
 {
   "reel": 4,
   "title": "Naap Debe Ya Taare?",
-  "status": "draft_pending_approval",
+  "status": "approved_for_manual_dispatch",
   "paid_authorized": false,
   "model": "gemini-omni-1.2-flash",
   "clip_seconds": 10,
@@ -14,7 +14,7 @@
   "watermark": "assets/logo.png",
   "left_voice": "original dry confident deep Hindi-Bhojpuri comedic male voice",
   "right_voice": "original energetic boastful Hindi-Bhojpuri comedic male voice, distinct from Ortanwa",
-  "fal_policy": "optional_support_only_no_requests_without_new_approval",
+  "fal_policy": "disabled_for_reel_4_no_provider_requests",
   "stinger_scenes": [],
   "scenes": [
     {
