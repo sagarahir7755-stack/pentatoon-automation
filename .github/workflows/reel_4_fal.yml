@@ -1,0 +1,40 @@
+name: Pentatoon Reel 4 fal Offline Preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reel_4_fal.yml'
+      - 'generate_reel_4_fal.py'
+      - 'reels/reel_4_fal_manifest.json'
+      - 'REEL_4_FAL_PLAN.md'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Compile and run offline-only checks
+        run: |
+          python -m py_compile generate_reel_4_fal.py
+          python generate_reel_4_fal.py
+      - name: Retain offline artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-reel-4-fal-offline-${{ github.run_id }}
+          path: output_reel_4_fal_preflight/
+          if-no-files-found: warn
+          retention-days: 7
