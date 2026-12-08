@@ -1,6 +1,6 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-Last updated: 2026-12-08 17:05 (IST)
+Last updated: 2026-12-08 17:06 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
@@ -345,3 +345,8 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - USER REQUESTED: Show revised original-fictional 3D cartoon production plan and exact 3x10s prompts for review before any paid run. The three supplied lines match the existing manifest exactly. Preserve roles, Bhojpuri-Hindi dialogue, harmless comic slap/japat/patak, original stars, impact audio, eye contact, pose continuity, fixed background, watermark, and Telegram document delivery.
 - VERIFIED: Re-read current manifest, REEL_4_PLAN.md and generate_reel.py. Existing rejected prompt already omitted named franchises; the manifest is blocked_pending_original_asset_review, and the paid guard remains closed. Attached character artwork has detailed human-like face, distinctive tattoo patterns and costume; precise provider trigger remains unknown. Existing preflight is not a likeness clearance test.
 - PROPOSED, PENDING APPROVAL: Review genuinely independent fictional character designs (distinct face, hair, silhouette, wardrobe, accessories) for both roles, preserving the old PNGs. Review background visually. Offline asset/payload and synthetic FFmpeg checks only; no provider request for diagnosis, no rerouting rejected references to another provider. FAL_KEY presence previously verified only; fal.ai disabled for Reel 4 generation. Existing three-reference and no-last-frame locks retained. Proposed sequence: design review, approved reference adoption and free checks, explicit paid authorization, then generation starting with Clip 1 and stop on refusal. No guarantee of legal clearance or provider acceptance. No production manifest/code/asset change and no paid or Telegram call in this turn.
+
+## 41. Reel 4 uploaded character redesign proposal (2026-12-08 IST)
+- USER-REQUESTED: Review attached muscular cartoon reference with star cap, pendant, wristbands, denim cargo shorts and raised hand gesture. Develop a genuinely original character design; show plan and prompts first. No paid run until explicit confirmation.
+- VERIFIED: Current Reel 4 manifest remains blocked_pending_original_asset_review, paid_authorized=false, fal disabled; exact three existing dialogues and fixed left/right roles retained. Attached artwork is a plausible likeness risk, not a confirmed individual trigger or verified byte match to the repository asset.
+- PROPOSED ONLY: Independent fictional muscular village brawler with distinctive stylized face, messy short hair, no cap or pendant, plain brown wraps, village-style sleeveless top, olive cargo shorts, brown boots and relaxed neutral hands; review both roles for originality before adoption. Retain old assets, 3x10s, three references, eye contact, boundary A/B, exact dialogue, harmless comic motion, local watermark and Telegram document. Offline inspection and local preflight before separately authorized paid generation; stop on provider refusal, no blind retries or provider substitution to bypass refusal. No character image generated or changed, no manifest/code/workflow change and no provider call. Approval pending.
