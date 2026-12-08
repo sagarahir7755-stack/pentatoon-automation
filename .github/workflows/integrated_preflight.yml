@@ -50,7 +50,7 @@ jobs:
           assert len(refs) == 3 and refs[0].name == "seminobren.png"
           reel3 = [character_path(n) for n in ("obadoba", "jogiuso", "rogiuso")] + [choose_background(filename="village_bg6.png"), WATERMARK]
           assert len(set(reel3)) == 5
-          reel4 = reference_set("ortanwa", "sinabhai", choose_background(filename="village_bg4.png"))
+          reel4 = reference_set("bhindimortan", "goncheena", choose_background(filename="village_bg4.png"))
           report = {"assets": [], "reel2_references": [str(p.relative_to(ROOT)) for p in refs], "reel3_source_assets": [str(p.relative_to(ROOT)) for p in reel3], "reel4_references": [str(p.relative_to(ROOT)) for p in reel4]}
           for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
               result = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name,pix_fmt", "-of", "json", str(path)], timeout=30)

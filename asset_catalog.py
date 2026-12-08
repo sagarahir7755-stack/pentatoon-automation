@@ -3,7 +3,7 @@ from pathlib import Path
 import random
 
 ROOT = Path(__file__).resolve().parent
-CHARACTER_NAMES = ["bearhabu","bekli","bombista","broklibadsha","chachachaboss","dutidutidomdom","edva","eledin","gandurollins","gatar","jakofattu","jedister","jogiuso","kenowins","khandarmaker","kodibhai","lokandkeys","menghusen","obadoba","ortanwa","pankwa","pentabro","remistabhai","ripmami","rogiuso","roktaklu","romanbhau","safedsand","seminobren","sinabhai","solocholo","tiffinwali","tublestayar","vakuri"]
+CHARACTER_NAMES = ["bearhabu","bekli","bhindimortan","bombista","broklibadsha","chachachaboss","dutidutidomdom","edva","eledin","gandurollins","gatar","goncheena","jakofattu","jedister","jogiuso","kenowins","khandarmaker","kodibhai","lokandkeys","menghusen","obadoba","pankwa","pentabro","remistabhai","ripmami","rogiuso","roktaklu","romanbhau","safedsand","seminobren","solocholo","tiffinwali","tublestayar","vakuri"]
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}
 BACKGROUNDS = tuple(ROOT / "backgrounds" / name for name in (
     "village_bg.png", "village_bg2.png", "village_bg3.png", "village_bg4.png",

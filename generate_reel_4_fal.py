@@ -21,10 +21,10 @@ def main():
     require((m["model_candidate"], m["clip_seconds"], m["scene_count"], m["aspect_ratio"], m["resolution"]) == (MODEL, 10, 3, "9:16", "720p"), "Configuration changed")
     require(m["story_source"] == "reels/reel_4_manifest.json", "Unexpected source")
     source = json.loads((ROOT / m["story_source"]).read_text(encoding="utf-8"))
-    require(source["status"] == "blocked_pending_original_asset_review" and source["paid_authorized"] is False, "Original hold must remain")
+    require(source["status"] == "superseded_by_dedicated_workflow" and source["paid_authorized"] is False, "Legacy paid path must remain disabled")
     require(m["scenes"] == [{k:s[k] for k in ("number","speaker","dialogue")} for s in source["scenes"]], "Story or exact dialogue changed")
     require([s["number"] for s in m["scenes"]] == [1,2,3], "Three ordered scenes required")
-    require(m["held_reference_paths"] == ["characters/ortanwa.png","characters/sinabhai.png","backgrounds/village_bg4.png"], "Held reference inventory changed")
+    require(m["held_reference_paths"] == ["characters/bhindimortan.png","characters/goncheena.png","backgrounds/village_bg4.png"], "Held reference inventory changed")
     require(m["watermark"] == "assets/logo.png", "Watermark path changed")
     OUT.mkdir(parents=True, exist_ok=True)
     # Reserved .invalid hostnames are non-routable examples, never real asset URLs.

@@ -91,12 +91,7 @@ def main():
     if not args.approve_paid or args.manifest is None or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":
         raise RuntimeError("Explicit new paid dispatch and approved manifest required")
     if m.get("reel") == 4:
-        if (m.get("status") != "approved_for_manual_dispatch" or m.get("paid_authorized") is not False
-            or os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"
-            or m.get("fal_policy") != "disabled_for_reel_4_no_provider_requests"
-            or (m["left"],m["right"],m["background"]) != ("ortanwa","sinabhai","village_bg4.png")
-            or m.get("stinger_scenes") != []):
-            raise RuntimeError("Reel 4 requires approved Google-only first manual dispatch and locked manifest")
+        raise RuntimeError("Reel 4 paid generation is available only through the dedicated Reel 4 Google workflow")
     elif m.get("status") == "draft_pending_approval":
         raise RuntimeError("Draft manifest is not authorized for paid generation")
     key,token,chat=(core.secret(n) for n in ("GEMINI_API_KEY","TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))

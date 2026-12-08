@@ -1,27 +1,12 @@
-name: Pentatoon Reel 4
+name: Pentatoon Reel 4 (Legacy Free Preflight)
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Free preflight or approved Google-only Reel 4'
-        type: choice
-        required: true
-        default: preflight
-        options: [preflight, omni-approved]
-      approve_paid:
-        description: 'Authorize exactly three paid Google 10-second clips (no fal.ai)'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
-concurrency:
-  group: pentatoon-reel-4
-  cancel-in-progress: false
 jobs:
-  reel4:
+  preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 15
     env:
       PYTHONUNBUFFERED: '1'
     steps:
@@ -29,33 +14,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependencies
+      - name: Install local dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install -r requirements.txt
-      - name: Validate Python
-        run: python -m py_compile asset_catalog.py generate_test_reel.py generate_reel.py
-      - name: Free preflight
-        if: ${{ inputs.mode == 'preflight' }}
-        run: python generate_reel.py --mode preflight --manifest reels/reel_4_manifest.json
-      - name: Reject unapproved paid dispatch
-        if: ${{ inputs.mode == 'omni-approved' && (!inputs.approve_paid || github.run_attempt != 1 || github.ref != 'refs/heads/main') }}
+      - name: Free preflight only
         run: |
-          echo 'Use main and a fresh manually approved dispatch.'
-          exit 1
-      - name: Approved Google-only production and document delivery
-        if: ${{ inputs.mode == 'omni-approved' && inputs.approve_paid && github.run_attempt == 1 && github.ref == 'refs/heads/main' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python generate_reel.py --mode omni-approved --approve-paid --manifest reels/reel_4_manifest.json
+          python generate_reel_4_original.py --mode preflight
+          echo 'Paid generation uses the separate Pentatoon Reel 4 Original Google Production workflow, with explicit user approval.'
       - name: Retain artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pentatoon-reel-4-${{ github.run_id }}
-          path: output_production/
+          name: pentatoon-reel-4-legacy-preflight-${{ github.run_id }}
+          path: |
+            output_reel_4_original/
+            output_production/
           if-no-files-found: warn
           retention-days: 7

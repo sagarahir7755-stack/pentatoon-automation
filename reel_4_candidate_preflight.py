@@ -18,12 +18,9 @@ def main():
     if git_blob(source) != c["source_manifest_git_blob"]:
         raise RuntimeError("Story manifest changed; review candidate against new source")
     m, _, prompts = load_plan(source)
-    def renamed(s):
-        return s.replace("Ortanwa", "Bhindimortan").replace("Sinabhai", "Goncheena").replace("ortanwa", "bhindimortan").replace("sinabhai", "goncheena")
-    expected = [{"number": s["number"], "speaker": renamed(s["speaker"]), "dialogue": renamed(s["dialogue"]), "prompt": renamed(s["prompt"])} for s in m["scenes"]]
-    if c["scenes"] != expected or any(s["dialogue"] not in s["prompt"] for s in c["scenes"]):
-        raise RuntimeError("Approved renamed dialogue/story mismatch")
-    prompts = [renamed(p) for p in prompts]
+    expected = [{k: scene[k] for k in ("number", "speaker", "dialogue", "prompt")} for scene in m["scenes"]]
+    if c["scenes"] != expected or any(scene["dialogue"] not in scene["prompt"] for scene in c["scenes"]):
+        raise RuntimeError("Approved dialogue/story mismatch")
     if any(s["dialogue"] not in p for s, p in zip(c["scenes"], prompts)):
         raise RuntimeError("Compiled dialogue mismatch")
     logo = ROOT / c["watermark"]
