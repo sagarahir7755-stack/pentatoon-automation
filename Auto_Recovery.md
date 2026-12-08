@@ -1,6 +1,6 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-Last updated: 2026-12-08 17:02 (IST)
+Last updated: 2026-12-08 17:05 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
@@ -339,3 +339,9 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - REVERIFIED Reel 3 run 47786882591 job 146519187133: three 10.027s raw clips, final 30.000s, Telegram document message_id=7, 9970826 bytes. Last successful production. Actual creative QA not newly performed.
 - REVERIFIED Reel 4 run 48045256126 job 147404694888 failure: local preflight and Telegram posting permission passed; exactly one Scene 1 request using ortanwa.png, sinabhai.png, village_bg4.png rejected HTTP 400 content_blocked (real people's names or likenesses); no Scene 2/3 requests or final delivery. Artifact 16159842962 (424319 bytes), expires 2026-12-15T11:00:39Z. Exact individual trigger and billing unknown. Current manifest status blocked_pending_original_asset_review; paid runner requires approved_for_manual_dispatch, so hold is active. No paid retry or fallback.
 - EXACT NEXT ACTION: Offer official Google feedback if believed false positive, or prepare genuinely original independent character concepts for user review before any new asset adoption. Preserve the existing assets and exact lines. Do not dispatch the rejected inputs, route to fal, or silently change cast/dialogue. Any new eligible references and paid generation require explicit user approval. No new workflow dispatch, paid calls or social posting in this recovery turn.
+
+
+## 40. Reel 4 rewrite review (2026-12-08 IST)
+- USER REQUESTED: Show revised original-fictional 3D cartoon production plan and exact 3x10s prompts for review before any paid run. The three supplied lines match the existing manifest exactly. Preserve roles, Bhojpuri-Hindi dialogue, harmless comic slap/japat/patak, original stars, impact audio, eye contact, pose continuity, fixed background, watermark, and Telegram document delivery.
+- VERIFIED: Re-read current manifest, REEL_4_PLAN.md and generate_reel.py. Existing rejected prompt already omitted named franchises; the manifest is blocked_pending_original_asset_review, and the paid guard remains closed. Attached character artwork has detailed human-like face, distinctive tattoo patterns and costume; precise provider trigger remains unknown. Existing preflight is not a likeness clearance test.
+- PROPOSED, PENDING APPROVAL: Review genuinely independent fictional character designs (distinct face, hair, silhouette, wardrobe, accessories) for both roles, preserving the old PNGs. Review background visually. Offline asset/payload and synthetic FFmpeg checks only; no provider request for diagnosis, no rerouting rejected references to another provider. FAL_KEY presence previously verified only; fal.ai disabled for Reel 4 generation. Existing three-reference and no-last-frame locks retained. Proposed sequence: design review, approved reference adoption and free checks, explicit paid authorization, then generation starting with Clip 1 and stop on refusal. No guarantee of legal clearance or provider acceptance. No production manifest/code/asset change and no paid or Telegram call in this turn.
