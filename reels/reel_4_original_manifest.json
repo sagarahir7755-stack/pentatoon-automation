@@ -1,0 +1,54 @@
+{
+  "reel": 4,
+  "title": "Naap Debe Ya Taare?",
+  "status": "approved_original_design_manual_dispatch",
+  "model": "gemini-omni-1.2-flash",
+  "clip_seconds": 10,
+  "scene_count": 3,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "left": "bhindimortan",
+  "right": "goncheena",
+  "left_voice": "original confident dry deep Bhojpuri-Hindi male comic voice",
+  "right_voice": "original energetic boastful Bhojpuri-Hindi male comic voice, distinct from Bhindimortan",
+  "references": [
+    {
+      "path": "characters/bhindimortan_original.png",
+      "git_blob": "60d88ba6669064b4c84b0f9524213a2e8ffb5b49",
+      "sha256": "f4978f553d52d3bf38bded8f41e48a937232ef6405e698634be291a59fd922e0"
+    },
+    {
+      "path": "characters/goncheena_original.png",
+      "git_blob": "ca6f7ff4e165c16e77725de20ffe43f4a9962c71",
+      "sha256": "cd6a227dbbdaf85dd676d27a8f2bcf221428a1f73bf295a7a82e3cf6e88f07f9"
+    },
+    {
+      "path": "backgrounds/village_bg4.png",
+      "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+    }
+  ],
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "source_candidate_git_blob": "913959cf5c80a4a39f0e2161a32593dcde62bbca",
+  "fal_policy": "disabled",
+  "scenes": [
+    {
+      "number": 1,
+      "speaker": "goncheena",
+      "dialogue": "Ae Bhindimortan, ka ho? Tohar hawaa zyada tez chalat ba ka, aaj ham tohke naap debe!",
+      "prompt": "Original fictional stylized 3D desi cartoon action comedy, springy exaggerated comic motion, harmless non-graphic slapstick, no real injuries. Use original generic bright five-point spinning cartoon stars above Goncheena's head at visible impact, not copied franchise characters or logos. Loud short cartoon slap/thud sounds synchronized with visible comic action; keep Bhojpuri-Hindi speech intelligible and peaks clean, no music. Preserve full costumes, original faces and colors, no added characters, no camera glance, fixed medium-wide eye-level shot with room for full bodies and stars. Opening: Bhindimortan LEFT relaxed and smug; Goncheena RIGHT facing him, challenging swagger. 0–6.5s: ONLY Goncheena says exactly: \"Ae Bhindimortan, ka ho? Tohar hawaa zyada tez chalat ba ka, aaj ham tohke naap debe!\" 6.5–9s: Bhindimortan responds with one exaggerated quick comic slap gag, loud synchronized slap sound; Goncheena wobbles harmlessly, spinning yellow and white stars above his head. 9–10s: settle naturally into Boundary A: Bhindimortan screen LEFT upright, hands relaxed, smug expression; Goncheena screen RIGHT feet planted, slightly wobbly, hand near cheek, eyes on Bhindimortan; stars fading to zero at the boundary. Same fixed medium-wide camera."
+    },
+    {
+      "number": 2,
+      "speaker": "bhindimortan",
+      "dialogue": "Arey ka naapba be Goncheena? Ek thappad mein tohar bhoot utar jaai, aur patak deb ta dharti mein dhas jaiba!",
+      "prompt": "Original fictional stylized 3D desi cartoon action comedy, springy exaggerated comic motion, harmless non-graphic slapstick, no real injuries. Use original generic bright five-point spinning cartoon stars above Goncheena's head at visible impact, not copied franchise characters or logos. Loud short cartoon slap/thud sounds synchronized with visible comic action; keep Bhojpuri-Hindi speech intelligible and peaks clean, no music. Preserve full costumes, original faces and colors, no added characters, no camera glance, fixed medium-wide eye-level shot with room for full bodies and stars. Opening: reproduce Boundary A: Bhindimortan screen LEFT upright, hands relaxed, smug expression; Goncheena screen RIGHT feet planted, slightly wobbly, hand near cheek, eyes on Bhindimortan; stars fading to zero at the boundary. Same fixed medium-wide camera. 0–8.8s: ONLY Bhindimortan speaks toward Goncheena with confident Bhojpuri swagger, exact line: \"Arey ka naapba be Goncheena? Ek thappad mein tohar bhoot utar jaai, aur patak deb ta dharti mein dhas jaiba!\" During speech, one quick non-injurious air-japat gesture and comic recoil from Goncheena, with a short slapstick sound accent; keep speech clear. 8.8–10s: settle naturally into Boundary B: Bhindimortan screen LEFT leaning slightly toward Goncheena, hands relaxed and ready for next comic action; Goncheena screen RIGHT comically off-balance but standing, eyes toward Bhindimortan, hands lowered; no stars remaining. Same camera, scale and background."
+    },
+    {
+      "number": 3,
+      "speaker": "bhindimortan",
+      "dialogue": "Le pakad! Ee rahe tohar taare... ab jaake aaram kara, na ta phir se patak deb!",
+      "prompt": "Original fictional stylized 3D desi cartoon action comedy, springy exaggerated comic motion, harmless non-graphic slapstick, no real injuries. Use original generic bright five-point spinning cartoon stars above Goncheena's head at visible impact, not copied franchise characters or logos. Loud short cartoon slap/thud sounds synchronized with visible comic action; keep Bhojpuri-Hindi speech intelligible and peaks clean, no music. Preserve full costumes, original faces and colors, no added characters, no camera glance, fixed medium-wide eye-level shot with room for full bodies and stars. Opening: reproduce Boundary B: Bhindimortan screen LEFT leaning slightly toward Goncheena, hands relaxed and ready for next comic action; Goncheena screen RIGHT comically off-balance but standing, eyes toward Bhindimortan, hands lowered; no stars remaining. Same camera, scale and background. 0–3s: Bhindimortan begins an exaggerated comic lift-and-soft-bounce gag while looking at Goncheena. One stylized non-graphic patak with loud comic thud and dust puff, no realistic fighting technique, Goncheena immediately visibly unharmed. 0–9.5s: ONLY Bhindimortan says exactly: \"Le pakad! Ee rahe tohar taare... ab jaake aaram kara, na ta phir se patak deb!\" Speak first words during action, continue the line during the harmless bounce and reaction without pausing. Bright original stars orbit above Goncheena, funny dizziness, no injury, Goncheena remains silent. End with Bhindimortan standing left and Goncheena sitting right looking toward him, stars fading, natural motion. No camera look."
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 updated dialogue offline preflight passed, paid hold remains; see section 56.
+Status: Reel 3 delivered (verified); Reel 4 independent original production setup, pending PNG upload; see section 57.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -428,3 +428,7 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 ## 56. Updated dialogue candidate preflight passed — 2026-12-08 IST
 - VERIFIED run 48073140521 / job 147501011390 completed success; logs CANDIDATE_PNG_OK for bhindimortan.png, goncheena.png and village_bg4.png; PRODUCTION_30S_PREFLIGHT_OK (720 frames, 30s, stereo, watermark), CANDIDATE_REVIEW_OK (updated exact dialogues and original story preserved, offline assembly). Artifact 16173821022, 423349 bytes, not expired. No provider or Telegram calls. This is technical validation, not provider clearance.
 - Production guard remains held; no paid run or asset changes. Prior independent redesign approval and separately generated concept art remain recorded; concepts not uploaded or adopted. Next resolve reference eligibility via genuinely independent original designs or provider feedback before paid setup; no duplicate offline preflight required on unchanged inputs.
+
+## 57. Independent original reference production setup — 2026-12-08 IST
+- USER requested start after approval of original designs. Created two separate 768x1152 PNG files from the first independently generated concept sheet, split at center and padded vertically with white, no rescaling: bhindimortan_original.png (teal LEFT), goncheena_original.png (mustard RIGHT). Git blob SHAs 60d88ba6669064b4c84b0f9524213a2e8ffb5b49 and ca6f7ff4e165c16e77725de20ffe43f4a9962c71 respectively. Existing held assets remain untouched. User must upload exact PNG bytes into characters/ because connector cannot transfer local binary files; no claim of upload.
+- Implemented separate reels/reel_4_original_manifest.json, generate_reel_4_original.py and .github/workflows/reel_4_original.yml, with narrowly pinned original-reference strategy in generate_test_reel.py. Exact updated three dialogues and story, 10s x3, original voices, eye contact, planned poses, existing native SFX and finite FFmpeg assembly, watermark and document delivery. Old blocked path unchanged. Free push preflight on new PNG upload; fresh manual paid dispatch guarded, preflight repeated before credentials, no automatic paid requests, retry or fal fallback. No real provider acceptance guarantee. Pending upload and CI verification, then manual mode omni-approved and approve_paid=true. No paid generation initiated. Prior explicit spending approval remains subject to user manual confirmation.
