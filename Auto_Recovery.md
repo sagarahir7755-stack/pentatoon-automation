@@ -1,10 +1,10 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-Last updated: 2026-12-08 17:53 (IST)
+Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 Google likeness hold active; latest free preflight green for old references; see section 48.
+Status: Reel 3 delivered (verified); Reel 4 Google likeness hold active; latest free preflight green for old references; see section 49.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -390,3 +390,9 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - REVERIFIED Reel 3 run 47786882591/job 146519187133 success, 30.000s 720x1280, Telegram document message_id=7, bytes=9970826, artifact 16045188305. Reel 4 run 48045256126/job 147404694888 failed on first Google request content_blocked; no successful clips, later scenes or delivery; artifact 16159842962. Exact billing and triggering input unknown. fal offline run 48056366761/job 147442793850 success, artifact 16164489403; mock-only, no provider calls. All three artifacts listed non-expired.
 - HOLD: Google manifest blocked_pending_original_asset_review, paid_authorized=false; fal manifest offline_preflight_only_pending_reference_review, approved_provider_references empty. Original story and dialogue unchanged. Connector has no new workflow_dispatch operation. No paid run, fallback, asset or production code changes. No bypass or rerun of rejected job.
 - EXACT NEXT: Review genuinely independent new fictional reference PNGs if available or obtain Google feedback if rejection erroneous. Then adopt eligible approved references in catalog/manifest/runner as necessary, retain exact story, 3x10s, continuity, eye contact, native audio, watermark and Telegram document. Free preflight for actual new pair before enabling fresh manual Google dispatch within approved spending scope; stop on refusal. No guarantee of acceptance.
+
+## 49. Cross-chat recovery recheck — 2026-12-08 17:56 IST
+- USER REQUESTED: Continue current Reel 4; retain latest 30s configuration over historical 24s boilerplate; exact story/dialogues and locked assets unchanged.
+- VERIFIED via authenticated GitHub: recovery file, production rules, Reel 4 plan, both manifests, dedicated workflow, runner guard, recent commits, character directory, latest workflow collection, four job logs and artifact listings. Main before update: 945df47e85017c95371652f13ee1683ef3d3369b. Proposed goncheena.png and bhindimortan.png still match previously reviewed SHAs 8c62f22aa191b96a90adb0929cd05fdf085edde0 and 8ad55e71c5c3bc14bf13771e054f9fba8c0b5988; no fresh visual inspection or newer reference revisions.
+- REVERIFIED: integrated free run 48057622812 success, artifact 16166706591, old reference pair only, 30s synthetic output. Reel 3 run 47786882591 success, Telegram document message_id=7, 9970826 bytes, artifact 16045188305. Reel 4 run 48045256126 failure, Scene 1 HTTP 400 content_blocked, artifact 16159842962, no generated scenes or delivery. fal offline run 48056366761 success, artifact 16164489403, no provider calls. All four artifacts non-expired; no newer runs in returned collection.
+- HOLD / NEXT: Google manifest remains blocked_pending_original_asset_review, fal offline-only. Obtain provider feedback on possible false positive or review genuinely independent fictional designs, then adopt approved eligible references, free preflight actual pair, fresh manual Google dispatch within approved scope. No new workflow_dispatch action exposed by connector. No paid requests, dispatch, code or asset changes this turn; earlier rejected-request billing unknown. Do not rerun refused inputs or switch providers to circumvent refusal.
