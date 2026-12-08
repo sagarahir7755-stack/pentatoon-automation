@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 full paid scope authorized, proposed references unchanged since review; see section 51.
+Status: Reel 3 delivered (verified); Reel 4 candidate offline setup added; paid hold remains; see section 52.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -406,3 +406,7 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - USER requests fresh Google Reel 4 production using the renamed/changed character pair, not a rerun of the failed job. Prior full paid authorization remains recorded.
 - VERIFIED current character directory: goncheena.png and bhindimortan.png retain the exact previously reviewed blob SHAs from sections 47–50; no further image revision observed. Google manifest still blocked_pending_original_asset_review. Latest workflow collection still shows 48057622812 as latest run, with no fresh paid dispatch. Prior refusal was on the old pair; the proposed pair has not received a live provider decision. Its originality concern remains unresolved from prior review, not a confirmed Google rejection of the new files.
 - NEXT: genuinely independent original reference revision or provider feedback, then eligible-reference preflight and fresh manual dispatch, not old-job rerun. No new API call, production code or asset modification; no duplicate charge initiated. Connector lacks fresh dispatch action.
+
+## 52. Fresh candidate setup — 2026-12-08 IST
+- USER requests repository code setup and manual Run workflow link, following prior workflow dispatch practice, for new goncheena/bhindimortan pair and exact existing story. Prior full paid scope remains authorized.
+- Added offline-only `reels/reel_4_candidate_review.json`, `reel_4_candidate_preflight.py`, `.github/workflows/reel_4_candidate_preflight.yml`. Candidate mapping bhindimortan LEFT (Ortanwa role), goncheena RIGHT (Sinabhai role), village_bg4 fixed. Original approved exact dialogues, role names, original manifest and production guard preserved. Pinned candidate PNG blob SHAs, exact story integrity, actual image decode, local prompt export, synthetic 30s FFmpeg/watermark preflight. No provider submission or credentials, no Telegram. Push triggers free-only CI; also manually dispatchable. Provider eligibility remains unresolved; offline validation not clearance. No code path enabling paid candidate generation; no new paid API calls. Next verify actual CI result; resolve originality/provider feedback before production adoption. No rerun of old rejected job.

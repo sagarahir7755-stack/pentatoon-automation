@@ -1,0 +1,46 @@
+{
+  "reel": 4,
+  "status": "offline_reference_review_only",
+  "model": "gemini-omni-1.2-flash",
+  "clip_seconds": 10,
+  "scene_count": 3,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "source_manifest": "reels/reel_4_manifest.json",
+  "source_manifest_git_blob": "b89008d76505ad4413689dda94492fcba6c796cc",
+  "references": [
+    {
+      "role": "ortanwa",
+      "path": "characters/bhindimortan.png",
+      "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
+    },
+    {
+      "role": "sinabhai",
+      "path": "characters/goncheena.png",
+      "git_blob": "8c62f22aa191b96a90adb0929cd05fdf085edde0"
+    },
+    {
+      "role": "background",
+      "path": "backgrounds/village_bg4.png",
+      "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+    }
+  ],
+  "scenes": [
+    {
+      "number": 1,
+      "speaker": "sinabhai",
+      "dialogue": "Ae Ortanwa, ka ho? Tohar hawaa zyada tez chalat ba ka, aaj ham tohke naap debe!"
+    },
+    {
+      "number": 2,
+      "speaker": "ortanwa",
+      "dialogue": "Arey ka naapba be Sinabhai? Ek thappad mein tohar bhoot utar jaai, aur patak deb ta dharti mein dhas jaiba!"
+    },
+    {
+      "number": 3,
+      "speaker": "ortanwa",
+      "dialogue": "Le pakad! Ee rahe tohar taare... ab jaake aaram kara, na ta phir se patak deb!"
+    }
+  ],
+  "paid_enabled": false
+}
