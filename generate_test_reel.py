@@ -172,11 +172,11 @@ def generation_body(refs, prompt, *, clip_seconds=DEFAULT_CLIP_SECONDS, referenc
             raise RuntimeError("Reel 3 reference strategy requires 10s")
         from generate_reel_3 import verify_pair_references
         verify_pair_references(refs)
-    elif reference_strategy == "reel4_independent_original":
+    elif reference_strategy == "reel4_user_approved":
         if clip_seconds != DEFAULT_CLIP_SECONDS:
-            raise RuntimeError("Reel 4 original references require 10s")
-        from generate_reel_4_original import verify_original_references
-        verify_original_references(refs)
+            raise RuntimeError("Reel 4 approved references require 10s")
+        from generate_reel_4_original import verify_reel4_references
+        verify_reel4_references(refs)
     elif reference_strategy is None:
         if any(p not in CHARACTERS.values() for p in refs[:2]) or refs[2] not in BACKGROUNDS:
             raise RuntimeError("References must be two approved characters and one approved background")

@@ -18,6 +18,9 @@ on:
     paths:
       - 'characters/bhindimortan.png'
       - 'characters/goncheena.png'
+      - 'generate_reel_4_original.py'
+      - 'reels/reel_4_original_manifest.json'
+      - '.github/workflows/reel_4_original.yml'
 permissions:
   contents: read
 concurrency:
@@ -41,15 +44,15 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Validate Python
         run: python -m py_compile generate_reel_4_original.py generate_test_reel.py
-      - name: Free original reference preflight
+      - name: Free approved reference preflight
         if: ${{ github.event_name == 'push' || inputs.mode == 'preflight' }}
         run: python generate_reel_4_original.py --mode preflight
       - name: Reject unapproved paid dispatch
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'omni-approved' && (!inputs.approve_paid || github.run_attempt != 1 || github.ref != 'refs/heads/main') }}
         run: exit 1
-      - name: Verify original references before paid step (no credentials)
+      - name: Verify approved references before paid step (no credentials)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'omni-approved' && inputs.approve_paid && github.run_attempt == 1 && github.ref == 'refs/heads/main' }}
-        run: python -c "from generate_reel_4_original import plan; plan(); print('ORIGINAL_REFERENCE_PLAN_OK')"
+        run: python -c "from generate_reel_4_original import plan; plan(); print('APPROVED_REFERENCE_PLAN_OK')"
       - name: Approved Google production
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'omni-approved' && inputs.approve_paid && github.run_attempt == 1 && github.ref == 'refs/heads/main' }}
         env:
