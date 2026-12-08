@@ -3,7 +3,7 @@
 Status: provider production HOLD; no credentials, paid mode, submission, or external asset uploads in this implementation.
 
 - Candidate model: kling/v4/reference-to-video. API documentation: https://fal.ai/models/kling/v4/reference-to-video/api
-- The existing Google refusal is not resolved. Held references remain unchanged and are not sent to any external model. Exact individual trigger remains unknown.
+- The earlier Google refusal involved a different reference pair. Current reference names match the canonical roster; fal remains offline only and no character references are sent externally. Exact individual trigger of the earlier refusal remains unknown.
 - Preserve the approved dialogue and story from reels/reel_4_manifest.json; the separate manifest records the hold and has no approved provider reference paths.
 - Offline check uses reserved example.invalid URLs and synthetic color clips, not character images. It checks schema shape locally, exact dialogue integrity, the existing finite PCM/FFmpeg continuity and watermark assembly. This is not live fal model schema or moderation validation.
 - Workflow contains no FAL_KEY, Gemini or Telegram credentials and no paid mode. No provider upload, polling, generation or Telegram call is implemented.

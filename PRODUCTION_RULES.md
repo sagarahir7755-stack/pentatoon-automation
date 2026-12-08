@@ -43,7 +43,7 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - Every future production builder must import or reproduce these locked settings and pass a free preflight. Shared asset selection/validation is implemented in asset_catalog.py; 10-second reusable manifest runner generate_reel.py and manually gated production_30s.yml are implemented. Daily scheduler is not built or authorized.
 - Update Auto_Recovery.md on every meaningful milestone, with commits, runs, errors, actual billing if known, approval and exact next action. Verify every write.
 
-## Approved current asset inventory — 2026-12-06 IST
+## Approved current asset inventory — updated 2026-12-08 IST
 34 approved character PNG filenames (ignore .gitkeep and every unlisted file):
 - `characters/bearhabu.png`
 - `characters/bekli.png`
@@ -64,7 +64,7 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - `characters/lokandkeys.png`
 - `characters/menghusen.png`
 - `characters/obadoba.png`
-- `characters/ortanwa.png`
+- `characters/bhindimortan.png`
 - `characters/pankwa.png`
 - `characters/pentabro.png`
 - `characters/remistabhai.png`
@@ -74,7 +74,7 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - `characters/romanbhau.png`
 - `characters/safedsand.png`
 - `characters/seminobren.png`
-- `characters/sinabhai.png`
+- `characters/goncheena.png`
 - `characters/solocholo.png`
 - `characters/tiffinwali.png`
 - `characters/tublestayar.png`
