@@ -26,13 +26,18 @@ def git_blob(path):
 def verify_original_references(refs):
     if list(refs) != [ROOT / p for p, _ in EXPECTED]:
         raise RuntimeError("Only pinned independent original Reel 4 references allowed")
+    errors = []
     for path, (_, sha) in zip(refs, EXPECTED):
         if path.is_symlink() or not path.is_file():
-            raise RuntimeError(f"Upload required: {path.relative_to(ROOT)}")
-        if git_blob(path) != sha:
-            raise RuntimeError(f"Reference differs from reviewed original: {path.name}")
+            errors.append(f"Missing or unsafe reference: {path.relative_to(ROOT)}")
+            continue
+        actual = git_blob(path)
+        if actual != sha:
+            errors.append(f"{path.name}: expected reviewed original Git blob {sha}, actual {actual}")
         if path.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
-            raise RuntimeError(f"Invalid PNG: {path.name}")
+            errors.append(f"Invalid PNG: {path.name}")
+    if errors:
+        raise RuntimeError("Original reference validation failed before provider calls: " + "; ".join(errors))
 
 def plan():
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
