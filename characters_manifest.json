@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "kind": "canonical_character_inventory",
+  "source_commit": "db26c8118fa1b21fa98d8abf19a76a5ea912309f",
+  "character_count": 35,
+  "characters": [
+    {
+      "name": "bearhabu",
+      "path": "characters/bearhabu.png",
+      "git_blob": "06632126ea1709e834f292b813ba5edad5e9a6a8",
+      "size_bytes": 1546993
+    },
+    {
+      "name": "bekli",
+      "path": "characters/bekli.png",
+      "git_blob": "762e2fc612ffbcf34e275a8d4c4f62b006709673",
+      "size_bytes": 1962910
+    },
+    {
+      "name": "bhindimortan",
+      "path": "characters/bhindimortan.png",
+      "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
+      "size_bytes": 1543865
+    },
+    {
+      "name": "bombista",
+      "path": "characters/bombista.png",
+      "git_blob": "c3006ccdb89dff735397e2d4bb2700c16facbab6",
+      "size_bytes": 1531251
+    },
+    {
+      "name": "broklibadsha",
+      "path": "characters/broklibadsha.png",
+      "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c",
+      "size_bytes": 1650012
+    },
+    {
+      "name": "chachachaboss",
+      "path": "characters/chachachaboss.png",
+      "git_blob": "a18dc57d31f3c28fe7c0f30c01fed08efc42fc61",
+      "size_bytes": 2007195
+    },
+    {
+      "name": "dutidutidomdom",
+      "path": "characters/dutidutidomdom.png",
+      "git_blob": "8207d92e193f1e53bfa299d92a05dc5de1c30459",
+      "size_bytes": 1814903
+    },
+    {
+      "name": "edva",
+      "path": "characters/edva.png",
+      "git_blob": "80897e95162e9111c6753c3e8cae63fc9379999a",
+      "size_bytes": 1550393
+    },
+    {
+      "name": "eledin",
+      "path": "characters/eledin.png",
+      "git_blob": "ba66d5aeb9ee4a311ee92463c6a9216fe6bf6f93",
+      "size_bytes": 1666520
+    },
+    {
+      "name": "gandurollins",
+      "path": "characters/gandurollins.png",
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e",
+      "size_bytes": 1497281
+    },
+    {
+      "name": "gatar",
+      "path": "characters/gatar.png",
+      "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744",
+      "size_bytes": 1753139
+    },
+    {
+      "name": "goncheena",
+      "path": "characters/goncheena.png",
+      "git_blob": "8c62f22aa191b96a90adb0929cd05fdf085edde0",
+      "size_bytes": 1586046
+    },
+    {
+      "name": "jakofattu",
+      "path": "characters/jakofattu.png",
+      "git_blob": "379df11395459a7a65ef9fd5dcbf687282aee0ca",
+      "size_bytes": 1521223
+    },
+    {
+      "name": "jedister",
+      "path": "characters/jedister.png",
+      "git_blob": "3d5e209e13ee6d9af32905488b61235a9e50cc9b",
+      "size_bytes": 1567877
+    },
+    {
+      "name": "jogiuso",
+      "path": "characters/jogiuso.png",
+      "git_blob": "975014b44729744dc3235d959b272d66e1664e5b",
+      "size_bytes": 1593006
+    },
+    {
+      "name": "kenowins",
+      "path": "characters/kenowins.png",
+      "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d",
+      "size_bytes": 1660472
+    },
+    {
+      "name": "khandarmaker",
+      "path": "characters/khandarmaker.png",
+      "git_blob": "72880affa60cd5d968fae8376253895cf311ef3a",
+      "size_bytes": 1878884
+    },
+    {
+      "name": "kodibhai",
+      "path": "characters/kodibhai.png",
+      "git_blob": "78634c3fc48b63f9c551001d24b6fcfd2e72fade",
+      "size_bytes": 1703336
+    },
+    {
+      "name": "lokandkeys",
+      "path": "characters/lokandkeys.png",
+      "git_blob": "79b20a6d6db28a0963ce08b4819903184de59b55",
+      "size_bytes": 2115958
+    },
+    {
+      "name": "menghusen",
+      "path": "characters/menghusen.png",
+      "git_blob": "d7143bf7a713665412b6db7d5a75d36af5fd3a68",
+      "size_bytes": 2016837
+    },
+    {
+      "name": "obadoba",
+      "path": "characters/obadoba.png",
+      "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6",
+      "size_bytes": 1580037
+    },
+    {
+      "name": "pankwa",
+      "path": "characters/pankwa.png",
+      "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07",
+      "size_bytes": 1443787
+    },
+    {
+      "name": "pentabro",
+      "path": "characters/pentabro.png",
+      "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5",
+      "size_bytes": 1689023
+    },
+    {
+      "name": "pentingpappu",
+      "path": "characters/pentingpappu.png",
+      "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5",
+      "size_bytes": 1833826
+    },
+    {
+      "name": "remistabhai",
+      "path": "characters/remistabhai.png",
+      "git_blob": "47f991e43d1fd383cbc01ca778573dd0efb46cee",
+      "size_bytes": 1524935
+    },
+    {
+      "name": "ripmami",
+      "path": "characters/ripmami.png",
+      "git_blob": "0fbc7bca7cb6f710d021b34429908eeac2ac1e58",
+      "size_bytes": 1979868
+    },
+    {
+      "name": "rogiuso",
+      "path": "characters/rogiuso.png",
+      "git_blob": "0b3863d1e11071ab64937583748866fe0bd04e84",
+      "size_bytes": 1930779
+    },
+    {
+      "name": "roktaklu",
+      "path": "characters/roktaklu.png",
+      "git_blob": "6f55640be54f4077ceb050d6d49c5d405ce04f88",
+      "size_bytes": 1965775
+    },
+    {
+      "name": "romanbhau",
+      "path": "characters/romanbhau.png",
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "size_bytes": 1557194
+    },
+    {
+      "name": "safedsand",
+      "path": "characters/safedsand.png",
+      "git_blob": "ee96a4cb399372a17d0ed6fcd70536f3ef513bcb",
+      "size_bytes": 1344879
+    },
+    {
+      "name": "seminobren",
+      "path": "characters/seminobren.png",
+      "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a",
+      "size_bytes": 1497182
+    },
+    {
+      "name": "solocholo",
+      "path": "characters/solocholo.png",
+      "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
+      "size_bytes": 1610346
+    },
+    {
+      "name": "tiffinwali",
+      "path": "characters/tiffinwali.png",
+      "git_blob": "c3ad5153fb133ab78d5f426a8d80c9b488b762d6",
+      "size_bytes": 2084623
+    },
+    {
+      "name": "tublestayar",
+      "path": "characters/tublestayar.png",
+      "git_blob": "5eb151ab49ed39162621f7e89859cafa53691c50",
+      "size_bytes": 1951424
+    },
+    {
+      "name": "vakuri",
+      "path": "characters/vakuri.png",
+      "git_blob": "c01c0f61e4bf61331c77558da0007a425d954f09",
+      "size_bytes": 2001517
+    }
+  ]
+}

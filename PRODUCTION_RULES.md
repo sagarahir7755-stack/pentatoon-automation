@@ -44,9 +44,10 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - Update Auto_Recovery.md on every meaningful milestone, with commits, runs, errors, actual billing if known, approval and exact next action. Verify every write.
 
 ## Approved current asset inventory — updated 2026-12-08 IST
-34 approved character PNG filenames (ignore .gitkeep and every unlisted file):
+35 canonical character PNG filenames (all current committed PNGs, excluding .gitkeep). Exact Git blob hashes and sizes are recorded in `characters_manifest.json`; inventory membership is not provider approval.
 - `characters/bearhabu.png`
 - `characters/bekli.png`
+- `characters/bhindimortan.png`
 - `characters/bombista.png`
 - `characters/broklibadsha.png`
 - `characters/chachachaboss.png`
@@ -55,6 +56,7 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - `characters/eledin.png`
 - `characters/gandurollins.png`
 - `characters/gatar.png`
+- `characters/goncheena.png`
 - `characters/jakofattu.png`
 - `characters/jedister.png`
 - `characters/jogiuso.png`
@@ -64,9 +66,9 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - `characters/lokandkeys.png`
 - `characters/menghusen.png`
 - `characters/obadoba.png`
-- `characters/bhindimortan.png`
 - `characters/pankwa.png`
 - `characters/pentabro.png`
+- `characters/pentingpappu.png`
 - `characters/remistabhai.png`
 - `characters/ripmami.png`
 - `characters/rogiuso.png`
@@ -74,7 +76,6 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - `characters/romanbhau.png`
 - `characters/safedsand.png`
 - `characters/seminobren.png`
-- `characters/goncheena.png`
 - `characters/solocholo.png`
 - `characters/tiffinwali.png`
 - `characters/tublestayar.png`
@@ -90,11 +91,11 @@ Seven background PNG paths:
 - `backgrounds/village_bg7.png`
 
 Brand asset: `assets/logo.png`.
-The two uploaded spelling mismatches bearbabu.png and jedlister.png were renamed byte-for-byte to user-listed bearhabu.png and jedister.png. Legacy spellings are aliases only. Unlisted pentingpappu.png remains stored but is excluded; albelenait and goliguntha are no longer eligible. No image content changed. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+The two uploaded spelling mismatches bearbabu.png and jedlister.png were renamed byte-for-byte to user-listed bearhabu.png and jedister.png. Legacy spellings are aliases only. pentingpappu.png is included in the current canonical roster by explicit user instruction. The deleted character PNGs and previously absent files are not required. No image content changed. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
 
 ## Background variety and mandatory watermark
 - Choose a story-appropriate background explicitly, or use rotation/random selection from the seven catalog backgrounds. Choose once before generation and keep the same background for all three scenes; never silently replace the approved background when resuming raw clips. Avoid immediate repeat when previous background is supplied. Persist the selected background in the future reel manifest; automated history/rotation scheduling not yet implemented.
-- `asset_catalog.py` is the machine-readable source of actual filenames, aliases, background chooser, and two-character reference selection. Validate catalog PNG signatures and readable logo before any paid generation. Test Reel #1 remains tied to its original approved cast, dialogue and background, not randomized.
+- `characters_manifest.json` is the canonical roster and Git blob integrity inventory; `asset_catalog.py` loads it and supplies aliases, background chooser, and two-character reference selection. Validate catalog PNG signatures and readable logo before any paid generation. Test Reel #1 remains tied to its original approved cast, dialogue and background, not randomized.
 - Mandatory `assets/logo.png` transparent PNG watermark on each NEW assembled reel: FFmpeg final-video-only overlay, preserve alpha/aspect ratio, maximum 96x96 px at 720x1280, upper-left interior x=48, y=180. This is a conservative starting safe-zone placement away from right-side actions and lower captions; app UI and artwork vary, so visually verify on Shorts/Reels before publishing. Do not embed the watermark in Gemini references or raw scenes. Preserve dialogue/audio unchanged by copying the audio stream. No logo animation, no duplicate watermark. The existing approved Reel #1 file remains unchanged.
 - Non-billable preflight creates `output/watermark_preflight.mp4` as a synthetic branded preview for inspection; no Telegram message or paid request.
 

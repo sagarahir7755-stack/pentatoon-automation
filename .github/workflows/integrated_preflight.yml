@@ -8,6 +8,7 @@ on:
       - 'generate_reel.py'
       - 'generate_test_reel.py'
       - 'asset_catalog.py'
+      - 'characters_manifest.json'
       - 'characters/**'
       - 'backgrounds/**'
       - 'assets/logo.png'
@@ -43,9 +44,9 @@ jobs:
           import json
           import subprocess
           from pathlib import Path
-          from asset_catalog import CHARACTERS, BACKGROUNDS, WATERMARK, ROOT, validate_catalog, reference_set, choose_background, character_path
+          from asset_catalog import CHARACTERS, BACKGROUNDS, WATERMARK, ROOT, ROSTER, validate_catalog, reference_set, choose_background, character_path
           validate_catalog()
-          assert len(CHARACTERS) == 34 and len(BACKGROUNDS) == 7
+          assert len(CHARACTERS) == ROSTER['character_count'] and len(BACKGROUNDS) == 7
           refs = reference_set("seminobren", "kodibhai", choose_background(filename="village_bg3.png"))
           assert len(refs) == 3 and refs[0].name == "seminobren.png"
           reel3 = [character_path(n) for n in ("obadoba", "jogiuso", "rogiuso")] + [choose_background(filename="village_bg6.png"), WATERMARK]
