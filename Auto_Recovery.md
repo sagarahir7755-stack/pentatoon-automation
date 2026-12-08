@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 candidate offline setup added; paid hold remains; see section 52.
+Status: Reel 3 delivered (verified); Reel 4 candidate offline preflight passed, paid hold remains; see section 53.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -411,3 +411,7 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - USER requests repository code setup and manual Run workflow link, following prior workflow dispatch practice, for new goncheena/bhindimortan pair and exact existing story. Prior full paid scope remains authorized.
 - Added offline-only `reels/reel_4_candidate_review.json`, `reel_4_candidate_preflight.py`, `.github/workflows/reel_4_candidate_preflight.yml`. Candidate mapping bhindimortan LEFT (Ortanwa role), goncheena RIGHT (Sinabhai role), village_bg4 fixed. Original approved exact dialogues, role names, original manifest and production guard preserved. Pinned candidate PNG blob SHAs, exact story integrity, actual image decode, local prompt export, synthetic 30s FFmpeg/watermark preflight. No provider submission or credentials, no Telegram. Push triggers free-only CI; also manually dispatchable. Provider eligibility remains unresolved; offline validation not clearance. No code path enabling paid candidate generation; no new paid API calls. Next verify actual CI result; resolve originality/provider feedback before production adoption. No rerun of old rejected job.
 - VERIFIED code/setup commit f6f0842405df9d970c304d5fd5fdbcbf953f58cc on main; all four files read back. Candidate push run 48062190516, job 147462850343, status in_progress, conclusion pending, URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/48062190516. Verify final outcome before claiming free pass. No duplicate manual run needed while active.
+
+## 53. New reference offline preflight passed — 2026-12-08 IST
+- VERIFIED run 48062190516 / job 147462850343 completed success; logs CANDIDATE_PNG_OK for bhindimortan.png, goncheena.png and village_bg4.png, PRODUCTION_30S_PREFLIGHT_OK (720 frames, 30s, stereo, watermark), CANDIDATE_REVIEW_OK (exact original story/dialogues, image decode, offline assembly). Artifact 16167788373, 423139 bytes, not expired. Zero provider/Telegram calls. This confirms technical integrity only, not provider eligibility or generated video quality.
+- No new paid production run, no asset changes, no provider clearance. Google paid manifest remains held; candidate workflow offline-only. Prior paid authorization retained. Next: resolve outstanding originality/provider feedback and then enable an eligible new manual Google production setup; no rerun of prior refused inputs.
