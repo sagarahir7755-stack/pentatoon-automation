@@ -1,7 +1,7 @@
 {
   "reel": 4,
   "title": "Naap Debe Ya Taare?",
-  "status": "approved_for_manual_dispatch",
+  "status": "blocked_pending_original_asset_review",
   "paid_authorized": false,
   "model": "gemini-omni-1.2-flash",
   "clip_seconds": 10,
