@@ -1,0 +1,52 @@
+{
+  "reel": 5,
+  "title": "Naap Debe Ya Taare? — Fresh Cast",
+  "status": "approved_story_pending_paid_confirmation",
+  "model": "gemini-omni-1.2-flash",
+  "clip_seconds": 10,
+  "scene_count": 3,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "left": "pankwa",
+  "right": "gandurollins",
+  "background": "village_bg4.png",
+  "left_voice": "original brisk confident Bhojpuri-Hindi male comic voice",
+  "right_voice": "silent expressive comic reaction; distinct original voice if required in later approved stories",
+  "references": [
+    {
+      "path": "characters/pankwa.png",
+      "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07"
+    },
+    {
+      "path": "characters/gandurollins.png",
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e"
+    },
+    {
+      "path": "backgrounds/village_bg4.png",
+      "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+    }
+  ],
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "provider_acceptance": "untested",
+  "scenes": [
+    {
+      "number": 1,
+      "speaker": "pankwa",
+      "dialogue": "Ae Rollins, ka ho? Tohar hawaa zyada tez chalat ba ka, aaj ham tohke naap debe!",
+      "prompt": "Original stylized 3D village cartoon comedy, exaggerated harmless non-graphic slapstick, no injuries. Fixed eye-level medium-wide two-shot with full bodies and room above heads for generic spinning yellow and white cartoon stars. Native short loud slap/thud effects synchronized to visible cartoon impact; clear dialogue, no clipping, no music. Preserve complete costumes, faces, proportions, colors, background, lighting, camera and screen sides. Only the designated speaker moves lips, silent partner reacts naturally. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Opening: Pankwa LEFT and Gandurollins RIGHT face each other naturally at 45 degrees. Pankwa speaks boastfully from 0–6.5s, ONLY Pankwa says exactly: \"Ae Rollins, ka ho? Tohar hawaa zyada tez chalat ba ka, aaj ham tohke naap debe!\" 6.5–9s: Gandurollins answers with one quick exaggerated cartoon slap gag, loud synchronized slap SFX; Pankwa wobbles harmlessly with spinning stars above his head. 9–10s: settle into Boundary A: Pankwa LEFT, feet planted, one hand near cheek, slightly wobbly and looking at Gandurollins; Gandurollins RIGHT, upright, hands relaxed, amused and looking at Pankwa; stars fading to zero."
+    },
+    {
+      "number": 2,
+      "speaker": "pankwa",
+      "dialogue": "Arey ka naapba be? Ek thappad mein tohar bhoot utar jaai, aur patak deb ta dharti mein dhas jaiba!",
+      "prompt": "Original stylized 3D village cartoon comedy, exaggerated harmless non-graphic slapstick, no injuries. Fixed eye-level medium-wide two-shot with full bodies and room above heads for generic spinning yellow and white cartoon stars. Native short loud slap/thud effects synchronized to visible cartoon impact; clear dialogue, no clipping, no music. Preserve complete costumes, faces, proportions, colors, background, lighting, camera and screen sides. Only the designated speaker moves lips, silent partner reacts naturally. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Opening reproduces Boundary A: Pankwa LEFT, feet planted, one hand near cheek, slightly wobbly and looking at Gandurollins; Gandurollins RIGHT, upright, hands relaxed, amused and looking at Pankwa; stars fading to zero. 0–8.8s: ONLY Pankwa speaks in a confident comic counter-taunt, exactly: \"Arey ka naapba be? Ek thappad mein tohar bhoot utar jaai, aur patak deb ta dharti mein dhas jaiba!\" During speech Pankwa performs one quick exaggerated harmless japat gesture, Gandurollins recoils comically, short cartoon impact sound, speech remains clear. 8.8–10s: settle into Boundary B: Pankwa LEFT, upright leaning slightly forward, hands lowered, confident and looking at Gandurollins; Gandurollins RIGHT, standing comically off-balance, hands lowered, looking at Pankwa; no stars remaining."
+    },
+    {
+      "number": 3,
+      "speaker": "pankwa",
+      "dialogue": "Le pakad! Ee rahe tohar taare... ab jaake aaram kara, na ta phir se patak deb!",
+      "prompt": "Original stylized 3D village cartoon comedy, exaggerated harmless non-graphic slapstick, no injuries. Fixed eye-level medium-wide two-shot with full bodies and room above heads for generic spinning yellow and white cartoon stars. Native short loud slap/thud effects synchronized to visible cartoon impact; clear dialogue, no clipping, no music. Preserve complete costumes, faces, proportions, colors, background, lighting, camera and screen sides. Only the designated speaker moves lips, silent partner reacts naturally. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Opening reproduces Boundary B: Pankwa LEFT, upright leaning slightly forward, hands lowered, confident and looking at Gandurollins; Gandurollins RIGHT, standing comically off-balance, hands lowered, looking at Pankwa; no stars remaining. 0–3s: Pankwa performs a brief exaggerated cartoon lift-and-soft-bounce patak gag on Gandurollins, loud cartoon thud with dust puff and spinning stars around Gandurollins's head, visibly unharmed. No realistic fighting technique. From 0–9.5s ONLY Pankwa speaks exactly: \"Le pakad! Ee rahe tohar taare... ab jaake aaram kara, na ta phir se patak deb!\" Speak first words during action and continue briskly through reaction, no long pause. End: Pankwa stands LEFT, Gandurollins sits RIGHT with funny dizziness, facing each other, stars fade."
+    }
+  ]
+}
