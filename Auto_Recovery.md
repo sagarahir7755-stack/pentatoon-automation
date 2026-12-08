@@ -4,7 +4,7 @@ Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 3 delivered (verified); Reel 4 Google likeness hold active; latest free preflight green for old references; see section 49.
+Status: Reel 3 delivered (verified); Reel 4 full paid scope authorized, likeness hold remains; see section 50.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -396,3 +396,8 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 - VERIFIED via authenticated GitHub: recovery file, production rules, Reel 4 plan, both manifests, dedicated workflow, runner guard, recent commits, character directory, latest workflow collection, four job logs and artifact listings. Main before update: 945df47e85017c95371652f13ee1683ef3d3369b. Proposed goncheena.png and bhindimortan.png still match previously reviewed SHAs 8c62f22aa191b96a90adb0929cd05fdf085edde0 and 8ad55e71c5c3bc14bf13771e054f9fba8c0b5988; no fresh visual inspection or newer reference revisions.
 - REVERIFIED: integrated free run 48057622812 success, artifact 16166706591, old reference pair only, 30s synthetic output. Reel 3 run 47786882591 success, Telegram document message_id=7, 9970826 bytes, artifact 16045188305. Reel 4 run 48045256126 failure, Scene 1 HTTP 400 content_blocked, artifact 16159842962, no generated scenes or delivery. fal offline run 48056366761 success, artifact 16164489403, no provider calls. All four artifacts non-expired; no newer runs in returned collection.
 - HOLD / NEXT: Google manifest remains blocked_pending_original_asset_review, fal offline-only. Obtain provider feedback on possible false positive or review genuinely independent fictional designs, then adopt approved eligible references, free preflight actual pair, fresh manual Google dispatch within approved scope. No new workflow_dispatch action exposed by connector. No paid requests, dispatch, code or asset changes this turn; earlier rejected-request billing unknown. Do not rerun refused inputs or switch providers to circumvent refusal.
+
+## 50. Reel 4 full paid production authorization — 2026-12-08 IST
+- USER explicitly authorizes direct full Reel 4 Google paid production (three 10s clips, same story/dialogues, no automatic retries or paid fallback). Spending authorization recorded; no additional spending confirmation needed for this unchanged scope once eligibility and preflight are resolved.
+- VERIFIED current Google manifest blob b89008d76505ad4413689dda94492fcba6c796cc still blocked_pending_original_asset_review, paid_authorized=false. Proposed goncheena.png and bhindimortan.png blob SHAs unchanged from sections 47–49. Latest run remains 48057622812 (free success on old pair); no fresh generation or preflight. No direct fresh workflow dispatch action exposed by connector.
+- HOLD remains: earlier Google likeness refusal unresolved, new pair not established eligible. No manifest guard modification, no paid run/charge initiated, no code or asset changes. Next: provider feedback or genuinely independent original references reviewed and approved; free preflight actual references, then fresh manual Google dispatch within existing authorization. Exact prior rejected-request billing unknown.
