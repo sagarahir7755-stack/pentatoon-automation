@@ -1,0 +1,653 @@
+{
+  "schema_version": 2,
+  "reel": 6,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Tohar Garmi, Tohar Taare",
+  "story_summary": "Broklibadsha boasts, Bhindimortan lands a harmless comic slap; the latter answers, dodges a clumsy reach and gives a comic japat, then a stylized seated patak and punchline. User-provided exact dialogues; no new lines.",
+  "model": "gemini-omni-1.2-flash",
+  "clip_seconds": 10,
+  "scene_count": 3,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "left": "bhindimortan",
+  "right": "broklibadsha",
+  "background": "village_bg4.png",
+  "references": [
+    {
+      "path": "characters/bhindimortan.png",
+      "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
+    },
+    {
+      "path": "characters/broklibadsha.png",
+      "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+    },
+    {
+      "path": "backgrounds/village_bg4.png",
+      "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+    }
+  ],
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "cast_direction": {
+    "bhindimortan": {
+      "outfit": "Keep reference's black short trunks with red and silver geometric accents, black wrist wraps, black knee pads and black tall lace-up boots, uncovered torso as shown; exact coverage and markings throughout.",
+      "appearance": "Short close-cropped brown hair, expressive clean-shaven face, muscular stylized body, dark curved arm markings on both arms; no change to face, hair or markings.",
+      "scale": "Maintain stable muscular build and same ground plane; slightly narrower than Broklibadsha; no scale changes.",
+      "voice": "Low, calm, crisp Hindi with light Bhojpuri inflection, dry confident delivery."
+    },
+    "broklibadsha": {
+      "outfit": "Keep reference's black knee-length shorts with white angular side patterns, black fingerless gloves and tall black lace-up boots, uncovered torso as shown; exact coverage and markings throughout.",
+      "appearance": "Blond topknot with short sides, full blond beard, broad muscular stylized body, geometric mountain and lightning chest markings; no change to face, hair, beard or markings.",
+      "scale": "Broad muscular build, stable relative width and height on same ground plane; no size changes.",
+      "voice": "Resonant energetic Hindi, boastful, occasional funny Bhojpuri inflection in exact line; distinct from Bhindimortan."
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "purpose": "Fast boast, immediate harmless comic reversal. Only Broklibadsha speaks; only Bhindimortan delivers the slap; stars appear only over Broklibadsha.",
+      "camera": "One continuous stable vertical 9:16 medium-wide two-shot, eye-level camera, both characters and feet visible, enough space on right for seated landing; same camera distance, lens, lighting, ground plane and village_bg4.png composition for all three clips. No zoom, no cutaway, no camera gaze; never crop the slap, head stars or landing.",
+      "opening": {
+        "bhindimortan": {
+          "position": "left third, planted on dirt at same depth as Broklibadsha",
+          "orientation": "three-quarter inward toward screen right",
+          "pose": "upright, knees relaxed, feet shoulder-width apart",
+          "hands": "both open hands relaxed at waist",
+          "gaze": "broklibadsha",
+          "expression": "calm dry half-smile, one brow raised",
+          "effects": "none"
+        },
+        "broklibadsha": {
+          "position": "right third, one arm-length from Bhindimortan at same depth",
+          "orientation": "three-quarter inward toward screen left",
+          "pose": "upright, chest puffed out, feet shoulder-width apart",
+          "hands": "gloved hands near waist",
+          "gaze": "bhindimortan",
+          "expression": "boastful frown, chin slightly up",
+          "effects": "none"
+        }
+      },
+      "closing": {
+        "bhindimortan": {
+          "position": "left third, same depth, no side swap",
+          "orientation": "three-quarter inward toward screen right",
+          "pose": "balanced upright stance, right foot slightly forward",
+          "hands": "both hands relaxed at waist, right palm open",
+          "gaze": "broklibadsha",
+          "expression": "dry amused smirk, eyebrows raised",
+          "effects": "none"
+        },
+        "broklibadsha": {
+          "position": "right third, half-step back within same right side",
+          "orientation": "three-quarter inward toward screen left",
+          "pose": "slightly bent knees, torso tilted a little back, feet planted",
+          "hands": "right gloved hand cupping right cheek, left hand near waist",
+          "gaze": "bhindimortan",
+          "expression": "wide-eyed embarrassed disbelief",
+          "effects": "small golden cartoon stars orbit head, no injury"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.15,
+          "end": 6.55,
+          "speaker": "broklibadsha",
+          "listener": "bhindimortan",
+          "text": "Arey Bhindimortan, aaj zyada akad dikha rahe ho, lagta hai tohar garmi abhi utarni padegi!",
+          "delivery": "Resonant energetic boast, clear Hindi with funny Bhojpuri words; brisk but natural, one uninterrupted sentence, finish every word before impact. No extra words."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.15,
+          "characters": {
+            "bhindimortan": {
+              "action": "listen, no speech",
+              "target": "broklibadsha",
+              "movement": "tiny eyebrow lift without moving feet",
+              "expression": "dry amused",
+              "gaze": "broklibadsha",
+              "reaction": "anticipates boast"
+            },
+            "broklibadsha": {
+              "action": "inhale and lean in to begin threat",
+              "target": "bhindimortan",
+              "movement": "chest forward slightly, hands lift naturally",
+              "expression": "overconfident",
+              "gaze": "bhindimortan",
+              "reaction": "challenges listener"
+            }
+          },
+          "sound": "quiet village ambience, no music",
+          "impact": false
+        },
+        {
+          "start": 0.15,
+          "end": 3.2,
+          "characters": {
+            "bhindimortan": {
+              "action": "silently listen, lips closed",
+              "target": "broklibadsha",
+              "movement": "small head tilt, relaxed stance",
+              "expression": "skeptical half-smile",
+              "gaze": "broklibadsha",
+              "reaction": "unimpressed by boast"
+            },
+            "broklibadsha": {
+              "action": "speak assigned line, first part only",
+              "target": "bhindimortan",
+              "movement": "small forward lean and gloved hand gesture, feet stay right",
+              "expression": "mock stern confidence",
+              "gaze": "bhindimortan",
+              "reaction": "tries to intimidate Bhindimortan"
+            }
+          },
+          "sound": "only Broklibadsha voice, quiet ambience",
+          "impact": false
+        },
+        {
+          "start": 3.2,
+          "end": 6.55,
+          "characters": {
+            "bhindimortan": {
+              "action": "silently listen until last word",
+              "target": "broklibadsha",
+              "movement": "raise eyebrow and open right hand at waist, no strike or contact",
+              "expression": "dry amusement",
+              "gaze": "broklibadsha",
+              "reaction": "waits for full sentence"
+            },
+            "broklibadsha": {
+              "action": "finish assigned line without repetition",
+              "target": "bhindimortan",
+              "movement": "point toward listener with open glove then draw hand back",
+              "expression": "smug overconfidence",
+              "gaze": "bhindimortan",
+              "reaction": "believes he has won exchange"
+            }
+          },
+          "sound": "only Broklibadsha voice; no impact or loud effects",
+          "impact": false
+        },
+        {
+          "start": 6.55,
+          "end": 7.35,
+          "characters": {
+            "bhindimortan": {
+              "action": "deliver one exaggerated harmless cartoon open-palm slap to Broklibadsha cheek, then retract",
+              "target": "broklibadsha",
+              "movement": "quick short stylized arc, one light comic contact, stay left",
+              "expression": "deadpan confident",
+              "gaze": "broklibadsha",
+              "reaction": "punctuates finished threat"
+            },
+            "broklibadsha": {
+              "action": "receive slap, do not hit back",
+              "target": "bhindimortan",
+              "movement": "quick cartoon head wobble and half-step back within right third",
+              "expression": "shocked wide eyes",
+              "gaze": "bhindimortan",
+              "reaction": "mouth closes, small golden stars spin above his head only"
+            }
+          },
+          "sound": "single loud synchronized cartoon CHATAAK, brief star twinkle; no words",
+          "impact": true
+        },
+        {
+          "start": 7.35,
+          "end": 9.2,
+          "characters": {
+            "bhindimortan": {
+              "action": "settle after slap and watch",
+              "target": "broklibadsha",
+              "movement": "retract hand to waist, right foot slightly forward",
+              "expression": "amused smirk",
+              "gaze": "broklibadsha",
+              "reaction": "enjoys silent reversal"
+            },
+            "broklibadsha": {
+              "action": "recover balance and cup cheek",
+              "target": "bhindimortan",
+              "movement": "wobble once, plant both feet, right glove to right cheek",
+              "expression": "embarrassed disbelief",
+              "gaze": "bhindimortan",
+              "reaction": "stars orbit above his head, no pain injury or speech"
+            }
+          },
+          "sound": "short comic wobble and stars, quiet ambience",
+          "impact": false
+        },
+        {
+          "start": 9.2,
+          "end": 10,
+          "characters": {
+            "bhindimortan": {
+              "action": "continue natural tiny breathing motion into closing state",
+              "target": "broklibadsha",
+              "movement": "balanced upright, hands at waist",
+              "expression": "eyebrows raised amused",
+              "gaze": "broklibadsha",
+              "reaction": "ready to answer"
+            },
+            "broklibadsha": {
+              "action": "settle into closing state",
+              "target": "bhindimortan",
+              "movement": "knees slightly bent, torso slightly back, cheek cupped",
+              "expression": "wide-eyed embarrassment",
+              "gaze": "bhindimortan",
+              "reaction": "stars continue, stay right"
+            }
+          },
+          "sound": "quiet ambience with faint star twinkle",
+          "impact": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "purpose": "Bhindimortan delivers the comeback; after the last word Broklibadsha makes a comic reach, Bhindimortan dodges and gives a quick harmless japat. No side swap.",
+      "camera": "One continuous stable vertical 9:16 medium-wide two-shot, eye-level camera, both characters and feet visible, enough space on right for seated landing; same camera distance, lens, lighting, ground plane and village_bg4.png composition for all three clips. No zoom, no cutaway, no camera gaze; never crop the slap, head stars or landing.",
+      "opening": {
+        "bhindimortan": {
+          "position": "left third, same depth, no side swap",
+          "orientation": "three-quarter inward toward screen right",
+          "pose": "balanced upright stance, right foot slightly forward",
+          "hands": "both hands relaxed at waist, right palm open",
+          "gaze": "broklibadsha",
+          "expression": "dry amused smirk, eyebrows raised",
+          "effects": "none"
+        },
+        "broklibadsha": {
+          "position": "right third, half-step back within same right side",
+          "orientation": "three-quarter inward toward screen left",
+          "pose": "slightly bent knees, torso tilted a little back, feet planted",
+          "hands": "right gloved hand cupping right cheek, left hand near waist",
+          "gaze": "bhindimortan",
+          "expression": "wide-eyed embarrassed disbelief",
+          "effects": "small golden cartoon stars orbit head, no injury"
+        }
+      },
+      "closing": {
+        "bhindimortan": {
+          "position": "left third, at same ground depth, close to centre without crossing",
+          "orientation": "three-quarter inward toward screen right",
+          "pose": "slightly bent knees, balanced, left foot forward",
+          "hands": "both open hands at waist, ready for comic movement",
+          "gaze": "broklibadsha",
+          "expression": "confident mischievous half-smile",
+          "effects": "none"
+        },
+        "broklibadsha": {
+          "position": "right third, close to centre without crossing, same depth",
+          "orientation": "three-quarter inward toward screen left",
+          "pose": "slightly off-balance but feet still on ground, knees bent",
+          "hands": "both gloved hands lifted loosely in comic surprise",
+          "gaze": "bhindimortan",
+          "expression": "flustered and alarmed, eyes wide",
+          "effects": "previous stars gone"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.1,
+          "end": 6.85,
+          "speaker": "bhindimortan",
+          "listener": "broklibadsha",
+          "text": "Kya utaroge be Broklibadsha? Ek aur lag gaya toh tohar bhoot utar jaayega, dekh kaise naap deb!",
+          "delivery": "Low confident crisp Hindi, funny Bhojpuri inflection on tohar and naap deb; rapid natural taunt, question then punchy finish, every word once."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "characters": {
+            "bhindimortan": {
+              "action": "continue exact opening pose",
+              "target": "broklibadsha",
+              "movement": "tiny breathing movement, right palm open",
+              "expression": "amused",
+              "gaze": "broklibadsha",
+              "reaction": "about to speak"
+            },
+            "broklibadsha": {
+              "action": "hold opening cheek-cup pose",
+              "target": "bhindimortan",
+              "movement": "tiny wobble, no relocation",
+              "expression": "embarrassed",
+              "gaze": "bhindimortan",
+              "reaction": "stars still orbit"
+            }
+          },
+          "sound": "quiet village ambience, faint star twinkle",
+          "impact": false
+        },
+        {
+          "start": 0.1,
+          "end": 3.35,
+          "characters": {
+            "bhindimortan": {
+              "action": "speak first part of assigned comeback",
+              "target": "broklibadsha",
+              "movement": "small open-palm gesture toward listener, right foot remains planted",
+              "expression": "sarcastic eyebrow raise",
+              "gaze": "broklibadsha",
+              "reaction": "teases boast"
+            },
+            "broklibadsha": {
+              "action": "listen, lips closed",
+              "target": "bhindimortan",
+              "movement": "lower cheek hand gradually as stars fade naturally",
+              "expression": "annoyed and embarrassed",
+              "gaze": "bhindimortan",
+              "reaction": "tries to recover dignity"
+            }
+          },
+          "sound": "only Bhindimortan voice; stars fade quietly",
+          "impact": false
+        },
+        {
+          "start": 3.35,
+          "end": 6.85,
+          "characters": {
+            "bhindimortan": {
+              "action": "finish exact comeback line",
+              "target": "broklibadsha",
+              "movement": "lean forward slightly and gesture with right palm then return hand to waist",
+              "expression": "mischievous confidence",
+              "gaze": "broklibadsha",
+              "reaction": "delivers final taunt"
+            },
+            "broklibadsha": {
+              "action": "listen, no words",
+              "target": "bhindimortan",
+              "movement": "straighten chest and raise gloves a little, stay right",
+              "expression": "indignant, increasingly flustered",
+              "gaze": "bhindimortan",
+              "reaction": "prepares comic reach but no contact yet"
+            }
+          },
+          "sound": "only Bhindimortan voice; no loud effects",
+          "impact": false
+        },
+        {
+          "start": 6.85,
+          "end": 7.55,
+          "characters": {
+            "bhindimortan": {
+              "action": "quickly dodge Broklibadsha's comic reach",
+              "target": "broklibadsha",
+              "movement": "short step left and lean back, stay in left third",
+              "expression": "playfully alert",
+              "gaze": "broklibadsha",
+              "reaction": "avoids reach"
+            },
+            "broklibadsha": {
+              "action": "make one exaggerated clumsy forward reach, misses completely",
+              "target": "bhindimortan",
+              "movement": "short step toward centre without crossing sides, glove sweeps empty space",
+              "expression": "frustrated surprise",
+              "gaze": "bhindimortan",
+              "reaction": "misses and loses balance slightly"
+            }
+          },
+          "sound": "quick cartoon WHOOSH, no speech",
+          "impact": false
+        },
+        {
+          "start": 7.55,
+          "end": 8.4,
+          "characters": {
+            "bhindimortan": {
+              "action": "quick harmless open-hand comic japat to Broklibadsha's upper arm, retract",
+              "target": "broklibadsha",
+              "movement": "spring back toward centre within left side, short stylized motion",
+              "expression": "dry triumphant grin",
+              "gaze": "broklibadsha",
+              "reaction": "redirects clumsy reach"
+            },
+            "broklibadsha": {
+              "action": "receive comic japat, do not retaliate",
+              "target": "bhindimortan",
+              "movement": "small exaggerated wobble, knees bend, hands lift in surprise",
+              "expression": "startled and flustered",
+              "gaze": "bhindimortan",
+              "reaction": "stay on feet, no fall yet"
+            }
+          },
+          "sound": "single loud comic PAT sound synchronized with contact, no words",
+          "impact": true
+        },
+        {
+          "start": 8.4,
+          "end": 10,
+          "characters": {
+            "bhindimortan": {
+              "action": "settle into exact closing state",
+              "target": "broklibadsha",
+              "movement": "left foot forward, knees slightly bent, open hands at waist, stay left",
+              "expression": "mischievous smile",
+              "gaze": "broklibadsha",
+              "reaction": "ready for next comic beat"
+            },
+            "broklibadsha": {
+              "action": "recover into exact closing state",
+              "target": "bhindimortan",
+              "movement": "remain right near centre, knees bent, both gloves lifted loosely",
+              "expression": "alarm and confusion",
+              "gaze": "bhindimortan",
+              "reaction": "still standing, stars gone"
+            }
+          },
+          "sound": "quiet ambience, light comic footstep",
+          "impact": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "purpose": "Only Bhindimortan performs fast harmless cartoon patak; Broklibadsha lands safely seated on right, then Bhindimortan delivers exact punchline. No realistic injury.",
+      "camera": "One continuous stable vertical 9:16 medium-wide two-shot, eye-level camera, both characters and feet visible, enough space on right for seated landing; same camera distance, lens, lighting, ground plane and village_bg4.png composition for all three clips. No zoom, no cutaway, no camera gaze; never crop the slap, head stars or landing.",
+      "opening": {
+        "bhindimortan": {
+          "position": "left third, at same ground depth, close to centre without crossing",
+          "orientation": "three-quarter inward toward screen right",
+          "pose": "slightly bent knees, balanced, left foot forward",
+          "hands": "both open hands at waist, ready for comic movement",
+          "gaze": "broklibadsha",
+          "expression": "confident mischievous half-smile",
+          "effects": "none"
+        },
+        "broklibadsha": {
+          "position": "right third, close to centre without crossing, same depth",
+          "orientation": "three-quarter inward toward screen left",
+          "pose": "slightly off-balance but feet still on ground, knees bent",
+          "hands": "both gloved hands lifted loosely in comic surprise",
+          "gaze": "bhindimortan",
+          "expression": "flustered and alarmed, eyes wide",
+          "effects": "previous stars gone"
+        }
+      },
+      "closing": {
+        "bhindimortan": {
+          "position": "left third, standing at same depth next to Broklibadsha",
+          "orientation": "inward and looking down toward screen right",
+          "pose": "upright relaxed stance, feet planted",
+          "hands": "left hand at waist, right open palm casually gesturing downward",
+          "gaze": "broklibadsha",
+          "expression": "dry triumphant grin",
+          "effects": "none"
+        },
+        "broklibadsha": {
+          "position": "right third, seated on dirt exactly where he landed",
+          "orientation": "three-quarter inward toward screen left, looking up",
+          "pose": "seated with knees bent, both boot soles visible, torso upright",
+          "hands": "left glove braced on dirt, right glove touching forehead",
+          "gaze": "bhindimortan",
+          "expression": "dazed but unharmed, embarrassed pout",
+          "effects": "small golden spinning stars, dust settled"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 3.2,
+          "end": 8.8,
+          "speaker": "bhindimortan",
+          "listener": "broklibadsha",
+          "text": "Le pakad! Yeh lo tohar taare, ab thoda zameen par aaram kar lo!",
+          "delivery": "Confident deadpan Hindi/Bhojpuri comic punchline, crisp and brisk, naturally amused, one delivery only, no laughter masking words."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.55,
+          "characters": {
+            "bhindimortan": {
+              "action": "begin exaggerated cartoon lift setup",
+              "target": "broklibadsha",
+              "movement": "bend knees and move toward partner within left side, open hands guide comic motion",
+              "expression": "mischievous confidence",
+              "gaze": "broklibadsha",
+              "reaction": "initiates harmless slapstick"
+            },
+            "broklibadsha": {
+              "action": "react to approaching comic move",
+              "target": "bhindimortan",
+              "movement": "knees bend further, gloves rise in surprise, remain right",
+              "expression": "wide-eyed alarm",
+              "gaze": "bhindimortan",
+              "reaction": "no counterattack or words"
+            }
+          },
+          "sound": "short comic anticipation whoosh, no dialogue",
+          "impact": false
+        },
+        {
+          "start": 0.55,
+          "end": 2.25,
+          "characters": {
+            "bhindimortan": {
+              "action": "perform one impossible exaggerated cartoon lift-and-soft-bounce patak",
+              "target": "broklibadsha",
+              "movement": "brief stylized lift and guide partner down onto his own right-side ground position, no head or neck impact, release immediately and keep feet on left",
+              "expression": "confident amused",
+              "gaze": "broklibadsha",
+              "reaction": "completes single comic action"
+            },
+            "broklibadsha": {
+              "action": "be carried by cartoon motion and land safely on bottom, upright seated",
+              "target": "bhindimortan",
+              "movement": "brief airy cartoon arc within right half, knees bend on landing, no realistic injury or violent detail",
+              "expression": "comic shock",
+              "gaze": "bhindimortan",
+              "reaction": "small dust puff at seated landing, golden stars begin spinning over his head only"
+            }
+          },
+          "sound": "fast WHOOSH then single loud cartoon DHAM synchronized with soft seated landing; dust puff and star twinkle; no speech",
+          "impact": true
+        },
+        {
+          "start": 2.25,
+          "end": 3.2,
+          "characters": {
+            "bhindimortan": {
+              "action": "stand back in left third",
+              "target": "broklibadsha",
+              "movement": "straighten knees, left hand at waist, right palm opens downward",
+              "expression": "dry triumphant grin",
+              "gaze": "broklibadsha",
+              "reaction": "looks down at seated partner"
+            },
+            "broklibadsha": {
+              "action": "settle seated, unharmed",
+              "target": "bhindimortan",
+              "movement": "left glove braces on dirt, right glove reaches forehead, knees bent",
+              "expression": "dazed embarrassed pout",
+              "gaze": "bhindimortan",
+              "reaction": "dust dissipates, stars continue"
+            }
+          },
+          "sound": "brief cartoon boing fades before dialogue",
+          "impact": false
+        },
+        {
+          "start": 3.2,
+          "end": 6.05,
+          "characters": {
+            "bhindimortan": {
+              "action": "speak first part of exact assigned punchline",
+              "target": "broklibadsha",
+              "movement": "small open-palm downward gesture toward seated partner, no contact",
+              "expression": "deadpan amusement",
+              "gaze": "broklibadsha",
+              "reaction": "delivers taare joke"
+            },
+            "broklibadsha": {
+              "action": "listen, lips closed",
+              "target": "bhindimortan",
+              "movement": "look up at speaker, steady seated pose with tiny head wobble",
+              "expression": "embarrassed disbelief",
+              "gaze": "bhindimortan",
+              "reaction": "stars spin above his own head"
+            }
+          },
+          "sound": "only Bhindimortan voice, very quiet ambience",
+          "impact": false
+        },
+        {
+          "start": 6.05,
+          "end": 8.8,
+          "characters": {
+            "bhindimortan": {
+              "action": "finish exact punchline",
+              "target": "broklibadsha",
+              "movement": "relax gesture into final right open palm, no contact",
+              "expression": "satisfied teasing grin",
+              "gaze": "broklibadsha",
+              "reaction": "completes aaram kar lo line"
+            },
+            "broklibadsha": {
+              "action": "silently react to punchline",
+              "target": "bhindimortan",
+              "movement": "right glove touches forehead, left hand on ground, knees remain bent",
+              "expression": "dazed comical pout",
+              "gaze": "bhindimortan",
+              "reaction": "gives annoyed side-eye toward speaker only, no camera gaze"
+            }
+          },
+          "sound": "only Bhindimortan voice; no new impacts",
+          "impact": false
+        },
+        {
+          "start": 8.8,
+          "end": 10,
+          "characters": {
+            "bhindimortan": {
+              "action": "hold natural lively closing reaction",
+              "target": "broklibadsha",
+              "movement": "subtle shoulder bounce and grin, stay upright left",
+              "expression": "triumphant but playful",
+              "gaze": "broklibadsha",
+              "reaction": "looks down at partner"
+            },
+            "broklibadsha": {
+              "action": "end on seated embarrassed reaction",
+              "target": "bhindimortan",
+              "movement": "tiny head wobble, stars still orbit, no freeze",
+              "expression": "comically resigned",
+              "gaze": "bhindimortan",
+              "reaction": "unharmed, dust settled"
+            }
+          },
+          "sound": "soft cartoon star twinkle, quiet ambience, no extra words",
+          "impact": false
+        }
+      ]
+    }
+  ],
+  "estimated_usd_per_generated_second": null,
+  "reuse": {}
+}
