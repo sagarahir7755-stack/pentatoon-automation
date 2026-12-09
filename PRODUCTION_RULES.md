@@ -43,16 +43,13 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - Every future production builder must import or reproduce these locked settings and pass a free preflight. Shared asset selection/validation is implemented in asset_catalog.py; 10-second reusable manifest runner generate_reel.py and manually gated production_30s.yml are implemented. Daily scheduler is not built or authorized.
 - Update Auto_Recovery.md on every meaningful milestone, with commits, runs, errors, actual billing if known, approval and exact next action. Verify every write.
 
-## Approved current asset inventory — updated 2026-12-08 IST
-35 canonical character PNG filenames (all current committed PNGs, excluding .gitkeep). Exact Git blob hashes and sizes are recorded in `characters_manifest.json`; inventory membership is not provider approval.
-- `characters/bearhabu.png`
+## Approved current asset inventory — updated 2026-12-09 IST
+31 user-locked canonical character PNG filenames (all current committed PNGs, excluding .gitkeep). Exact Git blob hashes and sizes are recorded in `characters_manifest.json`; user reports Google approval, not a guarantee of provider acceptance for every request.
 - `characters/bekli.png`
 - `characters/bhindimortan.png`
-- `characters/bombista.png`
 - `characters/broklibadsha.png`
 - `characters/chachachaboss.png`
 - `characters/dutidutidomdom.png`
-- `characters/edva.png`
 - `characters/eledin.png`
 - `characters/gandurollins.png`
 - `characters/gatar.png`
@@ -72,7 +69,6 @@ Applies to every future reel, production template, script, GitHub Actions workfl
 - `characters/remistabhai.png`
 - `characters/ripmami.png`
 - `characters/rogiuso.png`
-- `characters/roktaklu.png`
 - `characters/romanbhau.png`
 - `characters/safedsand.png`
 - `characters/seminobren.png`
@@ -91,7 +87,7 @@ Seven background PNG paths:
 - `backgrounds/village_bg7.png`
 
 Brand asset: `assets/logo.png`.
-The two uploaded spelling mismatches bearbabu.png and jedlister.png were renamed byte-for-byte to user-listed bearhabu.png and jedister.png. Legacy spellings are aliases only. pentingpappu.png is included in the current canonical roster by explicit user instruction. The deleted character PNGs and previously absent files are not required. No image content changed. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
+The remaining legacy spellings resolve only to current canonical names. Deleted bearhabu.png, bombista.png, edva.png, roktaklu.png, ortanwa.png and sinabhai.png are retired; never require them in future casting. pentingpappu.png is included in the current canonical roster by explicit user instruction. The deleted character PNGs and previously absent files are not required. No image content changed. Directory listing verifies file presence and nonzero size only. Character visual/originality checks, actual background dimensions and logo transparency/visible bounds require runtime/visual validation; do not promise legal or provider acceptance.
 
 ## Background variety and mandatory watermark
 - Choose a story-appropriate background explicitly, or use rotation/random selection from the seven catalog backgrounds. Choose once before generation and keep the same background for all three scenes; never silently replace the approved background when resuming raw clips. Avoid immediate repeat when previous background is supplied. Persist the selected background in the future reel manifest; automated history/rotation scheduling not yet implemented.
@@ -113,3 +109,8 @@ The two uploaded spelling mismatches bearbabu.png and jedlister.png were renamed
 ## Reel 3 specific approved reference packing
 - User-approved static Jogiuso-left/Rogiuso-right sheet uses unscaled original RGB PNG pixels with 160px white gap and 48px margins. Only Reel 3 explicitly verified reference strategy may use this sheet alongside original Obadoba and village_bg6. Shared payload builder reconstructs and verifies the exact sheet; no arbitrary composites or generated prior video frames. Maximum three image parts remains unchanged. No provider refusal bypass. Other reels retain existing reference policy unless separately approved.
 - Reel 3 uses dedicated manual .github/workflows/reel_3.yml; default free and paid only on first workflow_dispatch with approve_paid checked. Free CI and paid path share validated payload builder. Keep user-approved Clip 3 two-part line, simultaneous comic action/speech; review pacing and actual visual continuity.
+
+## Permanent GitHub operating responsibility — 2026-12-09 IST
+- The locked 31-character roster above is the only active cast, unless explicitly revised by the user. See Auto_Recovery.md section 68 for the authoritative recovery checkpoint.
+- Default new reel engine: Google AI/Gemini through the configured GEMINI_API_KEY and existing approved Gemini Omni model. No silent provider switch; keep ordinary moderation and separate paid approval.
+- Assistant uses authenticated GitHub tools to inspect, set up story, prompts, assets, manifests, scripts and workflows, commit on main, verify readback and update recovery. User only reviews/authorizes and presses the fresh manual Run workflow button using the direct link and exact inputs supplied by the assistant. Check actual tool permissions rather than making unsupported access claims. Do not delegate available setup to the user.

@@ -21,7 +21,6 @@ CHARACTER_ALIASES = {
     "ripimamli": "ripmami",
     "saminobrien": "seminobren",
     "solodholo": "solocholo",
-    "bearbabu": "bearhabu",
     "jedlister": "jedister",
 }
 

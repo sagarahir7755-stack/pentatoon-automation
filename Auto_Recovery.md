@@ -1,5 +1,7 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
+> **LATEST ACTIVE CHECKPOINT (2026-12-09): Read section 68 first. Permanent 31-character roster; Google AI default; assistant commits all setup, user presses Run workflow. Earlier roster counts are historical.**
+
 Last updated: 2026-12-08 17:56 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
@@ -479,3 +481,56 @@ Canonical filenames ripmami.png, seminobren.png and solocholo.png are user-confi
 ## 67. Reel 5 revision 2 — fast Hindi-heavy banter, both characters speak — 2026-12-08 IST
 - VERIFIED first paid Reel 5 run 48089716816/job 147559720249 completed success: all three Google generation submissions, final 720x1280 30.000s with audio, SHA256 ad4be7e5347394e69ca1d2bb4bca041a52e520a591de558431474a9c21bc71a8, Telegram document message_id=8, 11336057 bytes. User reports only Pankwa spoke, slap interrupted dialogue, pacing too static; requests full regeneration with Hindi-heavy lines and both speakers. Prior output preserved in old run artifacts; no overwrite of PNGs.
 - Updated reel_5_manifest.json revision 2 and generate_reel_5.py exact dialogue/speaker locks to Pankwa, Gandurollins, Gandurollins; supplied example dialogue preserved verbatim (including 'ke dukaan' and 'nikal dega'); distinct original voices, no contact/impact before first and second sentences end, quick dodge/japat, third scene patak before spoken comeback, loud synchronized cartoon SFX/stars/dust, continuous screen positions and matching boundary prompts. Chose action-first then line in clip 3 to avoid masking speech. Existing 3x10s, Google model, exact three original PNG pins, watermark, stitching and Telegram document delivery unchanged. Renamed existing workflow display to Pentatoon Reel 5 Revised Google Production; same path. Free push preflight only; paid requires fresh manual main dispatch (not rerun previous run), mode omni-approved, approve_paid true. No paid call triggered here. Actual revised output and timing/lip sync require review; local CI pending.
+
+## 68. PERMANENT CURRENT RECOVERY CHECKPOINT — 2026-12-09 IST
+
+This is the latest authoritative operating checkpoint. It supersedes older active-roster counts, retired cast lists, alternative-provider defaults, and manual-code-paste instructions. Earlier sections are historical records, not current casting instructions. Read this checkpoint, PRODUCTION_RULES.md, characters_manifest.json, and the relevant current reel files before beginning work.
+
+### Locked permanent character roster — exactly 31 PNGs
+- `characters/bekli.png`
+- `characters/bhindimortan.png`
+- `characters/broklibadsha.png`
+- `characters/chachachaboss.png`
+- `characters/dutidutidomdom.png`
+- `characters/eledin.png`
+- `characters/gandurollins.png`
+- `characters/gatar.png`
+- `characters/goncheena.png`
+- `characters/jakofattu.png`
+- `characters/jedister.png`
+- `characters/jogiuso.png`
+- `characters/kenowins.png`
+- `characters/khandarmaker.png`
+- `characters/kodibhai.png`
+- `characters/lokandkeys.png`
+- `characters/menghusen.png`
+- `characters/obadoba.png`
+- `characters/pankwa.png`
+- `characters/pentabro.png`
+- `characters/pentingpappu.png`
+- `characters/remistabhai.png`
+- `characters/ripmami.png`
+- `characters/rogiuso.png`
+- `characters/romanbhau.png`
+- `characters/safedsand.png`
+- `characters/seminobren.png`
+- `characters/solocholo.png`
+- `characters/tiffinwali.png`
+- `characters/tublestayar.png`
+- `characters/vakuri.png`
+
+- User confirms these 31 are the permanent working cast and reports Google approval. Use ONLY this roster for future casting, unless the user explicitly changes it. This is the user's roster approval; provider acceptance of each future request is not guaranteed or independently established for all 31. Retain normal provider moderation, stop on refusal, no evasion or automatic paid retries. Historical refusal records remain intact.
+- Deleted/retired names are NOT active characters and must not be restored, requested, aliased, or used by new production: ortanwa.png, sinabhai.png, bearhabu.png, bombista.png, edva.png, roktaklu.png, and any other absent/unlisted file. Ignore .gitkeep. `characters_manifest.json` is the authoritative machine-readable roster, with exact current Git blob hashes and sizes, and `asset_catalog.py` enforces it. Sync only after explicit user-approved roster changes; no silent substitutions. Existing PNGs are unchanged.
+
+### Default production engine and locked output
+- Whenever the user requests a new reel, default to the existing Google AI/Gemini API via repository secret `GEMINI_API_KEY`, currently `gemini-omni-1.2-flash`. Do not silently switch to fal.ai, Kling, or another provider. A change requires explicit user instruction and ordinary provider eligibility. Never expose secrets or ask the user to paste configured keys into chat.
+- Keep existing 3 x 10s = 30s, 720x1280 vertical 9:16, maximum three approved original PNG references per scene, fixed background, eye-contact/no-camera-look, costume and position continuity, fast Hindi dialogue with regional comedy as requested, speaker turns and synchronized action, bounded FFmpeg stitching, logo safe-zone and Telegram Document delivery. User story/approved corrections take priority within these production rules. No automatic publishing, no paid calls until explicit authorization/manual dispatch.
+
+### Assistant owns GitHub setup; user only runs workflow
+- Repository: `sagarahir7755-stack/pentatoon-automation`, branch `main`. The user has configured GitHub connector permissions for repository access. Authenticated read and write/commit access has been demonstrated; check actual available tools and permissions on each new chat rather than claiming all scopes or assuming missing access. Use the connected GitHub tools directly, not public search, to read the private repository and to commit changes.
+- The assistant is the lead developer and automation architect. On a new reel request, open Auto_Recovery.md and latest repository state first; inspect current roster, assets and hashes, relevant existing scripts, workflows and latest run logs. Prepare the story, exact approved dialogues, speaker timing, scene prompts, asset pins, manifests, Python code, workflow and necessary validation entirely in GitHub. Preserve past approved outputs and avoid stale manifests. Commit the changes to main, read back and verify, update Auto_Recovery.md with the actual commit and run evidence. Do not give the user code to paste or ask the user to perform setup that connected tools can do. If a real permission or tool blocker arises, disclose the actual blocker accurately.
+- After setup, provide the direct GitHub Actions workflow run link/button, exact workflow name, branch and inputs (normally main, omni-approved, approve_paid=true). User's only operational task is pressing Run workflow after approval. Do not tell the user to rerun a previous paid job; use a fresh manual dispatch. Free checks may run automatically; never claim visual quality or paid completion from a green local preflight. Verify actual run logs and delivery after the user runs it. If a dispatch tool is unavailable, give the run link, not a false claim of dispatch. No paid generation is triggered by this checkpoint.
+- New chat recovery: read this section FIRST, then relevant older sections and current files. Continue directly from the latest verified state without asking the user to repeat existing instructions. Update this file after meaningful changes.
+
+### Sync evidence
+- Live main tree verified at b1db555550278fff62fd36948943389e0c8efe26: exactly 31 current character PNGs. Previous inventory contained 35; removed stale entries: bearhabu, bombista, edva, roktaklu. Updated master inventory, stale alias and current production rules; historical records retained. No image bytes changed, no paid API calls or manual workflow dispatch. Automatic free validation may run on push.

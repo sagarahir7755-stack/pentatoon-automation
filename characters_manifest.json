@@ -1,15 +1,9 @@
 {
   "schema_version": 1,
   "kind": "canonical_character_inventory",
-  "source_commit": "db26c8118fa1b21fa98d8abf19a76a5ea912309f",
-  "character_count": 35,
+  "source_commit": "b1db555550278fff62fd36948943389e0c8efe26",
+  "character_count": 31,
   "characters": [
-    {
-      "name": "bearhabu",
-      "path": "characters/bearhabu.png",
-      "git_blob": "06632126ea1709e834f292b813ba5edad5e9a6a8",
-      "size_bytes": 1546993
-    },
     {
       "name": "bekli",
       "path": "characters/bekli.png",
@@ -21,12 +15,6 @@
       "path": "characters/bhindimortan.png",
       "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
       "size_bytes": 1543865
-    },
-    {
-      "name": "bombista",
-      "path": "characters/bombista.png",
-      "git_blob": "c3006ccdb89dff735397e2d4bb2700c16facbab6",
-      "size_bytes": 1531251
     },
     {
       "name": "broklibadsha",
@@ -45,12 +33,6 @@
       "path": "characters/dutidutidomdom.png",
       "git_blob": "8207d92e193f1e53bfa299d92a05dc5de1c30459",
       "size_bytes": 1814903
-    },
-    {
-      "name": "edva",
-      "path": "characters/edva.png",
-      "git_blob": "80897e95162e9111c6753c3e8cae63fc9379999a",
-      "size_bytes": 1550393
     },
     {
       "name": "eledin",
@@ -165,12 +147,6 @@
       "path": "characters/rogiuso.png",
       "git_blob": "0b3863d1e11071ab64937583748866fe0bd04e84",
       "size_bytes": 1930779
-    },
-    {
-      "name": "roktaklu",
-      "path": "characters/roktaklu.png",
-      "git_blob": "6f55640be54f4077ceb050d6d49c5d405ce04f88",
-      "size_bytes": 1965775
     },
     {
       "name": "romanbhau",
