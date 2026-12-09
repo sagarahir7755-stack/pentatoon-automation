@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from urllib.parse import urlparse
 import requests
@@ -199,6 +200,21 @@ def download_reuse(spec,plan,m,target):
             require(digest(raw)==spec["sha256"]==old["qa"]["sha256"],"Source raw clip hash mismatch")
             target.write_bytes(raw)
 
+def verify_telegram_before_generation(token, chat):
+    """Only non-billable Telegram permission checks may retry on transport failures."""
+    for attempt in range(1, 4):
+        core.log(f"V2 Telegram permission preflight: attempt {attempt}/3")
+        try:
+            core.telegram_preflight(token, chat)
+            return
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as exc:
+            # Never log raw request details: Telegram URLs contain the bot token.
+            if attempt == 3:
+                raise RuntimeError("Telegram permission preflight transport failure after 3 attempts; no Google submission") from None
+            core.log(f"V2 Telegram transient transport failure ({type(exc).__name__}); retrying permission check only")
+            time.sleep(2 ** attempt)
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--manifest",required=True,type=Path)
@@ -238,7 +254,9 @@ def main():
                 save();require(not q["hard_fail"],"Reused clip failed local QA")
                 paths[n]=dest
         token,chat=(core.secret(n) for n in ("TELEGRAM_TOKEN","TELEGRAM_CHAT_ID"))
-        core.telegram_preflight(token,chat)
+        ledger["stage"]="telegram_permission_preflight";save()
+        verify_telegram_before_generation(token,chat)
+        ledger["stage"]="google_generation";save()
         with requests.Session() as s:
             s.mount("https://",requests.adapters.HTTPAdapter(max_retries=0))
             if len(paths)<3:
@@ -256,13 +274,14 @@ def main():
                 ledger["scenes"][k].update(status="generated" if not q["hard_fail"] else "technical_qa_failed",qa=q,interaction_id=idfile.read_text().strip() if idfile.exists() else None)
                 save();require(not q["hard_fail"],"Generated clip failed severe technical QA; no retry")
                 paths[n]=path
+        ledger["stage"]="assembly";save()
         final=OUT/f"pentatoon_reel_{m['reel']}_r{m['revision']}.mp4"
         core.assemble([paths[n] for n in (1,2,3)],final,stinger_scenes=())
         q=quality(final,30,True)
         ledger["final_qa"]=q;save();require(not q["hard_fail"],"Final technical QA failed")
-        ledger["delivery"]="attempted_not_confirmed";save()
+        ledger["stage"]="telegram_document_delivery";ledger["delivery"]="attempted_not_confirmed";save()
         core.send(final,token,chat,caption=f"Pentatoon Reel #{m['reel']} r{m['revision']} | Ready for Review")
-        ledger["delivery"]="confirmed_document";ledger["status"]="complete_manual_visual_review_required";save()
+        ledger["delivery"]="confirmed_document";ledger["status"]="complete_manual_visual_review_required";ledger["stage"]="complete";save()
     except Exception as e:
         ledger["status"]="stopped_no_automatic_retry"
         ledger["error_type"]=type(e).__name__
