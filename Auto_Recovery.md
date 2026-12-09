@@ -1,8 +1,8 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-09): Read section 68 first. Permanent 31-character roster; Google AI default; assistant commits all setup, user presses Run workflow. Earlier roster counts are historical.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-09): Read sections 68 AND 69 first. Permanent 31-character roster; Google AI default; assistant commits all setup, user presses Run workflow. Mandatory Hindi/Hinglish comedy, character-by-character timed actions/reactions and anti-glitch directing checklist for every future reel. Earlier roster counts are historical.**
 
-Last updated: 2026-12-08 17:56 (IST)
+Last updated: 2026-12-09 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
@@ -540,3 +540,14 @@ This is the latest authoritative operating checkpoint. It supersedes older activ
 
 ### Sync evidence
 - Live main tree verified at b1db555550278fff62fd36948943389e0c8efe26: exactly 31 current character PNGs. Previous inventory contained 35; removed stale entries: bearhabu, bombista, edva, roktaklu. Updated master inventory, stale alias and current production rules; historical records retained. No image bytes changed, no paid API calls or manual workflow dispatch. Automatic free validation may run on push.
+
+## 69. Mandatory first-pass reel directing and anti-glitch rules — 2026-12-09 IST
+
+User explicitly locks the following creative requirements for ALL future Pentatoon reels and authorized revisions. Read together with section 68 (31-character roster, Google default, assistant-owned GitHub setup) and the expanded "Mandatory scene-level directing and first-pass quality lock" in PRODUCTION_RULES.md. The assistant must actually apply these rules to each generated prompt and story manifest before giving the user the workflow link; do not ask the user to do prompt setup.
+
+- Natural funny Hindi/Hinglish dialogue as the default, with occasional Bhojpuri/Punjabi/Bihari/Gujarati comedy words and accents appropriate to the story; exact approved words preserved. Distinct voices, precise speaking turns, no wrong speaker or overlap, correct lip-sync and clear timing. Fast-paced funny storytelling, no unnecessary pauses.
+- Every 10-second clip must contain a chronological micro-timeline. For every dialogue, running, dodging, walking, harmless cartoon slapstick or other movement/activity, explicitly assign the exact character, action, target, direction, timing, starting/ending pose and sound/effect. Describe the other characters' responses separately; no actor or dialogue swaps, unauthorized imitation or duplicated actions. Keep motion lively, never arbitrary or conflicting.
+- Story-specific listener reactions are mandatory: specify who laughs, feels sad, angry, confused, suspicious, thoughtful, shocked, scared, embarrassed, etc., as appropriate, with expression, body language, gaze, reaction timing and transitions. No generic reactions unrelated to the line/action. Only the designated speaking character moves lips for speech; other audible reactions must be assigned deliberately.
+- Lock every character's complete original outfit, identity, hairstyle, accessories, colors, proportions, scale and voice from first frame to final frame. No temporary costume change, morph, duplication, extra limbs, flicker, missing props, unplanned position changes, teleportation or camera-facing dialogue. Characters face their conversation partners and relevant action targets, never the camera. Use explicit movement paths and matching opening/closing poses at both joins. Keep consistent background/camera/lighting and existing FFmpeg assembly, three-reference limit, 3 x 10s, watermark and Telegram Document delivery.
+- Before any paid call, review exact dialogue duration, cast/actor/target mapping, chronological action/reaction beats, each boundary state, anti-glitch locks, prompt payload and technical local preflight. Goal: correct and funny on first paid attempt, minimize avoidable costs. Actual AI quality cannot be guaranteed; inspect output before declaring upload-ready. No paid retry without explicit approval; provider moderation unchanged.
+- This update is a permanent documented directing and pre-paid QA requirement. No existing reel scripts, manifests, assets or production workflows changed; no semantic video validation automation added and no paid run triggered. Future assistants must implement the checklist when creating/revising each reel's actual prompts and manifests. Previous approved outputs remain intact.
