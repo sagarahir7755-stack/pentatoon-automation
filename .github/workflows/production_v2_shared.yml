@@ -1,0 +1,64 @@
+name: Pentatoon V2 Shared Direct Production
+on:
+  workflow_call:
+    inputs:
+      manifest:
+        description: 'Assistant-fixed committed v2 reel manifest'
+        type: string
+        required: true
+      approve_paid:
+        description: 'Explicit authorization for planned new clips'
+        type: boolean
+        required: true
+    secrets:
+      GEMINI_API_KEY:
+        required: true
+      TELEGRAM_TOKEN:
+        required: true
+      TELEGRAM_CHAT_ID:
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pentatoon-v2-direct
+  cancel-in-progress: false
+jobs:
+  production:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Verify syntax and story plan without credentials
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          python -m py_compile generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_v2.py --validate-only --manifest "$MANIFEST"
+      - name: Direct approved production, technical QA, Telegram
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python generate_reel_v2.py --approve-paid --manifest "$MANIFEST"
+      - name: Retain raw clips, QA and production ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-v2-${{ github.run_id }}
+          path: output_production_v2/
+          if-no-files-found: warn
+          retention-days: 90

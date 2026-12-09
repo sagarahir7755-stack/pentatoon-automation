@@ -164,3 +164,6 @@ For each new user-approved story or explicitly authorized revision, the assistan
 - This single-dispatch rule supersedes earlier instructions that routinely requested a separate preflight workflow or separate user action before production. It does not remove essential non-billable prerequisite validation, normal provider moderation, explicit paid approval or existing historical workflows.
 
 Implementation note: no new reel has been requested in this checkpoint. This is the permanent setup/dispatch policy for future story-specific workflows; existing generation code and historical workflow definitions are left intact.
+
+## V2 production improvements — 2026-12-09 IST
+- For new Reel 6+ use generate_reel_v2.py and production_v2_shared.yml via a story-specific manual wrapper as documented in PRODUCTION_V2.md. Preserve historical runners. Character profiles, multiple timed turns, explicit action/reaction beat schema, selective approved same-reel raw clip reuse, local technical QA and per-run cost/history ledger are mandatory in future V2 setups. No extra paid service or automatic retries. Semantic QA and actual billing remain separately verified. No separate test workflow required.
