@@ -1,0 +1,19 @@
+name: Pentatoon Reel 7 Direct Google Production
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Approve Reel 7 story and three new paid 10-second Google clips'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  production:
+    uses: ./.github/workflows/production_v2_shared.yml
+    with:
+      manifest: reels/reel_7_v2.json
+      approve_paid: ${{ inputs.approve_paid }}
+    secrets: inherit

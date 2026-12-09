@@ -1,0 +1,603 @@
+{
+  "schema_version": 2,
+  "reel": 7,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Return Ka Return Gift",
+  "story_summary": "Gandurollins complains about Monday's episode, Lokandkeys replies and lands one harmless slap, Gandurollins recovers and reverses the joke with a soft cartoon seated bounce and punchline. First two user dialogues exact; final punchline and reversal proposed by director, subject to user approval.",
+  "model": "gemini-omni-1.2-flash",
+  "clip_seconds": 10,
+  "scene_count": 3,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "left": "lokandkeys",
+  "right": "gandurollins",
+  "background": "village_bg3.png",
+  "references": [
+    {
+      "path": "characters/lokandkeys.png",
+      "git_blob": "79b20a6d6db28a0963ce08b4819903184de59b55"
+    },
+    {
+      "path": "characters/gandurollins.png",
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e"
+    },
+    {
+      "path": "backgrounds/village_bg3.png",
+      "git_blob": "3c8f86eff9899b4bc2d2a549444c4a4feca2f1fd"
+    }
+  ],
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "cast_direction": {
+    "lokandkeys": {
+      "outfit": "Exact complete outfit and coverage depicted in original reference 1 throughout, including every visible garment, marking, color and accessory. No additions or removal.",
+      "appearance": "Exact original reference 1 fictional cartoon face, hair, visible markings and body proportions; reference image is sole visual authority, no inferred changes.",
+      "scale": "Preserve reference proportions and stable relative height/width on the same ground plane; no morphing or scaling."
+    },
+    "gandurollins": {
+      "outfit": "Exact complete outfit and coverage depicted in original reference 2 throughout, including every visible garment, marking, color and accessory. No additions or removal.",
+      "appearance": "Exact original reference 2 fictional cartoon face, hair, visible markings and body proportions; reference image is sole visual authority, no inferred changes.",
+      "scale": "Preserve reference proportions and stable relative height/width on the same ground plane; no morphing or scaling."
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "purpose": "Gandurollins rapidly complains about the Monday episode while Lokandkeys silently reacts with tactical amusement. No physical impact.",
+      "camera": "Identical locked vertical medium-wide full-body two-shot, both full silhouettes and ground contact visible, eye-level, fixed lens and tripod, enough horizontal action space between both characters; village_bg3 original layout, stable lighting, no zoom, cuts or reframing. LEFT Lokandkeys, RIGHT Gandurollins, consistent relative size and ground plane.",
+      "opening": {
+        "lokandkeys": {
+          "position": "left third of frame, on village road, two comfortable steps from partner",
+          "orientation": "three-quarter toward right",
+          "pose": "standing, knees loose, weight evenly balanced",
+          "hands": "arms relaxed",
+          "gaze": "gandurollins",
+          "expression": "curious, mildly amused",
+          "effects": "none"
+        },
+        "gandurollins": {
+          "position": "right third of frame, on same ground plane, two comfortable steps from partner",
+          "orientation": "three-quarter toward left",
+          "pose": "standing, slight forward lean",
+          "hands": "hands open near waist",
+          "gaze": "lokandkeys",
+          "expression": "annoyed, questioning",
+          "effects": "none"
+        }
+      },
+      "closing": {
+        "lokandkeys": {
+          "position": "left third of frame, on village road, two comfortable steps from partner",
+          "orientation": "three-quarter toward right",
+          "pose": "upright, chin slightly raised",
+          "hands": "right hand poised near chest, left relaxed",
+          "gaze": "gandurollins",
+          "expression": "smug half-smile",
+          "effects": "none"
+        },
+        "gandurollins": {
+          "position": "right third of frame, on same ground plane, two comfortable steps from partner",
+          "orientation": "three-quarter toward left",
+          "pose": "upright, expectant",
+          "hands": "hands open near waist",
+          "gaze": "lokandkeys",
+          "expression": "irritated, eyebrows raised",
+          "effects": "none"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.12,
+          "end": 9.45,
+          "speaker": "gandurollins",
+          "listener": "lokandkeys",
+          "text": "Kizbhai, tumne pichle Monday ke episode mein meri kyu baja dali? Sasura hamara to tumse koi panga naahi hai, phir bhi tu us Romanbhau ko chhodke mere piche kahe pade ho?",
+          "delivery": "Deep brisk natural Hindi with light Bhojpuri, mock grievance and sarcastic stress, one fluent utterance; no repeated words or pauses. Finish exactly before 9.45s."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.12,
+          "characters": {
+            "lokandkeys": {
+              "action": "listen",
+              "target": "gandurollins",
+              "movement": "stay planted left, turn chin toward partner",
+              "expression": "curious",
+              "gaze": "gandurollins",
+              "reaction": "anticipate complaint"
+            },
+            "gandurollins": {
+              "action": "prepare to speak",
+              "target": "lokandkeys",
+              "movement": "lean forward slightly, open palms at waist",
+              "expression": "annoyed",
+              "gaze": "lokandkeys",
+              "reaction": "ready to question"
+            }
+          },
+          "sound": "quiet village ambience",
+          "impact": false
+        },
+        {
+          "start": 0.12,
+          "end": 3.3,
+          "characters": {
+            "lokandkeys": {
+              "action": "silently listen",
+              "target": "gandurollins",
+              "movement": "raise one eyebrow and tilt head, feet fixed",
+              "expression": "amused suspicion",
+              "gaze": "gandurollins",
+              "reaction": "react to Monday complaint, lips closed"
+            },
+            "gandurollins": {
+              "action": "start assigned line and speak continuously",
+              "target": "lokandkeys",
+              "movement": "right palm opens toward partner then returns near chest, feet fixed",
+              "expression": "indignant mock outrage",
+              "gaze": "lokandkeys",
+              "reaction": "direct questioning"
+            }
+          },
+          "sound": "only Gandurollins dialogue, low ambience",
+          "impact": false
+        },
+        {
+          "start": 3.3,
+          "end": 6.4,
+          "characters": {
+            "lokandkeys": {
+              "action": "silent listening reaction",
+              "target": "gandurollins",
+              "movement": "small shoulder shrug, right hand rises toward chest",
+              "expression": "skeptical half-smile",
+              "gaze": "gandurollins",
+              "reaction": "react to no-panga claim, no speech"
+            },
+            "gandurollins": {
+              "action": "continue same exact line without restarting",
+              "target": "lokandkeys",
+              "movement": "left palm opens in questioning gesture, torso leans then straightens",
+              "expression": "confused and aggrieved",
+              "gaze": "lokandkeys",
+              "reaction": "emphasize no-panga phrase"
+            }
+          },
+          "sound": "only Gandurollins voice",
+          "impact": false
+        },
+        {
+          "start": 6.4,
+          "end": 9.45,
+          "characters": {
+            "lokandkeys": {
+              "action": "listen to end of question",
+              "target": "gandurollins",
+              "movement": "chin lifts a little, right hand poised at chest, no step",
+              "expression": "smug amusement",
+              "gaze": "gandurollins",
+              "reaction": "prepare reply but no mouth movement"
+            },
+            "gandurollins": {
+              "action": "finish remaining exact dialogue once",
+              "target": "lokandkeys",
+              "movement": "small alternating open-palmed gestures, return hands to waist",
+              "expression": "irritated, eyebrows raised",
+              "gaze": "lokandkeys",
+              "reaction": "stress final question"
+            }
+          },
+          "sound": "only Gandurollins voice; no impact",
+          "impact": false
+        },
+        {
+          "start": 9.45,
+          "end": 10,
+          "characters": {
+            "lokandkeys": {
+              "action": "settle into closing state",
+              "target": "gandurollins",
+              "movement": "tiny breathing movement, feet fixed",
+              "expression": "smug half-smile",
+              "gaze": "gandurollins",
+              "reaction": "ready to reply"
+            },
+            "gandurollins": {
+              "action": "wait for answer",
+              "target": "lokandkeys",
+              "movement": "upright, hands open near waist",
+              "expression": "expectant irritation",
+              "gaze": "lokandkeys",
+              "reaction": "lips closed"
+            }
+          },
+          "sound": "quiet ambience",
+          "impact": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "purpose": "Lokandkeys replies, finishes his exact line, then delivers one quick harmless cartoon slap to Gandurollins. Gandurollins never strikes in this clip.",
+      "camera": "Identical locked vertical medium-wide full-body two-shot, both full silhouettes and ground contact visible, eye-level, fixed lens and tripod, enough horizontal action space between both characters; village_bg3 original layout, stable lighting, no zoom, cuts or reframing. LEFT Lokandkeys, RIGHT Gandurollins, consistent relative size and ground plane.",
+      "opening": {
+        "lokandkeys": {
+          "position": "left third of frame, on village road, two comfortable steps from partner",
+          "orientation": "three-quarter toward right",
+          "pose": "upright, chin slightly raised",
+          "hands": "right hand poised near chest, left relaxed",
+          "gaze": "gandurollins",
+          "expression": "smug half-smile",
+          "effects": "none"
+        },
+        "gandurollins": {
+          "position": "right third of frame, on same ground plane, two comfortable steps from partner",
+          "orientation": "three-quarter toward left",
+          "pose": "upright, expectant",
+          "hands": "hands open near waist",
+          "gaze": "lokandkeys",
+          "expression": "irritated, eyebrows raised",
+          "effects": "none"
+        }
+      },
+      "closing": {
+        "lokandkeys": {
+          "position": "left third of frame, on village road, two comfortable steps from partner",
+          "orientation": "three-quarter toward right",
+          "pose": "upright, right foot slightly forward",
+          "hands": "right palm retracted to chest, left hand relaxed",
+          "gaze": "gandurollins",
+          "expression": "self-satisfied grin",
+          "effects": "none"
+        },
+        "gandurollins": {
+          "position": "right third of frame, on same ground plane, two comfortable steps from partner",
+          "orientation": "three-quarter toward left",
+          "pose": "knees slightly bent, feet planted, torso recoiled",
+          "hands": "left palm cups cheek, right hand near waist",
+          "gaze": "lokandkeys",
+          "expression": "dazed and offended",
+          "effects": "three small spinning cartoon stars above head"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.1,
+          "end": 7.65,
+          "speaker": "lokandkeys",
+          "listener": "gandurollins",
+          "text": "Tu sasura lambe time baad return aake sabka dhyan apni taraf khich raha tha, isliye teri bajani padi aur aage bhi bajayenge!",
+          "delivery": "Clear understated Hindi with playful Bhojpuri phrasing, cheeky confident delivery building to emphatic bajayenge. Speak fast and naturally, exact words once."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "characters": {
+            "lokandkeys": {
+              "action": "continue opening pose",
+              "target": "gandurollins",
+              "movement": "chin up, right hand near chest",
+              "expression": "smug",
+              "gaze": "gandurollins",
+              "reaction": "ready to answer"
+            },
+            "gandurollins": {
+              "action": "listen",
+              "target": "lokandkeys",
+              "movement": "hold hands at waist",
+              "expression": "irritated",
+              "gaze": "lokandkeys",
+              "reaction": "waiting"
+            }
+          },
+          "sound": "quiet ambience",
+          "impact": false
+        },
+        {
+          "start": 0.1,
+          "end": 3.7,
+          "characters": {
+            "lokandkeys": {
+              "action": "start exact reply",
+              "target": "gandurollins",
+              "movement": "right index finger briefly points toward partner then open palm, feet fixed",
+              "expression": "confident, cheeky",
+              "gaze": "gandurollins",
+              "reaction": "explain return"
+            },
+            "gandurollins": {
+              "action": "listen silently",
+              "target": "lokandkeys",
+              "movement": "hands lower, brows tighten, feet fixed",
+              "expression": "disbelieving",
+              "gaze": "lokandkeys",
+              "reaction": "react to accusation"
+            }
+          },
+          "sound": "only Lokandkeys voice",
+          "impact": false
+        },
+        {
+          "start": 3.7,
+          "end": 7.65,
+          "characters": {
+            "lokandkeys": {
+              "action": "finish remaining exact reply",
+              "target": "gandurollins",
+              "movement": "small chest-level hand sweep and forward weight shift, no contact yet",
+              "expression": "smug, teasing",
+              "gaze": "gandurollins",
+              "reaction": "emphasize final words"
+            },
+            "gandurollins": {
+              "action": "listen to last word",
+              "target": "lokandkeys",
+              "movement": "lean back slightly then settle, mouth closed",
+              "expression": "annoyed disbelief",
+              "gaze": "lokandkeys",
+              "reaction": "anticipate but do not strike"
+            }
+          },
+          "sound": "only Lokandkeys voice; no impact",
+          "impact": false
+        },
+        {
+          "start": 7.65,
+          "end": 8.55,
+          "characters": {
+            "lokandkeys": {
+              "action": "deliver a single harmless exaggerated open-palm cartoon slap then retract",
+              "target": "gandurollins",
+              "movement": "one quick right-foot step toward partner, right palm arcs sideways in a stylized contact gag, retracts, returns to left mark",
+              "expression": "mischievous grin",
+              "gaze": "gandurollins",
+              "reaction": "watch recipient recoil"
+            },
+            "gandurollins": {
+              "action": "receive comic slap, no retaliation",
+              "target": "lokandkeys",
+              "movement": "head and shoulders wobble, knees bend, feet remain right, left palm moves to cheek",
+              "expression": "shocked comic daze",
+              "gaze": "lokandkeys",
+              "reaction": "three small stars spin above own head only"
+            }
+          },
+          "sound": "one sharp CHATAAK synchronized to cartoon contact, short twinkle, no words",
+          "impact": true
+        },
+        {
+          "start": 8.55,
+          "end": 10,
+          "characters": {
+            "lokandkeys": {
+              "action": "settle into exact closing pose",
+              "target": "gandurollins",
+              "movement": "right foot slightly forward, right palm at chest, left relaxed",
+              "expression": "self-satisfied grin",
+              "gaze": "gandurollins",
+              "reaction": "watch partner"
+            },
+            "gandurollins": {
+              "action": "recover balance",
+              "target": "lokandkeys",
+              "movement": "left palm cups cheek, right near waist, knees slightly bent, no steps",
+              "expression": "dazed and offended",
+              "gaze": "lokandkeys",
+              "reaction": "stars continue spinning"
+            }
+          },
+          "sound": "short wobble and star twinkle, quiet ambience",
+          "impact": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "purpose": "Gandurollins recovers and reverses the gag with a harmless impossible cartoon soft seated bounce for Lokandkeys, then delivers the new punchline.",
+      "camera": "Identical locked vertical medium-wide full-body two-shot, both full silhouettes and ground contact visible, eye-level, fixed lens and tripod, enough horizontal action space between both characters; village_bg3 original layout, stable lighting, no zoom, cuts or reframing. LEFT Lokandkeys, RIGHT Gandurollins, consistent relative size and ground plane.",
+      "opening": {
+        "lokandkeys": {
+          "position": "left third of frame, on village road, two comfortable steps from partner",
+          "orientation": "three-quarter toward right",
+          "pose": "upright, right foot slightly forward",
+          "hands": "right palm retracted to chest, left hand relaxed",
+          "gaze": "gandurollins",
+          "expression": "self-satisfied grin",
+          "effects": "none"
+        },
+        "gandurollins": {
+          "position": "right third of frame, on same ground plane, two comfortable steps from partner",
+          "orientation": "three-quarter toward left",
+          "pose": "knees slightly bent, feet planted, torso recoiled",
+          "hands": "left palm cups cheek, right hand near waist",
+          "gaze": "lokandkeys",
+          "expression": "dazed and offended",
+          "effects": "three small spinning cartoon stars above head"
+        }
+      },
+      "closing": {
+        "lokandkeys": {
+          "position": "left third of frame, on village road, two comfortable steps from partner",
+          "orientation": "seated three-quarter toward right",
+          "pose": "upright seated, knees bent, both boots on ground",
+          "hands": "palms on thighs",
+          "gaze": "gandurollins",
+          "expression": "bewildered and embarrassed",
+          "effects": "small cartoon stars orbit above head, dust settled"
+        },
+        "gandurollins": {
+          "position": "right third of frame, on same ground plane, two comfortable steps from partner",
+          "orientation": "three-quarter toward left",
+          "pose": "standing upright, knees loose",
+          "hands": "right palm open toward seated partner, left at waist",
+          "gaze": "lokandkeys",
+          "expression": "cheeky triumphant grin",
+          "effects": "none"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 3.45,
+          "end": 8.85,
+          "speaker": "gandurollins",
+          "listener": "lokandkeys",
+          "text": "Kizbhai, return hamara tha, par landing tumhari ho gayi! Ab bajao apna episode!",
+          "delivery": "Deep brisk Hindi with light Bhojpuri, playful triumphant comeback; clear punchline, no repeated words."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.65,
+          "characters": {
+            "lokandkeys": {
+              "action": "hold smug pose and notice recovery",
+              "target": "gandurollins",
+              "movement": "right palm at chest, left hand lowers, knees loose",
+              "expression": "smug becoming puzzled",
+              "gaze": "gandurollins",
+              "reaction": "notice partner straightening"
+            },
+            "gandurollins": {
+              "action": "recover from slap",
+              "target": "lokandkeys",
+              "movement": "lower left palm from cheek, straighten knees, take one small step toward center",
+              "expression": "dazed becoming cheeky",
+              "gaze": "lokandkeys",
+              "reaction": "stars fade completely"
+            }
+          },
+          "sound": "fading star twinkle, quick comic anticipation whoosh",
+          "impact": false
+        },
+        {
+          "start": 0.65,
+          "end": 2.5,
+          "characters": {
+            "lokandkeys": {
+              "action": "receive harmless cartoon reversal, never perform the throw",
+              "target": "gandurollins",
+              "movement": "take one surprised half-step then stylized impossible weightless cartoon hop and soft seated bounce back at left mark, both boots land on ground",
+              "expression": "wide-eyed surprise",
+              "gaze": "gandurollins",
+              "reaction": "end seated upright, three stars above own head"
+            },
+            "gandurollins": {
+              "action": "perform single exaggerated cartoon lift-and-soft-seated-bounce gag",
+              "target": "lokandkeys",
+              "movement": "quick step toward center, open-handed non-realistic cartoon motion, guide partner into stylized soft bounce at left mark; no realistic fighting technique, return to right mark",
+              "expression": "cheeky determined grin",
+              "gaze": "lokandkeys",
+              "reaction": "watch partner land safely"
+            }
+          },
+          "sound": "quick WHOOSH, single DHAM synchronized with soft seated landing, dust puff and star twinkle; no speech",
+          "impact": true
+        },
+        {
+          "start": 2.5,
+          "end": 3.45,
+          "characters": {
+            "lokandkeys": {
+              "action": "settle seated",
+              "target": "gandurollins",
+              "movement": "hands on thighs, knees bent, dust settling",
+              "expression": "bewildered",
+              "gaze": "gandurollins",
+              "reaction": "stars orbit own head"
+            },
+            "gandurollins": {
+              "action": "return to exact right-side standing position",
+              "target": "lokandkeys",
+              "movement": "right palm opens toward seated partner, left at waist",
+              "expression": "triumphant amusement",
+              "gaze": "lokandkeys",
+              "reaction": "confirm partner unharmed"
+            }
+          },
+          "sound": "short comic boing fades before speech",
+          "impact": false
+        },
+        {
+          "start": 3.45,
+          "end": 6.1,
+          "characters": {
+            "lokandkeys": {
+              "action": "silently react to first punchline phrase",
+              "target": "gandurollins",
+              "movement": "tiny head tilt, brows rise, remain seated",
+              "expression": "embarrassed disbelief",
+              "gaze": "gandurollins",
+              "reaction": "lips closed"
+            },
+            "gandurollins": {
+              "action": "speak first part of exact punchline",
+              "target": "lokandkeys",
+              "movement": "open right palm toward partner, left at waist, feet fixed",
+              "expression": "cheeky grin",
+              "gaze": "lokandkeys",
+              "reaction": "stress return and landing"
+            }
+          },
+          "sound": "only Gandurollins dialogue, quiet ambience",
+          "impact": false
+        },
+        {
+          "start": 6.1,
+          "end": 8.85,
+          "characters": {
+            "lokandkeys": {
+              "action": "listen to end of punchline",
+              "target": "gandurollins",
+              "movement": "shoulders drop, palms stay on thighs, small head wobble",
+              "expression": "comic resignation",
+              "gaze": "gandurollins",
+              "reaction": "stars orbit, no words"
+            },
+            "gandurollins": {
+              "action": "finish exact punchline",
+              "target": "lokandkeys",
+              "movement": "small right-hand flourish then open palm at waist height",
+              "expression": "playful triumph",
+              "gaze": "lokandkeys",
+              "reaction": "stress episode, no extra words"
+            }
+          },
+          "sound": "only Gandurollins voice, no loud impacts",
+          "impact": false
+        },
+        {
+          "start": 8.85,
+          "end": 10,
+          "characters": {
+            "lokandkeys": {
+              "action": "hold lively seated closing reaction",
+              "target": "gandurollins",
+              "movement": "natural breathing and tiny head wobble, hands on thighs",
+              "expression": "bewildered and embarrassed",
+              "gaze": "gandurollins",
+              "reaction": "dust settled, stars remain"
+            },
+            "gandurollins": {
+              "action": "hold lively standing closing reaction",
+              "target": "lokandkeys",
+              "movement": "right palm open toward partner, left at waist, no freeze",
+              "expression": "cheeky triumphant grin",
+              "gaze": "lokandkeys",
+              "reaction": "watch partner"
+            }
+          },
+          "sound": "soft star twinkle, quiet ambience",
+          "impact": false
+        }
+      ]
+    }
+  ],
+  "estimated_usd_per_generated_second": null,
+  "reuse": {}
+}
