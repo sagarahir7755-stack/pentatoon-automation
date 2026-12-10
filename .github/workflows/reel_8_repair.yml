@@ -1,0 +1,19 @@
+name: Pentatoon Reel 8 Repair Only Clips 5 and 6
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Approve ONLY 8s + 5s repair clips (13s; estimated USD 0.91)'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    uses: ./.github/workflows/reel_8_repair_shared.yml
+    with:
+      manifest: reels/reel_8_cinematic_r2.json
+      approve_paid: ${{ inputs.approve_paid }}
+    secrets: inherit
