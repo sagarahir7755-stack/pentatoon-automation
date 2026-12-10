@@ -1,0 +1,19 @@
+name: Pentatoon Reel 8 Cinematic Google Production
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Approve six Google clips totaling 37 seconds (estimated USD 2.59)'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  production:
+    uses: ./.github/workflows/production_cinematic_shared.yml
+    with:
+      manifest: reels/reel_8_cinematic.json
+      approve_paid: ${{ inputs.approve_paid }}
+    secrets: inherit

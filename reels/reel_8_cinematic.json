@@ -1,0 +1,892 @@
+{
+  "schema_version": 3,
+  "reel": 8,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Shanivar Ka Dusra Roop",
+  "story_summary": "Pappu threatens Gatar, both exchange comic slaps, Pappu delivers a soft seated cartoon patak, then escapes with Gatar chasing.",
+  "model": "gemini-omni-1.2-flash",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "total_seconds": 37,
+  "cast": [
+    "pentingpappu",
+    "gatar"
+  ],
+  "background": "backgrounds/village_bg4.png",
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "estimated_usd_per_generated_second": 0.07,
+  "rate_source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+  "cast_direction": {
+    "pentingpappu": "Preserve exact complete original reference face, hair, clothing, markings, accessories and proportions. Lively quick Hindi, mischievous then angry.",
+    "gatar": "Preserve exact complete original reference face, hair, clothing, markings, accessories and proportions. Dry slightly raspy Hindi, grumpy then furious."
+  },
+  "object_inventory": {
+    "ground": "Fixed original village road, same reference colors/layout/daylight; no additional objects or people.",
+    "wardrobe": "Exact original reference clothing and accessories, attached to original wearer throughout.",
+    "stars": "Three bright small spinning cartoon stars above only the named recipient, fade on cue; never duplicate or transfer.",
+    "dust": "One stylized dust puff at Gatar seated landing; settles and disappears during chase.",
+    "handheld_props": "None; never invent props."
+  },
+  "scenes": [
+    {
+      "seconds": 8,
+      "visible": [
+        "pentingpappu",
+        "gatar"
+      ],
+      "camera": "Same fixed side of 180-degree axis, vertical eye-level medium-wide full-body two-shot, Pappu screen-left and Gatar screen-right, both feet visible, original village road, matching daylight, no internal cut or zoom.",
+      "opening": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "upright three-quarter right",
+            "hands": "relaxed",
+            "gaze": "gatar",
+            "expression": "mischievous smirk",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right road mark R",
+            "pose": "upright three-quarter left",
+            "hands": "relaxed",
+            "gaze": "pentingpappu",
+            "expression": "confused",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "upright three-quarter right",
+            "hands": "right palm retracted at chest; left relaxed",
+            "gaze": "gatar",
+            "expression": "laughing grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right road mark R",
+            "pose": "recoiled upright, feet planted",
+            "hands": "left palm cups left cheek; right relaxed",
+            "gaze": "pentingpappu",
+            "expression": "wincing",
+            "effects": "three bright spinning cartoon stars above head"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "three bright spinning cartoon stars above head"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.1,
+          "end": 4.65,
+          "speaker": "pentingpappu",
+          "listener": "gatar",
+          "text": "Sun Gatariya budbak, agle shanivar ke episode mein tu mera dusra roop dekhega!",
+          "delivery": "Lively quick Hindi, mischievous threat, clear and continuous; eye contact."
+        },
+        {
+          "start": 5.65,
+          "end": 7.65,
+          "speaker": "pentingpappu",
+          "listener": "gatar",
+          "text": "Hehehe...",
+          "delivery": "Loud playful laugh, one continuous laugh, no extra words."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "characters": {
+            "pentingpappu": "Face right, plant feet and smirk, lips closed.",
+            "gatar": "Face left, brows knit, feet planted."
+          },
+          "sound": "Village ambience.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 0.1,
+          "end": 4.65,
+          "characters": {
+            "pentingpappu": "Say exact line, right index rises toward Gatar then retracts, feet planted; gaze Gatar.",
+            "gatar": "Silently watch Pappu, shift brows from confused to annoyed; lips closed."
+          },
+          "sound": "Pappu voice only.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 4.65,
+          "end": 5.65,
+          "characters": {
+            "pentingpappu": "Step half a pace in with right foot, make one quick exaggerated right open-palm cartoon slap to Gatar left cheek, retract right hand, return foot to L; no further strike.",
+            "gatar": "Receive single harmless stylized slap, recoil without falling, left palm cups cheek, stay on R, no retaliation."
+          },
+          "sound": "One loud crisp CHATAAK on contact, brief twinkle, no speech.",
+          "objects": "Exactly three bright stars appear over Gatar only and spin; no other changes.",
+          "impact": true
+        },
+        {
+          "start": 5.65,
+          "end": 7.65,
+          "characters": {
+            "pentingpappu": "Laugh Hehehe toward Gatar, shoulder bounce, right hand at chest.",
+            "gatar": "Wince, hold left cheek, glare weakly left, lips closed."
+          },
+          "sound": "Pappu laugh, soft star twinkle.",
+          "objects": "Gatar stars remain visible.",
+          "impact": false
+        },
+        {
+          "start": 7.65,
+          "end": 8,
+          "characters": {
+            "pentingpappu": "Settle into s1 grin, feet planted, no speech.",
+            "gatar": "Hold cheek, same recoil and stars, no speech."
+          },
+          "sound": "Ambience.",
+          "objects": "Gatar stars remain visible.",
+          "impact": false
+        }
+      ],
+      "purpose": "Threat, slap, laugh.",
+      "number": 1,
+      "start": 0,
+      "end": 8,
+      "references": [
+        {
+          "path": "characters/pentingpappu.png",
+          "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5"
+        },
+        {
+          "path": "characters/gatar.png",
+          "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "offscreen": []
+    },
+    {
+      "seconds": 3,
+      "visible": [
+        "gatar"
+      ],
+      "camera": "Medium-close solo Gatar, crop original village background from same axis; ONLY Gatar visible, looking off-screen left toward Pappu, no reflection/silhouette/extra character; same costume and head scale natural for crop.",
+      "opening": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "upright three-quarter right",
+            "hands": "right palm retracted at chest; left relaxed",
+            "gaze": "gatar",
+            "expression": "laughing grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right road mark R",
+            "pose": "recoiled upright, feet planted",
+            "hands": "left palm cups left cheek; right relaxed",
+            "gaze": "pentingpappu",
+            "expression": "wincing",
+            "effects": "three bright spinning cartoon stars above head"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "three bright spinning cartoon stars above head"
+        }
+      },
+      "closing": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "upright three-quarter right",
+            "hands": "right palm at chest; left relaxed",
+            "gaze": "gatar",
+            "expression": "smug grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right road mark R",
+            "pose": "upright three-quarter left, jaw tight",
+            "hands": "left palm lowered; right fist near waist",
+            "gaze": "pentingpappu",
+            "expression": "furious",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none"
+        }
+      },
+      "dialogue_turns": [],
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "characters": {
+            "pentingpappu": "OFFSCREEN at L; hold grin, silent, do not enter frame.",
+            "gatar": "Hold left cheek, wince, squeeze eyes briefly then reopen toward left, keep feet planted."
+          },
+          "sound": "Soft star twinkle and ambience, no dialogue.",
+          "objects": "Exactly three Gatar stars gradually fade to none.",
+          "impact": false
+        },
+        {
+          "start": 1.5,
+          "end": 3,
+          "characters": {
+            "pentingpappu": "OFFSCREEN at L, silent, stay still.",
+            "gatar": "Lower left hand, tighten jaw and brows, right fist at waist, glare off-screen left, no speech."
+          },
+          "sound": "Quiet comic anger breath, no words.",
+          "objects": "Stars absent by end.",
+          "impact": false
+        }
+      ],
+      "purpose": "Solo reaction: pain becomes anger.",
+      "number": 2,
+      "start": 8,
+      "end": 11,
+      "references": [
+        {
+          "path": "characters/gatar.png",
+          "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "offscreen": [
+        "pentingpappu"
+      ]
+    },
+    {
+      "seconds": 10,
+      "visible": [
+        "pentingpappu",
+        "gatar"
+      ],
+      "camera": "Same fixed side of 180-degree axis, vertical eye-level medium-wide full-body two-shot, Pappu screen-left and Gatar screen-right, both feet visible, original village road, matching daylight, no internal cut or zoom.",
+      "opening": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "upright three-quarter right",
+            "hands": "right palm at chest; left relaxed",
+            "gaze": "gatar",
+            "expression": "smug grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right road mark R",
+            "pose": "upright three-quarter left, jaw tight",
+            "hands": "left palm lowered; right fist near waist",
+            "gaze": "pentingpappu",
+            "expression": "furious",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "recoiled upright, feet planted",
+            "hands": "left palm cups left cheek; right relaxed",
+            "gaze": "gatar",
+            "expression": "startled pain",
+            "effects": "three bright spinning cartoon stars above head"
+          },
+          "gatar": {
+            "position": "right side near L, one arm reach",
+            "pose": "upright three-quarter left, right foot forward",
+            "hands": "right palm retracted to chest; left relaxed",
+            "gaze": "pentingpappu",
+            "expression": "arrogant laughing grin",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "three bright spinning cartoon stars above head",
+          "stars_g": "none"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.15,
+          "end": 7.75,
+          "speaker": "gatar",
+          "listener": "pentingpappu",
+          "text": "Oye sun penting ki dukaan, tu jo chahe woh roop leke aana, lekin jab asli kushti chalu hogi tab tujhe pata chalega ee Gatar kya cheez ba!",
+          "delivery": "Dry slightly raspy Hindi with Bhojpuri ending, rapid but clear, one continuous delivery."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.15,
+          "characters": {
+            "pentingpappu": "Hold smug grin and watch right.",
+            "gatar": "Lean left, ready to reply, look at Pappu."
+          },
+          "sound": "Ambience.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 0.15,
+          "end": 3.35,
+          "characters": {
+            "pentingpappu": "Listen silently, cocky grin, feet on L.",
+            "gatar": "Begin exact reply, step toward Pappu with right foot then point right index at him; gaze Pappu."
+          },
+          "sound": "Gatar voice only.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 3.35,
+          "end": 7.75,
+          "characters": {
+            "pentingpappu": "Smile fades to startled; keep hands near chest, lips closed.",
+            "gatar": "Finish exact line once, right index retracts, feet settle near L on right side, gaze Pappu."
+          },
+          "sound": "Gatar voice only.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 7.75,
+          "end": 8.55,
+          "characters": {
+            "pentingpappu": "Receive single right open-palm cartoon slap on left cheek, recoil upright, left palm cups cheek; no counterattack.",
+            "gatar": "Deliver one fast exaggerated harmless right open-palm slap, retract to chest, hold stance."
+          },
+          "sound": "One loud CHATAAK, stars twinkle, no speech.",
+          "objects": "Exactly three stars appear over Pappu only.",
+          "impact": true
+        },
+        {
+          "start": 8.55,
+          "end": 9.8,
+          "characters": {
+            "pentingpappu": "Wince and hold cheek, gaze Gatar, lips closed.",
+            "gatar": "One loud arrogant wordless laugh, shoulders bounce; no second strike."
+          },
+          "sound": "Gatar wordless laugh, star twinkle.",
+          "objects": "Pappu stars remain visible.",
+          "impact": false
+        },
+        {
+          "start": 9.8,
+          "end": 10,
+          "characters": {
+            "pentingpappu": "Hold recoiled pose and stars, silent.",
+            "gatar": "Settle into arrogant grin, right hand at chest."
+          },
+          "sound": "Ambience.",
+          "objects": "Pappu stars remain visible.",
+          "impact": false
+        }
+      ],
+      "purpose": "Retort, reversal slap and laugh.",
+      "number": 3,
+      "start": 11,
+      "end": 21,
+      "references": [
+        {
+          "path": "characters/pentingpappu.png",
+          "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5"
+        },
+        {
+          "path": "characters/gatar.png",
+          "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "offscreen": []
+    },
+    {
+      "seconds": 3,
+      "visible": [
+        "pentingpappu"
+      ],
+      "camera": "Medium-close solo Pappu, same camera axis and original village background crop; ONLY Pappu visible looking off-screen right toward Gatar, no reflections or second silhouette.",
+      "opening": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "recoiled upright, feet planted",
+            "hands": "left palm cups left cheek; right relaxed",
+            "gaze": "gatar",
+            "expression": "startled pain",
+            "effects": "three bright spinning cartoon stars above head"
+          },
+          "gatar": {
+            "position": "right side near L, one arm reach",
+            "pose": "upright three-quarter left, right foot forward",
+            "hands": "right palm retracted to chest; left relaxed",
+            "gaze": "pentingpappu",
+            "expression": "arrogant laughing grin",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "three bright spinning cartoon stars above head",
+          "stars_g": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "forward-ready, both feet planted, knees bent",
+            "hands": "both fists clenched near waist",
+            "gaze": "gatar",
+            "expression": "furious",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right side near L, one arm reach",
+            "pose": "upright three-quarter left, right foot forward",
+            "hands": "right palm at chest; left relaxed",
+            "gaze": "pentingpappu",
+            "expression": "smug grin",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.65,
+          "end": 2.85,
+          "speaker": "pentingpappu",
+          "listener": "gatar",
+          "text": "Ruk tu, batata hoon main tujhe!",
+          "delivery": "Quick furious Hindi, clearly articulated, teeth unclench only while speaking."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.65,
+          "characters": {
+            "pentingpappu": "Briefly shake head, lower left hand and clench both fists, eyes off-screen right.",
+            "gatar": "OFFSCREEN near L on right, silent, hold smug grin and stance."
+          },
+          "sound": "Short fading twinkle, no words.",
+          "objects": "Pappu stars fade fully.",
+          "impact": false
+        },
+        {
+          "start": 0.65,
+          "end": 2.85,
+          "characters": {
+            "pentingpappu": "Snap exact line toward Gatar, fists clenched, knees bend slightly; no forward travel yet.",
+            "gatar": "OFFSCREEN same position, silent, no frame entry."
+          },
+          "sound": "Pappu voice only.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 2.85,
+          "end": 3,
+          "characters": {
+            "pentingpappu": "Close lips and hold charge-ready pose.",
+            "gatar": "OFFSCREEN unchanged, silent."
+          },
+          "sound": "Ambience.",
+          "objects": "No stars.",
+          "impact": false
+        }
+      ],
+      "purpose": "Solo angry reply.",
+      "number": 4,
+      "start": 21,
+      "end": 24,
+      "references": [
+        {
+          "path": "characters/pentingpappu.png",
+          "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "offscreen": [
+        "gatar"
+      ]
+    },
+    {
+      "seconds": 8,
+      "visible": [
+        "pentingpappu",
+        "gatar"
+      ],
+      "camera": "Same fixed side of 180-degree axis, vertical eye-level medium-wide full-body two-shot, Pappu screen-left and Gatar screen-right, both feet visible, original village road, matching daylight, no internal cut or zoom.",
+      "opening": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "forward-ready, both feet planted, knees bent",
+            "hands": "both fists clenched near waist",
+            "gaze": "gatar",
+            "expression": "furious",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "right side near L, one arm reach",
+            "pose": "upright three-quarter left, right foot forward",
+            "hands": "right palm at chest; left relaxed",
+            "gaze": "pentingpappu",
+            "expression": "smug grin",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "standing just left of grounded partner, facing down-right",
+            "hands": "right index points down, left relaxed",
+            "gaze": "gatar",
+            "expression": "triumphant grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "road center near R",
+            "pose": "seated safely on road, knees bent",
+            "hands": "palms beside hips",
+            "gaze": "pentingpappu",
+            "expression": "dazed",
+            "effects": "three bright spinning cartoon stars above head"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "small dust puff settling around Gatar",
+          "stars_p": "none",
+          "stars_g": "three bright spinning cartoon stars above head"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 5.1,
+          "end": 7.5,
+          "speaker": "pentingpappu",
+          "listener": "gatar",
+          "text": "Ee le sasur ka nati!",
+          "delivery": "Sharp triumphant Bhojpuri punchline, point down, clear speech."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.65,
+          "characters": {
+            "pentingpappu": "Charge one short fast step right toward Gatar, arms open for comic grab.",
+            "gatar": "Surprise, brace feet, hands open, gaze Pappu."
+          },
+          "sound": "Quick WHOOSH, no speech.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 0.65,
+          "end": 2.3,
+          "characters": {
+            "pentingpappu": "Grab Gatar at upper arms/torso with both hands in impossible weightless cartoon lift, keep own feet grounded, pivot right toward road center.",
+            "gatar": "Only receive lift, legs tuck, hands up in surprise, eyes Pappu; no counterattack."
+          },
+          "sound": "Comic lift whoosh.",
+          "objects": "No props, both outfits intact.",
+          "impact": false
+        },
+        {
+          "start": 2.3,
+          "end": 3.25,
+          "characters": {
+            "pentingpappu": "Lower into exaggerated safe cartoon patak with soft seated bounce on road; release both hands at landing, no head/neck impact, no injury.",
+            "gatar": "Land seated, knees bent, palms beside hips, comic recoil only."
+          },
+          "sound": "One loud DHAM precisely on seated landing, no speech.",
+          "objects": "Big cartoon dust puff on road around Gatar and exactly three stars above Gatar.",
+          "impact": true
+        },
+        {
+          "start": 3.25,
+          "end": 5.1,
+          "characters": {
+            "pentingpappu": "Step to left of Gatar, face down-right, right index points at him.",
+            "gatar": "Stay seated, dizzy, look up at Pappu, no dialogue."
+          },
+          "sound": "Dust poof and soft twinkle.",
+          "objects": "Dust settles smaller; stars continue.",
+          "impact": false
+        },
+        {
+          "start": 5.1,
+          "end": 7.5,
+          "characters": {
+            "pentingpappu": "Speak exact punchline, point down, grin.",
+            "gatar": "Silent offended daze, watch Pappu, remain seated."
+          },
+          "sound": "Pappu voice only; quiet twinkle.",
+          "objects": "Stars continue, dust settles.",
+          "impact": false
+        },
+        {
+          "start": 7.5,
+          "end": 8,
+          "characters": {
+            "pentingpappu": "Hold pointing grin on left, lips closed.",
+            "gatar": "Remain seated, gaze Pappu, stars spinning."
+          },
+          "sound": "Ambience.",
+          "objects": "Small settling dust, three stars.",
+          "impact": false
+        }
+      ],
+      "purpose": "Harmless exaggerated lift, soft seated cartoon slam, punchline.",
+      "number": 5,
+      "start": 24,
+      "end": 32,
+      "references": [
+        {
+          "path": "characters/pentingpappu.png",
+          "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5"
+        },
+        {
+          "path": "characters/gatar.png",
+          "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "offscreen": []
+    },
+    {
+      "seconds": 5,
+      "visible": [
+        "pentingpappu",
+        "gatar"
+      ],
+      "camera": "Wide full-body action shot from same axis, road visible to screen-right, enough runway for both characters, no internal cut, static wider lens.",
+      "opening": {
+        "characters": {
+          "pentingpappu": {
+            "position": "left road mark L",
+            "pose": "standing just left of grounded partner, facing down-right",
+            "hands": "right index points down, left relaxed",
+            "gaze": "gatar",
+            "expression": "triumphant grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "road center near R",
+            "pose": "seated safely on road, knees bent",
+            "hands": "palms beside hips",
+            "gaze": "pentingpappu",
+            "expression": "dazed",
+            "effects": "three bright spinning cartoon stars above head"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "small dust puff settling around Gatar",
+          "stars_p": "none",
+          "stars_g": "three bright spinning cartoon stars above head"
+        }
+      },
+      "closing": {
+        "characters": {
+          "pentingpappu": {
+            "position": "road far right, ahead by two strides",
+            "pose": "running screen-right",
+            "hands": "arms pumping",
+            "gaze": "road ahead",
+            "expression": "laughing grin",
+            "effects": "none"
+          },
+          "gatar": {
+            "position": "road right, two strides behind Pappu",
+            "pose": "running screen-right",
+            "hands": "right fist briefly shakes then pumps; left pumps",
+            "gaze": "pentingpappu",
+            "expression": "comic rage",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village road, fixed, no change",
+          "wardrobe": "Both complete original outfits and accessories unchanged",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none"
+        }
+      },
+      "dialogue_turns": [
+        {
+          "start": 0.1,
+          "end": 1.25,
+          "speaker": "pentingpappu",
+          "listener": "gatar",
+          "text": "Hehehe...",
+          "delivery": "Loud mischievous laugh while turning away."
+        },
+        {
+          "start": 2.55,
+          "end": 4.8,
+          "speaker": "gatar",
+          "listener": "pentingpappu",
+          "text": "Ruk budbak penting ki dukaan, ruk!",
+          "delivery": "Raspy furious shout while chasing; exact words once."
+        }
+      ],
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.1,
+          "characters": {
+            "pentingpappu": "Hold pointing grin, turn shoulders right.",
+            "gatar": "Seated and dazed, look up."
+          },
+          "sound": "Ambience.",
+          "objects": "Dust settling and stars present.",
+          "impact": false
+        },
+        {
+          "start": 0.1,
+          "end": 1.25,
+          "characters": {
+            "pentingpappu": "Laugh Hehehe, drop pointing hand, pivot screen-right and begin sprint; gaze road ahead, briefly glance toward Gatar before turning.",
+            "gatar": "Plant palms, lean forward to rise, glare at Pappu."
+          },
+          "sound": "Pappu laugh and footsteps.",
+          "objects": "Gatar stars fade; dust dissipates.",
+          "impact": false
+        },
+        {
+          "start": 1.25,
+          "end": 2.55,
+          "characters": {
+            "pentingpappu": "Sprint right with alternating arms and feet, gain two strides, do not look at camera.",
+            "gatar": "Scramble to feet, chase screen-right, right fist raises, eyes Pappu."
+          },
+          "sound": "Fast comic footsteps; no words.",
+          "objects": "Stars and dust fully gone.",
+          "impact": false
+        },
+        {
+          "start": 2.55,
+          "end": 4.8,
+          "characters": {
+            "pentingpappu": "Keep sprinting right, mouth closed, gaze road ahead.",
+            "gatar": "Chase exactly two strides behind, shake right fist once then pump arms, shout exact line toward Pappu."
+          },
+          "sound": "Gatar shout and running steps; no overlap.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        },
+        {
+          "start": 4.8,
+          "end": 5,
+          "characters": {
+            "pentingpappu": "Continue running right, no freeze, no extra words.",
+            "gatar": "Continue chase behind Pappu, no contact, lips closed."
+          },
+          "sound": "Footsteps, cut at end.",
+          "objects": "No prop changes; preserve ground and wardrobe.",
+          "impact": false
+        }
+      ],
+      "purpose": "Laugh, run, angry pursuit.",
+      "number": 6,
+      "start": 32,
+      "end": 37,
+      "references": [
+        {
+          "path": "characters/pentingpappu.png",
+          "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5"
+        },
+        {
+          "path": "characters/gatar.png",
+          "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "offscreen": []
+    }
+  ],
+  "reuse": {}
+}
