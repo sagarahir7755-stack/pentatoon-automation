@@ -1,0 +1,1561 @@
+{
+  "schema_version": 3,
+  "reel": 11,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Protein Ki Dukaan",
+  "story_summary": "A cheerful fictional cartoon wins a wrestling prize, exchanges comic banter and harmless slapstick with a stern rival, then chases him down a sunny village path as two cameos laugh.",
+  "model": "gemini-omni-1.2-flash",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "total_seconds": 57,
+  "cast": [
+    "kenowins",
+    "seminobren",
+    "kodibhai",
+    "pankwa"
+  ],
+  "background": "backgrounds/village_bg4.png",
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "estimated_usd_per_generated_second": 0.07,
+  "rate_source": "Previously recorded rate in Reel 10; actual current billing unverified",
+  "cast_direction": {
+    "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT, calm skeptical established profile, steady rounded Hindi; cheerful then furious, brisk intelligible speech, chase behind.",
+    "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT, stern sarcastic, measured deeper dry Hindi-Bhojpuri; anger then panic, chase ahead.",
+    "kodibhai": "kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) LEFT cameo only; dramatic animated rising-falling Hindi, distinct voice.",
+    "pankwa": "pankwa (exact original pankwa.png identity, outfit, colors and anatomy) RIGHT cameo only; slightly nasal brisk Hindi, distinct laugh and voice."
+  },
+  "object_inventory": {
+    "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+    "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+    "dust": "Only planned cartoon dust on dirt and subtle ambient motes.",
+    "stars": "Only Seminobren's bright cartoon stars after Clip 4; fade before Clip 6.",
+    "steam": "Small cartoon steam only Clip 5, fades before Clip 6."
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 5,
+      "start": 0,
+      "end": 5,
+      "visible": [
+        "kenowins",
+        "seminobren"
+      ],
+      "offscreen": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium stable two-shot, Kenowins LEFT walks in, Seminobren RIGHT. Same side of encounter axis.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "approaching LEFT encounter mark from screen LEFT",
+            "pose": "walking toward mark",
+            "hands": "arms swing naturally",
+            "gaze": "seminobren",
+            "expression": "happy grin",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright, planted, tapping foot",
+            "hands": "arms crossed",
+            "gaze": "kenowins",
+            "expression": "stern impatient",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright feet planted",
+            "hands": "arms relaxed",
+            "gaze": "seminobren",
+            "expression": "happy grin",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright feet planted",
+            "hands": "arms crossed",
+            "gaze": "kenowins",
+            "expression": "stern impatient",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 3.8,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT enters from left with genuine stepping and swinging arms, cheerful grin, eyes on Seminobren.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT serious arms crossed, impatient foot tapping, eyes on Kenowins.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Natural footsteps, breeze, no speech.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 3.8,
+          "end": 5,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) arrives at LEFT mark, feet settle naturally, grin.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT stays planted, arms crossed, taps foot then settles.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Natural ambience.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": []
+    },
+    {
+      "number": 2,
+      "seconds": 8,
+      "start": 5,
+      "end": 13,
+      "visible": [
+        "kenowins",
+        "seminobren"
+      ],
+      "offscreen": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "OTS behind LEFT shoulder of Kenowins, visible foreground shoulder LEFT, Seminobren sharply focused RIGHT; preserve same camera side and gaze.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh); natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright feet planted",
+            "hands": "arms relaxed",
+            "gaze": "seminobren",
+            "expression": "happy grin",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright feet planted",
+            "hands": "arms crossed",
+            "gaze": "kenowins",
+            "expression": "stern impatient",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright facing partner",
+            "hands": "arms relaxed",
+            "gaze": "seminobren",
+            "expression": "amused",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright leaning slightly left",
+            "hands": "one pointing hand, other lowered",
+            "gaze": "kenowins",
+            "expression": "frowning challenge",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 8,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT foreground shoulder, silent, natural small nod, eyes RIGHT, never lipsync.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT frowns, uncrosses one arm and points; exact assigned dialogue, natural blinks, eyebrows and head bobs; other hand lowered.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Seminobren sole dialogue and faint breeze.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.15,
+          "end": 7.85,
+          "speaker": "seminobren",
+          "listener": "kenowins",
+          "text": "Oye protein ki dukaan, itna khush kahe ho raha sasur ka nati? Lagta hai tera bhi game bajana padega!",
+          "delivery": "Sole deeper dry measured Hindi-Bhojpuri voice, clear teasing challenge, crisp words, no camera gaze."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 3,
+      "seconds": 10,
+      "start": 13,
+      "end": 23,
+      "visible": [
+        "kenowins",
+        "seminobren"
+      ],
+      "offscreen": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium two-shot, Kenowins LEFT, Seminobren RIGHT, same axis, faces and hands clear.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright facing partner",
+            "hands": "arms relaxed",
+            "gaze": "seminobren",
+            "expression": "amused",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright leaning slightly left",
+            "hands": "one pointing hand, other lowered",
+            "gaze": "kenowins",
+            "expression": "frowning challenge",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright, slightly stern",
+            "hands": "hands ready at sides",
+            "gaze": "seminobren",
+            "expression": "grin turns irritated",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright planted",
+            "hands": "fists clenched at sides",
+            "gaze": "kenowins",
+            "expression": "annoyed",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.5,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT laughs Hehehe!, shoulders bounce, mouth closes before speech.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT silent eye roll, clenches fists, no speech.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Kenowins short laugh.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 0.5,
+          "end": 10,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT exact rapid reply, initially joyful then irritation, subtle speech gesture, ends upright hands at sides.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT clenches fists, rolls eyes and shifts weight, natural micro-action, no audible reply or lip movement.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Kenowins sole exact dialogue.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.5,
+          "end": 9.98,
+          "speaker": "kenowins",
+          "listener": "seminobren",
+          "text": "Bade dino baad kushti mein bada prize jeeta hai, isliye khushi ka thikana nahi hai! Aur tu sasura abhi mera mood mat kharab kar, agar ye khushi gusse mein badal gayi toh us gusse ka sabse pehla shikaar tu banega, samjha budbak?",
+          "delivery": "Steady rounded Hindi voice, brisk 4.43 words/s, natural phrasing with very short pauses, joyful then annoyed, no words dropped."
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 0,
+          "end": 0.45,
+          "character": "kenowins",
+          "type": "short laugh",
+          "text": "Hehehe!"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "seconds": 5,
+      "start": 23,
+      "end": 28,
+      "visible": [
+        "kenowins",
+        "seminobren"
+      ],
+      "offscreen": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium-wide action two-shot, both actors fully framed with ample crop margin, stable camera, Kenowins LEFT only attacker, Seminobren RIGHT only recipient; no AI impact shake or zoom.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright, slightly stern",
+            "hands": "hands ready at sides",
+            "gaze": "seminobren",
+            "expression": "grin turns irritated",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright planted",
+            "hands": "fists clenched at sides",
+            "gaze": "kenowins",
+            "expression": "annoyed",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright after comic impact",
+            "hands": "striking hand returned to side",
+            "gaze": "seminobren",
+            "expression": "irritated",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright wobbly then stable",
+            "hands": "hand on own cheek",
+            "gaze": "kenowins",
+            "expression": "stunned",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "bright stars diminishing above Seminobren",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT annoyed, prepares harmless exaggerated cartoon gag; maintains position.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT clenched fists, looks left, brief puzzled blink.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Ambient breeze.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 1.4,
+          "end": 1.8,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT 0.4s broad exaggerated cartoon arm wind-up, pulling the striking arm back; only Kenowins initiates action.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT raises brows, watches Kenowins; no counterattack.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Comic anticipatory whoosh.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 1.8,
+          "end": 1.97,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT executes single quick harmless cartoon slap gag to Seminobren; no realistic injury.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT receives only, springs back in place, comic recoil.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "One loud stylized slap SFX.",
+          "objects": "Fixed environment; original wardrobe intact; single harmless cartoon impact cue, clean dust/stars as specified.",
+          "impact": true
+        },
+        {
+          "start": 1.97,
+          "end": 5,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT returns hand to side, remains LEFT and silent.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT holds own cheek, bright spinning stars above head, wobbles then steadies, no injury or speech.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Stars twinkle then fade, no extra hits.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": []
+    },
+    {
+      "number": 5,
+      "seconds": 3,
+      "start": 28,
+      "end": 31,
+      "visible": [
+        "seminobren"
+      ],
+      "offscreen": [
+        "kenowins",
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Solo slight low-angle close-up of Seminobren at RIGHT world mark; offscreen Kenowins LEFT eyeline, no other character.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh); natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright after comic impact",
+            "hands": "striking hand returned to side",
+            "gaze": "seminobren",
+            "expression": "irritated",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright wobbly then stable",
+            "hands": "hand on own cheek",
+            "gaze": "kenowins",
+            "expression": "stunned",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "bright stars diminishing above Seminobren",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright waiting",
+            "hands": "hands at sides",
+            "gaze": "seminobren",
+            "expression": "watchful",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright, poised",
+            "hands": "fists clenched",
+            "gaze": "kenowins",
+            "expression": "cartoon red anger",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "fully faded",
+          "steam": "small steam fading"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.35,
+          "characters": {
+            "kenowins": "OFFSCREEN: kenowins (exact original kenowins.png identity, outfit, colors and anatomy) remains at LEFT mark, silent, never visible.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) solo, same RIGHT world mark, stars fade, face cartoon-red and tiny steam puffs from ears, clenched teeth.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Quiet comic steam puff.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 0.35,
+          "end": 2.85,
+          "characters": {
+            "kenowins": "OFFSCREEN: kenowins (exact original kenowins.png identity, outfit, colors and anatomy) remains at LEFT mark, silent, never visible.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) solo exact angry line, looks offscreen LEFT, fists clench; no lens gaze.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Seminobren sole dialogue.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 2.85,
+          "end": 3,
+          "characters": {
+            "kenowins": "OFFSCREEN: kenowins (exact original kenowins.png identity, outfit, colors and anatomy) remains at LEFT mark, silent, never visible.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) settles into ready stance, fists down, steam fading.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Natural tail.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.35,
+          "end": 2.85,
+          "speaker": "seminobren",
+          "listener": "kenowins",
+          "text": "Ruk sasur ke nati!",
+          "delivery": "Deep sharp angry comic delivery, offscreen LEFT eyeline."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 6,
+      "seconds": 8,
+      "start": 31,
+      "end": 39,
+      "visible": [
+        "kenowins",
+        "seminobren"
+      ],
+      "offscreen": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Wide stable action two-shot with ample crop margin, Kenowins LEFT recipient and Seminobren RIGHT only actor, no side swap; harmless exaggerated cartoon physics; no AI impact shake or zoom.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright waiting",
+            "hands": "hands at sides",
+            "gaze": "seminobren",
+            "expression": "watchful",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright, poised",
+            "hands": "fists clenched",
+            "gaze": "kenowins",
+            "expression": "cartoon red anger",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "none",
+          "stars": "fully faded",
+          "steam": "small steam fading"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "seated on dirt, visibly unharmed after elastic bounce",
+            "hands": "palms near ground",
+            "gaze": "seminobren",
+            "expression": "comic wince",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "standing balanced",
+            "hands": "hands lowered",
+            "gaze": "kenowins",
+            "expression": "stern",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "settling dust at LEFT",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.1,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT watchful, remains on mark.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT closes distance within established RIGHT half, keeps axis, only initiator.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Footsteps, no speech.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 1.1,
+          "end": 1.5,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT surprised, passive recipient, does not counter.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT 0.4s brief crouch and exaggerated cartoon squash-and-stretch anticipation.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Short comic whoosh.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 1.5,
+          "end": 4.3,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT is hoisted high onto Seminobren's shoulders in an impossible elastic cartoon gag, stays on LEFT half of world axis, expressive surprise, no realistic injury.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT only performer of exaggerated cartoon shoulder-hoist, feet grounded, no role switch.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Comic lift whoosh, no dialogue.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 4.3,
+          "end": 4.47,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT lands in harmless elastic seated bounce, comic wince, no injury.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT completes single cartoon patak gag then stands balanced, remains RIGHT.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "One loud cartoon thud, dust burst.",
+          "objects": "Fixed environment; original wardrobe intact; single harmless cartoon impact cue, clean dust/stars as specified.",
+          "impact": true
+        },
+        {
+          "start": 4.47,
+          "end": 8,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT seated visibly unharmed, palms by ground, comic wince changes to irritation.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT releases and returns hands to sides, stern look LEFT; no repeated impact.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Dust settles, breeze, no extra voices.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": []
+    },
+    {
+      "number": 7,
+      "seconds": 5,
+      "start": 39,
+      "end": 44,
+      "visible": [
+        "kenowins"
+      ],
+      "offscreen": [
+        "seminobren",
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Solo close-up of Kenowins at LEFT world mark, gentle high-to-low camera movement while rising, same axis; offscreen Seminobren RIGHT eyeline.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh); natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "seated on dirt, visibly unharmed after elastic bounce",
+            "hands": "palms near ground",
+            "gaze": "seminobren",
+            "expression": "comic wince",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "standing balanced",
+            "hands": "hands lowered",
+            "gaze": "kenowins",
+            "expression": "stern",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "settling dust at LEFT",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright poised to pursue",
+            "hands": "one fist raised",
+            "gaze": "seminobren",
+            "expression": "furious cartoon expression",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright poised to flee RIGHT",
+            "hands": "arms ready to run",
+            "gaze": "kenowins",
+            "expression": "startled",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "nearly settled",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.35,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) solo starts seated at LEFT mark matching prior end, rises naturally, shakes fist, expression becomes furious.",
+            "seminobren": "OFFSCREEN: seminobren (exact original seminobren.png identity, outfit, colors and anatomy) remains at RIGHT mark, silent, never visible.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Natural cloth rustle and foot contact.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 1.35,
+          "end": 4.85,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) solo upright, exact angry line toward offscreen RIGHT, natural blinks, subtle eyebrows and head bobs, fist gesture.",
+            "seminobren": "OFFSCREEN: seminobren (exact original seminobren.png identity, outfit, colors and anatomy) remains at RIGHT mark, silent, never visible.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Kenowins sole dialogue.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 4.85,
+          "end": 5,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) leans forward ready to chase RIGHT.",
+            "seminobren": "OFFSCREEN: seminobren (exact original seminobren.png identity, outfit, colors and anatomy) poised to flee RIGHT, never visible.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Natural tail.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 1.35,
+          "end": 4.85,
+          "speaker": "kenowins",
+          "listener": "seminobren",
+          "text": "Aaj tujhe koi nahi bachayega dhongi insaan!",
+          "delivery": "Rounded but furious clear Hindi, address offscreen RIGHT, no camera gaze."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 8,
+      "seconds": 8,
+      "start": 44,
+      "end": 52,
+      "visible": [
+        "kenowins",
+        "seminobren"
+      ],
+      "offscreen": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "references": [
+        {
+          "path": "characters/kenowins.png",
+          "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d"
+        },
+        {
+          "path": "characters/seminobren.png",
+          "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Dynamic wide side tracking parallel to road RIGHT, Kenowins behind LEFT, Seminobren ahead RIGHT; coherent near/far parallax, real forward movement, no crossing, no capture, no treadmill.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "LEFT encounter mark",
+            "pose": "upright poised to pursue",
+            "hands": "one fist raised",
+            "gaze": "seminobren",
+            "expression": "furious cartoon expression",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "RIGHT encounter mark",
+            "pose": "upright poised to flee RIGHT",
+            "hands": "arms ready to run",
+            "gaze": "kenowins",
+            "expression": "startled",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen at nearby village path edge outside encounter and chase framing",
+            "pose": "standing relaxed",
+            "hands": "at sides",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "nearly settled",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "exiting road RIGHT, behind Seminobren",
+            "pose": "running forward",
+            "hands": "arms pump",
+            "gaze": "Seminobren ahead",
+            "expression": "furious",
+            "effects": "dust trail"
+          },
+          "seminobren": {
+            "position": "exiting road RIGHT, ahead of Kenowins",
+            "pose": "running forward",
+            "hands": "arms pump",
+            "gaze": "path ahead",
+            "expression": "panic",
+            "effects": "dust trail"
+          },
+          "kodibhai": {
+            "position": "LEFT at path edge",
+            "pose": "standing, slightly leaning forward",
+            "hands": "ready to point",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "RIGHT at path edge",
+            "pose": "standing, slightly leaning forward",
+            "hands": "ready to point",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "trails offscreen RIGHT",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT behind, pushes off, actual forward strides toward world RIGHT, never overtakes.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT ahead, sprints RIGHT, looks back briefly then path; boot dust at launch.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Fast real footsteps and dust burst.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 1,
+          "end": 6.6,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT behind, furious, arms pump, natural stride, no speech and no hit.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT ahead, sole speaker while running, panic, natural alternating feet and arm swings, look back briefly and forward.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) remains at path edge, silent, never enters frame."
+          },
+          "sound": "Seminobren exact panicked line, footsteps.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 6.6,
+          "end": 8,
+          "characters": {
+            "kenowins": "kenowins (exact original kenowins.png identity, outfit, colors and anatomy) LEFT follows without overtaking, exits frame RIGHT.",
+            "seminobren": "seminobren (exact original seminobren.png identity, outfit, colors and anatomy) RIGHT leads, exits frame RIGHT, no new dialogue.",
+            "kodibhai": "OFFSCREEN: kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) waits at left path-edge cameo mark, not visible.",
+            "pankwa": "OFFSCREEN: pankwa (exact original pankwa.png identity, outfit, colors and anatomy) waits at right path-edge cameo mark, not visible."
+          },
+          "sound": "Footsteps recede.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 1,
+          "end": 6.6,
+          "speaker": "seminobren",
+          "listener": "kenowins",
+          "text": "Ae koi bachao reeeee... ee protein ki dukaan pagla gaya re!",
+          "delivery": "Deep voice rising into comic panic, stretched reeeee, clear Hindi-Bhojpuri while sprinting, glance back then forward."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 9,
+      "seconds": 5,
+      "start": 52,
+      "end": 57,
+      "visible": [
+        "kodibhai",
+        "pankwa"
+      ],
+      "offscreen": [
+        "kenowins",
+        "seminobren"
+      ],
+      "references": [
+        {
+          "path": "characters/kodibhai.png",
+          "git_blob": "78634c3fc48b63f9c551001d24b6fcfd2e72fade"
+        },
+        {
+          "path": "characters/pankwa.png",
+          "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium cameo two-shot, Kodibhai LEFT, Pankwa RIGHT, same path and camera side, chase remains offscreen RIGHT, no other people.",
+      "purpose": "Exact user-approved harmless stylized cartoon story. Studio realism: crisp grounded contact shadows under the characters' boots on the village dirt ground; gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air; consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background; natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Only features present in pinned PNGs; no invented hair, garments, props, people or photorealism. Preserve world geography, warm lighting and side/role locks.",
+      "opening": {
+        "characters": {
+          "kenowins": {
+            "position": "exiting road RIGHT, behind Seminobren",
+            "pose": "running forward",
+            "hands": "arms pump",
+            "gaze": "Seminobren ahead",
+            "expression": "furious",
+            "effects": "dust trail"
+          },
+          "seminobren": {
+            "position": "exiting road RIGHT, ahead of Kenowins",
+            "pose": "running forward",
+            "hands": "arms pump",
+            "gaze": "path ahead",
+            "expression": "panic",
+            "effects": "dust trail"
+          },
+          "kodibhai": {
+            "position": "LEFT at path edge",
+            "pose": "standing, slightly leaning forward",
+            "hands": "ready to point",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "RIGHT at path edge",
+            "pose": "standing, slightly leaning forward",
+            "hands": "ready to point",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "trails offscreen RIGHT",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "closing": {
+        "characters": {
+          "kenowins": {
+            "position": "farther offscreen RIGHT, behind Seminobren",
+            "pose": "running forward",
+            "hands": "arms pump",
+            "gaze": "Seminobren ahead",
+            "expression": "furious",
+            "effects": "none"
+          },
+          "seminobren": {
+            "position": "farther offscreen RIGHT, ahead of Kenowins",
+            "pose": "running forward",
+            "hands": "arms pump",
+            "gaze": "path ahead",
+            "expression": "panic",
+            "effects": "none"
+          },
+          "kodibhai": {
+            "position": "LEFT path edge",
+            "pose": "upright shoulders shaking with laughter",
+            "hands": "point toward chase",
+            "gaze": "chase then Pankwa",
+            "expression": "laughing",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "RIGHT path edge",
+            "pose": "upright shoulders shaking with laughter",
+            "hands": "point toward chase",
+            "gaze": "chase then Kodibhai",
+            "expression": "laughing",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "same original village_bg4 dirt path and landmarks, warm afternoon sunlight from same direction",
+          "wardrobe": "Full reference-specific original costumes and accessories intact, no changes, no new props",
+          "dust": "offscreen RIGHT",
+          "stars": "none",
+          "steam": "none"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 2.65,
+          "characters": {
+            "kenowins": "OFFSCREEN: kenowins (exact original kenowins.png identity, outfit, colors and anatomy) continues behind chase beyond RIGHT, no appearance or speech.",
+            "seminobren": "OFFSCREEN: seminobren (exact original seminobren.png identity, outfit, colors and anatomy) continues ahead beyond RIGHT, no appearance or speech.",
+            "kodibhai": "kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) LEFT points toward chase with grin, sole exact first line, glances at Pankwa.",
+            "pankwa": "pankwa (exact original pankwa.png identity, outfit, colors and anatomy) RIGHT silently smiles and nods, points toward chase."
+          },
+          "sound": "Only Kodibhai dialogue, distant footsteps.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 2.65,
+          "end": 3.65,
+          "characters": {
+            "kenowins": "OFFSCREEN: kenowins (exact original kenowins.png identity, outfit, colors and anatomy) continues out of frame.",
+            "seminobren": "OFFSCREEN: seminobren (exact original seminobren.png identity, outfit, colors and anatomy) continues out of frame.",
+            "kodibhai": "kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) LEFT reacts silently, eyes toward Pankwa.",
+            "pankwa": "pankwa (exact original pankwa.png identity, outfit, colors and anatomy) RIGHT sole speaker, exact reply, looks at Kodibhai."
+          },
+          "sound": "Only Pankwa exact reply 2.75–3.55; no overlap.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        },
+        {
+          "start": 3.65,
+          "end": 5,
+          "characters": {
+            "kenowins": "OFFSCREEN: kenowins (exact original kenowins.png identity, outfit, colors and anatomy) stays out of frame, silent.",
+            "seminobren": "OFFSCREEN: seminobren (exact original seminobren.png identity, outfit, colors and anatomy) stays out of frame, silent.",
+            "kodibhai": "kodibhai (exact original kodibhai.png identity, outfit, colors and anatomy) LEFT laughs loudly, shoulders shake, points at chase.",
+            "pankwa": "pankwa (exact original pankwa.png identity, outfit, colors and anatomy) RIGHT laughs loudly together with Kodibhai, distinct laugh voice, points toward chase."
+          },
+          "sound": "Both wordless laughs together; no further dialogue.",
+          "objects": "Fixed environment; original wardrobe intact; only planned environmental motion and residual effects; no new props.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.05,
+          "end": 2.65,
+          "speaker": "kodibhai",
+          "listener": "pankwa",
+          "text": "Aaj toh ee sasure Seminobren ko koi nahi bacha payega!",
+          "delivery": "Animated dramatic rising-falling Hindi, brisk; point offscreen RIGHT then glance Pankwa."
+        },
+        {
+          "start": 2.75,
+          "end": 3.55,
+          "speaker": "pankwa",
+          "listener": "kodibhai",
+          "text": "Haan sahi kaha!",
+          "delivery": "Brisk slightly nasal Hindi, amused, distinct from Kodibhai."
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 3.65,
+          "end": 5,
+          "character": "kodibhai",
+          "type": "laugh",
+          "together_with": "pankwa"
+        }
+      ]
+    }
+  ],
+  "reference_sha256": {
+    "characters/kenowins.png": "ce68a9c9e7d20235c1f74025baf6d58ce09c60ff8176e49d3e01501dd43141d5",
+    "characters/seminobren.png": "f8bd7c2953d5d94ef2cec9eece2e06e369ffb2df00e4f5d6bf87e0d8d7407de6",
+    "characters/kodibhai.png": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8",
+    "characters/pankwa.png": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151",
+    "backgrounds/village_bg4.png": "844c0fcf1672ad0e286b3628be7f129e90523804e24a98d32bdbaaf52e7148a6",
+    "assets/logo.png": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+  },
+  "reuse": {},
+  "postprocess": {
+    "impact_windows": [
+      {
+        "scene": 4,
+        "planned": 1.8,
+        "search": [
+          1.2,
+          2.6
+        ]
+      },
+      {
+        "scene": 6,
+        "planned": 4.3,
+        "search": [
+          3.3,
+          5.3
+        ]
+      }
+    ],
+    "target_lufs": -14,
+    "true_peak": -1.5,
+    "overlap_seconds": 0.25,
+    "impact_seconds": 0.15,
+    "zoom": 1.06
+  }
+}

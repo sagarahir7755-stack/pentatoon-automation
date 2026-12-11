@@ -1,0 +1,60 @@
+name: Pentatoon Reel 11 Cinematic Google Production (57s)
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Approve nine Google clips, 57 seconds total (estimated USD 3.99; actual billing unknown)'
+        type: boolean
+        required: true
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'generate_reel_11.py'
+      - 'generate_reel_11_engine.py'
+      - 'reel_11_polish.py'
+      - 'reels/reel_11_cinematic.json'
+      - '.github/workflows/reel_11_google.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pentatoon-reel11
+  cancel-in-progress: false
+jobs:
+  production:
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Nonbillable syntax, roster, reference hashes, manifest and full FFmpeg fixture
+        run: |
+          python -m py_compile generate_reel_11.py generate_reel_11_engine.py reel_11_polish.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_11.py --validate-only --manifest reels/reel_11_cinematic.json
+      - name: Approved direct Google production and Telegram Document
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python generate_reel_11.py --approve-paid --manifest reels/reel_11_cinematic.json
+      - name: Retain raw clips, prompts, QA, BGM, ledger and final MP4
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-v2-${{ github.run_id }}
+          path: output_production_v2/
+          if-no-files-found: warn
+          retention-days: 90
