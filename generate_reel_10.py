@@ -24,10 +24,10 @@ def plan(path):
     global STORY
     cin.require(Path(path).resolve() == MANIFEST, "Reel 10 manifest only")
     m, plans = base_plan(path)
-    cin.require(m["reel"] == 10 and m["revision"] == 1 and
+    cin.require(m["reel"] == 10 and m["revision"] == 2 and
                 [p["seconds"] for p in plans] == DURATIONS and
                 m["total_seconds"] == 55, "Incorrect Reel 10 timeline")
-    cin.require(m["cast"] == ["broklibadsha", "pentabro", "pankwa", "gandurollins"] and
+    cin.require(m["cast"] == ["obadoba", "pentabro", "pankwa", "gandurollins"] and
                 [s["visible"] for s in m["scenes"]] ==
                 [[m["cast"][0]], [m["cast"][1]], m["cast"][:2], m["cast"][:2], [m["cast"][0]], m["cast"][:2], [m["cast"][0]], m["cast"][:2], m["cast"][2:]],
                 "Incorrect locked visible cast")

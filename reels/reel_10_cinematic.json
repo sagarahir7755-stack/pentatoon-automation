@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "reel": 10,
-  "revision": 1,
+  "revision": 2,
   "status": "approved_story_pending_paid_confirmation",
   "title": "Hamra Daur Chalta Hai",
   "story_summary": "An arrogant village cartoon challenges a carefree seated friend, gets a harmless comic slap, chases him down the road, and two bench spectators laugh.",
@@ -11,7 +11,7 @@
   "fps": 24,
   "total_seconds": 55,
   "cast": [
-    "broklibadsha",
+    "obadoba",
     "pentabro",
     "pankwa",
     "gandurollins"
@@ -22,7 +22,7 @@
   "estimated_usd_per_generated_second": 0.07,
   "rate_source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
   "cast_direction": {
-    "broklibadsha": "Muscular bearded fictional cartoon with topknot, chest tattoo, black gloves, striped shorts; exact original PNG wardrobe, markings and proportions. LEFT in every encounter two-shot, behind on chase. Deep heavy booming, resonant rapid Hindi-Bhojpuri voice, initially arrogant then outraged. No imitation; no costume change.",
+    "obadoba": "Original fictional Obadoba: preserve exact face, hair, body proportions, complete costume, colors, markings and accessories from the pinned obadoba.png, never inherit the prior cast's design. LEFT in every encounter two-shot, behind on chase. Comically commanding, impatient personality; deep, expressive Hindi with light Bhojpuri, brisk clear resonant delivery, initially arrogant then outraged. No imitation; no costume change.",
     "pentabro": "Masked fictional cartoon, complete original PNG mask and full black/white/red patterned bodysuit coverage at every frame; preserve every original garment and color. RIGHT in encounter two-shots, ahead on chase. Sharp mischievous energetic higher-register Hindi-Bhojpuri voice; fearless smirk then comic panic.",
     "pankwa": "Pankwa, exact original PNG appearance/outfit, cameo only, LEFT on bench. Higher, slightly nasal quick comedic laugh; no spoken dialogue.",
     "gandurollins": "Gandurollins, exact original PNG appearance/outfit, cameo only, RIGHT on bench. Distinct lower booming rhythmic comedic laugh; no spoken dialogue."
@@ -32,7 +32,7 @@
     "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves.",
     "wardrobe": "Each exact original reference outfit and accessories fixed.",
     "dust": "Natural small dust puffs at foot contact, only walking/chase.",
-    "stars": "Only around Broklibadsha after single slap, fade completely in Clip 7.",
+    "stars": "Only around Obadoba after single slap, fade completely in Clip 7.",
     "handheld_props": "None"
   },
   "scenes": [
@@ -42,7 +42,7 @@
       "start": 0,
       "end": 3,
       "visible": [
-        "broklibadsha"
+        "obadoba"
       ],
       "offscreen": [
         "pentabro",
@@ -51,8 +51,8 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "backgrounds/village_bg4.png",
@@ -60,10 +60,10 @@
         }
       ],
       "camera": "Front three-quarter medium-wide tracking dolly backward along path, slightly offset from his eyeline. True ground displacement, huts and trees pass at different rates; same daylight. One shot.",
-      "purpose": "Establish Broklibadsha's arrogant walk toward the bench.",
+      "purpose": "Establish Obadoba's arrogant walk toward the bench.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "upstream village path, approaching encounter from world LEFT",
             "pose": "upright walking, right foot ready to step",
             "hands": "natural walking swing",
@@ -107,13 +107,13 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "left approach mark just outside bench framing",
             "pose": "upright arriving, poised to take final step",
             "hands": "relaxed",
             "gaze": "bench at right",
             "expression": "stern arrogant",
-            "effects": "light settling boot dust"
+            "effects": "light settling foot-contact dust"
           },
           "pentabro": {
             "position": "RIGHT seat of fixed wooden bench",
@@ -154,20 +154,20 @@
           "start": 0,
           "end": 1.4,
           "characters": {
-            "broklibadsha": "LEFT approach: confident strides, alternating planted feet, natural glove arm swing, gaze down path offset from camera, brow stern.",
+            "obadoba": "LEFT approach: confident strides, alternating planted feet, natural arm swing, gaze down path offset from camera, brow stern.",
             "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
           "sound": "Footsteps and quiet village ambience; no speech.",
-          "objects": "Bench remains ahead offscreen; dust at boot contacts.",
+          "objects": "Bench remains ahead offscreen; dust at foot contacts.",
           "impact": false
         },
         {
           "start": 1.4,
           "end": 3,
           "characters": {
-            "broklibadsha": "Continue real forward steps toward bench, slow naturally at left approach mark, stop before encounter; stern face, no lens gaze.",
+            "obadoba": "Continue real forward steps toward bench, slow naturally at left approach mark, stop before encounter; stern face, no lens gaze.",
             "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -189,7 +189,7 @@
         "pentabro"
       ],
       "offscreen": [
-        "broklibadsha",
+        "obadoba",
         "pankwa",
         "gandurollins"
       ],
@@ -207,13 +207,13 @@
       "purpose": "Show the carefree seated character before confrontation.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "left approach mark just outside bench framing",
             "pose": "upright arriving, poised to take final step",
             "hands": "relaxed",
             "gaze": "bench at right",
             "expression": "stern arrogant",
-            "effects": "light settling boot dust"
+            "effects": "light settling foot-contact dust"
           },
           "pentabro": {
             "position": "RIGHT seat of fixed wooden bench",
@@ -251,13 +251,13 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "left approach mark just outside bench framing",
             "pose": "upright arriving, poised to take final step",
             "hands": "relaxed",
             "gaze": "bench at right",
             "expression": "stern arrogant",
-            "effects": "light settling boot dust"
+            "effects": "light settling foot-contact dust"
           },
           "pentabro": {
             "position": "RIGHT seat of fixed wooden bench",
@@ -298,7 +298,7 @@
           "start": 0,
           "end": 1.4,
           "characters": {
-            "broklibadsha": "OFFSCREEN: Remain at established offscreen LEFT or road chase position, no appearance, no unassigned sound.",
+            "obadoba": "OFFSCREEN: Remain at established offscreen LEFT or road chase position, no appearance, no unassigned sound.",
             "pentabro": "RIGHT seat: masked face happily angled LEFT toward path, right leg swings gently, hands on thighs; playful original three-note hum.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -311,7 +311,7 @@
           "start": 1.4,
           "end": 3,
           "characters": {
-            "broklibadsha": "OFFSCREEN: Remain at established offscreen LEFT or road chase position, no appearance, no unassigned sound.",
+            "obadoba": "OFFSCREEN: Remain at established offscreen LEFT or road chase position, no appearance, no unassigned sound.",
             "pentabro": "Keep sitting, alternate foot swing, hum finishes naturally on last beat; smile, gaze left; no camera glance.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -337,7 +337,7 @@
       "start": 6,
       "end": 16,
       "visible": [
-        "broklibadsha",
+        "obadoba",
         "pentabro"
       ],
       "offscreen": [
@@ -346,8 +346,8 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "characters/pentabro.png",
@@ -358,17 +358,17 @@
           "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ],
-      "camera": "Eye-level medium two-shot on same axis, Broklibadsha LEFT, Pentabro RIGHT on bench. No mirroring, no cut.",
-      "purpose": "Broklibadsha challenges the seated Pentabro.",
+      "camera": "Eye-level medium two-shot on same axis, Obadoba LEFT, Pentabro RIGHT on bench. No mirroring, no cut.",
+      "purpose": "Obadoba challenges the seated Pentabro.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "left approach mark just outside bench framing",
             "pose": "upright arriving, poised to take final step",
             "hands": "relaxed",
             "gaze": "bench at right",
             "expression": "stern arrogant",
-            "effects": "light settling boot dust"
+            "effects": "light settling foot-contact dust"
           },
           "pentabro": {
             "position": "RIGHT seat of fixed wooden bench",
@@ -406,7 +406,7 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark, an arm length from bench",
             "pose": "upright facing RIGHT",
             "hands": "right index pointing, left relaxed",
@@ -418,7 +418,7 @@
             "position": "RIGHT bench seat, feet planted",
             "pose": "seated, leaning forward ready to rise",
             "hands": "hands on thighs",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "amused fearless smirk",
             "effects": "none"
           },
@@ -453,7 +453,7 @@
           "start": 0,
           "end": 0.45,
           "characters": {
-            "broklibadsha": "Step in from LEFT approach, plant both feet at L, raise right index finger toward seated partner; stern gaze down-right.",
+            "obadoba": "Step in from LEFT approach, plant both feet at L, raise right index finger toward seated partner; stern gaze down-right.",
             "pentabro": "Stop humming immediately, look up LEFT; feet settle, lips closed.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -466,12 +466,12 @@
           "start": 0.45,
           "end": 5.3,
           "characters": {
-            "broklibadsha": "Sole speaker, point with right index, left arm relaxed, stern arrogant face, eyes on P; no contact.",
-            "pentabro": "Silent listener, seated, eyebrows amused, tilt masked head up-left, no speech or movement toward B.",
+            "obadoba": "Sole speaker, point with right index, left arm relaxed, stern arrogant face, eyes on P; no contact.",
+            "pentabro": "Silent listener, seated, eyebrows amused, tilt masked head up-left, no speech or movement toward Obadoba.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
-          "sound": "Only B exact dialogue, village ambience.",
+          "sound": "Only Obadoba exact dialogue, village ambience.",
           "objects": "Bench fixed.",
           "impact": false
         },
@@ -479,12 +479,12 @@
           "start": 5.3,
           "end": 10,
           "characters": {
-            "broklibadsha": "Finish exact dialogue, hold pointing hand, feet planted at L, stern expression; no contact.",
-            "pentabro": "Smirk, lean forward, plant both feet, hands on thighs ready to rise but still seated at cut; gaze B.",
+            "obadoba": "Finish exact dialogue, hold pointing hand, feet planted at L, stern expression; no contact.",
+            "pentabro": "Smirk, lean forward, plant both feet, hands on thighs ready to rise but still seated at cut; gaze Obadoba.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
-          "sound": "Only B finishes line by 9.9s; no additional sounds.",
+          "sound": "Only Obadoba finishes line by 9.9s; no additional sounds.",
           "objects": "Bench fixed and P seated.",
           "impact": false
         }
@@ -493,7 +493,7 @@
         {
           "start": 0.45,
           "end": 9.9,
-          "speaker": "broklibadsha",
+          "speaker": "obadoba",
           "listener": "pentabro",
           "text": "Oye Pentabro, tu aajkal sasura bahut hi popular ban raha hai! Teri achhi kismat ki maine ladna chhod diya, warna tohre ko pata chalta asli ladai kya hota hai, samjha budbak?",
           "delivery": "Deep booming stern Hindi-Bhojpuri, brisk and clear, sole speaker, gaze RIGHT."
@@ -507,7 +507,7 @@
       "start": 16,
       "end": 24,
       "visible": [
-        "broklibadsha",
+        "obadoba",
         "pentabro"
       ],
       "offscreen": [
@@ -516,8 +516,8 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "characters/pentabro.png",
@@ -528,11 +528,11 @@
           "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ],
-      "camera": "Same medium two-shot axis, B LEFT and P RIGHT, slight upward framing to standing height, no side flip.",
-      "purpose": "Pentabro stands and taunts Broklibadsha.",
+      "camera": "Same medium two-shot axis, Obadoba LEFT and P RIGHT, slight upward framing to standing height, no side flip.",
+      "purpose": "Pentabro stands and taunts Obadoba.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark, an arm length from bench",
             "pose": "upright facing RIGHT",
             "hands": "right index pointing, left relaxed",
@@ -544,7 +544,7 @@
             "position": "RIGHT bench seat, feet planted",
             "pose": "seated, leaning forward ready to rise",
             "hands": "hands on thighs",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "amused fearless smirk",
             "effects": "none"
           },
@@ -576,7 +576,7 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark",
             "pose": "standing facing RIGHT, shoulders tense",
             "hands": "both fists clenched low",
@@ -588,7 +588,7 @@
             "position": "RIGHT standing mark immediately in front of bench",
             "pose": "upright facing LEFT",
             "hands": "hands relaxed",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "cocky grin",
             "effects": "none"
           },
@@ -623,12 +623,12 @@
           "start": 0,
           "end": 0.65,
           "characters": {
-            "broklibadsha": "Lower pointing hand naturally, remain L, look at P, lips closed, brow tight.",
+            "obadoba": "Lower pointing hand naturally, remain L, look at P, lips closed, brow tight.",
             "pentabro": "Push up from bench using planted feet, stand at R facing LEFT, mischievous Hehehe... laugh only.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
-          "sound": "Only P short Hehehe...; no B sound.",
+          "sound": "Only P short Hehehe...; no Obadoba sound.",
           "objects": "Bench becomes empty and stays fixed.",
           "impact": false
         },
@@ -636,8 +636,8 @@
           "start": 0.65,
           "end": 4.4,
           "characters": {
-            "broklibadsha": "Silent at L, jaw tight, begin clenching both fists, no advance.",
-            "pentabro": "Sole speaker standing R, gesture cheekily with right open palm, eyes on B, sharp energetic voice.",
+            "obadoba": "Silent at L, jaw tight, begin clenching both fists, no advance.",
+            "pentabro": "Sole speaker standing R, gesture cheekily with right open palm, eyes on Obadoba, sharp energetic voice.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
@@ -649,7 +649,7 @@
           "start": 4.4,
           "end": 8,
           "characters": {
-            "broklibadsha": "Clench fists fully, shoulders rise, angry face; no speech.",
+            "obadoba": "Clench fists fully, shoulders rise, angry face; no speech.",
             "pentabro": "Finish line by 7.95s, return both hands to relaxed position, cocky grin, same R mark.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -664,8 +664,8 @@
           "start": 0.7,
           "end": 7.95,
           "speaker": "pentabro",
-          "listener": "broklibadsha",
-          "text": "Ae Broklibadsha, tu hoga apne zamane mein asli fighter, lekin ab daur badal chuka hai, ab hamra daur chalta hai, samjha sasur ka nati!",
+          "listener": "obadoba",
+          "text": "Ae Obadoba, tu hoga apne zamane mein asli fighter, lekin ab daur badal chuka hai, ab hamra daur chalta hai, samjha sasur ka nati!",
           "delivery": "Sharp mischievous high-mid register, quick clear Hindi-Bhojpuri; no overlap."
         }
       ],
@@ -684,7 +684,7 @@
       "start": 24,
       "end": 27,
       "visible": [
-        "broklibadsha"
+        "obadoba"
       ],
       "offscreen": [
         "pentabro",
@@ -693,19 +693,19 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "backgrounds/village_bg4.png",
           "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ],
-      "camera": "Medium close-up from existing axis, Broklibadsha alone, looking offscreen RIGHT toward Pentabro. No camera gaze.",
+      "camera": "Medium close-up from existing axis, Obadoba alone, looking offscreen RIGHT toward Pentabro. No camera gaze.",
       "purpose": "Comic anger reaction.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark",
             "pose": "standing facing RIGHT, shoulders tense",
             "hands": "both fists clenched low",
@@ -717,7 +717,7 @@
             "position": "RIGHT standing mark immediately in front of bench",
             "pose": "upright facing LEFT",
             "hands": "hands relaxed",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "cocky grin",
             "effects": "none"
           },
@@ -749,7 +749,7 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark",
             "pose": "upright tense facing RIGHT",
             "hands": "both fists clenched low",
@@ -761,7 +761,7 @@
             "position": "RIGHT standing mark immediately in front of bench",
             "pose": "upright facing LEFT",
             "hands": "hands relaxed",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "cocky grin",
             "effects": "none"
           },
@@ -796,7 +796,7 @@
           "start": 0,
           "end": 1.4,
           "characters": {
-            "broklibadsha": "Fixed L ground mark, both fists clenched low, brows furrow, jaw tight, shoulders tense, cartoon-red blush builds across face.",
+            "obadoba": "Fixed L ground mark, both fists clenched low, brows furrow, jaw tight, shoulders tense, cartoon-red blush builds across face.",
             "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -809,7 +809,7 @@
           "start": 1.4,
           "end": 3,
           "characters": {
-            "broklibadsha": "Bright red cartoon anger fully visible, no actual injury, eyes offscreen RIGHT, hold tension with natural breathing and slight shoulder movement.",
+            "obadoba": "Bright red cartoon anger fully visible, no actual injury, eyes offscreen RIGHT, hold tension with natural breathing and slight shoulder movement.",
             "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -828,7 +828,7 @@
       "start": 27,
       "end": 37,
       "visible": [
-        "broklibadsha",
+        "obadoba",
         "pentabro"
       ],
       "offscreen": [
@@ -837,8 +837,8 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "characters/pentabro.png",
@@ -849,11 +849,11 @@
           "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ],
-      "camera": "Medium two-shot existing axis, B LEFT, P RIGHT in front of empty bench. Keep both visible during slap, no internal cut.",
+      "camera": "Medium two-shot existing axis, Obadoba LEFT, P RIGHT in front of empty bench. Keep both visible during slap, no internal cut.",
       "purpose": "Pentabro taunts then delivers one harmless exaggerated cartoon slap.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark",
             "pose": "upright tense facing RIGHT",
             "hands": "both fists clenched low",
@@ -865,7 +865,7 @@
             "position": "RIGHT standing mark immediately in front of bench",
             "pose": "upright facing LEFT",
             "hands": "hands relaxed",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "cocky grin",
             "effects": "none"
           },
@@ -897,10 +897,10 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark, feet planted",
             "pose": "slight recoil head turned then facing RIGHT",
-            "hands": "left glove holding own slapped cheek, right fist low",
+            "hands": "left hand holding own slapped cheek, right fist low",
             "gaze": "Pentabro",
             "expression": "wincing, startled",
             "effects": "bright spinning cartoon stars, no injury"
@@ -909,7 +909,7 @@
             "position": "RIGHT standing mark in front of bench",
             "pose": "upright facing LEFT",
             "hands": "right palm returned near own chest, left relaxed",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "cheeky satisfied grin",
             "effects": "none"
           },
@@ -935,7 +935,7 @@
           "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
           "dust": "none",
           "stars_p": "none",
-          "stars_g": "stars around Broklibadsha only",
+          "stars_g": "stars around Obadoba only",
           "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty"
         }
       },
@@ -944,7 +944,7 @@
           "start": 0,
           "end": 4.4,
           "characters": {
-            "broklibadsha": "LEFT, cartoon red angry face, fists low, silent, watch P, no counterattack.",
+            "obadoba": "LEFT, cartoon red angry face, fists low, silent, watch P, no counterattack.",
             "pentabro": "RIGHT sole speaker, cheeky right open palm gesture, left arm relaxed, stay R, eyes LEFT.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -957,7 +957,7 @@
           "start": 4.4,
           "end": 8.5,
           "characters": {
-            "broklibadsha": "Remain L, eyes on P, silent, anger builds.",
+            "obadoba": "Remain L, eyes on P, silent, anger builds.",
             "pentabro": "Finish exact line by 8.45s, close mouth, right palm ready for next action, no strike before speech ends.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -970,26 +970,26 @@
           "start": 8.5,
           "end": 9.15,
           "characters": {
-            "broklibadsha": "Receive one exaggerated light slap on own cheek, head recoils briefly, feet remain planted, no counterstrike, no injury.",
-            "pentabro": "Only P swings right open palm from R toward B cheek, one fast cartoon contact then withdraws, feet remain R; no extra speech.",
+            "obadoba": "Receive one exaggerated light slap on own cheek, head recoils briefly, feet remain planted, no counterstrike, no injury.",
+            "pentabro": "Only P swings right open palm from R toward Obadoba cheek, one fast cartoon contact then withdraws, feet remain R; no extra speech.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
           "sound": "One loud crisp cartoon slap plus star chime, no speech.",
-          "objects": "Bright spinning stars appear only around B head; no blood or injury.",
+          "objects": "Bright spinning stars appear only around Obadoba head; no blood or injury.",
           "impact": true
         },
         {
           "start": 9.15,
           "end": 10,
           "characters": {
-            "broklibadsha": "Wince, left glove holds own cheek, right fist low, gaze back RIGHT; stars spin.",
+            "obadoba": "Wince, left hand holds own cheek, right fist low, gaze back RIGHT; stars spin.",
             "pentabro": "Retract right palm near chest, left hand relaxed, satisfied grin, gaze LEFT, no further strike.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
           "sound": "Star twinkle fades slightly; no speech.",
-          "objects": "Stars persist around B for cut; bench empty.",
+          "objects": "Stars persist around Obadoba for cut; bench empty.",
           "impact": false
         }
       ],
@@ -998,7 +998,7 @@
           "start": 0.05,
           "end": 8.45,
           "speaker": "pentabro",
-          "listener": "broklibadsha",
+          "listener": "obadoba",
           "text": "Kismat teri achhi hai jo hamre aane se pehle tumne ladna chhod diya, warna tohre ko maar-maarke aisa laal karte ki hamre saamne khada nahi ho paata!",
           "delivery": "Sharp cheeky fast clear Hindi-Bhojpuri; complete line before contact."
         }
@@ -1011,7 +1011,7 @@
       "start": 37,
       "end": 42,
       "visible": [
-        "broklibadsha"
+        "obadoba"
       ],
       "offscreen": [
         "pentabro",
@@ -1020,22 +1020,22 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "backgrounds/village_bg4.png",
           "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ],
-      "camera": "Medium close-up on Broklibadsha from same side, partner offscreen RIGHT. No camera gaze.",
+      "camera": "Medium close-up on Obadoba from same side, partner offscreen RIGHT. No camera gaze.",
       "purpose": "Pain reaction turns into furious chase threat.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark, feet planted",
             "pose": "slight recoil head turned then facing RIGHT",
-            "hands": "left glove holding own slapped cheek, right fist low",
+            "hands": "left hand holding own slapped cheek, right fist low",
             "gaze": "Pentabro",
             "expression": "wincing, startled",
             "effects": "bright spinning cartoon stars, no injury"
@@ -1044,7 +1044,7 @@
             "position": "RIGHT standing mark in front of bench",
             "pose": "upright facing LEFT",
             "hands": "right palm returned near own chest, left relaxed",
-            "gaze": "Broklibadsha",
+            "gaze": "Obadoba",
             "expression": "cheeky satisfied grin",
             "effects": "none"
           },
@@ -1070,13 +1070,13 @@
           "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
           "dust": "none",
           "stars_p": "none",
-          "stars_g": "stars around Broklibadsha only",
+          "stars_g": "stars around Obadoba only",
           "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty"
         }
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark, ready to pursue toward road RIGHT",
             "pose": "lean forward, right foot ready to push off",
             "hands": "right fist raised, left hand down",
@@ -1088,7 +1088,7 @@
             "position": "RIGHT standing mark, poised to sprint toward road RIGHT",
             "pose": "turning torso toward road RIGHT, feet ready",
             "hands": "arms ready to run",
-            "gaze": "escape path and Broklibadsha",
+            "gaze": "escape path and Obadoba",
             "expression": "panic",
             "effects": "none"
           },
@@ -1123,7 +1123,7 @@
           "start": 0,
           "end": 1.5,
           "characters": {
-            "broklibadsha": "At L, left glove holds own slapped cheek, wince then brows tighten; stars fade completely; right fist low.",
+            "obadoba": "At L, left hand holds own slapped cheek, wince then brows tighten; stars fade completely; right fist low.",
             "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -1136,12 +1136,12 @@
           "start": 1.5,
           "end": 3.3,
           "characters": {
-            "broklibadsha": "Release left hand, raise right fist, lean forward toward RIGHT, red cartoon rage grows, sole speaker starts shout.",
+            "obadoba": "Release left hand, raise right fist, lean forward toward RIGHT, red cartoon rage grows, sole speaker starts shout.",
             "pentabro": "OFFSCREEN: P remains at R, sees anger, silent; turns slightly toward escape road RIGHT.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
-          "sound": "Only B shouts exact line.",
+          "sound": "Only Obadoba shouts exact line.",
           "objects": "Bench empty, no stars.",
           "impact": false
         },
@@ -1149,12 +1149,12 @@
           "start": 3.3,
           "end": 5,
           "characters": {
-            "broklibadsha": "Finish shout by 4.9s, right foot ready to push off, right fist raised, angry red face, gaze RIGHT.",
+            "obadoba": "Finish shout by 4.9s, right foot ready to push off, right fist raised, angry red face, gaze RIGHT.",
             "pentabro": "OFFSCREEN: P turns torso toward road RIGHT, poised to sprint, no sound.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
           },
-          "sound": "Only B finishes shout.",
+          "sound": "Only Obadoba finishes shout.",
           "objects": "No stars, bench empty.",
           "impact": false
         }
@@ -1163,7 +1163,7 @@
         {
           "start": 1.5,
           "end": 4.9,
-          "speaker": "broklibadsha",
+          "speaker": "obadoba",
           "listener": "pentabro",
           "text": "Ruk sasura cartoon ki dukaan, abhi batata hoon tujhe!",
           "delivery": "Deep booming angry comic shout, clean words, no actual threat of injury."
@@ -1177,7 +1177,7 @@
       "start": 42,
       "end": 50,
       "visible": [
-        "broklibadsha",
+        "obadoba",
         "pentabro"
       ],
       "offscreen": [
@@ -1186,8 +1186,8 @@
       ],
       "references": [
         {
-          "path": "characters/broklibadsha.png",
-          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+          "path": "characters/obadoba.png",
+          "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6"
         },
         {
           "path": "characters/pentabro.png",
@@ -1198,11 +1198,11 @@
           "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ],
-      "camera": "Wide side-tracking dolly parallel to travel world RIGHT, never cross axis; Pentabro AHEAD screen-right and Broklibadsha BEHIND screen-left, actual ground-relative fast movement, visible near/far parallax, passing huts/trees, dust.",
+      "camera": "Wide side-tracking dolly parallel to travel world RIGHT, never cross axis; Pentabro AHEAD screen-right and Obadoba BEHIND screen-left, actual ground-relative fast movement, visible near/far parallax, passing huts/trees, dust.",
       "purpose": "Comical pursuit, no further hits.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "LEFT standing mark, ready to pursue toward road RIGHT",
             "pose": "lean forward, right foot ready to push off",
             "hands": "right fist raised, left hand down",
@@ -1214,7 +1214,7 @@
             "position": "RIGHT standing mark, poised to sprint toward road RIGHT",
             "pose": "turning torso toward road RIGHT, feet ready",
             "hands": "arms ready to run",
-            "gaze": "escape path and Broklibadsha",
+            "gaze": "escape path and Obadoba",
             "expression": "panic",
             "effects": "none"
           },
@@ -1246,7 +1246,7 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "on road beyond encounter, behind Pentabro, exiting to world RIGHT",
             "pose": "running forward, feet alternating true strides",
             "hands": "right fist pumps, left arm pumps",
@@ -1255,7 +1255,7 @@
             "effects": "dust puffs"
           },
           "pentabro": {
-            "position": "on road beyond encounter, ahead of Broklibadsha, exiting to world RIGHT",
+            "position": "on road beyond encounter, ahead of Obadoba, exiting to world RIGHT",
             "pose": "running forward, feet alternating true strides",
             "hands": "arms pumping",
             "gaze": "path ahead",
@@ -1293,7 +1293,7 @@
           "start": 0,
           "end": 1.4,
           "characters": {
-            "broklibadsha": "Push off from L, run behind P toward RIGHT, natural planted strides, angry red face; right fist pumps, no contact or speech.",
+            "obadoba": "Push off from L, run behind P toward RIGHT, natural planted strides, angry red face; right fist pumps, no contact or speech.",
             "pentabro": "Push off from R toward RIGHT, sprint ahead, arms pump, comical panic, glance back LEFT briefly then look at path.",
             "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
             "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
@@ -1306,7 +1306,7 @@
           "start": 1.4,
           "end": 5.7,
           "characters": {
-            "broklibadsha": "Run behind, never overtake P, maintain chase spacing, fist pumps, gaze P; silent.",
+            "obadoba": "Run behind, never overtake P, maintain chase spacing, fist pumps, gaze P; silent.",
             "pentabro": "Sole speaker while sprinting ahead, alternate strides, brief backward glance at pursuer then path, sharp panicked voice.",
             "pankwa": "OFFSCREEN: after runners pass, approach same bench from nearby lane, remain out of chase frame, no sound.",
             "gandurollins": "OFFSCREEN: after runners pass, approach bench from nearby lane, remain out of chase frame, no sound."
@@ -1319,7 +1319,7 @@
           "start": 5.7,
           "end": 8,
           "characters": {
-            "broklibadsha": "Keep running to world RIGHT, behind P, actual displacement, no capture or strike; exit chase framing.",
+            "obadoba": "Keep running to world RIGHT, behind P, actual displacement, no capture or strike; exit chase framing.",
             "pentabro": "Finish line by 5.65s then continue sprinting ahead, comic panic, real stride, no extra words, exit frame RIGHT.",
             "pankwa": "OFFSCREEN: sit on LEFT seat of vacated bench, gaze chase RIGHT, silent.",
             "gandurollins": "OFFSCREEN: sit on RIGHT seat of vacated bench, gaze chase RIGHT, silent."
@@ -1334,8 +1334,8 @@
           "start": 1.4,
           "end": 5.65,
           "speaker": "pentabro",
-          "listener": "broklibadsha",
-          "text": "Ae bachao re bhailog, ee Broklibadsha pagla gaya re, bachao re koi!",
+          "listener": "obadoba",
+          "text": "Ae bachao re bhailog, ee Obadoba pagla gaya re, bachao re koi!",
           "delivery": "Sharp panicked quick Hindi-Bhojpuri, project voice unchanged, call toward village and glance back, never lens."
         }
       ],
@@ -1351,7 +1351,7 @@
         "gandurollins"
       ],
       "offscreen": [
-        "broklibadsha",
+        "obadoba",
         "pentabro"
       ],
       "references": [
@@ -1372,7 +1372,7 @@
       "purpose": "Cameos deliver alternating loud cartoon laughter payoff.",
       "opening": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "on road beyond encounter, behind Pentabro, exiting to world RIGHT",
             "pose": "running forward, feet alternating true strides",
             "hands": "right fist pumps, left arm pumps",
@@ -1381,7 +1381,7 @@
             "effects": "dust puffs"
           },
           "pentabro": {
-            "position": "on road beyond encounter, ahead of Broklibadsha, exiting to world RIGHT",
+            "position": "on road beyond encounter, ahead of Obadoba, exiting to world RIGHT",
             "pose": "running forward, feet alternating true strides",
             "hands": "arms pumping",
             "gaze": "path ahead",
@@ -1416,7 +1416,7 @@
       },
       "closing": {
         "characters": {
-          "broklibadsha": {
+          "obadoba": {
             "position": "on road beyond encounter, behind Pentabro, exiting to world RIGHT",
             "pose": "running forward, feet alternating true strides",
             "hands": "right fist pumps, left arm pumps",
@@ -1425,7 +1425,7 @@
             "effects": "dust puffs"
           },
           "pentabro": {
-            "position": "on road beyond encounter, ahead of Broklibadsha, exiting to world RIGHT",
+            "position": "on road beyond encounter, ahead of Obadoba, exiting to world RIGHT",
             "pose": "running forward, feet alternating true strides",
             "hands": "arms pumping",
             "gaze": "path ahead",
@@ -1463,7 +1463,7 @@
           "start": 0,
           "end": 0.3,
           "characters": {
-            "broklibadsha": "OFFSCREEN: still chasing P beyond RIGHT, never enter frame, no speech.",
+            "obadoba": "OFFSCREEN: still chasing P beyond RIGHT, never enter frame, no speech.",
             "pentabro": "OFFSCREEN: still sprinting ahead beyond RIGHT, never enter frame, no speech.",
             "pankwa": "LEFT seated, hands on knees, glance offscreen RIGHT, grin blooms.",
             "gandurollins": "RIGHT seated, hands on knees, gaze chase RIGHT, grin, mouth closed."
@@ -1476,7 +1476,7 @@
           "start": 0.3,
           "end": 2.3,
           "characters": {
-            "broklibadsha": "OFFSCREEN: continue chase out of frame, silent.",
+            "obadoba": "OFFSCREEN: continue chase out of frame, silent.",
             "pentabro": "OFFSCREEN: continue sprint out of frame, silent.",
             "pankwa": "LEFT only audible loud Hahaha!, higher nasal comedic laugh; left hand taps own knee, right points at chase; shake shoulders.",
             "gandurollins": "RIGHT silent laughing expression, lips closed, shoulders shake, look toward chase then Pankwa."
@@ -1489,7 +1489,7 @@
           "start": 2.3,
           "end": 4.3,
           "characters": {
-            "broklibadsha": "OFFSCREEN: continue chase out of frame, silent.",
+            "obadoba": "OFFSCREEN: continue chase out of frame, silent.",
             "pentabro": "OFFSCREEN: continue sprint out of frame, silent.",
             "pankwa": "LEFT silent amused reaction, right hand points offscreen RIGHT, gaze chase.",
             "gandurollins": "RIGHT only audible lower booming Hehehe!, taps own knee then points offscreen RIGHT, shoulders shake."
@@ -1502,7 +1502,7 @@
           "start": 4.3,
           "end": 5,
           "characters": {
-            "broklibadsha": "OFFSCREEN: pursue farther beyond RIGHT, no sound.",
+            "obadoba": "OFFSCREEN: pursue farther beyond RIGHT, no sound.",
             "pentabro": "OFFSCREEN: sprint farther beyond RIGHT, no sound.",
             "pankwa": "LEFT still seated, silently grinning, right points toward road then glance G.",
             "gandurollins": "RIGHT still seated, silently shaking shoulders, right points toward road then glance K."
@@ -1530,7 +1530,7 @@
     }
   ],
   "reference_sha256": {
-    "characters/broklibadsha.png": "79ea53a354114de3c1cc315d59f7350e3d09f4a4d246b8b6908f1f64c10eeb7d",
+    "characters/obadoba.png": "7834ef4bdae0ba52a5027c567acee1392eef4d40151b7cb9702ab3a94a83e30a",
     "characters/pentabro.png": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee",
     "characters/pankwa.png": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151",
     "characters/gandurollins.png": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa",

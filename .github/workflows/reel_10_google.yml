@@ -1,9 +1,9 @@
-name: Pentatoon Reel 10 Cinematic Google Production (55s)
+name: Pentatoon Reel 10 Cinematic Google Production (55s) — Obadoba r2
 on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Approve nine Google clips totaling 55 seconds (estimated USD 3.85)'
+        description: 'Approve Obadoba revision 2: nine Google clips totaling 55 seconds (estimated USD 3.85)'
         type: boolean
         required: true
         default: false

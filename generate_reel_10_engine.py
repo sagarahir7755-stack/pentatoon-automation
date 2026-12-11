@@ -28,7 +28,7 @@ def plan(path):
     require(m["model"]==MODEL and m["aspect_ratio"]=="9:16" and m["resolution"]=="720p" and m["fps"]==24,"Model/format mismatch")
     validate_catalog()
     cast=m["cast"]
-    require(cast==["broklibadsha","pentabro","pankwa","gandurollins"] and all(x in CHARACTERS for x in cast),"Locked Reel 10 four-character story cast required")
+    require(cast==["obadoba","pentabro","pankwa","gandurollins"] and all(x in CHARACTERS for x in cast),"Locked Reel 10 four-character story cast required")
     profiles=json.loads((ROOT/"character_profiles.json").read_text())["characters"]
     require(set(profiles)==set(CHARACTERS) and set(m["cast_direction"])==set(cast),"Profile roster mismatch")
     bg=ROOT/m["background"]
