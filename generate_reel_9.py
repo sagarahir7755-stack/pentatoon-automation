@@ -1,5 +1,6 @@
 """Reel 9 isolated polish layer. No provider calls at import or validation."""
 import array
+import hashlib
 import json
 import math
 import sys
@@ -30,6 +31,16 @@ def plan(path):
                 [s["visible"] for s in m["scenes"]] ==
                 [m["cast"], [m["cast"][1]], m["cast"], m["cast"], [m["cast"][1]]],
                 "Incorrect locked visible cast")
+    # Retain the shared runner's strict Git blob pins, and independently verify
+    # raw-byte SHA-256 for every unique Reel 9 reference and the watermark.
+    paths = {m["watermark"], *(ref["path"] for s in m["scenes"] for ref in s["references"])}
+    expected = m["reference_sha256"]
+    cin.require(set(expected) == paths, "Reel 9 SHA-256 reference inventory mismatch")
+    for name in sorted(paths):
+        asset = ROOT / name
+        actual = hashlib.sha256(asset.read_bytes()).hexdigest()
+        cin.require(actual == expected[name], f"Reel 9 SHA-256 mismatch: {name}")
+    cin.log("REEL_9_REFERENCE_SHA256_OK: all original references and logo")
     STORY = m
     return m, plans
 

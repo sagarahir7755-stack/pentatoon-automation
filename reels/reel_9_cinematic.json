@@ -152,7 +152,8 @@
           "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
         },
         {
-          "path": "backgrounds/village_bg4.png"
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ]
     },
@@ -274,7 +275,8 @@
           "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
         },
         {
-          "path": "backgrounds/village_bg4.png"
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ]
     },
@@ -399,7 +401,8 @@
           "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
         },
         {
-          "path": "backgrounds/village_bg4.png"
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ]
     },
@@ -515,7 +518,8 @@
           "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
         },
         {
-          "path": "backgrounds/village_bg4.png"
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ]
     },
@@ -637,7 +641,8 @@
           "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"
         },
         {
-          "path": "backgrounds/village_bg4.png"
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
         }
       ]
     }
@@ -647,5 +652,11 @@
     "music": "original deterministic locally synthesized light pluck and hand-drum comedy bed, no samples; timed ducking; no generation music",
     "cuts": "hard cuts at 10,18,26,29; exact 816 frames; no blind silence cuts",
     "retry": "read-only GET transient backoff only; no paid POST retry or moderation bypass"
+  },
+  "reference_sha256": {
+    "characters/remistabhai.png": "ad59c9cbad714e583c294ab286bce125778b64171678d507de2f61290f92b926",
+    "characters/bhindimortan.png": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f",
+    "backgrounds/village_bg4.png": "844c0fcf1672ad0e286b3628be7f129e90523804e24a98d32bdbaaf52e7148a6",
+    "assets/logo.png": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
   }
 }

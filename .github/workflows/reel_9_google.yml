@@ -1,5 +1,11 @@
 name: Pentatoon Reel 9 Cinematic Google Production
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'reels/reel_9_cinematic.json'
+      - 'generate_reel_9.py'
+      - '.github/workflows/reel_9_google.yml'
   workflow_dispatch:
     inputs:
       approve_paid:
@@ -14,6 +20,26 @@ concurrency:
   group: pentatoon-v2-direct
   cancel-in-progress: false
 jobs:
+  validation_on_fix:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Local syntax, manifest, PNG, FFmpeg and BGM validation (no credentials)
+        run: |
+          python -m py_compile generate_reel_9.py generate_reel_cinematic.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_9.py --validate-only --manifest reels/reel_9_cinematic.json
   production:
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid }}
     runs-on: ubuntu-latest
