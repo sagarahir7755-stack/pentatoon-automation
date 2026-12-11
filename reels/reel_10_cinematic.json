@@ -1,0 +1,1541 @@
+{
+  "schema_version": 3,
+  "reel": 10,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Hamra Daur Chalta Hai",
+  "story_summary": "An arrogant village cartoon challenges a carefree seated friend, gets a harmless comic slap, chases him down the road, and two bench spectators laugh.",
+  "model": "gemini-omni-1.2-flash",
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "total_seconds": 55,
+  "cast": [
+    "broklibadsha",
+    "pentabro",
+    "pankwa",
+    "gandurollins"
+  ],
+  "background": "backgrounds/village_bg4.png",
+  "watermark": "assets/logo.png",
+  "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+  "estimated_usd_per_generated_second": 0.07,
+  "rate_source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+  "cast_direction": {
+    "broklibadsha": "Muscular bearded fictional cartoon with topknot, chest tattoo, black gloves, striped shorts; exact original PNG wardrobe, markings and proportions. LEFT in every encounter two-shot, behind on chase. Deep heavy booming, resonant rapid Hindi-Bhojpuri voice, initially arrogant then outraged. No imitation; no costume change.",
+    "pentabro": "Masked fictional cartoon, complete original PNG mask and full black/white/red patterned bodysuit coverage at every frame; preserve every original garment and color. RIGHT in encounter two-shots, ahead on chase. Sharp mischievous energetic higher-register Hindi-Bhojpuri voice; fearless smirk then comic panic.",
+    "pankwa": "Pankwa, exact original PNG appearance/outfit, cameo only, LEFT on bench. Higher, slightly nasal quick comedic laugh; no spoken dialogue.",
+    "gandurollins": "Gandurollins, exact original PNG appearance/outfit, cameo only, RIGHT on bench. Distinct lower booming rhythmic comedic laugh; no spoken dialogue."
+  },
+  "object_inventory": {
+    "ground": "Same original village road, consistent daylight, camera cuts preserve geography.",
+    "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves.",
+    "wardrobe": "Each exact original reference outfit and accessories fixed.",
+    "dust": "Natural small dust puffs at foot contact, only walking/chase.",
+    "stars": "Only around Broklibadsha after single slap, fade completely in Clip 7.",
+    "handheld_props": "None"
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 3,
+      "start": 0,
+      "end": 3,
+      "visible": [
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "pentabro",
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Front three-quarter medium-wide tracking dolly backward along path, slightly offset from his eyeline. True ground displacement, huts and trees pass at different rates; same daylight. One shot.",
+      "purpose": "Establish Broklibadsha's arrogant walk toward the bench.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "upstream village path, approaching encounter from world LEFT",
+            "pose": "upright walking, right foot ready to step",
+            "hands": "natural walking swing",
+            "gaze": "path ahead, never lens",
+            "expression": "stern arrogant",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT seat of fixed wooden bench",
+            "pose": "relaxed seated, one leg loose",
+            "hands": "resting on thighs",
+            "gaze": "path at left",
+            "expression": "happy",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "left approach mark just outside bench framing",
+            "pose": "upright arriving, poised to take final step",
+            "hands": "relaxed",
+            "gaze": "bench at right",
+            "expression": "stern arrogant",
+            "effects": "light settling boot dust"
+          },
+          "pentabro": {
+            "position": "RIGHT seat of fixed wooden bench",
+            "pose": "relaxed seated, one leg loose",
+            "hands": "resting on thighs",
+            "gaze": "path at left",
+            "expression": "happy",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "small settling dust at left approach",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "characters": {
+            "broklibadsha": "LEFT approach: confident strides, alternating planted feet, natural glove arm swing, gaze down path offset from camera, brow stern.",
+            "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Footsteps and quiet village ambience; no speech.",
+          "objects": "Bench remains ahead offscreen; dust at boot contacts.",
+          "impact": false
+        },
+        {
+          "start": 1.4,
+          "end": 3,
+          "characters": {
+            "broklibadsha": "Continue real forward steps toward bench, slow naturally at left approach mark, stop before encounter; stern face, no lens gaze.",
+            "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Footsteps taper; ambience.",
+          "objects": "Light dust settles, bench unchanged.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": []
+    },
+    {
+      "number": 2,
+      "seconds": 3,
+      "start": 3,
+      "end": 6,
+      "visible": [
+        "pentabro"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/pentabro.png",
+          "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Static medium solo, camera on established axis, seated Pentabro framed RIGHT, empty left frame outside crop; background same location.",
+      "purpose": "Show the carefree seated character before confrontation.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "left approach mark just outside bench framing",
+            "pose": "upright arriving, poised to take final step",
+            "hands": "relaxed",
+            "gaze": "bench at right",
+            "expression": "stern arrogant",
+            "effects": "light settling boot dust"
+          },
+          "pentabro": {
+            "position": "RIGHT seat of fixed wooden bench",
+            "pose": "relaxed seated, one leg loose",
+            "hands": "resting on thighs",
+            "gaze": "path at left",
+            "expression": "happy",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "small settling dust at left approach",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "left approach mark just outside bench framing",
+            "pose": "upright arriving, poised to take final step",
+            "hands": "relaxed",
+            "gaze": "bench at right",
+            "expression": "stern arrogant",
+            "effects": "light settling boot dust"
+          },
+          "pentabro": {
+            "position": "RIGHT seat of fixed wooden bench",
+            "pose": "seated, leg swinging, humming ending",
+            "hands": "resting on thighs",
+            "gaze": "approach at left",
+            "expression": "happy relaxed",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "dust settled",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "characters": {
+            "broklibadsha": "OFFSCREEN: Remain at established offscreen LEFT or road chase position, no appearance, no unassigned sound.",
+            "pentabro": "RIGHT seat: masked face happily angled LEFT toward path, right leg swings gently, hands on thighs; playful original three-note hum.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only Pentabro hums Hmm-hmm-hmm..., soft unaccompanied voice.",
+          "objects": "Bench fixed, right seat occupied.",
+          "impact": false
+        },
+        {
+          "start": 1.4,
+          "end": 3,
+          "characters": {
+            "broklibadsha": "OFFSCREEN: Remain at established offscreen LEFT or road chase position, no appearance, no unassigned sound.",
+            "pentabro": "Keep sitting, alternate foot swing, hum finishes naturally on last beat; smile, gaze left; no camera glance.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only Pentabro continues original wordless hum, ends before cut.",
+          "objects": "Dust settled; no extra objects.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [
+        {
+          "start": 0.1,
+          "end": 2.9,
+          "character": "pentabro",
+          "type": "humming"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "seconds": 10,
+      "start": 6,
+      "end": 16,
+      "visible": [
+        "broklibadsha",
+        "pentabro"
+      ],
+      "offscreen": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "characters/pentabro.png",
+          "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Eye-level medium two-shot on same axis, Broklibadsha LEFT, Pentabro RIGHT on bench. No mirroring, no cut.",
+      "purpose": "Broklibadsha challenges the seated Pentabro.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "left approach mark just outside bench framing",
+            "pose": "upright arriving, poised to take final step",
+            "hands": "relaxed",
+            "gaze": "bench at right",
+            "expression": "stern arrogant",
+            "effects": "light settling boot dust"
+          },
+          "pentabro": {
+            "position": "RIGHT seat of fixed wooden bench",
+            "pose": "seated, leg swinging, humming ending",
+            "hands": "resting on thighs",
+            "gaze": "approach at left",
+            "expression": "happy relaxed",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "dust settled",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark, an arm length from bench",
+            "pose": "upright facing RIGHT",
+            "hands": "right index pointing, left relaxed",
+            "gaze": "Pentabro",
+            "expression": "stern challenging",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT bench seat, feet planted",
+            "pose": "seated, leaning forward ready to rise",
+            "hands": "hands on thighs",
+            "gaze": "Broklibadsha",
+            "expression": "amused fearless smirk",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.45,
+          "characters": {
+            "broklibadsha": "Step in from LEFT approach, plant both feet at L, raise right index finger toward seated partner; stern gaze down-right.",
+            "pentabro": "Stop humming immediately, look up LEFT; feet settle, lips closed.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "One footstep, no hum carryover.",
+          "objects": "Bench fixed, P seated.",
+          "impact": false
+        },
+        {
+          "start": 0.45,
+          "end": 5.3,
+          "characters": {
+            "broklibadsha": "Sole speaker, point with right index, left arm relaxed, stern arrogant face, eyes on P; no contact.",
+            "pentabro": "Silent listener, seated, eyebrows amused, tilt masked head up-left, no speech or movement toward B.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only B exact dialogue, village ambience.",
+          "objects": "Bench fixed.",
+          "impact": false
+        },
+        {
+          "start": 5.3,
+          "end": 10,
+          "characters": {
+            "broklibadsha": "Finish exact dialogue, hold pointing hand, feet planted at L, stern expression; no contact.",
+            "pentabro": "Smirk, lean forward, plant both feet, hands on thighs ready to rise but still seated at cut; gaze B.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only B finishes line by 9.9s; no additional sounds.",
+          "objects": "Bench fixed and P seated.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.45,
+          "end": 9.9,
+          "speaker": "broklibadsha",
+          "listener": "pentabro",
+          "text": "Oye Pentabro, tu aajkal sasura bahut hi popular ban raha hai! Teri achhi kismat ki maine ladna chhod diya, warna tohre ko pata chalta asli ladai kya hota hai, samjha budbak?",
+          "delivery": "Deep booming stern Hindi-Bhojpuri, brisk and clear, sole speaker, gaze RIGHT."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 4,
+      "seconds": 8,
+      "start": 16,
+      "end": 24,
+      "visible": [
+        "broklibadsha",
+        "pentabro"
+      ],
+      "offscreen": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "characters/pentabro.png",
+          "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Same medium two-shot axis, B LEFT and P RIGHT, slight upward framing to standing height, no side flip.",
+      "purpose": "Pentabro stands and taunts Broklibadsha.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark, an arm length from bench",
+            "pose": "upright facing RIGHT",
+            "hands": "right index pointing, left relaxed",
+            "gaze": "Pentabro",
+            "expression": "stern challenging",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT bench seat, feet planted",
+            "pose": "seated, leaning forward ready to rise",
+            "hands": "hands on thighs",
+            "gaze": "Broklibadsha",
+            "expression": "amused fearless smirk",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pentabro seated on right seat"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark",
+            "pose": "standing facing RIGHT, shoulders tense",
+            "hands": "both fists clenched low",
+            "gaze": "Pentabro",
+            "expression": "anger building",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark immediately in front of bench",
+            "pose": "upright facing LEFT",
+            "hands": "hands relaxed",
+            "gaze": "Broklibadsha",
+            "expression": "cocky grin",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty, Pentabro stands directly in front"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.65,
+          "characters": {
+            "broklibadsha": "Lower pointing hand naturally, remain L, look at P, lips closed, brow tight.",
+            "pentabro": "Push up from bench using planted feet, stand at R facing LEFT, mischievous Hehehe... laugh only.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only P short Hehehe...; no B sound.",
+          "objects": "Bench becomes empty and stays fixed.",
+          "impact": false
+        },
+        {
+          "start": 0.65,
+          "end": 4.4,
+          "characters": {
+            "broklibadsha": "Silent at L, jaw tight, begin clenching both fists, no advance.",
+            "pentabro": "Sole speaker standing R, gesture cheekily with right open palm, eyes on B, sharp energetic voice.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only P exact dialogue.",
+          "objects": "Bench empty behind P.",
+          "impact": false
+        },
+        {
+          "start": 4.4,
+          "end": 8,
+          "characters": {
+            "broklibadsha": "Clench fists fully, shoulders rise, angry face; no speech.",
+            "pentabro": "Finish line by 7.95s, return both hands to relaxed position, cocky grin, same R mark.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only P finishes speech, no extra laugh.",
+          "objects": "Bench empty.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.7,
+          "end": 7.95,
+          "speaker": "pentabro",
+          "listener": "broklibadsha",
+          "text": "Ae Broklibadsha, tu hoga apne zamane mein asli fighter, lekin ab daur badal chuka hai, ab hamra daur chalta hai, samjha sasur ka nati!",
+          "delivery": "Sharp mischievous high-mid register, quick clear Hindi-Bhojpuri; no overlap."
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 0.05,
+          "end": 0.6,
+          "character": "pentabro",
+          "type": "short laugh"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "seconds": 3,
+      "start": 24,
+      "end": 27,
+      "visible": [
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "pentabro",
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium close-up from existing axis, Broklibadsha alone, looking offscreen RIGHT toward Pentabro. No camera gaze.",
+      "purpose": "Comic anger reaction.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark",
+            "pose": "standing facing RIGHT, shoulders tense",
+            "hands": "both fists clenched low",
+            "gaze": "Pentabro",
+            "expression": "anger building",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark immediately in front of bench",
+            "pose": "upright facing LEFT",
+            "hands": "hands relaxed",
+            "gaze": "Broklibadsha",
+            "expression": "cocky grin",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty, Pentabro stands directly in front"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark",
+            "pose": "upright tense facing RIGHT",
+            "hands": "both fists clenched low",
+            "gaze": "Pentabro",
+            "expression": "bright cartoon red face, furious",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark immediately in front of bench",
+            "pose": "upright facing LEFT",
+            "hands": "hands relaxed",
+            "gaze": "Broklibadsha",
+            "expression": "cocky grin",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty, Pentabro stands directly in front"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "characters": {
+            "broklibadsha": "Fixed L ground mark, both fists clenched low, brows furrow, jaw tight, shoulders tense, cartoon-red blush builds across face.",
+            "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Soft rising cartoon tension whoosh; no speech.",
+          "objects": "Bench stays behind offscreen partner.",
+          "impact": false
+        },
+        {
+          "start": 1.4,
+          "end": 3,
+          "characters": {
+            "broklibadsha": "Bright red cartoon anger fully visible, no actual injury, eyes offscreen RIGHT, hold tension with natural breathing and slight shoulder movement.",
+            "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Short comic tension sting, no speech.",
+          "objects": "No prop movement.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": []
+    },
+    {
+      "number": 6,
+      "seconds": 10,
+      "start": 27,
+      "end": 37,
+      "visible": [
+        "broklibadsha",
+        "pentabro"
+      ],
+      "offscreen": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "characters/pentabro.png",
+          "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium two-shot existing axis, B LEFT, P RIGHT in front of empty bench. Keep both visible during slap, no internal cut.",
+      "purpose": "Pentabro taunts then delivers one harmless exaggerated cartoon slap.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark",
+            "pose": "upright tense facing RIGHT",
+            "hands": "both fists clenched low",
+            "gaze": "Pentabro",
+            "expression": "bright cartoon red face, furious",
+            "effects": "none"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark immediately in front of bench",
+            "pose": "upright facing LEFT",
+            "hands": "hands relaxed",
+            "gaze": "Broklibadsha",
+            "expression": "cocky grin",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty, Pentabro stands directly in front"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark, feet planted",
+            "pose": "slight recoil head turned then facing RIGHT",
+            "hands": "left glove holding own slapped cheek, right fist low",
+            "gaze": "Pentabro",
+            "expression": "wincing, startled",
+            "effects": "bright spinning cartoon stars, no injury"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark in front of bench",
+            "pose": "upright facing LEFT",
+            "hands": "right palm returned near own chest, left relaxed",
+            "gaze": "Broklibadsha",
+            "expression": "cheeky satisfied grin",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "stars around Broklibadsha only",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 4.4,
+          "characters": {
+            "broklibadsha": "LEFT, cartoon red angry face, fists low, silent, watch P, no counterattack.",
+            "pentabro": "RIGHT sole speaker, cheeky right open palm gesture, left arm relaxed, stay R, eyes LEFT.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only P dialogue; no impact sound.",
+          "objects": "Empty bench fixed.",
+          "impact": false
+        },
+        {
+          "start": 4.4,
+          "end": 8.5,
+          "characters": {
+            "broklibadsha": "Remain L, eyes on P, silent, anger builds.",
+            "pentabro": "Finish exact line by 8.45s, close mouth, right palm ready for next action, no strike before speech ends.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only P speech, then brief quiet.",
+          "objects": "Empty bench fixed.",
+          "impact": false
+        },
+        {
+          "start": 8.5,
+          "end": 9.15,
+          "characters": {
+            "broklibadsha": "Receive one exaggerated light slap on own cheek, head recoils briefly, feet remain planted, no counterstrike, no injury.",
+            "pentabro": "Only P swings right open palm from R toward B cheek, one fast cartoon contact then withdraws, feet remain R; no extra speech.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "One loud crisp cartoon slap plus star chime, no speech.",
+          "objects": "Bright spinning stars appear only around B head; no blood or injury.",
+          "impact": true
+        },
+        {
+          "start": 9.15,
+          "end": 10,
+          "characters": {
+            "broklibadsha": "Wince, left glove holds own cheek, right fist low, gaze back RIGHT; stars spin.",
+            "pentabro": "Retract right palm near chest, left hand relaxed, satisfied grin, gaze LEFT, no further strike.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Star twinkle fades slightly; no speech.",
+          "objects": "Stars persist around B for cut; bench empty.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 0.05,
+          "end": 8.45,
+          "speaker": "pentabro",
+          "listener": "broklibadsha",
+          "text": "Kismat teri achhi hai jo hamre aane se pehle tumne ladna chhod diya, warna tohre ko maar-maarke aisa laal karte ki hamre saamne khada nahi ho paata!",
+          "delivery": "Sharp cheeky fast clear Hindi-Bhojpuri; complete line before contact."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 7,
+      "seconds": 5,
+      "start": 37,
+      "end": 42,
+      "visible": [
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "pentabro",
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium close-up on Broklibadsha from same side, partner offscreen RIGHT. No camera gaze.",
+      "purpose": "Pain reaction turns into furious chase threat.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark, feet planted",
+            "pose": "slight recoil head turned then facing RIGHT",
+            "hands": "left glove holding own slapped cheek, right fist low",
+            "gaze": "Pentabro",
+            "expression": "wincing, startled",
+            "effects": "bright spinning cartoon stars, no injury"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark in front of bench",
+            "pose": "upright facing LEFT",
+            "hands": "right palm returned near own chest, left relaxed",
+            "gaze": "Broklibadsha",
+            "expression": "cheeky satisfied grin",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "stars around Broklibadsha only",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark, ready to pursue toward road RIGHT",
+            "pose": "lean forward, right foot ready to push off",
+            "hands": "right fist raised, left hand down",
+            "gaze": "Pentabro",
+            "expression": "bright cartoon red rage",
+            "effects": "stars fully faded, no injury"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark, poised to sprint toward road RIGHT",
+            "pose": "turning torso toward road RIGHT, feet ready",
+            "hands": "arms ready to run",
+            "gaze": "escape path and Broklibadsha",
+            "expression": "panic",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "fully faded",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "characters": {
+            "broklibadsha": "At L, left glove holds own slapped cheek, wince then brows tighten; stars fade completely; right fist low.",
+            "pentabro": "OFFSCREEN: Remain at established offscreen RIGHT or road chase position, no appearance, no unassigned sound.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Soft star chime decay, no dialogue.",
+          "objects": "No injury, stars fade completely.",
+          "impact": false
+        },
+        {
+          "start": 1.5,
+          "end": 3.3,
+          "characters": {
+            "broklibadsha": "Release left hand, raise right fist, lean forward toward RIGHT, red cartoon rage grows, sole speaker starts shout.",
+            "pentabro": "OFFSCREEN: P remains at R, sees anger, silent; turns slightly toward escape road RIGHT.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only B shouts exact line.",
+          "objects": "Bench empty, no stars.",
+          "impact": false
+        },
+        {
+          "start": 3.3,
+          "end": 5,
+          "characters": {
+            "broklibadsha": "Finish shout by 4.9s, right foot ready to push off, right fist raised, angry red face, gaze RIGHT.",
+            "pentabro": "OFFSCREEN: P turns torso toward road RIGHT, poised to sprint, no sound.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Only B finishes shout.",
+          "objects": "No stars, bench empty.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 1.5,
+          "end": 4.9,
+          "speaker": "broklibadsha",
+          "listener": "pentabro",
+          "text": "Ruk sasura cartoon ki dukaan, abhi batata hoon tujhe!",
+          "delivery": "Deep booming angry comic shout, clean words, no actual threat of injury."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 8,
+      "seconds": 8,
+      "start": 42,
+      "end": 50,
+      "visible": [
+        "broklibadsha",
+        "pentabro"
+      ],
+      "offscreen": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "references": [
+        {
+          "path": "characters/broklibadsha.png",
+          "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c"
+        },
+        {
+          "path": "characters/pentabro.png",
+          "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Wide side-tracking dolly parallel to travel world RIGHT, never cross axis; Pentabro AHEAD screen-right and Broklibadsha BEHIND screen-left, actual ground-relative fast movement, visible near/far parallax, passing huts/trees, dust.",
+      "purpose": "Comical pursuit, no further hits.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "LEFT standing mark, ready to pursue toward road RIGHT",
+            "pose": "lean forward, right foot ready to push off",
+            "hands": "right fist raised, left hand down",
+            "gaze": "Pentabro",
+            "expression": "bright cartoon red rage",
+            "effects": "stars fully faded, no injury"
+          },
+          "pentabro": {
+            "position": "RIGHT standing mark, poised to sprint toward road RIGHT",
+            "pose": "turning torso toward road RIGHT, feet ready",
+            "hands": "arms ready to run",
+            "gaze": "escape path and Broklibadsha",
+            "expression": "panic",
+            "effects": "none"
+          },
+          "pankwa": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "offscreen waiting at village lane beside bench, outside frame",
+            "pose": "standing relaxed",
+            "hands": "relaxed",
+            "gaze": "road",
+            "expression": "neutral",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "none",
+          "stars_p": "none",
+          "stars_g": "fully faded",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: empty"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "on road beyond encounter, behind Pentabro, exiting to world RIGHT",
+            "pose": "running forward, feet alternating true strides",
+            "hands": "right fist pumps, left arm pumps",
+            "gaze": "Pentabro ahead",
+            "expression": "bright cartoon red fury",
+            "effects": "dust puffs"
+          },
+          "pentabro": {
+            "position": "on road beyond encounter, ahead of Broklibadsha, exiting to world RIGHT",
+            "pose": "running forward, feet alternating true strides",
+            "hands": "arms pumping",
+            "gaze": "path ahead",
+            "expression": "comic panic",
+            "effects": "dust puffs"
+          },
+          "pankwa": {
+            "position": "LEFT seat of same fixed bench after confrontation moves away",
+            "pose": "seated leaning forward",
+            "hands": "hands on knees",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused anticipation",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "RIGHT seat of same fixed bench after confrontation moves away",
+            "pose": "seated leaning forward",
+            "hands": "hands on knees",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused anticipation",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "on road offscreen RIGHT",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pankwa LEFT, Gandurollins RIGHT"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 1.4,
+          "characters": {
+            "broklibadsha": "Push off from L, run behind P toward RIGHT, natural planted strides, angry red face; right fist pumps, no contact or speech.",
+            "pentabro": "Push off from R toward RIGHT, sprint ahead, arms pump, comical panic, glance back LEFT briefly then look at path.",
+            "pankwa": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes.",
+            "gandurollins": "OFFSCREEN: Remain waiting in established lane beside bench, not visible, silent, no action until chase passes."
+          },
+          "sound": "Fast alternating footsteps, light dust, no extra dialogue.",
+          "objects": "Bench vacated.",
+          "impact": false
+        },
+        {
+          "start": 1.4,
+          "end": 5.7,
+          "characters": {
+            "broklibadsha": "Run behind, never overtake P, maintain chase spacing, fist pumps, gaze P; silent.",
+            "pentabro": "Sole speaker while sprinting ahead, alternate strides, brief backward glance at pursuer then path, sharp panicked voice.",
+            "pankwa": "OFFSCREEN: after runners pass, approach same bench from nearby lane, remain out of chase frame, no sound.",
+            "gandurollins": "OFFSCREEN: after runners pass, approach bench from nearby lane, remain out of chase frame, no sound."
+          },
+          "sound": "Only P exact dialogue; moving footsteps, no other voices.",
+          "objects": "Dust trails; bench stationary.",
+          "impact": false
+        },
+        {
+          "start": 5.7,
+          "end": 8,
+          "characters": {
+            "broklibadsha": "Keep running to world RIGHT, behind P, actual displacement, no capture or strike; exit chase framing.",
+            "pentabro": "Finish line by 5.65s then continue sprinting ahead, comic panic, real stride, no extra words, exit frame RIGHT.",
+            "pankwa": "OFFSCREEN: sit on LEFT seat of vacated bench, gaze chase RIGHT, silent.",
+            "gandurollins": "OFFSCREEN: sit on RIGHT seat of vacated bench, gaze chase RIGHT, silent."
+          },
+          "sound": "Footsteps recede, no speech.",
+          "objects": "Same bench now occupied by cameos offscreen; dust trails offscreen RIGHT.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "start": 1.4,
+          "end": 5.65,
+          "speaker": "pentabro",
+          "listener": "broklibadsha",
+          "text": "Ae bachao re bhailog, ee Broklibadsha pagla gaya re, bachao re koi!",
+          "delivery": "Sharp panicked quick Hindi-Bhojpuri, project voice unchanged, call toward village and glance back, never lens."
+        }
+      ],
+      "vocal_intervals": []
+    },
+    {
+      "number": 9,
+      "seconds": 5,
+      "start": 50,
+      "end": 55,
+      "visible": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "pentabro"
+      ],
+      "references": [
+        {
+          "path": "characters/pankwa.png",
+          "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07"
+        },
+        {
+          "path": "characters/gandurollins.png",
+          "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e"
+        },
+        {
+          "path": "backgrounds/village_bg4.png",
+          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+        }
+      ],
+      "camera": "Medium cameo two-shot, same village bench and daylight, Pankwa LEFT and Gandurollins RIGHT. Camera same side of road axis, chase offscreen RIGHT only.",
+      "purpose": "Cameos deliver alternating loud cartoon laughter payoff.",
+      "opening": {
+        "characters": {
+          "broklibadsha": {
+            "position": "on road beyond encounter, behind Pentabro, exiting to world RIGHT",
+            "pose": "running forward, feet alternating true strides",
+            "hands": "right fist pumps, left arm pumps",
+            "gaze": "Pentabro ahead",
+            "expression": "bright cartoon red fury",
+            "effects": "dust puffs"
+          },
+          "pentabro": {
+            "position": "on road beyond encounter, ahead of Broklibadsha, exiting to world RIGHT",
+            "pose": "running forward, feet alternating true strides",
+            "hands": "arms pumping",
+            "gaze": "path ahead",
+            "expression": "comic panic",
+            "effects": "dust puffs"
+          },
+          "pankwa": {
+            "position": "LEFT seat of same fixed bench after confrontation moves away",
+            "pose": "seated leaning forward",
+            "hands": "hands on knees",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused anticipation",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "RIGHT seat of same fixed bench after confrontation moves away",
+            "pose": "seated leaning forward",
+            "hands": "hands on knees",
+            "gaze": "chase offscreen RIGHT",
+            "expression": "amused anticipation",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "on road offscreen RIGHT",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pankwa LEFT, Gandurollins RIGHT"
+        }
+      },
+      "closing": {
+        "characters": {
+          "broklibadsha": {
+            "position": "on road beyond encounter, behind Pentabro, exiting to world RIGHT",
+            "pose": "running forward, feet alternating true strides",
+            "hands": "right fist pumps, left arm pumps",
+            "gaze": "Pentabro ahead",
+            "expression": "bright cartoon red fury",
+            "effects": "dust puffs"
+          },
+          "pentabro": {
+            "position": "on road beyond encounter, ahead of Broklibadsha, exiting to world RIGHT",
+            "pose": "running forward, feet alternating true strides",
+            "hands": "arms pumping",
+            "gaze": "path ahead",
+            "expression": "comic panic",
+            "effects": "dust puffs"
+          },
+          "pankwa": {
+            "position": "LEFT seat of fixed bench",
+            "pose": "seated shaking with laughter",
+            "hands": "right hand points toward road, left on knee",
+            "gaze": "chase offscreen RIGHT then Gandurollins",
+            "expression": "hysterically amused",
+            "effects": "none"
+          },
+          "gandurollins": {
+            "position": "RIGHT seat of fixed bench",
+            "pose": "seated shaking with laughter",
+            "hands": "left on knee, right points toward road",
+            "gaze": "chase offscreen RIGHT then Pankwa",
+            "expression": "hysterically amused",
+            "effects": "none"
+          }
+        },
+        "objects": {
+          "ground": "Original village_bg4 daylight and village dirt-road geography, fixed landmarks",
+          "wardrobe": "Original complete costumes stay on their own characters, identical every shot",
+          "dust": "on road offscreen RIGHT",
+          "stars_p": "none",
+          "stars_g": "none",
+          "bench": "One fixed rustic backless wooden village bench, weathered medium-brown wood, rectangular plank seat, two sturdy legs, no cushions, no rope variant, no duplicate. Parallel to path at encounter mark, does not move; same seat used by Pentabro then cameos after he leaves. Occupancy: Pankwa LEFT, Gandurollins RIGHT"
+        }
+      },
+      "beats": [
+        {
+          "start": 0,
+          "end": 0.3,
+          "characters": {
+            "broklibadsha": "OFFSCREEN: still chasing P beyond RIGHT, never enter frame, no speech.",
+            "pentabro": "OFFSCREEN: still sprinting ahead beyond RIGHT, never enter frame, no speech.",
+            "pankwa": "LEFT seated, hands on knees, glance offscreen RIGHT, grin blooms.",
+            "gandurollins": "RIGHT seated, hands on knees, gaze chase RIGHT, grin, mouth closed."
+          },
+          "sound": "Distant footsteps only.",
+          "objects": "Same fixed bench occupied.",
+          "impact": false
+        },
+        {
+          "start": 0.3,
+          "end": 2.3,
+          "characters": {
+            "broklibadsha": "OFFSCREEN: continue chase out of frame, silent.",
+            "pentabro": "OFFSCREEN: continue sprint out of frame, silent.",
+            "pankwa": "LEFT only audible loud Hahaha!, higher nasal comedic laugh; left hand taps own knee, right points at chase; shake shoulders.",
+            "gandurollins": "RIGHT silent laughing expression, lips closed, shoulders shake, look toward chase then Pankwa."
+          },
+          "sound": "Only Pankwa laugh and soft knee slap.",
+          "objects": "Bench fixed.",
+          "impact": false
+        },
+        {
+          "start": 2.3,
+          "end": 4.3,
+          "characters": {
+            "broklibadsha": "OFFSCREEN: continue chase out of frame, silent.",
+            "pentabro": "OFFSCREEN: continue sprint out of frame, silent.",
+            "pankwa": "LEFT silent amused reaction, right hand points offscreen RIGHT, gaze chase.",
+            "gandurollins": "RIGHT only audible lower booming Hehehe!, taps own knee then points offscreen RIGHT, shoulders shake."
+          },
+          "sound": "Only Gandurollins laugh and soft knee slap.",
+          "objects": "Bench fixed.",
+          "impact": false
+        },
+        {
+          "start": 4.3,
+          "end": 5,
+          "characters": {
+            "broklibadsha": "OFFSCREEN: pursue farther beyond RIGHT, no sound.",
+            "pentabro": "OFFSCREEN: sprint farther beyond RIGHT, no sound.",
+            "pankwa": "LEFT still seated, silently grinning, right points toward road then glance G.",
+            "gandurollins": "RIGHT still seated, silently shaking shoulders, right points toward road then glance K."
+          },
+          "sound": "Laughter ends naturally, ambient tail; no overlap.",
+          "objects": "Bench fixed, no new characters.",
+          "impact": false
+        }
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [
+        {
+          "start": 0.3,
+          "end": 2.3,
+          "character": "pankwa",
+          "type": "laugh"
+        },
+        {
+          "start": 2.3,
+          "end": 4.3,
+          "character": "gandurollins",
+          "type": "laugh"
+        }
+      ]
+    }
+  ],
+  "reference_sha256": {
+    "characters/broklibadsha.png": "79ea53a354114de3c1cc315d59f7350e3d09f4a4d246b8b6908f1f64c10eeb7d",
+    "characters/pentabro.png": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee",
+    "characters/pankwa.png": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151",
+    "characters/gandurollins.png": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa",
+    "backgrounds/village_bg4.png": "844c0fcf1672ad0e286b3628be7f129e90523804e24a98d32bdbaaf52e7148a6",
+    "assets/logo.png": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+  },
+  "reuse": {}
+}
