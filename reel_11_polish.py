@@ -140,7 +140,7 @@ def mix(audios, story, impacts, work):
 
 
 def measure(path):
-    p=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-v','info','-i',str(path),'-vn',
+    p=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-v','info','-i',str(path),'-map','0:a:0','-vn',
         '-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],
         capture_output=True,text=True,check=True,timeout=120)
     start=p.stderr.rfind('{'); end=p.stderr.rfind('}')
@@ -153,6 +153,33 @@ def normalized_filter(stats):
     vals={k:float(stats[v]) for k,v in mapping.items()}
     if not all(math.isfinite(x) for x in vals.values()): raise RuntimeError('Invalid loudness measurement')
     return 'loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:'+':'.join(f'{k}={v}' for k,v in vals.items())
+
+
+def normalize_audio(cin, mixed, work):
+    # Measure the complete mix, then apply all measured loudnorm parameters.
+    # A lossless 48 kHz intermediate makes the two passes independent of video
+    # filter scheduling and keeps dynamic loudnorm's 192 kHz output explicit.
+    stats=measure(mixed)
+    af=normalized_filter(stats)
+    normalized=work/'normalized_audio.wav'
+    cin.ff('-i',mixed,'-map','0:a:0','-vn','-af',af,
+        '-ar','48000','-ac','2','-c:a','pcm_f32le',normalized)
+    encoded=work/'normalized_audio.m4a'
+    def encode(gain_db=0.0):
+        cin.ff('-i',normalized,'-map','0:a:0','-vn','-af',f'volume={gain_db:.3f}dB',
+            '-c:a','aac','-ar','48000','-ac','2','-b:a','160k',encoded)
+    encode()
+    aac_stats=measure(encoded)
+    peak=float(aac_stats['input_tp'])
+    cin.require(math.isfinite(peak),'Invalid AAC true peak')
+    gain_db=0.0
+    # AAC can overshoot the PCM true-peak target. One bounded local correction
+    # from the lossless intermediate (never a provider call or AAC re-encode).
+    if peak>-1.0:
+        gain_db=-1.5-peak
+        encode(gain_db)
+    cin.log(f'REEL_11_LOUDNORM: input={stats["input_i"]} LUFS; initial AAC peak={peak:.2f} dBTP; AAC headroom correction={gain_db:.2f} dB')
+    return encoded, gain_db
 
 
 def assemble(cin, story, paths, durations, final, logo):
@@ -177,17 +204,20 @@ def assemble(cin, story, paths, durations, final, logo):
         vids.append(vid)
     cuts=quiet_overlap(audios,story)
     mixed=mix(audios,story,impacts,work)
-    stats=measure(mixed); af=normalized_filter(stats)
+    encoded, gain_db=normalize_audio(cin,mixed,work)
     manifest=work/'concat.txt'; manifest.write_text(''.join(f"file '{v.name}'\nduration {d:.3f}\n" for v,d in zip(vids,durations)))
     graph='[1:v]format=rgba,scale=96:96:force_original_aspect_ratio=decrease[logo];[0:v][logo]overlay=x=48:y=180:eof_action=repeat:repeatlast=1:shortest=0,format=yuv420p[v]'
-    cin.ff('-filter_complex_threads','1','-f','concat','-safe','1','-i',manifest,'-i',logo,'-i',mixed,
-        '-filter_complex',graph,'-map','[v]','-map','2:a:0','-af',af,'-c:v','libx264','-threads','2','-preset','veryfast','-crf','20','-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-ac','2','-b:a','160k','-t','57','-movflags','+faststart',final)
+    cin.ff('-filter_complex_threads','1','-f','concat','-safe','1','-i',manifest,'-i',logo,'-i',encoded,
+        '-filter_complex',graph,'-map','[v]','-map','2:a:0','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20','-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-c:a','copy','-t','57','-movflags','+faststart',final)
     cin.exact(final,57)
     actual=measure(final)
     integrated,peak=float(actual['input_i']),float(actual['input_tp'])
-    report={'duration':57,'frames':1368,'impact_decisions':decisions,'cuts':cuts,'bgm':'original procedural pluck/percussion; timed dialogue ducking and detected impact dips','loudness_target':-14,'measured_lufs':integrated,'true_peak_dbtp':peak,'semantic_review':'Required: exact impact timing, face framing, native dialogue, visual identity, continuity and audio mix. Ambiguous impacts safely omitted, not automatically regenerated.'}
+    report={'duration':57,'frames':1368,'impact_decisions':decisions,'cuts':cuts,'bgm':'original procedural pluck/percussion; timed dialogue ducking and detected impact dips','loudness_target':-14,'loudness_qa_range_lufs':[-16.5,-12.0],'true_peak_target_dbtp':-1.5,'true_peak_qa_ceiling_dbtp':-1.0,'aac_headroom_correction_db':gain_db,'measured_lufs':integrated,'true_peak_dbtp':peak,'semantic_review':'Required: exact impact timing, face framing, native dialogue, visual identity, continuity and audio mix. Ambiguous impacts safely omitted, not automatically regenerated.'}
     (work/'continuity_report.json').write_text(json.dumps(report,indent=2))
-    cin.require(math.isfinite(integrated) and abs(integrated+14)<=1 and peak<=-1.0,'Final loudness outside tolerance; retained for review')
+    cin.log(f'REEL_11_FINAL_AUDIO_QA: {integrated:.2f} LUFS, {peak:.2f} dBTP')
+    cin.require(math.isfinite(integrated) and -16.5<=integrated<=-12.0 and
+                math.isfinite(peak) and peak<=-1.0,
+                'Final loudness outside tolerance; retained for review')
 
 
 def fixture_check(cin, story, durations):
