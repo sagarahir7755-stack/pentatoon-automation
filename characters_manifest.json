@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "canonical_character_inventory",
-  "source_commit": "b1db555550278fff62fd36948943389e0c8efe26",
-  "character_count": 31,
+  "source_commit": "c45e06607dd9af21b40f87fb63b05da77d012f9c",
+  "character_count": 21,
   "characters": [
     {
       "name": "bekli",
@@ -17,28 +17,10 @@
       "size_bytes": 1543865
     },
     {
-      "name": "broklibadsha",
-      "path": "characters/broklibadsha.png",
-      "git_blob": "7671cea935ab10f261b685516cc71805e9ffaa1c",
-      "size_bytes": 1650012
-    },
-    {
-      "name": "chachachaboss",
-      "path": "characters/chachachaboss.png",
-      "git_blob": "a18dc57d31f3c28fe7c0f30c01fed08efc42fc61",
-      "size_bytes": 2007195
-    },
-    {
-      "name": "dutidutidomdom",
-      "path": "characters/dutidutidomdom.png",
-      "git_blob": "8207d92e193f1e53bfa299d92a05dc5de1c30459",
-      "size_bytes": 1814903
-    },
-    {
-      "name": "eledin",
-      "path": "characters/eledin.png",
-      "git_blob": "ba66d5aeb9ee4a311ee92463c6a9216fe6bf6f93",
-      "size_bytes": 1666520
+      "name": "eleraat",
+      "path": "characters/eleraat.png",
+      "git_blob": "5f1a9a1b8bf2f6234fc97c0521d68db98b63c353",
+      "size_bytes": 926213
     },
     {
       "name": "gandurollins",
@@ -65,12 +47,6 @@
       "size_bytes": 1521223
     },
     {
-      "name": "jedister",
-      "path": "characters/jedister.png",
-      "git_blob": "3d5e209e13ee6d9af32905488b61235a9e50cc9b",
-      "size_bytes": 1567877
-    },
-    {
       "name": "jogiuso",
       "path": "characters/jogiuso.png",
       "git_blob": "975014b44729744dc3235d959b272d66e1664e5b",
@@ -81,12 +57,6 @@
       "path": "characters/kenowins.png",
       "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d",
       "size_bytes": 1660472
-    },
-    {
-      "name": "khandarmaker",
-      "path": "characters/khandarmaker.png",
-      "git_blob": "72880affa60cd5d968fae8376253895cf311ef3a",
-      "size_bytes": 1878884
     },
     {
       "name": "kodibhai",
@@ -131,18 +101,6 @@
       "size_bytes": 1833826
     },
     {
-      "name": "remistabhai",
-      "path": "characters/remistabhai.png",
-      "git_blob": "47f991e43d1fd383cbc01ca778573dd0efb46cee",
-      "size_bytes": 1524935
-    },
-    {
-      "name": "ripmami",
-      "path": "characters/ripmami.png",
-      "git_blob": "0fbc7bca7cb6f710d021b34429908eeac2ac1e58",
-      "size_bytes": 1979868
-    },
-    {
       "name": "rogiuso",
       "path": "characters/rogiuso.png",
       "git_blob": "0b3863d1e11071ab64937583748866fe0bd04e84",
@@ -155,10 +113,10 @@
       "size_bytes": 1557194
     },
     {
-      "name": "safedsand",
-      "path": "characters/safedsand.png",
-      "git_blob": "ee96a4cb399372a17d0ed6fcd70536f3ef513bcb",
-      "size_bytes": 1344879
+      "name": "safedsaand",
+      "path": "characters/safedsaand.png",
+      "git_blob": "a2c1477d3fd49b2ee7e53b497d2b3e333fc30846",
+      "size_bytes": 890852
     },
     {
       "name": "seminobren",
@@ -171,24 +129,6 @@
       "path": "characters/solocholo.png",
       "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
       "size_bytes": 1610346
-    },
-    {
-      "name": "tiffinwali",
-      "path": "characters/tiffinwali.png",
-      "git_blob": "c3ad5153fb133ab78d5f426a8d80c9b488b762d6",
-      "size_bytes": 2084623
-    },
-    {
-      "name": "tublestayar",
-      "path": "characters/tublestayar.png",
-      "git_blob": "5eb151ab49ed39162621f7e89859cafa53691c50",
-      "size_bytes": 1951424
-    },
-    {
-      "name": "vakuri",
-      "path": "characters/vakuri.png",
-      "git_blob": "c01c0f61e4bf61331c77558da0007a425d954f09",
-      "size_bytes": 2001517
     }
   ]
 }

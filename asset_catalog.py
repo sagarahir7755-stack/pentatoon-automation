@@ -7,6 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parent
 ROSTER_MANIFEST = ROOT / "characters_manifest.json"
 ROSTER = json.loads(ROSTER_MANIFEST.read_text(encoding="utf-8"))
+EXPECTED_CHARACTER_COUNT = 21
 CHARACTER_NAMES = [entry["name"] for entry in ROSTER["characters"]]
 CHARACTER_HASHES = {entry["name"]: entry["git_blob"] for entry in ROSTER["characters"]}
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}
@@ -18,10 +19,8 @@ WATERMARK = ROOT / "assets" / "logo.png"
 
 # Legacy spellings resolve to the corrected canonical filenames.
 CHARACTER_ALIASES = {
-    "ripimamli": "ripmami",
     "saminobrien": "seminobren",
     "solodholo": "solocholo",
-    "jedlister": "jedister",
 }
 
 def character_path(name):
@@ -58,7 +57,7 @@ def reference_set(left, right, background):
 def validate_catalog():
     if ROSTER.get("schema_version") != 1 or ROSTER.get("kind") != "canonical_character_inventory":
         raise RuntimeError("Invalid canonical character inventory")
-    if len(CHARACTERS) != len(CHARACTER_NAMES) or len(CHARACTERS) != ROSTER["character_count"] or len(BACKGROUNDS) != 7:
+    if len(CHARACTERS) != len(CHARACTER_NAMES) or len(CHARACTERS) != ROSTER["character_count"] or len(CHARACTERS) != EXPECTED_CHARACTER_COUNT or len(BACKGROUNDS) != 7:
         raise RuntimeError("Approved roster count mismatch")
     actual_paths = {p.name for p in (ROOT / "characters").iterdir() if p.suffix.lower() == ".png"}
     expected_paths = {p.name for p in CHARACTERS.values()}

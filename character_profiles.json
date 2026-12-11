@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "editorial_defaults_user_approved_feature_not_individually_voice_cast",
-  "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation.",
+  "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation. New entries eleraat and safedsaand are provisional neutral editorial defaults pending individual creative direction; no assumption of identity with retired names.",
   "characters": {
     "bekli": {
       "personality": "quick-witted, mischievous",
@@ -13,24 +13,9 @@
       "voice": "low, calm, crisp Hindi with occasional Bhojpuri",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
-    "broklibadsha": {
-      "personality": "boastful, easily flustered",
-      "voice": "resonant, energetic Hindi with Punjabi touches",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "chachachaboss": {
-      "personality": "self-appointed advisor, comic authority",
-      "voice": "measured, expressive Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "dutidutidomdom": {
-      "personality": "enthusiastic, impulsive",
-      "voice": "bouncy, rapid but clear Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "eledin": {
-      "personality": "inventive, curious",
-      "voice": "warm, lively Hindi",
+    "eleraat": {
+      "personality": "Neutral original fictional character; story-specific direction pending",
+      "voice": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
     "gandurollins": {
@@ -53,11 +38,6 @@
       "voice": "quick, slightly tremulous Hindi",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
-    "jedister": {
-      "personality": "wry, clever",
-      "voice": "light, crisp, teasing Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
     "jogiuso": {
       "personality": "mischievous, argumentative",
       "voice": "brisk, animated Hindi",
@@ -66,11 +46,6 @@
     "kenowins": {
       "personality": "calm, skeptical",
       "voice": "steady, rounded Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "khandarmaker": {
-      "personality": "stern, easily annoyed",
-      "voice": "deep, deliberate Hindi",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
     "kodibhai": {
@@ -108,16 +83,6 @@
       "voice": "lively, quick Hindi",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
-    "remistabhai": {
-      "personality": "dramatic, friendly show-off",
-      "voice": "rich, playful Hindi with Punjabi touches",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "ripmami": {
-      "personality": "sharp-witted, expressive",
-      "voice": "clear, confident, nimble Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
     "rogiuso": {
       "personality": "playful, reactive",
       "voice": "bright, rhythmic Hindi, distinct from Jogiuso",
@@ -128,9 +93,9 @@
       "voice": "steady, firm Hindi",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
-    "safedsand": {
-      "personality": "calm until comically provoked",
-      "voice": "low, unhurried but clear Hindi",
+    "safedsaand": {
+      "personality": "Neutral original fictional character; story-specific direction pending",
+      "voice": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     },
     "seminobren": {
@@ -141,21 +106,6 @@
     "solocholo": {
       "personality": "straight-faced, unpredictable",
       "voice": "compact, deadpan Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "tiffinwali": {
-      "personality": "practical, sharp comic timing",
-      "voice": "clear, animated conversational Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "tublestayar": {
-      "personality": "eager, comically clumsy",
-      "voice": "springy, upbeat Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
-    },
-    "vakuri": {
-      "personality": "resourceful, mischievous",
-      "voice": "quick, expressive Hindi",
       "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
     }
   }

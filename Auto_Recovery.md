@@ -1,12 +1,12 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-10): Sections 68–71, 73–78. Reel 8 delivered; shots 1–4 approved, repair only shots 5–6 pending paid approval. Section 78 anti-glitch rules supersede conflicting older camera instructions.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-11): Section 85 locks the 21-character active roster; Sections 68–84 preserve production history and active directing rules, including variable-duration cinematic movie cuts and final polish. Reel 8 approved; Reel 9 held; Reel 10 revision 2 remains recorded in Section 84.**
 
-Last updated: 2026-12-10 (IST)
+Last updated: 2026-12-11 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 8 revision 1 delivered, revision 2 selective repair prepared; awaiting paid approval.
+Status: Active roster synchronized to 21 user-approved characters; no new paid run initiated. See Section 85.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -658,3 +658,28 @@ Implementation gate: these are permanent directing and post-production requireme
 - Previous run 48724015692/job 149777034987 on 0dccd0a12ba2e7ae676beae32b699c842fbc1df3: dependency and local syntax/manifest/PNG/FFmpeg/BGM validation steps succeeded; paid production step failed. Detailed log endpoint returned 404, so exact failure, actual generation and billing not verified. Artifact 16491861149, 34173 bytes, SHA256 3701bb0f42239adf8f7eab04959bb54730c0557b7191bd6ba63a7722f1d09c3b; archive not inspected. Do not rerun the old revision. New full nine-clip run explicitly requested, no reuse claimed.
 - Authenticated original Obadoba PNG fetched at prior main head, verified PNG signature and 1,580,037 byte length against canonical roster, Git blob ac33afd35291532c21c07ac3c3d0669ff91ce3e6; raw SHA256 7834ef4bdae0ba52a5027c567acee1392eef4d40151b7cb9702ab3a94a83e30a computed from decoded bytes with SHA256 known-answer test. Updated manifest, both isolated runner cast guards, director plan and manual workflow label. All other reference pins retained. Revision 2, exact 55s / 1320 frames, estimate USD 3.85 at previously recorded rate, actual billing unknown. Static timeline, speaker, reference and boundary checks at setup; runtime validation in same manual job before any paid step. Provider acceptance and semantic output not guaranteed.
 - Next: fresh manual main run, approve_paid=true, https://github.com/sagarahir7755-stack/pentatoon-automation/actions/workflows/reel_10_google.yml ; no dispatch, paid request, or Telegram delivery in setup. Preserve prior approved reels and no automatic paid retry or fallback.
+
+## 85. Final active 21-character roster — 2026-12-11 IST
+- USER-APPROVED: exact active roster below supersedes all historical 31-character inventories; all other master rules, variable shot durations, movie cuts, engine, FFmpeg, watermark, Telegram and workflow core unchanged. User reports Google approval; no new provider verification or guarantee. Historical story manifests and prior runs remain untouched. Retired names are not valid for new casting or reruns requiring deleted assets.
+- `characters/bekli.png`
+- `characters/bhindimortan.png`
+- `characters/eleraat.png`
+- `characters/gandurollins.png`
+- `characters/gatar.png`
+- `characters/goncheena.png`
+- `characters/jakofattu.png`
+- `characters/jogiuso.png`
+- `characters/kenowins.png`
+- `characters/kodibhai.png`
+- `characters/lokandkeys.png`
+- `characters/menghusen.png`
+- `characters/obadoba.png`
+- `characters/pankwa.png`
+- `characters/pentabro.png`
+- `characters/pentingpappu.png`
+- `characters/rogiuso.png`
+- `characters/romanbhau.png`
+- `characters/safedsaand.png`
+- `characters/seminobren.png`
+- `characters/solocholo.png`
+- VERIFIED: authenticated main directory at c45e06607dd9af21b40f87fb63b05da77d012f9c contains exactly these 21 PNGs plus .gitkeep; all listed Git blob hashes and positive sizes recorded in characters_manifest.json. Latest free preflight run 48735699607/job 149815476244 failed on stale roster (two added, twelve missing). Catalog now explicitly expects 21 and rejects non-roster names; dead aliases removed. character_profiles.json synchronized because V2 and cinematic runners enforce exact membership. Existing 19 retained profiles unchanged; eleraat and safedsaand receive neutral provisional fictional directions, not assumed equivalent to deleted identities. Production rules/V2 documentation updated only for roster references; all historical checkpoints retained. No asset modifications, paid calls or workflow dispatch. Repository's existing push-only integrated free preflight may run automatically; runtime result pending. Next: verify roster and readback; use only these active assets for new stories. Reel 9 references retired Remistabhai and remains held; do not rerun. No changes to Reel 10 or other historical story manifests.
