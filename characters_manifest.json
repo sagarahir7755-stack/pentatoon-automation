@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "canonical_character_inventory",
-  "source_commit": "c45e06607dd9af21b40f87fb63b05da77d012f9c",
-  "character_count": 21,
+  "source_commit": "0b65cd2caba3abae4073c474744192fcad88f458",
+  "character_count": 22,
   "characters": [
     {
       "name": "bekli",
@@ -15,6 +15,12 @@
       "path": "characters/bhindimortan.png",
       "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
       "size_bytes": 1543865
+    },
+    {
+      "name": "broklibadsha",
+      "path": "characters/broklibadsha.png",
+      "git_blob": "be3341f0ceef05e07d714943d813d3db40393cef",
+      "size_bytes": 1994418
     },
     {
       "name": "eleraat",

@@ -7,7 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parent
 ROSTER_MANIFEST = ROOT / "characters_manifest.json"
 ROSTER = json.loads(ROSTER_MANIFEST.read_text(encoding="utf-8"))
-EXPECTED_CHARACTER_COUNT = 21
+EXPECTED_CHARACTER_COUNT = 22
 CHARACTER_NAMES = [entry["name"] for entry in ROSTER["characters"]]
 CHARACTER_HASHES = {entry["name"]: entry["git_blob"] for entry in ROSTER["characters"]}
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}

@@ -1,12 +1,12 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-11): Section 85 locks the 21-character active roster; Sections 68–84 preserve production history and active directing rules, including variable-duration cinematic movie cuts and final polish. Reel 8 approved; Reel 9 held; Reel 10 revision 2 remains recorded in Section 84.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-11): Section 86 locks the 22-character active roster; Sections 68–85 preserve production history and active directing rules, including variable-duration cinematic movie cuts and final polish. Reel 8 approved; Reel 9 held; Reel 10 revision 2 remains recorded in Section 84.**
 
 Last updated: 2026-12-11 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Active roster synchronized to 21 user-approved characters; no new paid run initiated. See Section 85.
+Status: Active roster synchronized to 22 user-approved characters; no new paid run initiated. See Section 86.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -683,3 +683,8 @@ Implementation gate: these are permanent directing and post-production requireme
 - `characters/seminobren.png`
 - `characters/solocholo.png`
 - VERIFIED: authenticated main directory at c45e06607dd9af21b40f87fb63b05da77d012f9c contains exactly these 21 PNGs plus .gitkeep; all listed Git blob hashes and positive sizes recorded in characters_manifest.json. Latest free preflight run 48735699607/job 149815476244 failed on stale roster (two added, twelve missing). Catalog now explicitly expects 21 and rejects non-roster names; dead aliases removed. character_profiles.json synchronized because V2 and cinematic runners enforce exact membership. Existing 19 retained profiles unchanged; eleraat and safedsaand receive neutral provisional fictional directions, not assumed equivalent to deleted identities. Production rules/V2 documentation updated only for roster references; all historical checkpoints retained. No asset modifications, paid calls or workflow dispatch. Repository's existing push-only integrated free preflight may run automatically; runtime result pending. Next: verify roster and readback; use only these active assets for new stories. Reel 9 references retired Remistabhai and remains held; do not rerun. No changes to Reel 10 or other historical story manifests.
+
+## 86. Active roster expands to 22 — Broklibadsha restored — 2026-12-11 IST
+- USER-APPROVED: add broklibadsha.png to the exact 21-member active roster in Section 85. The 22 names in characters_manifest.json are authoritative for new casting. User reports Google approval; no new provider acceptance verified or guaranteed.
+- VERIFIED: main 0b65cd2caba3abae4073c474744192fcad88f458 contains exactly those 22 PNGs; existing 21 Git blob pins and sizes unchanged. New characters/broklibadsha.png Git blob be3341f0ceef05e07d714943d813d3db40393cef, 1994418 bytes. Restored prior fictional personality/voice profile unchanged from historical main c45e06607dd9af21b40f87fb63b05da77d012f9c; all other profiles unchanged. New image has a different blob from the historical design; old story reference pins are not silently replaced.
+- Previous 21-roster commit 17cb5b9fbb72c53a9114da650cd2359be4dac170 passed existing free checks 48736476987 and 48736477009 (success); fresh upload triggered free preflight 48738354321 before roster sync. Update manifest, profiles, catalog count and roster documentation only. All master rules, workflows, cinematic durations, FFmpeg, BGM, watermark and Telegram delivery unchanged. No paid dispatch, retry, or asset edits. Existing push-triggered free validation may run; runtime result for 22 roster pending.
