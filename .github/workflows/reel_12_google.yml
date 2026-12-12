@@ -1,0 +1,32 @@
+name: Pentatoon Reel 12 Draft Preflight (NO PAID)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'generate_reel_12.py'
+      - 'reel_12_audio.py'
+      - 'reels/reel_12_cinematic.json'
+      - '.github/workflows/reel_12_google.yml'
+permissions:
+  contents: read
+jobs:
+  draft_preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Verify pinned draft and real repository BGM with synthetic native audio
+        run: |
+          python -m py_compile generate_reel_12.py reel_12_audio.py asset_catalog.py
+          python generate_reel_12.py --validate-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel12-draft-audio-fixture
+          path: output_reel_12_preflight/
+          if-no-files-found: warn
