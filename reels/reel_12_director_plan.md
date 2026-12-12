@@ -1,6 +1,6 @@
 # Reel 12 — Team Ka Panchayat (58s) — Pentabro / Romanbhau revision 4
 
-Setup only; existing provider eligibility and billing hold remains active. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. Original static pair sheet for shots 2/5/8 only; never generated frames. Original wordless tunes, ground seating, leftward chase retained. Exact native dialogue below.
+Fresh R4 manual production explicitly authorized by user; previous ambiguous provider outcome and billing remain unresolved, and provider eligibility is not guaranteed. Stop on refusal or ambiguous submission, no automatic retry. Same-job credential-free validation remains mandatory. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. Original static pair sheet for shots 2/5/8 only; never generated frames. Original wordless tunes, ground seating, leftward chase retained. Exact native dialogue below.
 
 ## Clip 1 — 0–3s
 Medium two-shot, same axis; lateral walking camera follows both

@@ -1,9 +1,9 @@
-name: Pentatoon Reel 12 Pentabro Romanbhau Cinematic Google Setup (58s; PAID HOLD)
+name: Pentatoon Reel 12 Pentabro Romanbhau Cinematic Google Production (58s; R4)
 on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Reel 12 r4 approval requested (PAID HOLD: validation only until documented clearance)'
+        description: 'Approve one fresh Reel 12 R4 Google production and Telegram delivery'
         type: boolean
         required: true
         default: false
@@ -32,8 +32,8 @@ jobs:
         run: |
           python -m py_compile generate_reel_12.py reel_12_audio.py reel_12_polish.py generate_reel_11_engine.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
           python generate_reel_12.py --validate-only --manifest reels/reel_12_cinematic.json
-      - name: 'Google production and Telegram Document (DISABLED: prior outcome/billing hold)'
-        if: ${{ false }} # Paid stage disabled pending documented provider/billing clearance
+      - name: 'Approved Google production and Telegram Document'
+        if: ${{ inputs.approve_paid }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}

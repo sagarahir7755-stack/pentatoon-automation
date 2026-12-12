@@ -570,7 +570,9 @@
   "estimated_usd_per_generated_second": 0.07,
   "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
   "production_hold": {
-    "active": true,
-    "reason": "Prior Reel 12 provider refusal and ambiguous paid submission/billing remain unresolved; no provider call until documented eligibility and billing clearance. No automatic retry or moderation bypass."
+    "active": false,
+    "authorization": "user_approved_r4_fresh_manual_only",
+    "prior_billing_reconciled": false,
+    "reason": "User explicitly authorized fresh R4 production after being informed of prior unresolved billing and provider outcome, and reported INR 3000 top-up on 2026-12-12. R4 uses a different first-scene cast from the earlier explicitly refused request; no prior run retry, no asset or prompt changes, no moderation bypass. Provider may refuse current request; stop on failure without automatic retry."
   }
 }

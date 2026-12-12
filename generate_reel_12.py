@@ -64,7 +64,7 @@ def validate_assets_and_story():
     require(m['reference_strategy']['status']=='user_approved_reel12_only' and m['reference_strategy']['scenes']==[2,5,8], 'Approval scope mismatch')
     require(m['reference_strategy']['source_paths']==['characters/pentabro.png','characters/romanbhau.png'], 'Pair source mismatch')
     require(m['reference_strategy']['sheet_path']=='output_production_v2/reel12_r4_reference_pair.png', 'Pair output mismatch')
-    require(m['production_hold']['active'] is True, 'Prior provider/billing hold remains active for revision 4')
+    require(m['production_hold']['active'] is False and m['production_hold'].get('authorization') == 'user_approved_r4_fresh_manual_only', 'Fresh R4 manual authorization required')
     require(m['model']==cin.MODEL and m['reference_limit']==3 and m['frames']==1392,'Model or geometry mismatch')
     for s in m['scenes']:
         require(set(s['offscreen'])==set(m['cast'])-set(s['visible']), 'Offscreen cast mismatch')
