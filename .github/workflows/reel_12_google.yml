@@ -15,6 +15,13 @@ on:
       - 'reel_12_polish.py'
       - 'reels/reel_12_cinematic.json'
       - '.github/workflows/reel_12_google.yml'
+      - 'characters/**'
+      - 'characters_manifest.json'
+      - 'character_profiles.json'
+      - 'asset_catalog.py'
+      - 'backgrounds/**'
+      - 'assets/logo.png'
+      - 'bgm/cartoon_comedy_2.mp3'
 permissions:
   contents: read
 concurrency:
