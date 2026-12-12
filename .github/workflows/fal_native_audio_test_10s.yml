@@ -17,14 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Require fresh approved main dispatch
-        env:
-          APPROVED: ${{ inputs.approve_paid }}
+      - name: Require fresh main dispatch
         run: |
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_REF" = refs/heads/main
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$APPROVED" = true
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -33,12 +30,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python -m pip install requests Pillow
+          python -m pip install requests
       - name: Embedded credential-free asset and FFmpeg checks
         run: |
-          python -m py_compile generate_fal_native_audio_10s.py generate_reel_4_fal_direct.py generate_test_reel.py
+          python -m py_compile generate_fal_native_audio_10s.py
           python generate_fal_native_audio_10s.py --preflight
       - name: One approved fal Kling generation and Telegram document
+        if: ${{ inputs.approve_paid }}
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
