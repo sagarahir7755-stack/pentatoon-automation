@@ -1,4 +1,4 @@
-# Reel 12 — Team Ka Panchayat (58s) — APPROVED STATIC REFERENCES / PREFLIGHT HOLD
+# Reel 12 — Team Ka Panchayat (58s) — APPROVED STATIC REFERENCES / FREE PREFLIGHT PASSED
 
 No paid generation. User's exact nine-shot story retained, including three-character shots 2, 5, 8 and two-character cameo. User approved static original PNG packing for clips 2, 5, 8 only. Runtime builds and pixel-verifies sheet (B left, G right) alongside standalone K and original background; no asset overwritten. Provisional village_bg3 (village_bg4 fails current GitHub decode). Exact original dialogue retained; singing unspecified lyrics treated as original wordless Bhojpuri-style tune, not an existing song. Chase leftward preserves all sides. Title and timing details are editorial defaults.
 
@@ -148,5 +148,5 @@ O and S continue uncontrollable laughter, settle on shared final comic expressio
 Reference status: direct original PNG plan
 
 ## Post-production
-- Actual slap timing must be identified from generated media before BGM dip/FFmpeg 7% zoom, 4-frame micro-shake. No AI camera effect. Quiet J/L cuts only when compatible. Final fixed upper-left watermark. Full nine-shot assembly implemented, 7% four-frame bounded zoom/shake only when actual onset and motion support the candidate; quiet L-cut only when safe. Full free runtime CI still required.
-- Audio helper: -25 dB, 1x, sidechain, 0.15s loop seams, 0.35s fade, measured 2-pass loudnorm, AAC true peak correction, final QA. Local synthetic audio and gray video fixture PASS; repository MP3 decode/fixture is the free CI gate. No paid provider or Telegram calls in preflight.
+- Actual slap timing must be identified from generated media before BGM dip/FFmpeg 7% zoom, 4-frame micro-shake. No AI camera effect. Quiet J/L cuts only when compatible. Final fixed upper-left watermark. Full nine-shot assembly implemented, 7% four-frame bounded zoom/shake only when actual onset and motion support the candidate; quiet L-cut only when safe. Full free runtime CI run 48952556441 succeeded; identical fixture repeats inside fresh manual paid job.
+- Audio helper: -25 dB, 1x, sidechain, 0.15s loop seams, 0.35s fade, measured 2-pass loudnorm, AAC true peak correction, final QA. Local synthetic audio and gray video fixture PASS; repository MP3 decode/full nine-shot fixture passed the free CI gate (run 48952556441). No paid provider or Telegram calls in preflight.

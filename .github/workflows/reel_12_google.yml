@@ -1,5 +1,12 @@
-name: Pentatoon Reel 12 Full Free Preflight (58s)
+name: Pentatoon Reel 12 Cinematic Google Production (58s)
 on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Approve nine Google clips, 58 seconds total (estimated USD 4.06; actual billing unknown)'
+        type: boolean
+        required: true
+        default: false
   push:
     branches: [main]
     paths:
@@ -10,10 +17,16 @@ on:
       - '.github/workflows/reel_12_google.yml'
 permissions:
   contents: read
+concurrency:
+  group: pentatoon-reel12
+  cancel-in-progress: false
 jobs:
-  full_preflight:
+  production:
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
+    env:
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,9 +40,18 @@ jobs:
         run: |
           python -m py_compile generate_reel_12.py reel_12_audio.py reel_12_polish.py generate_reel_11_engine.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
           python generate_reel_12.py --validate-only --manifest reels/reel_12_cinematic.json
-      - uses: actions/upload-artifact@v4
+      - name: Approved direct Google production and Telegram Document
+        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_12.py --approve-paid --manifest reels/reel_12_cinematic.json
+      - name: Retain reference sheet, raw clips, prompts, QA, BGM, ledger and final MP4
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: reel12-full-preflight
+          name: pentatoon-v2-${{ github.run_id }}
           path: output_production_v2/
           if-no-files-found: warn
+          retention-days: 90

@@ -132,8 +132,8 @@ def main():
     cin.payload=payload
     cin.assemble=assemble
     cin.local_assembly_check=local_assembly_check
-    # Production remains disabled until full free CI has been verified.
-    require('--approve-paid' not in sys.argv,'Paid generation held pending full green preflight')
+    # Full free CI run 48952556441 passed. The shared engine still requires a
+    # fresh explicit manual main dispatch; this wrapper never dispatches itself.
     cin.main()
 
 if __name__=='__main__':
