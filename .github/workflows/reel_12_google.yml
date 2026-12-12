@@ -1,9 +1,9 @@
-name: Pentatoon Reel 12 Romanbhau Cinematic Google Production (58s)
+name: Pentatoon Reel 12 Solocholo Romanbhau Cinematic Google Production (58s)
 on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Approve Romanbhau r2 nine Google clips, 58s (estimated USD 4.06; prior billing unresolved)'
+        description: 'Reel 12 r3 paid approval (on HOLD pending prior outcome and billing review)'
         type: boolean
         required: true
         default: false
@@ -53,7 +53,7 @@ jobs:
           python -m py_compile generate_reel_12.py reel_12_audio.py reel_12_polish.py generate_reel_11_engine.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
           python generate_reel_12.py --validate-only --manifest reels/reel_12_cinematic.json
       - name: Approved direct Google production and Telegram Document
-        if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_paid }}
+        if: ${{ false }} # Paid stage disabled pending documented provider/billing clearance
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
