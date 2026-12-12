@@ -1,6 +1,6 @@
-# Reel 12 — Team Ka Panchayat (58s) — Solocholo / Romanbhau revision 3
+# Reel 12 — Team Ka Panchayat (58s) — Pentabro / Romanbhau revision 4
 
-Credential-free setup; paid hold pending prior outcome and billing review. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. Original 9-shot story and exact dialogue, village_bg3, same sunlight and 180-degree axis. Reel 12 static pair sheet only shots 2/5/8, original S/R pixels; no generated frames. Ground seating, original wordless humming/singing and leftward chase are retained directing choices.
+Setup only; existing provider eligibility and billing hold remains active. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. Original static pair sheet for shots 2/5/8 only; never generated frames. Original wordless tunes, ground seating, leftward chase retained. Exact native dialogue below.
 
 ## Clip 1 — 0–3s
 Medium two-shot, same axis; lateral walking camera follows both
@@ -13,7 +13,7 @@ Opening: S and R already walking rightward together along path, S left, R right;
 
 Closing: S and R continue right toward the seated K, approaching from offscreen left of next framing
 
-References: characters/solocholo.png, characters/romanbhau.png, backgrounds/village_bg3.png
+References: characters/pentabro.png, characters/romanbhau.png, backgrounds/village_bg3.png
 
 ## Clip 2 — 3–8s
 Medium wide, established axis, K right; preserve space left
@@ -28,7 +28,7 @@ Opening: K seated on ground at right; S and R approaching outside left edge in s
 
 Closing: K remains seated at right; S far left and R center-left have entered and slowed to standing
 
-References: output_production_v2/reel12_r3_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png
+References: output_production_v2/reel12_r4_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png
 
 ## Clip 3 — 8–16s
 Medium two-shot, S left, R right; K remains offscreen right
@@ -39,13 +39,13 @@ Opening: S and R standing at left of seated offscreen K, looking toward each oth
 
 6.4–7.9 R replies; S listens silently, small smug nod; K offscreen remains seated.
 
-0.1–6.25s solocholo: "Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?"
+0.1–6.25s pentabro: "Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?"
 
 6.4–7.9s romanbhau: "Nahi pata, kisko liya?"
 
 Closing: S smirking toward R; R curious and looking toward S, K seated out of frame
 
-References: characters/solocholo.png, characters/romanbhau.png, backgrounds/village_bg3.png
+References: characters/pentabro.png, characters/romanbhau.png, backgrounds/village_bg3.png
 
 ## Clip 4 — 16–24s
 OTS from S left shoulder toward R on right, 50mm cinema lens subtle bokeh, same axis, both identifiable
@@ -56,13 +56,13 @@ Opening: S smirking at R; R curious
 
 3.15–7.95 R widens eyes and replies; S silently grins. Pankwa and Rolinwa are only mentioned, never visible.
 
-0.1–2.95s solocholo: "Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!"
+0.1–2.95s pentabro: "Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!"
 
 3.15–7.95s romanbhau: "Ka baat kar rahe ho, u dono ka toh aapas mein chhattees ka aankda hai!"
 
 Closing: S amused, R visibly shocked; K seated offscreen right
 
-References: characters/solocholo.png, characters/romanbhau.png, backgrounds/village_bg3.png
+References: characters/pentabro.png, characters/romanbhau.png, backgrounds/village_bg3.png
 
 ## Clip 5 — 24–32s
 Medium three-shot, S far left, R center-left, K right seated
@@ -73,11 +73,11 @@ Opening: S amused, R shocked, K seated on right in established spot
 
 6.05–8.0 S and R laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap.
 
-0.1–5.95s solocholo: "Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!"
+0.1–5.95s pentabro: "Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!"
 
 Closing: S and R laughing, K furious and ready to stand; no movement across axis
 
-References: output_production_v2/reel12_r3_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png
+References: output_production_v2/reel12_r4_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png
 
 ## Clip 6 — 32–37s
 Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen S and R
@@ -130,7 +130,7 @@ Opening: S and R at left beginning to flee left, K at right recovering and start
 
 Closing: S and R continue sprinting left ahead of K, all exit toward left; cameo remains offscreen
 
-References: output_production_v2/reel12_r3_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png
+References: output_production_v2/reel12_r4_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png
 
 ## Clip 9 — 53–58s
 Medium two-shot cameo, O left J right; same village and afternoon lighting
@@ -145,7 +145,7 @@ Opening: O and J at separate observation point watching departing chase offscree
 
 Closing: O and J continue uncontrollable laughter, settle on shared final comic expression; 0.5s final reaction hold
 
-References: characters/obadoba.png, characters/jakofattu.png, backgrounds/village_bg3.png
+References: characters/obadoba.png, characters/seminobren.png, backgrounds/village_bg3.png
 
 ## Post-production
-58s / 1392 frames / 24fps / 720x1280. Original cartoon_comedy_2.mp3 -25 dB, 1.0x, sidechain, loop/fade, candidate slap 6.2s within Clip 7 (43.2s global), 0.2s pre-impact dip, bounded 7% punch zoom/micro-shake four frames; actual impact/face review required. Quiet safe 0.2–0.3s audio-only overlaps otherwise clean native cuts, no speech overlap. 2-pass -14 LUFS, -16.5 to -12 tolerance; fixed watermark x48/y180. No paid generation or retries in this setup.
+58s / 1392 frames / 24fps / 720x1280. Existing Reel 12 FFmpeg audio and polish: cartoon_comedy_2.mp3 -25 dB, 1x, sidechain, 0.2s pre-impact drop, planned 43.2s global slap (6.2s local, confirm actual impact), four-frame 7% punch zoom/micro-shake, safe 0.25s audio-only cut when verified quiet, fixed top-left watermark, two-pass -14 LUFS with -16.5 to -12 QA. No generated camera shake. Actual native speech/impact/visual review needed. No paid dispatch or retry. New runtime preflight not executed.

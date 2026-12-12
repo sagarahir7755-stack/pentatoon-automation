@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reel": 12,
-  "revision": 3,
+  "revision": 4,
   "status": "reference_strategy_approved_preflight_required",
   "title": "Team Ka Panchayat",
   "total_seconds": 58,
@@ -10,14 +10,14 @@
   "aspect_ratio": "9:16",
   "resolution": "720p",
   "cast": [
-    "solocholo",
+    "pentabro",
     "romanbhau",
     "kodibhai",
     "obadoba",
-    "jakofattu"
+    "seminobren"
   ],
   "background": "backgrounds/village_bg3.png",
-  "background_status": "Selected village_bg3 original; previous verified decoder success, revalidate on this revision.",
+  "background_status": "village_bg3 selected, exact current source bytes verified; previous decoder success; new credential-free runtime check required.",
   "watermark": "assets/logo.png",
   "reference_limit": 3,
   "reference_strategy": {
@@ -27,12 +27,12 @@
       5,
       8
     ],
-    "sheet_path": "output_production_v2/reel12_r3_reference_pair.png",
+    "sheet_path": "output_production_v2/reel12_r4_reference_pair.png",
     "source_paths": [
-      "characters/solocholo.png",
+      "characters/pentabro.png",
       "characters/romanbhau.png"
     ],
-    "order": "Solocholo left, Romanbhau right; original decoded RGBA pixels, no scaling or cropping; neutral canvas padding only",
+    "order": "Pentabro left, Romanbhau right; original decoded RGBA pixels, no scaling or cropping; neutral canvas padding only",
     "scope": "Static original PNG sheet only, never extracted or generated frames"
   },
   "bgm": {
@@ -84,7 +84,7 @@
       -12
     ],
     "true_peak_ceiling": -1,
-    "full_video_integration": "implemented; credential-free full runtime preflight required",
+    "full_video_integration": "Existing Reel 12 FFmpeg implementation retained; revision 4 credential-free runtime preflight required.",
     "impact_windows": [
       {
         "scene": 7,
@@ -97,6 +97,11 @@
     ]
   },
   "assets": {
+    "characters/pentabro.png": {
+      "sha256": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee",
+      "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5",
+      "size": 1689023
+    },
     "characters/romanbhau.png": {
       "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
       "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
@@ -112,10 +117,10 @@
       "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6",
       "size": 1580037
     },
-    "characters/solocholo.png": {
-      "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205",
-      "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
-      "size": 1610346
+    "characters/seminobren.png": {
+      "sha256": "f8bd7c2953d5d94ef2cec9eece2e06e369ffb2df00e4f5d6bf87e0d8d7407de6",
+      "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a",
+      "size": 1497182
     },
     "backgrounds/village_bg3.png": {
       "sha256": "63e01bb972c04943ec87fc8a98be079d4a84f077735b64b794c56a3f596e2f99",
@@ -131,18 +136,13 @@
       "sha256": "a2edc62afe142a3a388eb344cc0936dc8f15e559222ddd83ccd940225deb8a04",
       "git_blob": "a5fda741d8e6cfcbe7290f13b9cb77e0498a0147",
       "size": 3618073
-    },
-    "characters/jakofattu.png": {
-      "sha256": "0495e212c58723664add670313375c84616fe223f2a0c00562d978477583222c",
-      "git_blob": "379df11395459a7a65ef9fd5dcbf687282aee0ca",
-      "size": 1521223
     }
   },
   "scenes": [
     {
       "seconds": 3,
       "visible": [
-        "solocholo",
+        "pentabro",
         "romanbhau"
       ],
       "camera": "Medium two-shot, same axis; lateral walking camera follows both",
@@ -158,20 +158,20 @@
       "offscreen": [
         "kodibhai",
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 3s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: solocholo, romanbhau. Offscreen, never visible: kodibhai, obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Medium two-shot, same axis; lateral walking camera follows both.\nOpening: S and R already walking rightward together along path, S left, R right; K is farther ahead offscreen right. Exact chronological beats: 0.0–3.0 S and R walk naturally with alternating grounded steps, cheerfully hum together an original wordless tune; gaze toward path or one another, no camera gaze. K and cameo offscreen.\nExact dialogue turns: []. Closing: S and R continue right toward the seated K, approaching from offscreen left of next framing.\nReference order: characters/solocholo.png, characters/romanbhau.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 3s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"pentabro\":{\"personality\":\"friendly, witty, confident\",\"voice\":\"warm, medium-low conversational Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: pentabro, romanbhau. Offscreen, never visible: kodibhai, obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Medium two-shot, same axis; lateral walking camera follows both.\nOpening: S and R already walking rightward together along path, S left, R right; K is farther ahead offscreen right. Exact chronological beats: 0.0–3.0 S and R walk naturally with alternating grounded steps, cheerfully hum together an original wordless tune; gaze toward path or one another, no camera gaze. K and cameo offscreen.\nExact dialogue turns: []. Closing: S and R continue right toward the seated K, approaching from offscreen left of next framing.\nReference order: characters/pentabro.png, characters/romanbhau.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -183,7 +183,7 @@
     {
       "seconds": 5,
       "visible": [
-        "solocholo",
+        "pentabro",
         "romanbhau",
         "kodibhai"
       ],
@@ -200,21 +200,21 @@
       "end": 8,
       "offscreen": [
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "output_production_v2/reel12_r3_reference_pair.png",
+        "output_production_v2/reel12_r4_reference_pair.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Approved Reel 12 static pair sheet; standalone Kodibhai and original background",
-      "prompt": "Exactly 5s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: solocholo, romanbhau, kodibhai. Offscreen, never visible: obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Medium wide, established axis, K right; preserve space left.\nOpening: K seated on ground at right; S and R approaching outside left edge in same walking order. Exact chronological beats: 0.0–3.6 K sings a funny original Bhojpuri-style wordless tune, animated mouth and seated gesture; S and R outside frame. 3.6–5.0 S then R enter together from left, same outfits and walking phase, slow to stop; K remains seated. No extra character.\nExact dialogue turns: []. Closing: K remains seated at right; S far left and R center-left have entered and slowed to standing.\nReference order: output_production_v2/reel12_r3_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png. First reference is static original Solocholo LEFT/Romanbhau RIGHT pair sheet, second standalone Kodibhai, third original background. No other reference. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 5s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"pentabro\":{\"personality\":\"friendly, witty, confident\",\"voice\":\"warm, medium-low conversational Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: pentabro, romanbhau, kodibhai. Offscreen, never visible: obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Medium wide, established axis, K right; preserve space left.\nOpening: K seated on ground at right; S and R approaching outside left edge in same walking order. Exact chronological beats: 0.0–3.6 K sings a funny original Bhojpuri-style wordless tune, animated mouth and seated gesture; S and R outside frame. 3.6–5.0 S then R enter together from left, same outfits and walking phase, slow to stop; K remains seated. No extra character.\nExact dialogue turns: []. Closing: K remains seated at right; S far left and R center-left have entered and slowed to standing.\nReference order: output_production_v2/reel12_r4_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png. First reference is static original Pentabro LEFT/Romanbhau RIGHT pair sheet, second standalone Kodibhai, third original background. No other reference. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -226,7 +226,7 @@
     {
       "seconds": 8,
       "visible": [
-        "solocholo",
+        "pentabro",
         "romanbhau"
       ],
       "camera": "Medium two-shot, S left, R right; K remains offscreen right",
@@ -234,7 +234,7 @@
       "closing": "S smirking toward R; R curious and looking toward S, K seated out of frame",
       "dialogue_turns": [
         {
-          "speaker": "solocholo",
+          "speaker": "pentabro",
           "start": 0.1,
           "end": 6.25,
           "text": "Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?"
@@ -256,27 +256,27 @@
       "offscreen": [
         "kodibhai",
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: solocholo, romanbhau. Offscreen, never visible: kodibhai, obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Medium two-shot, S left, R right; K remains offscreen right.\nOpening: S and R standing at left of seated offscreen K, looking toward each other. Exact chronological beats: 0.1–6.25 S smirks and speaks exact line; R mouth closed, curious eyebrow lift and head turn toward S. 6.4–7.9 R replies; S listens silently, small smug nod; K offscreen remains seated.\nExact dialogue turns: [{\"speaker\":\"solocholo\",\"start\":0.1,\"end\":6.25,\"text\":\"Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?\"},{\"speaker\":\"romanbhau\",\"start\":6.4,\"end\":7.9,\"text\":\"Nahi pata, kisko liya?\"}]. Closing: S smirking toward R; R curious and looking toward S, K seated out of frame.\nReference order: characters/solocholo.png, characters/romanbhau.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"pentabro\":{\"personality\":\"friendly, witty, confident\",\"voice\":\"warm, medium-low conversational Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: pentabro, romanbhau. Offscreen, never visible: kodibhai, obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Medium two-shot, S left, R right; K remains offscreen right.\nOpening: S and R standing at left of seated offscreen K, looking toward each other. Exact chronological beats: 0.1–6.25 S smirks and speaks exact line; R mouth closed, curious eyebrow lift and head turn toward S. 6.4–7.9 R replies; S listens silently, small smug nod; K offscreen remains seated.\nExact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0.1,\"end\":6.25,\"text\":\"Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?\"},{\"speaker\":\"romanbhau\",\"start\":6.4,\"end\":7.9,\"text\":\"Nahi pata, kisko liya?\"}]. Closing: S smirking toward R; R curious and looking toward S, K seated out of frame.\nReference order: characters/pentabro.png, characters/romanbhau.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal.",
       "vocal_intervals": [],
       "impact_intervals": []
     },
     {
       "seconds": 8,
       "visible": [
-        "solocholo",
+        "pentabro",
         "romanbhau"
       ],
       "camera": "OTS from S left shoulder toward R on right, 50mm cinema lens subtle bokeh, same axis, both identifiable",
@@ -284,7 +284,7 @@
       "closing": "S amused, R visibly shocked; K seated offscreen right",
       "dialogue_turns": [
         {
-          "speaker": "solocholo",
+          "speaker": "pentabro",
           "start": 0.1,
           "end": 2.95,
           "text": "Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!"
@@ -306,27 +306,27 @@
       "offscreen": [
         "kodibhai",
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: solocholo, romanbhau. Offscreen, never visible: kodibhai, obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: OTS from S left shoulder toward R on right, 50mm cinema lens subtle bokeh, same axis, both identifiable. 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh), required faces and action clear.\nOpening: S smirking at R; R curious. Exact chronological beats: 0.1–2.95 S mischievously delivers line; R silent listening. 3.15–7.95 R widens eyes and replies; S silently grins. Pankwa and Rolinwa are only mentioned, never visible.\nExact dialogue turns: [{\"speaker\":\"solocholo\",\"start\":0.1,\"end\":2.95,\"text\":\"Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!\"},{\"speaker\":\"romanbhau\",\"start\":3.15,\"end\":7.95,\"text\":\"Ka baat kar rahe ho, u dono ka toh aapas mein chhattees ka aankda hai!\"}]. Closing: S amused, R visibly shocked; K seated offscreen right.\nReference order: characters/solocholo.png, characters/romanbhau.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"pentabro\":{\"personality\":\"friendly, witty, confident\",\"voice\":\"warm, medium-low conversational Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: pentabro, romanbhau. Offscreen, never visible: kodibhai, obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: OTS from S left shoulder toward R on right, 50mm cinema lens subtle bokeh, same axis, both identifiable. 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh), required faces and action clear.\nOpening: S smirking at R; R curious. Exact chronological beats: 0.1–2.95 S mischievously delivers line; R silent listening. 3.15–7.95 R widens eyes and replies; S silently grins. Pankwa and Rolinwa are only mentioned, never visible.\nExact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0.1,\"end\":2.95,\"text\":\"Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!\"},{\"speaker\":\"romanbhau\",\"start\":3.15,\"end\":7.95,\"text\":\"Ka baat kar rahe ho, u dono ka toh aapas mein chhattees ka aankda hai!\"}]. Closing: S amused, R visibly shocked; K seated offscreen right.\nReference order: characters/pentabro.png, characters/romanbhau.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal.",
       "vocal_intervals": [],
       "impact_intervals": []
     },
     {
       "seconds": 8,
       "visible": [
-        "solocholo",
+        "pentabro",
         "romanbhau",
         "kodibhai"
       ],
@@ -335,7 +335,7 @@
       "closing": "S and R laughing, K furious and ready to stand; no movement across axis",
       "dialogue_turns": [
         {
-          "speaker": "solocholo",
+          "speaker": "pentabro",
           "start": 0.1,
           "end": 5.95,
           "text": "Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!"
@@ -350,21 +350,21 @@
       "end": 32,
       "offscreen": [
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "output_production_v2/reel12_r3_reference_pair.png",
+        "output_production_v2/reel12_r4_reference_pair.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Approved Reel 12 static pair sheet; standalone Kodibhai and original background",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: solocholo, romanbhau, kodibhai. Offscreen, never visible: obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Medium three-shot, S far left, R center-left, K right seated.\nOpening: S amused, R shocked, K seated on right in established spot. Exact chronological beats: 0.1–5.95 S speaks while R suppresses laugh; K hears, jaw drops, brows frown and hands tense, no speech. 6.05–8.0 S and R laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap.\nExact dialogue turns: [{\"speaker\":\"solocholo\",\"start\":0.1,\"end\":5.95,\"text\":\"Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!\"}]. Closing: S and R laughing, K furious and ready to stand; no movement across axis.\nReference order: output_production_v2/reel12_r3_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png. First reference is static original Solocholo LEFT/Romanbhau RIGHT pair sheet, second standalone Kodibhai, third original background. No other reference. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"pentabro\":{\"personality\":\"friendly, witty, confident\",\"voice\":\"warm, medium-low conversational Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: pentabro, romanbhau, kodibhai. Offscreen, never visible: obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Medium three-shot, S far left, R center-left, K right seated.\nOpening: S amused, R shocked, K seated on right in established spot. Exact chronological beats: 0.1–5.95 S speaks while R suppresses laugh; K hears, jaw drops, brows frown and hands tense, no speech. 6.05–8.0 S and R laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap.\nExact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0.1,\"end\":5.95,\"text\":\"Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!\"}]. Closing: S and R laughing, K furious and ready to stand; no movement across axis.\nReference order: output_production_v2/reel12_r4_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png. First reference is static original Pentabro LEFT/Romanbhau RIGHT pair sheet, second standalone Kodibhai, third original background. No other reference. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal.",
       "vocal_intervals": [
         {
           "start": 6.05,
@@ -397,10 +397,10 @@
       "start": 32,
       "end": 37,
       "offscreen": [
-        "solocholo",
+        "pentabro",
         "romanbhau",
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
         "characters/kodibhai.png",
@@ -411,7 +411,7 @@
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 5s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: kodibhai. Offscreen, never visible: solocholo, romanbhau, obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen S and R. 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh), required faces and action clear.\nOpening: K seated angry, preparing to rise. Exact chronological beats: 0.0–0.55 K rises naturally from ground, plants feet, flushes cartoon-red, tiny steam puffs. 0.55–4.92 K points left and speaks line; S and R offscreen and silent; no camera gaze.\nExact dialogue turns: [{\"speaker\":\"kodibhai\",\"start\":0.55,\"end\":4.92,\"text\":\"Oye suno sasur ke natiyon, hamri team mein ham jisko bhi lu, tum logon ko ka panchayat be?\"}]. Closing: K standing on right, pointing left toward duo, cartoon-red cheeks and tiny steam puffs dissipating.\nReference order: characters/kodibhai.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 5s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: kodibhai. Offscreen, never visible: pentabro, romanbhau, obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen S and R. 50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh), required faces and action clear.\nOpening: K seated angry, preparing to rise. Exact chronological beats: 0.0–0.55 K rises naturally from ground, plants feet, flushes cartoon-red, tiny steam puffs. 0.55–4.92 K points left and speaks line; S and R offscreen and silent; no camera gaze.\nExact dialogue turns: [{\"speaker\":\"kodibhai\",\"start\":0.55,\"end\":4.92,\"text\":\"Oye suno sasur ke natiyon, hamri team mein ham jisko bhi lu, tum logon ko ka panchayat be?\"}]. Closing: K standing on right, pointing left toward duo, cartoon-red cheeks and tiny steam puffs dissipating.\nReference order: characters/kodibhai.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal. Low-angle 50mm solo movie cut: show the rise with natural body weight then settle into the close-up, full clothing intact; bokeh only in background.",
       "vocal_intervals": [],
       "impact_intervals": []
     },
@@ -443,9 +443,9 @@
       "start": 37,
       "end": 45,
       "offscreen": [
-        "solocholo",
+        "pentabro",
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
         "characters/romanbhau.png",
@@ -458,7 +458,7 @@
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: romanbhau, kodibhai. Offscreen, never visible: solocholo, obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Action two-shot, R left and K right, same axis, no generated shake or zoom.\nOpening: R stands left of K; S remains offscreen farther left; K standing pointing toward R. Exact chronological beats: 0.0–0.15 R approaches one controlled step; K holds ground. 0.15–5.55 R speaks smugly; K listens silently, angry, no role swap. 5.80–6.20 R has clear 0.4s harmless exaggerated anticipation/wind-up, K braces. 6.20–6.35 R delivers one fast non-graphic cartoon slap to K's cheek; loud synchronized cartoon slap SFX, no injury. K alone recoils, holds cheek; bright spinning stars. 6.35–8.0 R retreats left; K steadies, stars fade, prepares chase. S stays offscreen.\nExact dialogue turns: [{\"speaker\":\"romanbhau\",\"start\":0.15,\"end\":5.55,\"text\":\"Are ham dono ko tuhar team mein shamil karta tu toh tohri team jeet jaati, samjha budbak!\"}]. Closing: R steps back toward left ready to flee; K right holding cheek, spinning stars fading; S offscreen left ready to flee.\nReference order: characters/romanbhau.png, characters/kodibhai.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: romanbhau, kodibhai. Offscreen, never visible: pentabro, obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Action two-shot, R left and K right, same axis, no generated shake or zoom.\nOpening: R stands left of K; S remains offscreen farther left; K standing pointing toward R. Exact chronological beats: 0.0–0.15 R approaches one controlled step; K holds ground. 0.15–5.55 R speaks smugly; K listens silently, angry, no role swap. 5.80–6.20 R has clear 0.4s harmless exaggerated anticipation/wind-up, K braces. 6.20–6.35 R delivers one fast non-graphic cartoon slap to K's cheek; loud synchronized cartoon slap SFX, no injury. K alone recoils, holds cheek; bright spinning stars. 6.35–8.0 R retreats left; K steadies, stars fade, prepares chase. S stays offscreen.\nExact dialogue turns: [{\"speaker\":\"romanbhau\",\"start\":0.15,\"end\":5.55,\"text\":\"Are ham dono ko tuhar team mein shamil karta tu toh tohri team jeet jaati, samjha budbak!\"}]. Closing: R steps back toward left ready to flee; K right holding cheek, spinning stars fading; S offscreen left ready to flee.\nReference order: characters/romanbhau.png, characters/kodibhai.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal. One harmless non-graphic slap by Romanbhau only, secondary cloth/hair movement where present, bright stars; no AI camera shake or AI punch zoom; post-production only.",
       "vocal_intervals": [],
       "impact_intervals": [
         {
@@ -470,7 +470,7 @@
     {
       "seconds": 8,
       "visible": [
-        "solocholo",
+        "pentabro",
         "romanbhau",
         "kodibhai"
       ],
@@ -495,21 +495,21 @@
       "end": 53,
       "offscreen": [
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "source_paths": [
-        "characters/solocholo.png",
+        "characters/pentabro.png",
         "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "output_production_v2/reel12_r3_reference_pair.png",
+        "output_production_v2/reel12_r4_reference_pair.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Approved Reel 12 static pair sheet; standalone Kodibhai and original background",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: solocholo, romanbhau, kodibhai. Offscreen, never visible: obadoba, jakofattu. Background: backgrounds/village_bg3.png. Camera: Dynamic lateral tracking chase, world movement LEFT, S far left, R center-left, K right behind; real parallax.\nOpening: S and R at left beginning to flee left, K at right recovering and starting pursuit. Exact chronological beats: 0.0–2.0 S and R accelerate left with real stride and dust burst; they laugh Hahaha! together, K chases from right, silent. 2.10–5.90 K shouts exact line while running, S and R continue sprinting without spoken words/laugh overlap during line. 5.90–8.0 S and R resume loud wordless laughter, K keeps chasing, moving village landmarks and natural foot contacts. No treadmill or teleport.\nExact dialogue turns: [{\"speaker\":\"kodibhai\",\"start\":2.1,\"end\":5.9,\"text\":\"Ruko sasur ke natiyo, aaj nahi chhodunga tum logon ko!\"}]. Closing: S and R continue sprinting left ahead of K, all exit toward left; cameo remains offscreen.\nReference order: output_production_v2/reel12_r3_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png. First reference is static original Solocholo LEFT/Romanbhau RIGHT pair sheet, second standalone Kodibhai, third original background. No other reference. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"pentabro\":{\"personality\":\"friendly, witty, confident\",\"voice\":\"warm, medium-low conversational Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: pentabro, romanbhau, kodibhai. Offscreen, never visible: obadoba, seminobren. Background: backgrounds/village_bg3.png. Camera: Dynamic lateral tracking chase, world movement LEFT, S far left, R center-left, K right behind; real parallax.\nOpening: S and R at left beginning to flee left, K at right recovering and starting pursuit. Exact chronological beats: 0.0–2.0 S and R accelerate left with real stride and dust burst; they laugh Hahaha! together, K chases from right, silent. 2.10–5.90 K shouts exact line while running, S and R continue sprinting without spoken words/laugh overlap during line. 5.90–8.0 S and R resume loud wordless laughter, K keeps chasing, moving village landmarks and natural foot contacts. No treadmill or teleport.\nExact dialogue turns: [{\"speaker\":\"kodibhai\",\"start\":2.1,\"end\":5.9,\"text\":\"Ruko sasur ke natiyo, aaj nahi chhodunga tum logon ko!\"}]. Closing: S and R continue sprinting left ahead of K, all exit toward left; cameo remains offscreen.\nReference order: output_production_v2/reel12_r4_reference_pair.png, characters/kodibhai.png, backgrounds/village_bg3.png. First reference is static original Pentabro LEFT/Romanbhau RIGHT pair sheet, second standalone Kodibhai, third original background. No other reference. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal. Real forward displacement toward screen-left, changing background landmarks, feet plant and push off with visible stride, dynamic tracking and parallax; never a stationary running loop.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -526,7 +526,7 @@
       "seconds": 5,
       "visible": [
         "obadoba",
-        "jakofattu"
+        "seminobren"
       ],
       "camera": "Medium two-shot cameo, O left J right; same village and afternoon lighting",
       "opening": "O and J at separate observation point watching departing chase offscreen left",
@@ -540,22 +540,22 @@
       "start": 53,
       "end": 58,
       "offscreen": [
-        "solocholo",
+        "pentabro",
         "romanbhau",
         "kodibhai"
       ],
       "source_paths": [
         "characters/obadoba.png",
-        "characters/jakofattu.png",
+        "characters/seminobren.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
         "characters/obadoba.png",
-        "characters/jakofattu.png",
+        "characters/seminobren.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 5s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"obadoba\":{\"personality\":\"impatient, comically commanding\",\"voice\":\"deep, expressive Hindi with light Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Solocholo, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Jakofattu. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: obadoba, jakofattu. Offscreen, never visible: solocholo, romanbhau, kodibhai. Background: backgrounds/village_bg3.png. Camera: Medium two-shot cameo, O left J right; same village and afternoon lighting.\nOpening: O and J at separate observation point watching departing chase offscreen left. Exact chronological beats: 0.0–4.5 O and J look toward offscreen chase, then each other and laugh together; no visible main cast, no added spoken dialogue. 4.5–5.0 hold final comic expression, natural breathing/settle, clean cut.\nExact dialogue turns: []. Closing: O and J continue uncontrollable laughter, settle on shared final comic expression; 0.5s final reaction hold.\nReference order: characters/obadoba.png, characters/jakofattu.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.",
+      "prompt": "Exactly 5s, vertical 9:16 720p. Original fictional stylized 3D animated cartoon village comedy, non-photorealistic artistic proportions; eligible original references only, no recognizable real-person likeness, copied IP or unauthorized imitation. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. Characters look directly at each other while talking and reacting; strictly NO looking at the camera, NO breaking the fourth wall. Follow intended action target or offscreen partner in solo/motion shots. Same 180-degree axis and original village geography, consistent warm afternoon sunlight with subtle rim light along characters' shoulders and hair separating them cleanly from the background, adapted only to existing anatomy. Crisp grounded contact shadows under the characters' boots on the village dirt ground, adapted to actual footwear and airborne phases. Gentle breeze swaying tree leaves and grass, subtle sunlit dust motes floating in the air. Natural secondary motion on hair, beard, loose cloth, and accessories reacting realistically to movement and impact; only existing reference features. Natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech. Stable cinematic camera, no AI impact shake or punch zoom. Native dialogue, original wordless vocal gags, SFX and ambience only; no instrumental music. Only assigned speaker lip-syncs; listeners silent with timed natural micro-actions, no dialogue overlap, stutter or invented words. No new landmarks, logos or text; fixed watermark in post only.\nVisible profiles: {\"obadoba\":{\"personality\":\"impatient, comically commanding\",\"voice\":\"deep, expressive Hindi with light Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"seminobren\":{\"personality\":\"stern, sarcastic\",\"voice\":\"measured, deeper Hindi with dry delivery\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. S=Pentabro, R=Romanbhau, K=Kodibhai, O=Obadoba, J=Seminobren. S far LEFT/LEFT; R RIGHT of S, LEFT of K; K always RIGHT. Cameo O LEFT, J RIGHT. Visible: obadoba, seminobren. Offscreen, never visible: pentabro, romanbhau, kodibhai. Background: backgrounds/village_bg3.png. Camera: Medium two-shot cameo, O left J right; same village and afternoon lighting.\nOpening: O and J at separate observation point watching departing chase offscreen left. Exact chronological beats: 0.0–4.5 O and J look toward offscreen chase, then each other and laugh together; no visible main cast, no added spoken dialogue. 4.5–5.0 hold final comic expression, natural breathing/settle, clean cut.\nExact dialogue turns: []. Closing: O and J continue uncontrollable laughter, settle on shared final comic expression; 0.5s final reaction hold.\nReference order: characters/obadoba.png, characters/seminobren.png, backgrounds/village_bg3.png. Never swap identities, voices, actions or screen positions; no reset at cuts. Respect all provider content decisions.\nActing and continuity lock: use the exact visible original character designs, reference-specific outfit and facial features, distinct natural voices, animated torso, shoulders, hips, knees, ankles and feet where framed; no frozen body below the neck. Motion has real weight transfer and contact, physically coherent cloth/hair response and consistent depth, with gentle natural environment motion. No added spoken lines or music. No real-person imitation; stop on provider refusal.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -565,12 +565,12 @@
       "impact_intervals": []
     }
   ],
-  "story_summary": "Solocholo and Romanbhau mock Kodibhai's team; Kodibhai confronts them, Romanbhau delivers a harmless cartoon slap, and the trio chase leftward; Obadoba and Jakofattu laugh.",
+  "story_summary": "Pentabro and Romanbhau mock Kodibhai's team; Kodibhai confronts them, Romanbhau delivers a harmless cartoon slap, and the trio chase leftward; Obadoba and Seminobren laugh.",
   "model": "gemini-omni-1.2-flash",
   "estimated_usd_per_generated_second": 0.07,
   "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
   "production_hold": {
     "active": true,
-    "reason": "Prior Reel 12 paid submission/billing and latest failed run outcome unresolved; no provider call until reviewed. Use only genuinely original eligible references; no moderation bypass."
+    "reason": "Prior Reel 12 provider refusal and ambiguous paid submission/billing remain unresolved; no provider call until documented eligibility and billing clearance. No automatic retry or moderation bypass."
   }
 }
