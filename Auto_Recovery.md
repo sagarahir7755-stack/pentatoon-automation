@@ -1,12 +1,12 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-12): Section 104 verifies prior Reel 12 failed artifact contains no video; r3 green validation only, paid/Telegram hold remains. Preserve ALL earlier rules and checkpoints.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-12): Section 105 records user-approved fal.ai Kling/Wan migration for future eligible production; implementation pending, Reel 12 held. Preserve ALL earlier rules and checkpoints.**
 
 Last updated: 2026-12-12 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 12 r3 free validation passed; prior failed artifact has no video; paid production held, Telegram not started. See Section 104.
+Status: fal.ai provider migration approved in principle; implementation pending. Reel 12 production hold remains. See Section 105.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -835,3 +835,9 @@ Apply these additive visual requirements to every applicable future new reel and
 ## 104. Reel 12 — prior failed artifact inspected; no recoverable video — 2026-12-12 IST
 - VERIFIED authenticated download of r2 run 48960813473 artifact 16610554538; ZIP SHA-256 61371d87b5b6623cc2635e52a9d13eccacd0eaa7e94154901624ce4d807a08b0 matches GitHub metadata. Archive contains manifest, pair PNG, fixture/reference reports, nine prompts and production_ledger.json; no MP4 files. Ledger: one Scene 1 submission attempted (3s), zero confirmed generated seconds, scene 1 submission_attempted_billing_unknown, scenes 2–9 pending, stage google_generation, RuntimeError, stopped_no_automatic_retry, delivery not_started, actual_billed_usd null. Estimated attempted cost USD 0.21 is not actual billing. Exact provider error remains unknown (job logs 404); earlier separate explicit content_blocked refusal remains recorded in Section 101.
 - No recoverable final video for Telegram in this prior run. Current r3 manual green is validation only (Section 103). User wants the normal one-click production-to-Telegram experience; explicitly distinguish validation success from actual production and Telegram confirmation. No change to hold, story, assets, scripts or workflows; no paid request or delivery. Next: resolve prior Google outcome and billing and establish eligibility before enabling new production, then user-approved manual dispatch only. Do not present current held workflow as ready for paid production.
+
+
+## 105. User-approved fal.ai provider migration for future eligible production — 2026-12-12 IST
+- USER explicitly changes the primary video generation provider to fal.ai with Kling and Wan selected by clip/story, superseding the Google-only default for new eligible production. Existing Google history and prior refusals/ambiguous billing remain unchanged. User plans to obtain a key. Historical integrated preflight previously verified presence of FAL_KEY only (not current validity, balance or model access); existing generate_reel_4_fal_direct.py and its workflow use that secret and Kling queue API. No new provider request or credential access.
+- DOCUMENTED candidate endpoints: https://fal.ai/models/kling/v4/reference-to-video/api (3–30s, Hindi native audio documented at https://fal.ai/learn/devs/kling-4-prompting-guide); https://fal.ai/models/fal-ai/wan/v2.7/reference-to-video/api (2–10s reference endpoint, 720p/1080p, 9:16, multiple still images, max prompt 5000 characters). Exact current account access, pricing, native audio/voice quality and endpoint-specific limits must be validated before paid approval. Kling dialogue/multi-character, Wan motion/action are provisional routing choices, not verified comparative results. No generated-video reference inputs. Prefer consistent model within continuity-sensitive shots.
+- Updated PRODUCTION_RULES.md and PRODUCTION_V2.md with explicit superseding provider policy, preserving prior content. Next: isolated fal multi-model adapter, scene routing and cost plan, offline validation and a single manual paid workflow with actual Telegram delivery confirmation; distinguish free validation from production. All creative rules, current roster and FFmpeg/Telegram remain intact. No code/workflow/manifest migration or paid dispatch in this checkpoint. Reel 12 remains held pending provider eligibility and prior outcome/billing reconciliation; do not reroute rejected inputs to bypass safeguards. No automatic fallback/retry. Key setup via https://fal.ai/dashboard/keys and repository Actions secret FAL_KEY; do not share key in chat.
