@@ -1,0 +1,51 @@
+name: Pentatoon fal Kling O3 Pro Action 5s
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: "Approve one $0.70 estimated Kling O3 Pro generation; confirm rights and eligibility for these exact references"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-fal-action-5s
+  cancel-in-progress: false
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Require fresh main dispatch
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install requests
+      - name: Embedded credential-free asset and FFmpeg checks
+        run: |
+          python -m py_compile generate_fal_action_5s.py
+          python generate_fal_action_5s.py --preflight
+      - name: One approved fal Kling O3 Pro generation and Telegram document
+        if: ${{ inputs.approve_paid }}
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_fal_action_5s.py --approve-paid
+      - name: Retain actual raw video, final MP4, request ID and ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-fal-action-5s
+          path: output_fal_action_5s/
+          if-no-files-found: ignore

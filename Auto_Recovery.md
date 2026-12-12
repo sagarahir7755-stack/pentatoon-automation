@@ -1,6 +1,6 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-12): Sections 107–111 lock fal.ai-only production and dedicated 10s Kling manual workflow with user-reported eligibility. Preserve ALL earlier rules and checkpoints.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-12): Sections 107–112 lock fal.ai-only production and dedicated 10s Kling manual workflow with user-reported eligibility. Preserve ALL earlier rules and checkpoints.**
 
 Last updated: 2026-12-12 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
@@ -872,3 +872,9 @@ Apply these additive visual requirements to every applicable future new reel and
 ## 111. Standalone fal native-audio 10s runner — 2026-12-12 IST
 - USER reiterates fal.ai-only manual one-clip setup, archive Roktaklu LEFT / Ortanwa RIGHT, exact lines and existing polish, no paid run. Existing Section 110 production setup was already on main. Removed all imports of historical Google and Reel 4 runners from the dedicated script; embedded the same single-submission Kling queue transport, Telegram document delivery, request ID and delivery message ID retention. Existing manifest, exact asset pins, dialogue, three references, 9:16/10s, -25 dB sidechain BGM, -14 LUFS, top-left logo and technical QA unchanged. No Google calls, no fallback/retry, stop on fal refusal; Section 110 eligibility is user-reported, not independent verification.
 - Manual workflow only: unchecked approval now performs local asset/FFmpeg preflight only (no secrets/provider/Telegram), checked approval enables exactly one fresh main dispatch after embedded validation. No separate run required. Static source/guard inspection performed; actual new Python compile, actual asset fixture and GitHub Actions green are not yet established. No dispatch, paid generation or Telegram send performed. Historical workflows/assets untouched.
+
+
+## 112. Action-first five-second Kling O3 Pro test — 2026-12-12 IST
+- USER reports prior 10s fal clip both bodies frozen below neck; creative result rejected. Prior configured endpoint kling/v4/reference-to-video; actual request logs not recovered (head workflow-dispatch query returned no runs). New independent action test uses same five pinned assets, Roktaklu LEFT, Ortanwa RIGHT, village_bg3, exact Hindi line, two grounded steps, shoulder pat, laughing dialogue, angry hand brush-off, slight final push-in preserving full body. No existing files or assets changed except recovery.
+- Verified https://fal.ai/models/fal-ai/kling-video/o3/pro/reference-to-video/api supports 5s, image_urls, 9:16 and generate_audio=true; Pro output normalized 720x1280/120 frames. Estimated $0.70 from model page. Exact Hindi delivery unverified, related Kling schemas warn other languages may translate. Retain -25 dB BGM, ducking, -14 LUFS, top-left watermark, Telegram document, raw MP4 and diagnostic contact sheet; manual creative QA needed. Prior user-reported fal completion is not new model acceptance. Stop on moderation refusal; no automatic retries or fallback.
+- New manual-only generate_fal_action_5s.py, reels/fal_action_test_5s.json, .github/workflows/fal_action_test_5s.yml. Approval default false, local preflight, one paid submission only with explicit fresh main approval. Static source guards checked, actual runtime and CI green pending. No dispatch, paid call or Telegram send.
