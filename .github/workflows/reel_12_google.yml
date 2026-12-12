@@ -1,9 +1,9 @@
-name: Pentatoon Reel 12 Cinematic Google Production (58s)
+name: Pentatoon Reel 12 Romanbhau Cinematic Google Production (58s)
 on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Approve nine Google clips, 58 seconds total (estimated USD 4.06; actual billing unknown)'
+        description: 'Approve Romanbhau r2 nine Google clips, 58s (estimated USD 4.06; prior billing unresolved)'
         type: boolean
         required: true
         default: false
@@ -13,6 +13,10 @@ on:
       - 'generate_reel_12.py'
       - 'reel_12_audio.py'
       - 'reel_12_polish.py'
+      - 'generate_reel_11_engine.py'
+      - 'generate_reel_v2.py'
+      - 'generate_test_reel.py'
+      - 'requirements.txt'
       - 'reels/reel_12_cinematic.json'
       - '.github/workflows/reel_12_google.yml'
       - 'characters/**'

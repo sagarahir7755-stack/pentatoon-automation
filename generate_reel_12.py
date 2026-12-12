@@ -24,6 +24,7 @@ def validate_assets_and_story():
     validate_catalog()
     m = json.loads(MANIFEST.read_text(encoding='utf-8'))
     require(m['status']=='reference_strategy_approved_preflight_required', 'Reel 12 approved manifest required')
+    require(m['revision']==2, 'Romanbhau revision required')
     require(m['total_seconds']==58 and m['fps']==24 and m['resolution']=='720p' and m['aspect_ratio']=='9:16', 'Format mismatch')
     require(len(CHARACTERS)==22 and set(m['cast'])<=set(CHARACTERS), 'Roster mismatch')
     require(set(json.loads((ROOT/'character_profiles.json').read_text())['characters'])==set(CHARACTERS), 'Profile roster mismatch')
@@ -47,7 +48,7 @@ def validate_assets_and_story():
         require(s['number']==i and s['start']==t and s['end']==t+s['seconds'], 'Timeline mismatch')
         require(set(s['visible'])<=set(m['cast']), 'Unapproved cast')
         if i in (2,5,8):
-            require(s['visible']==['bhindimortan','goncheena','kodibhai'] and s['references']==[m['reference_strategy']['sheet_path'],'characters/kodibhai.png',m['background']], 'Approved reference packing mismatch')
+            require(s['visible']==['bhindimortan','romanbhau','kodibhai'] and s['references']==[m['reference_strategy']['sheet_path'],'characters/kodibhai.png',m['background']], 'Approved reference packing mismatch')
         else:
             require(s['references']==[f'characters/{x}.png' for x in s['visible']]+[m['background']] and len(s['references'])<=3, 'Reference cap or ordering mismatch')
         end=0
@@ -58,11 +59,11 @@ def validate_assets_and_story():
         t=s['end']
     require(t==58, 'Total duration mismatch')
 
-    require(m['cast']==['bhindimortan','goncheena','kodibhai','obadoba','solocholo'], 'Locked cast mismatch')
+    require(m['cast']==['bhindimortan','romanbhau','kodibhai','obadoba','solocholo'], 'Locked cast mismatch')
     require([s['visible'] for s in m['scenes']]==[m['cast'][:2],m['cast'][:3],m['cast'][:2],m['cast'][:2],m['cast'][:3],[m['cast'][2]],m['cast'][1:3],m['cast'][:3],m['cast'][3:]], 'Visible cast mismatch')
     require(m['reference_strategy']['status']=='user_approved_reel12_only' and m['reference_strategy']['scenes']==[2,5,8], 'Approval scope mismatch')
-    require(m['reference_strategy']['source_paths']==['characters/bhindimortan.png','characters/goncheena.png'], 'Pair source mismatch')
-    require(m['reference_strategy']['sheet_path']=='output_production_v2/reel12_reference_pair.png', 'Pair output mismatch')
+    require(m['reference_strategy']['source_paths']==['characters/bhindimortan.png','characters/romanbhau.png'], 'Pair source mismatch')
+    require(m['reference_strategy']['sheet_path']=='output_production_v2/reel12_r2_reference_pair.png', 'Pair output mismatch')
     require(m['model']==cin.MODEL and m['reference_limit']==3 and m['frames']==1392,'Model or geometry mismatch')
     for s in m['scenes']:
         require(set(s['offscreen'])==set(m['cast'])-set(s['visible']), 'Offscreen cast mismatch')
@@ -72,12 +73,12 @@ def validate_assets_and_story():
     return m
 
 STORY=None
-SHEET=ROOT/'output_production_v2/reel12_reference_pair.png'
+SHEET=ROOT/'output_production_v2/reel12_r2_reference_pair.png'
 
 def build_sheet():
     # Native decoded pixels; no resampling, masks, cropping or alterations.
     cin.OUT.mkdir(parents=True,exist_ok=True)
-    with Image.open(CHARACTERS['bhindimortan']) as a, Image.open(CHARACTERS['goncheena']) as b:
+    with Image.open(CHARACTERS['bhindimortan']) as a, Image.open(CHARACTERS['romanbhau']) as b:
         a.load(); b.load()
         left,right=a.convert('RGBA'),b.convert('RGBA')
     w,h=left.width+right.width,max(left.height,right.height)
@@ -91,7 +92,7 @@ def build_sheet():
         check.load()
         for source,(x,y) in ((left,left_xy),(right,right_xy)):
             require(check.crop((x,y,x+source.width,y+source.height)).tobytes()==source.tobytes(),'Pair sheet pixel mismatch')
-    report={'width':w,'height':h,'sha256':hashlib.sha256(SHEET.read_bytes()).hexdigest(),'source_order':['bhindimortan','goncheena'],'source_pixels_verified':True}
+    report={'width':w,'height':h,'sha256':hashlib.sha256(SHEET.read_bytes()).hexdigest(),'source_order':['bhindimortan','romanbhau'],'source_pixels_verified':True}
     (cin.OUT/'reel12_reference_sheet_report.json').write_text(json.dumps(report,indent=2))
     print('REEL_12_STATIC_PAIR_PIXELS_OK',flush=True)
 
@@ -132,8 +133,7 @@ def main():
     cin.payload=payload
     cin.assemble=assemble
     cin.local_assembly_check=local_assembly_check
-    # Full free CI run 48952556441 passed. The shared engine still requires a
-    # fresh explicit manual main dispatch; this wrapper never dispatches itself.
+    # Revision 2 requires a fresh explicit manual main dispatch; this wrapper never dispatches itself.
     cin.main()
 
 if __name__=='__main__':

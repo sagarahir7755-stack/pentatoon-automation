@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reel": 12,
-  "revision": 1,
+  "revision": 2,
   "status": "reference_strategy_approved_preflight_required",
   "title": "Team Ka Panchayat",
   "total_seconds": 58,
@@ -11,13 +11,13 @@
   "resolution": "720p",
   "cast": [
     "bhindimortan",
-    "goncheena",
+    "romanbhau",
     "kodibhai",
     "obadoba",
     "solocholo"
   ],
   "background": "backgrounds/village_bg3.png",
-  "background_status": "Provisional selection: original 941x1672 PNG, raw SHA-256 and PNG chunk CRC verified; visual and decoder validation pending. Recently replaced village_bg4.png fails GitHub FFmpeg decode.",
+  "background_status": "Selected village_bg3 original; previous verified decoder success, revalidate on this revision.",
   "watermark": "assets/logo.png",
   "reference_limit": 3,
   "reference_strategy": {
@@ -27,12 +27,12 @@
       5,
       8
     ],
-    "sheet_path": "output_production_v2/reel12_reference_pair.png",
+    "sheet_path": "output_production_v2/reel12_r2_reference_pair.png",
     "source_paths": [
       "characters/bhindimortan.png",
-      "characters/goncheena.png"
+      "characters/romanbhau.png"
     ],
-    "order": "Bhindimortan left, Goncheena right; original decoded RGBA pixels, no scaling or cropping; neutral canvas padding only",
+    "order": "Bhindimortan left, Romanbhau right; original decoded RGBA pixels, no scaling or cropping; neutral canvas padding only",
     "scope": "Static original PNG sheet only, never extracted or generated frames"
   },
   "bgm": {
@@ -102,10 +102,10 @@
       "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
       "size": 1543865
     },
-    "characters/goncheena.png": {
-      "sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a",
-      "git_blob": "b6243a1d58ae4a036cd754eea2162266648b144b",
-      "size": 735065
+    "characters/romanbhau.png": {
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "size": 1557194
     },
     "characters/kodibhai.png": {
       "sha256": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8",
@@ -143,14 +143,14 @@
       "seconds": 3,
       "visible": [
         "bhindimortan",
-        "goncheena"
+        "romanbhau"
       ],
       "camera": "Medium two-shot, same axis; lateral walking camera follows both",
-      "opening": "B and G already walking rightward together along path, B left, G right; K is farther ahead offscreen right",
-      "closing": "B and G continue right toward the seated K, approaching from offscreen left of next framing",
+      "opening": "B and R already walking rightward together along path, B left, R right; K is farther ahead offscreen right",
+      "closing": "B and R continue right toward the seated K, approaching from offscreen left of next framing",
       "dialogue_turns": [],
       "beats": [
-        "0.0–3.0 B and G walk naturally with alternating grounded steps, cheerfully hum together an original wordless tune; gaze toward path or one another, no camera gaze. K and cameo offscreen."
+        "0.0–3.0 B and R walk naturally with alternating grounded steps, cheerfully hum together an original wordless tune; gaze toward path or one another, no camera gaze. K and cameo offscreen."
       ],
       "number": 1,
       "start": 0,
@@ -162,16 +162,16 @@
       ],
       "source_paths": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 3s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, goncheena. Never show offscreen: kodibhai, obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium two-shot, same axis; lateral walking camera follows both. Opening: B and G already walking rightward together along path, B left, G right; K is farther ahead offscreen right. Exact beats: 0.0–3.0 B and G walk naturally with alternating grounded steps, cheerfully hum together an original wordless tune; gaze toward path or one another, no camera gaze. K and cameo offscreen.. Dialogue: []. Closing: B and G continue right toward the seated K, approaching from offscreen left of next framing.\nReference order: bhindimortan.png, goncheena.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 3s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, romanbhau. Never show offscreen: kodibhai, obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium two-shot, same axis; lateral walking camera follows both. Opening: B and R already walking rightward together along path, B left, R right; K is farther ahead offscreen right. Exact beats: 0.0–3.0 B and R walk naturally with alternating grounded steps, cheerfully hum together an original wordless tune; gaze toward path or one another, no camera gaze. K and cameo offscreen.. Dialogue: []. Closing: B and R continue right toward the seated K, approaching from offscreen left of next framing.\nReference order: bhindimortan.png, romanbhau.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -184,16 +184,16 @@
       "seconds": 5,
       "visible": [
         "bhindimortan",
-        "goncheena",
+        "romanbhau",
         "kodibhai"
       ],
       "camera": "Medium wide, established axis, K right; preserve space left",
-      "opening": "K seated on ground at right; B and G approaching outside left edge in same walking order",
-      "closing": "K remains seated at right; B far left and G center-left have entered and slowed to standing",
+      "opening": "K seated on ground at right; B and R approaching outside left edge in same walking order",
+      "closing": "K remains seated at right; B far left and R center-left have entered and slowed to standing",
       "dialogue_turns": [],
       "beats": [
-        "0.0–3.6 K sings a funny original Bhojpuri-style wordless tune, animated mouth and seated gesture; B and G outside frame.",
-        "3.6–5.0 B then G enter together from left, same outfits and walking phase, slow to stop; K remains seated. No extra character."
+        "0.0–3.6 K sings a funny original Bhojpuri-style wordless tune, animated mouth and seated gesture; B and R outside frame.",
+        "3.6–5.0 B then R enter together from left, same outfits and walking phase, slow to stop; K remains seated. No extra character."
       ],
       "number": 2,
       "start": 3,
@@ -204,17 +204,17 @@
       ],
       "source_paths": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "output_production_v2/reel12_reference_pair.png",
+        "output_production_v2/reel12_r2_reference_pair.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Approved Reel 12 static pair sheet; standalone Kodibhai and original background",
-      "prompt": "Exactly 5s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, goncheena, kodibhai. Never show offscreen: obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium wide, established axis, K right; preserve space left. Opening: K seated on ground at right; B and G approaching outside left edge in same walking order. Exact beats: 0.0–3.6 K sings a funny original Bhojpuri-style wordless tune, animated mouth and seated gesture; B and G outside frame. 3.6–5.0 B then G enter together from left, same outfits and walking phase, slow to stop; K remains seated. No extra character.. Dialogue: []. Closing: K remains seated at right; B far left and G center-left have entered and slowed to standing.\nREFERENCE 1 is a static identity sheet: its left panel is Bhindimortan (B), right panel is Goncheena (G). Reference 2 is Kodibhai (K). Reference 3 is the sole village background. The sheet is not a scene: do not show panels, borders, white staging or duplicated people; use each unchanged full outfit and original identity exactly once.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 5s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, romanbhau, kodibhai. Never show offscreen: obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium wide, established axis, K right; preserve space left. Opening: K seated on ground at right; B and R approaching outside left edge in same walking order. Exact beats: 0.0–3.6 K sings a funny original Bhojpuri-style wordless tune, animated mouth and seated gesture; B and R outside frame. 3.6–5.0 B then R enter together from left, same outfits and walking phase, slow to stop; K remains seated. No extra character.. Dialogue: []. Closing: K remains seated at right; B far left and R center-left have entered and slowed to standing.\nREFERENCE 1 is a static identity sheet: its left panel is Bhindimortan (B), right panel is Romanbhau (R). Reference 2 is Kodibhai (K). Reference 3 is the sole village background. The sheet is not a scene: do not show panels, borders, white staging or duplicated people; use each unchanged full outfit and original identity exactly once.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -227,28 +227,28 @@
       "seconds": 8,
       "visible": [
         "bhindimortan",
-        "goncheena"
+        "romanbhau"
       ],
-      "camera": "Medium two-shot, B left, G right; K remains offscreen right",
-      "opening": "B and G standing at left of seated offscreen K, looking toward each other",
-      "closing": "B smirking toward G; G curious and looking toward B, K seated out of frame",
+      "camera": "Medium two-shot, B left, R right; K remains offscreen right",
+      "opening": "B and R standing at left of seated offscreen K, looking toward each other",
+      "closing": "B smirking toward R; R curious and looking toward B, K seated out of frame",
       "dialogue_turns": [
         {
           "speaker": "bhindimortan",
           "start": 0.1,
           "end": 6.25,
-          "text": "Oye Goncheena, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?"
+          "text": "Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?"
         },
         {
-          "speaker": "goncheena",
+          "speaker": "romanbhau",
           "start": 6.4,
           "end": 7.9,
           "text": "Nahi pata, kisko liya?"
         }
       ],
       "beats": [
-        "0.1–6.25 B smirks and speaks exact line; G mouth closed, curious eyebrow lift and head turn toward B.",
-        "6.4–7.9 G replies; B listens silently, small smug nod; K offscreen remains seated."
+        "0.1–6.25 B smirks and speaks exact line; R mouth closed, curious eyebrow lift and head turn toward B.",
+        "6.4–7.9 R replies; B listens silently, small smug nod; K offscreen remains seated."
       ],
       "number": 3,
       "start": 8,
@@ -260,16 +260,16 @@
       ],
       "source_paths": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, goncheena. Never show offscreen: kodibhai, obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium two-shot, B left, G right; K remains offscreen right. Opening: B and G standing at left of seated offscreen K, looking toward each other. Exact beats: 0.1–6.25 B smirks and speaks exact line; G mouth closed, curious eyebrow lift and head turn toward B. 6.4–7.9 G replies; B listens silently, small smug nod; K offscreen remains seated.. Dialogue: [{\"speaker\":\"bhindimortan\",\"start\":0.1,\"end\":6.25,\"text\":\"Oye Goncheena, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?\"},{\"speaker\":\"goncheena\",\"start\":6.4,\"end\":7.9,\"text\":\"Nahi pata, kisko liya?\"}]. Closing: B smirking toward G; G curious and looking toward B, K seated out of frame.\nReference order: bhindimortan.png, goncheena.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, romanbhau. Never show offscreen: kodibhai, obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium two-shot, B left, R right; K remains offscreen right. Opening: B and R standing at left of seated offscreen K, looking toward each other. Exact beats: 0.1–6.25 B smirks and speaks exact line; R mouth closed, curious eyebrow lift and head turn toward B. 6.4–7.9 R replies; B listens silently, small smug nod; K offscreen remains seated.. Dialogue: [{\"speaker\":\"bhindimortan\",\"start\":0.1,\"end\":6.25,\"text\":\"Oye Romanbhau, ee sasure Kodibhai ne 5 logon ki team banai, aur pata hai usme ee budbak ne kin do logon ko liya?\"},{\"speaker\":\"romanbhau\",\"start\":6.4,\"end\":7.9,\"text\":\"Nahi pata, kisko liya?\"}]. Closing: B smirking toward R; R curious and looking toward B, K seated out of frame.\nReference order: bhindimortan.png, romanbhau.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [],
       "impact_intervals": []
     },
@@ -277,11 +277,11 @@
       "seconds": 8,
       "visible": [
         "bhindimortan",
-        "goncheena"
+        "romanbhau"
       ],
-      "camera": "OTS from B left shoulder toward G on right, 50mm cinema lens subtle bokeh, same axis, both identifiable",
-      "opening": "B smirking at G; G curious",
-      "closing": "B amused, G visibly shocked; K seated offscreen right",
+      "camera": "OTS from B left shoulder toward R on right, 50mm cinema lens subtle bokeh, same axis, both identifiable",
+      "opening": "B smirking at R; R curious",
+      "closing": "B amused, R visibly shocked; K seated offscreen right",
       "dialogue_turns": [
         {
           "speaker": "bhindimortan",
@@ -290,15 +290,15 @@
           "text": "Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!"
         },
         {
-          "speaker": "goncheena",
+          "speaker": "romanbhau",
           "start": 3.15,
           "end": 7.95,
           "text": "Ka baat kar rahe ho, u dono ka toh aapas mein chhattees ka aankda hai!"
         }
       ],
       "beats": [
-        "0.1–2.95 B mischievously delivers line; G silent listening.",
-        "3.15–7.95 G widens eyes and replies; B silently grins. Pankwa and Rolinwa are only mentioned, never visible."
+        "0.1–2.95 B mischievously delivers line; R silent listening.",
+        "3.15–7.95 R widens eyes and replies; B silently grins. Pankwa and Rolinwa are only mentioned, never visible."
       ],
       "number": 4,
       "start": 16,
@@ -310,16 +310,16 @@
       ],
       "source_paths": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, goncheena. Never show offscreen: kodibhai, obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: OTS from B left shoulder toward G on right, 50mm cinema lens subtle bokeh, same axis, both identifiable. Opening: B smirking at G; G curious. Exact beats: 0.1–2.95 B mischievously delivers line; G silent listening. 3.15–7.95 G widens eyes and replies; B silently grins. Pankwa and Rolinwa are only mentioned, never visible.. Dialogue: [{\"speaker\":\"bhindimortan\",\"start\":0.1,\"end\":2.95,\"text\":\"Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!\"},{\"speaker\":\"goncheena\",\"start\":3.15,\"end\":7.95,\"text\":\"Ka baat kar rahe ho, u dono ka toh aapas mein chhattees ka aankda hai!\"}]. Closing: B amused, G visibly shocked; K seated offscreen right.\nReference order: bhindimortan.png, goncheena.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, romanbhau. Never show offscreen: kodibhai, obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: OTS from B left shoulder toward R on right, 50mm cinema lens subtle bokeh, same axis, both identifiable. Opening: B smirking at R; R curious. Exact beats: 0.1–2.95 B mischievously delivers line; R silent listening. 3.15–7.95 R widens eyes and replies; B silently grins. Pankwa and Rolinwa are only mentioned, never visible.. Dialogue: [{\"speaker\":\"bhindimortan\",\"start\":0.1,\"end\":2.95,\"text\":\"Ee sasure ne Pankwa aur Rolinwa ko ek saath liya!\"},{\"speaker\":\"romanbhau\",\"start\":3.15,\"end\":7.95,\"text\":\"Ka baat kar rahe ho, u dono ka toh aapas mein chhattees ka aankda hai!\"}]. Closing: B amused, R visibly shocked; K seated offscreen right.\nReference order: bhindimortan.png, romanbhau.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [],
       "impact_intervals": []
     },
@@ -327,12 +327,12 @@
       "seconds": 8,
       "visible": [
         "bhindimortan",
-        "goncheena",
+        "romanbhau",
         "kodibhai"
       ],
-      "camera": "Medium three-shot, B far left, G center-left, K right seated",
-      "opening": "B amused, G shocked, K seated on right in established spot",
-      "closing": "B and G laughing, K furious and ready to stand; no movement across axis",
+      "camera": "Medium three-shot, B far left, R center-left, K right seated",
+      "opening": "B amused, R shocked, K seated on right in established spot",
+      "closing": "B and R laughing, K furious and ready to stand; no movement across axis",
       "dialogue_turns": [
         {
           "speaker": "bhindimortan",
@@ -342,8 +342,8 @@
         }
       ],
       "beats": [
-        "0.1–5.95 B speaks while G suppresses laugh; K hears, jaw drops, brows frown and hands tense, no speech.",
-        "6.05–8.0 B and G laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap."
+        "0.1–5.95 B speaks while R suppresses laugh; K hears, jaw drops, brows frown and hands tense, no speech.",
+        "6.05–8.0 B and R laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap."
       ],
       "number": 5,
       "start": 24,
@@ -354,17 +354,17 @@
       ],
       "source_paths": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "output_production_v2/reel12_reference_pair.png",
+        "output_production_v2/reel12_r2_reference_pair.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Approved Reel 12 static pair sheet; standalone Kodibhai and original background",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, goncheena, kodibhai. Never show offscreen: obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium three-shot, B far left, G center-left, K right seated. Opening: B amused, G shocked, K seated on right in established spot. Exact beats: 0.1–5.95 B speaks while G suppresses laugh; K hears, jaw drops, brows frown and hands tense, no speech. 6.05–8.0 B and G laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap.. Dialogue: [{\"speaker\":\"bhindimortan\",\"start\":0.1,\"end\":5.95,\"text\":\"Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!\"}]. Closing: B and G laughing, K furious and ready to stand; no movement across axis.\nREFERENCE 1 is a static identity sheet: its left panel is Bhindimortan (B), right panel is Goncheena (G). Reference 2 is Kodibhai (K). Reference 3 is the sole village background. The sheet is not a scene: do not show panels, borders, white staging or duplicated people; use each unchanged full outfit and original identity exactly once.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, romanbhau, kodibhai. Never show offscreen: obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium three-shot, B far left, R center-left, K right seated. Opening: B amused, R shocked, K seated on right in established spot. Exact beats: 0.1–5.95 B speaks while R suppresses laugh; K hears, jaw drops, brows frown and hands tense, no speech. 6.05–8.0 B and R laugh loudly together, K remains furious seated and starts shifting weight to stand; no dialogue overlap.. Dialogue: [{\"speaker\":\"bhindimortan\",\"start\":0.1,\"end\":5.95,\"text\":\"Sahi kaha! Phir pata hai kya hua? Dono andar hi andar lad diye aur ee budbak Kodibhai ki team haar gayi!\"}]. Closing: B and R laughing, K furious and ready to stand; no movement across axis.\nREFERENCE 1 is a static identity sheet: its left panel is Bhindimortan (B), right panel is Romanbhau (R). Reference 2 is Kodibhai (K). Reference 3 is the sole village background. The sheet is not a scene: do not show panels, borders, white staging or duplicated people; use each unchanged full outfit and original identity exactly once.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [
         {
           "start": 6.05,
@@ -378,7 +378,7 @@
       "visible": [
         "kodibhai"
       ],
-      "camera": "Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen B and G",
+      "camera": "Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen B and R",
       "opening": "K seated angry, preparing to rise",
       "closing": "K standing on right, pointing left toward duo, cartoon-red cheeks and tiny steam puffs dissipating",
       "dialogue_turns": [
@@ -391,14 +391,14 @@
       ],
       "beats": [
         "0.0–0.55 K rises naturally from ground, plants feet, flushes cartoon-red, tiny steam puffs.",
-        "0.55–4.92 K points left and speaks line; B and G offscreen and silent; no camera gaze."
+        "0.55–4.92 K points left and speaks line; B and R offscreen and silent; no camera gaze."
       ],
       "number": 6,
       "start": 32,
       "end": 37,
       "offscreen": [
         "bhindimortan",
-        "goncheena",
+        "romanbhau",
         "obadoba",
         "solocholo"
       ],
@@ -411,33 +411,33 @@
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 5s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: kodibhai. Never show offscreen: bhindimortan, goncheena, obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen B and G. Opening: K seated angry, preparing to rise. Exact beats: 0.0–0.55 K rises naturally from ground, plants feet, flushes cartoon-red, tiny steam puffs. 0.55–4.92 K points left and speaks line; B and G offscreen and silent; no camera gaze.. Dialogue: [{\"speaker\":\"kodibhai\",\"start\":0.55,\"end\":4.92,\"text\":\"Oye suno sasur ke natiyon, hamri team mein ham jisko bhi lu, tum logon ko ka panchayat be?\"}]. Closing: K standing on right, pointing left toward duo, cartoon-red cheeks and tiny steam puffs dissipating.\nReference order: kodibhai.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 5s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: kodibhai. Never show offscreen: bhindimortan, romanbhau, obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen B and R. Opening: K seated angry, preparing to rise. Exact beats: 0.0–0.55 K rises naturally from ground, plants feet, flushes cartoon-red, tiny steam puffs. 0.55–4.92 K points left and speaks line; B and R offscreen and silent; no camera gaze.. Dialogue: [{\"speaker\":\"kodibhai\",\"start\":0.55,\"end\":4.92,\"text\":\"Oye suno sasur ke natiyon, hamri team mein ham jisko bhi lu, tum logon ko ka panchayat be?\"}]. Closing: K standing on right, pointing left toward duo, cartoon-red cheeks and tiny steam puffs dissipating.\nReference order: kodibhai.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
       "vocal_intervals": [],
       "impact_intervals": []
     },
     {
       "seconds": 8,
       "visible": [
-        "goncheena",
+        "romanbhau",
         "kodibhai"
       ],
-      "camera": "Action two-shot, G left and K right, same axis, no generated shake or zoom",
-      "opening": "G stands left of K; B remains offscreen farther left; K standing pointing toward G",
-      "closing": "G steps back toward left ready to flee; K right holding cheek, spinning stars fading; B offscreen left ready to flee",
+      "camera": "Action two-shot, R left and K right, same axis, no generated shake or zoom",
+      "opening": "R stands left of K; B remains offscreen farther left; K standing pointing toward R",
+      "closing": "R steps back toward left ready to flee; K right holding cheek, spinning stars fading; B offscreen left ready to flee",
       "dialogue_turns": [
         {
-          "speaker": "goncheena",
+          "speaker": "romanbhau",
           "start": 0.15,
           "end": 5.55,
           "text": "Are ham dono ko tuhar team mein shamil karta tu toh tohri team jeet jaati, samjha budbak!"
         }
       ],
       "beats": [
-        "0.0–0.15 G approaches one controlled step; K holds ground.",
-        "0.15–5.55 G speaks smugly; K listens silently, angry, no role swap.",
-        "5.80–6.20 G has clear 0.4s harmless exaggerated anticipation/wind-up, K braces.",
-        "6.20–6.35 G delivers one fast non-graphic cartoon slap to K's cheek; loud synchronized cartoon slap SFX, no injury. K alone recoils, holds cheek; bright spinning stars.",
-        "6.35–8.0 G retreats left; K steadies, stars fade, prepares chase. B stays offscreen."
+        "0.0–0.15 R approaches one controlled step; K holds ground.",
+        "0.15–5.55 R speaks smugly; K listens silently, angry, no role swap.",
+        "5.80–6.20 R has clear 0.4s harmless exaggerated anticipation/wind-up, K braces.",
+        "6.20–6.35 R delivers one fast non-graphic cartoon slap to K's cheek; loud synchronized cartoon slap SFX, no injury. K alone recoils, holds cheek; bright spinning stars.",
+        "6.35–8.0 R retreats left; K steadies, stars fade, prepares chase. B stays offscreen."
       ],
       "number": 7,
       "start": 37,
@@ -448,17 +448,17 @@
         "solocholo"
       ],
       "source_paths": [
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: goncheena, kodibhai. Never show offscreen: bhindimortan, obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Action two-shot, G left and K right, same axis, no generated shake or zoom. Opening: G stands left of K; B remains offscreen farther left; K standing pointing toward G. Exact beats: 0.0–0.15 G approaches one controlled step; K holds ground. 0.15–5.55 G speaks smugly; K listens silently, angry, no role swap. 5.80–6.20 G has clear 0.4s harmless exaggerated anticipation/wind-up, K braces. 6.20–6.35 G delivers one fast non-graphic cartoon slap to K's cheek; loud synchronized cartoon slap SFX, no injury. K alone recoils, holds cheek; bright spinning stars. 6.35–8.0 G retreats left; K steadies, stars fade, prepares chase. B stays offscreen.. Dialogue: [{\"speaker\":\"goncheena\",\"start\":0.15,\"end\":5.55,\"text\":\"Are ham dono ko tuhar team mein shamil karta tu toh tohri team jeet jaati, samjha budbak!\"}]. Closing: G steps back toward left ready to flee; K right holding cheek, spinning stars fading; B offscreen left ready to flee.\nReference order: goncheena.png, kodibhai.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: romanbhau, kodibhai. Never show offscreen: bhindimortan, obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Action two-shot, R left and K right, same axis, no generated shake or zoom. Opening: R stands left of K; B remains offscreen farther left; K standing pointing toward R. Exact beats: 0.0–0.15 R approaches one controlled step; K holds ground. 0.15–5.55 R speaks smugly; K listens silently, angry, no role swap. 5.80–6.20 R has clear 0.4s harmless exaggerated anticipation/wind-up, K braces. 6.20–6.35 R delivers one fast non-graphic cartoon slap to K's cheek; loud synchronized cartoon slap SFX, no injury. K alone recoils, holds cheek; bright spinning stars. 6.35–8.0 R retreats left; K steadies, stars fade, prepares chase. B stays offscreen.. Dialogue: [{\"speaker\":\"romanbhau\",\"start\":0.15,\"end\":5.55,\"text\":\"Are ham dono ko tuhar team mein shamil karta tu toh tohri team jeet jaati, samjha budbak!\"}]. Closing: R steps back toward left ready to flee; K right holding cheek, spinning stars fading; B offscreen left ready to flee.\nReference order: romanbhau.png, kodibhai.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [],
       "impact_intervals": [
         {
@@ -471,12 +471,12 @@
       "seconds": 8,
       "visible": [
         "bhindimortan",
-        "goncheena",
+        "romanbhau",
         "kodibhai"
       ],
-      "camera": "Dynamic lateral tracking chase, world movement LEFT, B far left, G center-left, K right behind; real parallax",
-      "opening": "B and G at left beginning to flee left, K at right recovering and starting pursuit",
-      "closing": "B and G continue sprinting left ahead of K, all exit toward left; cameo remains offscreen",
+      "camera": "Dynamic lateral tracking chase, world movement LEFT, B far left, R center-left, K right behind; real parallax",
+      "opening": "B and R at left beginning to flee left, K at right recovering and starting pursuit",
+      "closing": "B and R continue sprinting left ahead of K, all exit toward left; cameo remains offscreen",
       "dialogue_turns": [
         {
           "speaker": "kodibhai",
@@ -486,9 +486,9 @@
         }
       ],
       "beats": [
-        "0.0–2.0 B and G accelerate left with real stride and dust burst; they laugh Hahaha! together, K chases from right, silent.",
-        "2.10–5.90 K shouts exact line while running, B and G continue sprinting without spoken words/laugh overlap during line.",
-        "5.90–8.0 B and G resume loud wordless laughter, K keeps chasing, moving village landmarks and natural foot contacts. No treadmill or teleport."
+        "0.0–2.0 B and R accelerate left with real stride and dust burst; they laugh Hahaha! together, K chases from right, silent.",
+        "2.10–5.90 K shouts exact line while running, B and R continue sprinting without spoken words/laugh overlap during line.",
+        "5.90–8.0 B and R resume loud wordless laughter, K keeps chasing, moving village landmarks and natural foot contacts. No treadmill or teleport."
       ],
       "number": 8,
       "start": 45,
@@ -499,17 +499,17 @@
       ],
       "source_paths": [
         "characters/bhindimortan.png",
-        "characters/goncheena.png",
+        "characters/romanbhau.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "references": [
-        "output_production_v2/reel12_reference_pair.png",
+        "output_production_v2/reel12_r2_reference_pair.png",
         "characters/kodibhai.png",
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Approved Reel 12 static pair sheet; standalone Kodibhai and original background",
-      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"goncheena\":{\"personality\":\"energetic, boastful\",\"voice\":\"bright, energetic Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, goncheena, kodibhai. Never show offscreen: obadoba, solocholo. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Dynamic lateral tracking chase, world movement LEFT, B far left, G center-left, K right behind; real parallax. Opening: B and G at left beginning to flee left, K at right recovering and starting pursuit. Exact beats: 0.0–2.0 B and G accelerate left with real stride and dust burst; they laugh Hahaha! together, K chases from right, silent. 2.10–5.90 K shouts exact line while running, B and G continue sprinting without spoken words/laugh overlap during line. 5.90–8.0 B and G resume loud wordless laughter, K keeps chasing, moving village landmarks and natural foot contacts. No treadmill or teleport.. Dialogue: [{\"speaker\":\"kodibhai\",\"start\":2.1,\"end\":5.9,\"text\":\"Ruko sasur ke natiyo, aaj nahi chhodunga tum logon ko!\"}]. Closing: B and G continue sprinting left ahead of K, all exit toward left; cameo remains offscreen.\nREFERENCE 1 is a static identity sheet: its left panel is Bhindimortan (B), right panel is Goncheena (G). Reference 2 is Kodibhai (K). Reference 3 is the sole village background. The sheet is not a scene: do not show panels, borders, white staging or duplicated people; use each unchanged full outfit and original identity exactly once.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 8s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"bhindimortan\":{\"personality\":\"dry, confident, deadpan\",\"voice\":\"low, calm, crisp Hindi with occasional Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"romanbhau\":{\"personality\":\"confident, dry comic timing\",\"voice\":\"steady, firm Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kodibhai\":{\"personality\":\"dramatic, overconfident\",\"voice\":\"animated, rising-and-falling Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: bhindimortan, romanbhau, kodibhai. Never show offscreen: obadoba, solocholo. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Dynamic lateral tracking chase, world movement LEFT, B far left, R center-left, K right behind; real parallax. Opening: B and R at left beginning to flee left, K at right recovering and starting pursuit. Exact beats: 0.0–2.0 B and R accelerate left with real stride and dust burst; they laugh Hahaha! together, K chases from right, silent. 2.10–5.90 K shouts exact line while running, B and R continue sprinting without spoken words/laugh overlap during line. 5.90–8.0 B and R resume loud wordless laughter, K keeps chasing, moving village landmarks and natural foot contacts. No treadmill or teleport.. Dialogue: [{\"speaker\":\"kodibhai\",\"start\":2.1,\"end\":5.9,\"text\":\"Ruko sasur ke natiyo, aaj nahi chhodunga tum logon ko!\"}]. Closing: B and R continue sprinting left ahead of K, all exit toward left; cameo remains offscreen.\nREFERENCE 1 is a static identity sheet: its left panel is Bhindimortan (B), right panel is Romanbhau (R). Reference 2 is Kodibhai (K). Reference 3 is the sole village background. The sheet is not a scene: do not show panels, borders, white staging or duplicated people; use each unchanged full outfit and original identity exactly once.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.\nRomanbhau uses his own locked steady, firm Hindi voice, distinct from Bhindimortan's low calm deadpan and Kodibhai's animated voice. Match Romanbhau's actual original reference outfit, hair, face, body and accessories exactly; do not invent features or imitate real people.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -541,7 +541,7 @@
       "end": 58,
       "offscreen": [
         "bhindimortan",
-        "goncheena",
+        "romanbhau",
         "kodibhai"
       ],
       "source_paths": [
@@ -555,7 +555,7 @@
         "backgrounds/village_bg3.png"
       ],
       "reference_status": "Direct original PNGs",
-      "prompt": "Exactly 5s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"obadoba\":{\"personality\":\"impatient, comically commanding\",\"voice\":\"deep, expressive Hindi with light Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: obadoba, solocholo. Never show offscreen: bhindimortan, goncheena, kodibhai. B=Bhindimortan, G=Goncheena, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, G right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium two-shot cameo, O left S right; same village and afternoon lighting. Opening: O and S at separate observation point watching departing chase offscreen left. Exact beats: 0.0–4.5 O and S look toward offscreen chase, then each other and laugh together; no visible main cast, no added spoken dialogue. 4.5–5.0 hold final comic expression, natural breathing/settle, clean cut.. Dialogue: []. Closing: O and S continue uncontrollable laughter, settle on shared final comic expression; 0.5s final reaction hold.\nReference order: obadoba.png, solocholo.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
+      "prompt": "Exactly 5s, vertical 9:16 720p. Original stylized 3D cartoon village comedy, no recognizable real-person likeness, copied IP, or music in AI output. Preserve exact approved full outfits, accessories, identities and proportions; no extra people, duplicate limbs, role swaps, camera stare, teleport, outfit changes, side flips or generated-frame refs. 180-degree axis, same warm afternoon sunlight direction and subtle rim light, grounded contact shadows under actual footwear, subtle breeze in existing vegetation and sunlit dust motes, natural secondary motion of existing hair/beard/cloth/accessories, natural speech-linked blinks/eyebrows/head bobs; camera movements motivated and stable, no AI impact shake. Spoken line only by assigned speaker; listeners silent with natural micro-actions; only specified joint wordless hum/laughter. Maintain native dialogue, SFX and ambience, no instrumental score. No new props, landmarks, on-screen text or logos; fixed watermark in post only.\nVisible character profiles: {\"obadoba\":{\"personality\":\"impatient, comically commanding\",\"voice\":\"deep, expressive Hindi with light Bhojpuri\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}. Visible: obadoba, solocholo. Never show offscreen: bhindimortan, romanbhau, kodibhai. B=Bhindimortan, R=Romanbhau, K=Kodibhai, O=Obadoba, S=Solocholo. B always far left/left, R right beside B and left of K, K right. Cameo O left, S right. Same original background backgrounds/village_bg3.png. Camera: Medium two-shot cameo, O left S right; same village and afternoon lighting. Opening: O and S at separate observation point watching departing chase offscreen left. Exact beats: 0.0–4.5 O and S look toward offscreen chase, then each other and laugh together; no visible main cast, no added spoken dialogue. 4.5–5.0 hold final comic expression, natural breathing/settle, clean cut.. Dialogue: []. Closing: O and S continue uncontrollable laughter, settle on shared final comic expression; 0.5s final reaction hold.\nReference order: obadoba.png, solocholo.png, village_bg3.png.\nNever swap visual identities, voices, action ownership, screen positions or speech. No AI impact zoom or shake; postproduction only.",
       "vocal_intervals": [
         {
           "start": 0,
@@ -565,7 +565,7 @@
       "impact_intervals": []
     }
   ],
-  "story_summary": "Bhindimortan and Goncheena mock Kodibhai's team; Kodibhai confronts them, Goncheena delivers a cartoon slap, and the trio chase leftward; Obadoba and Solocholo laugh.",
+  "story_summary": "Bhindimortan and Romanbhau mock Kodibhai's team; Kodibhai confronts them, Romanbhau delivers a cartoon slap, and the trio chase leftward; Obadoba and Solocholo laugh.",
   "model": "gemini-omni-1.2-flash",
   "estimated_usd_per_generated_second": 0.07,
   "rate_source": "Previously recorded Google 720p rate; actual billing unknown"
