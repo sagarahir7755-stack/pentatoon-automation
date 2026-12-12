@@ -1,12 +1,12 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-12): Section 103 verifies Reel 12 r3 green free validation only; paid production and Telegram skipped, provider/billing hold remains. Preserve ALL earlier rules and checkpoints.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-12): Section 104 verifies prior Reel 12 failed artifact contains no video; r3 green validation only, paid/Telegram hold remains. Preserve ALL earlier rules and checkpoints.**
 
 Last updated: 2026-12-12 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: Reel 12 revision 3 free validation passed; paid production held, Telegram skipped. See Section 103.
+Status: Reel 12 r3 free validation passed; prior failed artifact has no video; paid production held, Telegram not started. See Section 104.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -830,3 +830,8 @@ Apply these additive visual requirements to every applicable future new reel and
 - USER-REPORTED: green tick and no Telegram video; requested delivery of existing Reel 12, not a new paid generation. VERIFIED authenticated main commit 4711e26ceb2e105f0405332fa3038bffc89a7604; manual run 48962483030/job 150594653299 completed success, but step 6 `Approved direct Google production and Telegram Document` explicitly SKIPPED. Workflow has `if: ${{ false }}` for that step, and runner separately enforces the manifest production hold. Push run 48962254054 also green. No Google or Telegram calls in the manual run.
 - VERIFIED actual job logs: `REEL_12_FULL_FIXTURE_OK: synthetic fixtures, no provider or Telegram calls`; synthetic fixture final 58s, 1392 frames, -14.16 LUFS/-1.49 dBTP; BGM -25 dB, one playback segment; clean native cuts. Artifact 16612047089 (3,067,035 bytes, unexpired) is the validation-run artifact, not a confirmed generated reel. Do not send synthetic fixture as production. Run URL https://github.com/sagarahir7755-stack/pentatoon-automation/actions/runs/48962483030 .
 - Latest prior r2 failed production job 150589349302 logs still return 404; retained artifact 16610554538 exists but contents and provider outcome remain unverified. No confirmed final Reel 12 production MP4 or Telegram message ID identified. Section 101/102 provider eligibility and billing hold remains active; no automatic retry, no paid request, no dispatch, no Telegram send, no asset/script/workflow change. Next action: reconcile prior provider outcome and billing, inspect prior artifact if useful; only deliver verified actual final MP4, without regeneration if available, and verify Telegram message ID. Green preflight is not green production. Attached recovery snapshots are older than current main.
+
+
+## 104. Reel 12 — prior failed artifact inspected; no recoverable video — 2026-12-12 IST
+- VERIFIED authenticated download of r2 run 48960813473 artifact 16610554538; ZIP SHA-256 61371d87b5b6623cc2635e52a9d13eccacd0eaa7e94154901624ce4d807a08b0 matches GitHub metadata. Archive contains manifest, pair PNG, fixture/reference reports, nine prompts and production_ledger.json; no MP4 files. Ledger: one Scene 1 submission attempted (3s), zero confirmed generated seconds, scene 1 submission_attempted_billing_unknown, scenes 2–9 pending, stage google_generation, RuntimeError, stopped_no_automatic_retry, delivery not_started, actual_billed_usd null. Estimated attempted cost USD 0.21 is not actual billing. Exact provider error remains unknown (job logs 404); earlier separate explicit content_blocked refusal remains recorded in Section 101.
+- No recoverable final video for Telegram in this prior run. Current r3 manual green is validation only (Section 103). User wants the normal one-click production-to-Telegram experience; explicitly distinguish validation success from actual production and Telegram confirmation. No change to hold, story, assets, scripts or workflows; no paid request or delivery. Next: resolve prior Google outcome and billing and establish eligibility before enabling new production, then user-approved manual dispatch only. Do not present current held workflow as ready for paid production.
