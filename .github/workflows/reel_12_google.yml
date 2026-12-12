@@ -7,26 +7,6 @@ on:
         type: boolean
         required: true
         default: false
-  push:
-    branches: [main]
-    paths:
-      - 'generate_reel_12.py'
-      - 'reel_12_audio.py'
-      - 'reel_12_polish.py'
-      - 'generate_reel_11_engine.py'
-      - 'generate_reel_v2.py'
-      - 'generate_test_reel.py'
-      - 'requirements.txt'
-      - 'reels/reel_12_cinematic.json'
-      - '.github/workflows/reel_12_google.yml'
-      - 'characters/**'
-      - 'characters_manifest.json'
-      - 'backgrounds_manifest.json'
-      - 'character_profiles.json'
-      - 'asset_catalog.py'
-      - 'backgrounds/**'
-      - 'assets/logo.png'
-      - 'bgm/cartoon_comedy_2.mp3'
 permissions:
   contents: read
 concurrency:

@@ -13,17 +13,6 @@ on:
         type: boolean
         required: true
         default: false
-  push:
-    branches: [main]
-    paths:
-      - 'characters/bhindimortan.png'
-      - 'characters/goncheena.png'
-      - 'generate_reel_4_original.py'
-      - 'asset_catalog.py'
-      - 'reels/reel_4_candidate_review.json'
-      - 'reels/reel_4_manifest.json'
-      - 'reels/reel_4_original_manifest.json'
-      - '.github/workflows/reel_4_original.yml'
 permissions:
   contents: read
 concurrency:

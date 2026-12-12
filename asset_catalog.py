@@ -97,6 +97,46 @@ def validate_catalog():
         with path.open("rb") as source:
             if source.read(8) != b"\x89PNG\r\n\x1a\n":
                 raise RuntimeError(f"Invalid PNG: {path.relative_to(ROOT)}")
+    # Raw-byte pins supplement existing Git-blob checks; do not auto-repin.
+    if (ROOT / "characters" / "archive").exists():
+        raise RuntimeError("Retired character archive must not exist")
+    def exact_files(directory, expected):
+        folder = ROOT / directory
+        actual = {p.relative_to(ROOT).as_posix() for p in folder.iterdir()
+                  if p.name != ".gitkeep"}
+        if actual != expected:
+            raise RuntimeError(f"Unexpected {directory} entries: {sorted(actual ^ expected)}")
+    def validate_pin(entry):
+        path = ROOT / entry["path"]
+        if path.is_symlink() or not path.is_file():
+            raise RuntimeError(f"Missing or unsafe asset: {entry['path']}")
+        data = path.read_bytes()
+        if (len(data) != entry["size_bytes"]
+                or hashlib.sha256(data).hexdigest() != entry["sha256"]
+                or hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != entry["git_blob"]):
+            raise RuntimeError(f"Asset pin mismatch: {entry['path']}")
+    exact_files("characters", {e["path"] for e in ROSTER["characters"]})
+    exact_files("backgrounds", {e["path"] for e in bg_entries})
+    profiles = json.loads((ROOT / "character_profiles.json").read_text(encoding="utf-8"))["characters"]
+    if set(profiles) != set(CHARACTERS):
+        raise RuntimeError("Character profile roster mismatch")
+    for entry in ROSTER["characters"]:
+        validate_pin(entry)
+        if any(profiles[entry["name"]].get(k) != entry[k]
+               for k in ("path", "git_blob", "size_bytes", "sha256")):
+            raise RuntimeError(f"Character profile pin mismatch: {entry['name']}")
+    for entry in bg_entries:
+        validate_pin(entry)
+    music = json.loads((ROOT / "bgm_manifest.json").read_text(encoding="utf-8"))
+    expected_music = {"bgm/cartoon_comedy_1.mp3", "bgm/cartoon_comedy_2.mp3", "bgm/cartoon_chase_1.mp3"}
+    if (music.get("schema_version") != 1 or music.get("kind") != "canonical_bgm_inventory"
+            or music.get("track_count") != 3 or len(music["tracks"]) != 3
+            or {e["path"] for e in music["tracks"]} != expected_music):
+        raise RuntimeError("Approved BGM inventory mismatch")
+    exact_files("bgm", expected_music)
+    for entry in music["tracks"]:
+        validate_pin(entry)
+    print("RAW_SHA256_OK: 22 characters, 7 backgrounds, 3 BGM tracks", flush=True)
     print(f"Asset catalog OK: {len(CHARACTERS)} characters, {len(BACKGROUNDS)} backgrounds, 1 logo", flush=True)
 
 if __name__ == "__main__":

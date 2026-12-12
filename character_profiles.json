@@ -6,112 +6,200 @@
     "bekli": {
       "personality": "quick-witted, mischievous",
       "voice": "bright, nimble, lightly playful Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/bekli.png",
+      "git_blob": "762e2fc612ffbcf34e275a8d4c4f62b006709673",
+      "size_bytes": 1962910,
+      "sha256": "9abd79ee11d4b03f40fda5131873aeb721de6a34f5883b956ae5c9351754990a"
     },
     "bhindimortan": {
       "personality": "dry, confident, deadpan",
       "voice": "low, calm, crisp Hindi with occasional Bhojpuri",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/bhindimortan.png",
+      "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
+      "size_bytes": 1543865,
+      "sha256": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f"
     },
     "broklibadsha": {
       "personality": "boastful, easily flustered",
       "voice": "resonant, energetic Hindi with Punjabi touches",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/broklibadsha.png",
+      "git_blob": "be3341f0ceef05e07d714943d813d3db40393cef",
+      "size_bytes": 1994418,
+      "sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc"
     },
     "eleraat": {
       "personality": "Neutral original fictional character; story-specific direction pending",
       "voice": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/eleraat.png",
+      "git_blob": "5f1a9a1b8bf2f6234fc97c0521d68db98b63c353",
+      "size_bytes": 926213,
+      "sha256": "7dc9fe0f5e09aaceb2497f78693552a87acc16e98e9a18fb4562c420901669b4"
     },
     "gandurollins": {
       "personality": "sarcastic, confident comeback artist",
       "voice": "deeper, brisk Hindi with light Bhojpuri accent",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/gandurollins.png",
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e",
+      "size_bytes": 1497281,
+      "sha256": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa"
     },
     "gatar": {
       "personality": "grumpy, suspicious, easily surprised",
       "voice": "dry, slightly raspy Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/gatar.png",
+      "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744",
+      "size_bytes": 1753139,
+      "sha256": "62bc1ee3a1ce511465a075df68070fc2bb85f948a2018de1ef90da597847d8ad"
     },
     "goncheena": {
       "personality": "energetic, boastful",
       "voice": "bright, energetic Hindi with occasional Bhojpuri",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/goncheena.png",
+      "git_blob": "b6243a1d58ae4a036cd754eea2162266648b144b",
+      "size_bytes": 735065,
+      "sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a"
     },
     "jakofattu": {
       "personality": "nervous, excitable",
       "voice": "quick, slightly tremulous Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/jakofattu.png",
+      "git_blob": "379df11395459a7a65ef9fd5dcbf687282aee0ca",
+      "size_bytes": 1521223,
+      "sha256": "0495e212c58723664add670313375c84616fe223f2a0c00562d978477583222c"
     },
     "jogiuso": {
       "personality": "mischievous, argumentative",
       "voice": "brisk, animated Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/jogiuso.png",
+      "git_blob": "975014b44729744dc3235d959b272d66e1664e5b",
+      "size_bytes": 1593006,
+      "sha256": "dbff55feef80ec8e121a204cb1ad8865a5f4486e73dfb4fd06cac73e5b0ac73f"
     },
     "kenowins": {
       "personality": "calm, skeptical",
       "voice": "steady, rounded Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/kenowins.png",
+      "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d",
+      "size_bytes": 1660472,
+      "sha256": "ce68a9c9e7d20235c1f74025baf6d58ce09c60ff8176e49d3e01501dd43141d5"
     },
     "kodibhai": {
       "personality": "dramatic, overconfident",
       "voice": "animated, rising-and-falling Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/kodibhai.png",
+      "git_blob": "78634c3fc48b63f9c551001d24b6fcfd2e72fade",
+      "size_bytes": 1703336,
+      "sha256": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8"
     },
     "lokandkeys": {
       "personality": "curious, tactical",
       "voice": "clear, understated Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/lokandkeys.png",
+      "git_blob": "79b20a6d6db28a0963ce08b4819903184de59b55",
+      "size_bytes": 2115958,
+      "sha256": "ce3024d1b696235e5c74dcd7b6146c00b3874499cebe5bee5499bab51b9cd7c5"
     },
     "menghusen": {
       "personality": "thoughtful, comically literal",
       "voice": "measured, warm Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/menghusen.png",
+      "git_blob": "d7143bf7a713665412b6db7d5a75d36af5fd3a68",
+      "size_bytes": 2016837,
+      "sha256": "86dbf7b4ef8510b8673d468dca15cec10460fa0137300e8dfc0cb77b8aac742a"
     },
     "obadoba": {
       "personality": "impatient, comically commanding",
       "voice": "deep, expressive Hindi with light Bhojpuri",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/obadoba.png",
+      "git_blob": "ac33afd35291532c21c07ac3c3d0669ff91ce3e6",
+      "size_bytes": 1580037,
+      "sha256": "7834ef4bdae0ba52a5027c567acee1392eef4d40151b7cb9702ab3a94a83e30a"
     },
     "pankwa": {
       "personality": "energetic, boastful but flustered",
       "voice": "slightly nasal, brisk Hindi with light Bhojpuri accent",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/pankwa.png",
+      "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07",
+      "size_bytes": 1443787,
+      "sha256": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151"
     },
     "pentabro": {
       "personality": "friendly, witty, confident",
       "voice": "warm, medium-low conversational Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/pentabro.png",
+      "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5",
+      "size_bytes": 1689023,
+      "sha256": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee"
     },
     "pentingpappu": {
       "personality": "enthusiastic, distractible",
       "voice": "lively, quick Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/pentingpappu.png",
+      "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5",
+      "size_bytes": 1833826,
+      "sha256": "60cd4584e5694e44d49c0c2d314925aada71f7e8d1d69ef768ecf0d7113950d4"
     },
     "rogiuso": {
       "personality": "playful, reactive",
       "voice": "bright, rhythmic Hindi, distinct from Jogiuso",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/rogiuso.png",
+      "git_blob": "0b3863d1e11071ab64937583748866fe0bd04e84",
+      "size_bytes": 1930779,
+      "sha256": "2407c8a507a399e69a6172f189df1512dbeb0300afa6b4fed431a687c2265237"
     },
     "romanbhau": {
       "personality": "confident, dry comic timing",
       "voice": "steady, firm Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/romanbhau.png",
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "size_bytes": 1557194,
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
     },
     "safedsaand": {
       "personality": "Neutral original fictional character; story-specific direction pending",
       "voice": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/safedsaand.png",
+      "git_blob": "a2c1477d3fd49b2ee7e53b497d2b3e333fc30846",
+      "size_bytes": 890852,
+      "sha256": "ea8a9294d637be808e03abf047ecfdd88c9bc56582bab03b7191323349f0f73b"
     },
     "seminobren": {
       "personality": "stern, sarcastic",
       "voice": "measured, deeper Hindi with dry delivery",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/seminobren.png",
+      "git_blob": "c12a7846b20890c5b1714236d2407f7c92191d4a",
+      "size_bytes": 1497182,
+      "sha256": "f8bd7c2953d5d94ef2cec9eece2e06e369ffb2df00e4f5d6bf87e0d8d7407de6"
     },
     "solocholo": {
       "personality": "straight-faced, unpredictable",
       "voice": "compact, deadpan Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words"
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "path": "characters/solocholo.png",
+      "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
+      "size_bytes": 1610346,
+      "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205"
     }
   }
 }

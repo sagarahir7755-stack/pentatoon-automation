@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "canonical_bgm_inventory",
+  "source_commit": "678a26c6790df9c144bab2eeb0fc093f332540ea",
+  "track_count": 3,
+  "tracks": [
+    {
+      "path": "bgm/cartoon_comedy_1.mp3",
+      "git_blob": "e7a8550705cdc53d207c9156e3bd9925e973e6e1",
+      "size_bytes": 2897720,
+      "sha256": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8"
+    },
+    {
+      "path": "bgm/cartoon_comedy_2.mp3",
+      "git_blob": "a5fda741d8e6cfcbe7290f13b9cb77e0498a0147",
+      "size_bytes": 3618073,
+      "sha256": "a2edc62afe142a3a388eb344cc0936dc8f15e559222ddd83ccd940225deb8a04"
+    },
+    {
+      "path": "bgm/cartoon_chase_1.mp3",
+      "git_blob": "9e8394031a7bae26029707d99c9cc6bbc94ac323",
+      "size_bytes": 2897720,
+      "sha256": "4b45f23c9d84184e6c486a4a22b9978f81b0f7aa1eb306cab5a621197eceae25"
+    }
+  ]
+}

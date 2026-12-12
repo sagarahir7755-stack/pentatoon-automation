@@ -1,43 +1,50 @@
 {
   "schema_version": 1,
   "kind": "canonical_background_inventory",
-  "source_commit": "57315a9f538f9630ef9ca2f8040b76cdd37018e1",
+  "source_commit": "678a26c6790df9c144bab2eeb0fc093f332540ea",
   "background_count": 7,
   "backgrounds": [
     {
       "path": "backgrounds/village_bg.png",
       "git_blob": "bab30951561ed9b725c92d627b3e4a06c6c232f5",
-      "size_bytes": 2927327
+      "size_bytes": 2927327,
+      "sha256": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8"
     },
     {
       "path": "backgrounds/village_bg2.png",
       "git_blob": "624e2e54450f89b46709c70001e8593950c44372",
-      "size_bytes": 3506608
+      "size_bytes": 3506608,
+      "sha256": "90b3a697cd903d2604241046ec4bab81dfe1065dc029bb493f297c3b0d421100"
     },
     {
       "path": "backgrounds/village_bg3.png",
       "git_blob": "3c8f86eff9899b4bc2d2a549444c4a4feca2f1fd",
-      "size_bytes": 3291716
+      "size_bytes": 3291716,
+      "sha256": "63e01bb972c04943ec87fc8a98be079d4a84f077735b64b794c56a3f596e2f99"
     },
     {
       "path": "backgrounds/village_bg4.png",
       "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4",
-      "size_bytes": 3346557
+      "size_bytes": 3346557,
+      "sha256": "ec4daeee2a988468dd41e85414554a695a5fa53c2117dbbbad459e1093a3bb03"
     },
     {
       "path": "backgrounds/village_bg5.png",
       "git_blob": "fedc64263b0717380668ccf9a28cf4c1a88acb0a",
-      "size_bytes": 2892424
+      "size_bytes": 2892424,
+      "sha256": "df9e2e4ae9d5fb1001df46816b00b0eb29349df9410c96510ae02e7cc2b3af79"
     },
     {
       "path": "backgrounds/village_bg6.png",
       "git_blob": "fd8b22cdfbff35a4d36ee832aaddd376d29424bb",
-      "size_bytes": 2926620
+      "size_bytes": 2926620,
+      "sha256": "b28838f88c58e456a1cf0cd2b6c0da27459eb413263e81143e84c6ad77e9a4ec"
     },
     {
       "path": "backgrounds/village_bg7.png",
       "git_blob": "c3f0e6cf55155e98f60a93ef27b83a55ea81be23",
-      "size_bytes": 3247626
+      "size_bytes": 3247626,
+      "sha256": "ec586ba6938bbccaf5eb261d041d9f54fad2e4a63669ce2108ff57935a77dbfc"
     }
   ]
 }
