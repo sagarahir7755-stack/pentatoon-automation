@@ -1,0 +1,20 @@
+name: Pentatoon fal Native Audio Test 10s (OFFLINE VALIDATION ONLY - PAID HOLD)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline_validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Compile and run credential-free checks
+        run: |
+          python -m py_compile validate_fal_native_audio_test.py
+          python validate_fal_native_audio_test.py

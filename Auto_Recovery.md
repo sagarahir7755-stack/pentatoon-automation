@@ -1,12 +1,12 @@
 # PENTATOON — AUTO RECOVERY & MASTER PROJECT STATE
 
-> **LATEST ACTIVE CHECKPOINT (2026-12-12): Section 106 preserves historical characters in a non-production archive; active roster unchanged; fal.ai migration policy in Section 105, implementation pending. Preserve ALL earlier rules and checkpoints.**
+> **LATEST ACTIVE CHECKPOINT (2026-12-12): Sections 107–108 lock fal.ai-only policy and held native-audio offline test; production integration pending. Preserve ALL earlier rules and checkpoints.**
 
 Last updated: 2026-12-12 (IST)
 Repository: `sagarahir7755-stack/pentatoon-automation`
 Branch: `main`
 Canonical recovery file: `Auto_Recovery.md` (repository root)
-Status: fal.ai provider migration approved in principle; implementation pending. Reel 12 production hold remains. See Section 105.
+Status: fal.ai-only policy; native-audio offline test prepared on hold; no paid test or Telegram delivery. See Sections 107–108.
 
 ## 1. Mandatory recovery protocol for every new chat
 You are Pentatoon's lead developer and automation architect. The user is creative director and final approval authority. This is exclusively PENTATOON, not RIFTORADO, TRONIGMA or any other repository.
@@ -846,3 +846,11 @@ Apply these additive visual requirements to every applicable future new reel and
 ## 106. Historical character archive recovery — 2026-12-12 IST
 - USER requests deleted/old PENTATOON characters including Bhindimortan and Goncheena recovered in GitHub characters. Authenticated main d21f9360d9d535e591284b29eefa528723520118; inspected 51 directory-history commit summaries and selected historical snapshots. Current Bhindimortan is original blob 8ad55e71c5c3bc14bf13771e054f9fba8c0b5988; current Goncheena b6243a1d58ae4a036cd754eea2162266648b144b unchanged. Archive contains 33 PNG-path entries including an exact Bhindimortan copy, old Goncheena, deleted names, alternate versions and aliases, using original Git blob IDs (no image generation/conversion). Known accidental invalid JPEG-as-PNG excluded. Not an exhaustive scan of every historical snapshot; full image decode not independently tested. README records hashes and sizes.
 - Archive-only under characters/archive/; current 22 active top-level PNGs and manifest, catalog, profiles, story and workflow unchanged. Do not use archived refused/retired references for production or as moderation bypass. Existing eligibility/paid hold remains. No provider calls, paid requests, Telegram or dispatch by assistant. Existing push-only free checks may run.
+
+
+## 107. Permanent exclusive fal.ai provider policy — 2026-12-12 IST
+- USER explicitly locks all future image and video generation to fal.ai only, FAL_KEY, no Google AI media generation (including via a broker). Kling/Wan video, suitable fal-hosted image models, native audio first; separately approved ElevenLabs audio-only fallback may be considered. Preserve all locked creative/technical/cost rules and old audit history. Current/archive assets can be nominated for eligibility review; no approval claim or evasion of earlier refusals. Previous chat drafted but did not commit this stronger policy; now append to PRODUCTION_RULES.md and this file. Historical secret presence only; current FAL_KEY validity/balance unverified; no credential or provider call. Global executable migration remains pending.
+
+## 108. Held native-audio test offline setup — 2026-12-12 IST
+- USER requests one 10s 9:16 native Hindi-Bhojpuri two-shot, archive Roktaklu LEFT and Ortanwa RIGHT, exact two dialogues, BGM cartoon_comedy_1 -25 dB, sidechain, two-pass -14 LUFS, top-left watermark and future Telegram delivery. Kling 4.0 reference-to-video documented 3–30s, multiple still refs, 9:16, native stereo audio; 720p image-only estimate USD 1.57 per 10s (fal.ai model page). Actual speech quality and account access unverified. Three original references only, village_bg3 chosen for earlier successful decode, no independent visual review of warmth. Both dialogues preserved and tightly timed, no impact cue because none requested.
+- Authenticated decoded bytes and SHA-256 recomputed for all five selected assets using abc known-answer-tested SHA-256 implementation; exact Git blob, sizes and raw hashes recorded in reels/fal_native_audio_test_10s.json. PNG header/dimensions verified, MP3 ID3 header verified. Prior exact Ortanwa blob was part of Reel 4 Google HTTP 400 likeness refusal (run 48045256126); individual trigger unknown; hold remains. Do not route previously refused inputs to bypass provider safeguards. Added credential-free validate_fal_native_audio_test.py and manual-only .github/workflows/fal_native_audio_test_10s.yml named OFFLINE VALIDATION ONLY - PAID HOLD. No paid code, no Telegram send, no credentials, no workflow dispatch. FFmpeg fixture/runtime not executed on repository here; no green claim. No changes to existing scripts, workflows, roster or image files. Next: eligibility review or eligible independent reference selection before implementing and validating one paid test and Telegram delivery.
