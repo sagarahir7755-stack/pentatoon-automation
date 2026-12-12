@@ -46,7 +46,7 @@ def music_bed(track, work):
     return bed, n
 
 
-def mix_audio(native, track, work, confirmed_hit=None):
+def mix_audio(native, track, work, confirmed_hit=None, story=None):
     work = Path(work)
     bed, loops = music_bed(track, work)
     dip = ''
@@ -56,9 +56,18 @@ def mix_audio(native, track, work, confirmed_hit=None):
             raise ValueError('Impact outside clip 7')
         # Input is a verified actual media timestamp, not the planned beat.
         dip = f",volume='if(between(t,{h-.2:.3f},{h+.15:.3f}),0,if(between(t,{h+.15:.3f},{h+.30:.3f}),(t-{h+.15:.3f})/0.15,1))':eval=frame"
+    planned=''
+    if story is not None:
+        intervals=[(s['start']+e['start'],s['start']+e['end']) for s in story['scenes'] for e in s['dialogue_turns']+s.get('vocal_intervals',[])]
+        # Additional conservative timed duck on BGM only, smoothed around each interval.
+        expr='1'
+        for start,end in intervals:
+            gain=f'if(between(t,{start-.1:.3f},{end+.1:.3f}),0.5+0.5*min(1,max(max({start:.3f}-t,t-{end:.3f}),0)/0.1),1)'
+            expr=f'min({expr},{gain})'
+        planned=f",volume='{expr}':eval=frame"
     graph = ('[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration=58,asetpts=PTS-STARTPTS,asplit=2[fg][key];'
              '[1:a][key]sidechaincompress=threshold=0.015:ratio=8:attack=12:release=220:makeup=1'
-             + dip + '[duck];[duck]asplit=2[bedout][music];[fg][music]amix=inputs=2:duration=first:normalize=0[mix]')
+             + planned + dip + '[duck];[duck]asplit=2[bedout][music];[fg][music]amix=inputs=2:duration=first:normalize=0[mix]')
     mixed = work/'mixed_audio.wav'
     ff('-i', native, '-i', bed, '-filter_complex', graph, '-map', '[mix]', '-c:a', 'pcm_f32le', mixed, '-map', '[bedout]', '-c:a', 'pcm_f32le', work/'ducked_bgm.wav')
     stats = measure(mixed)

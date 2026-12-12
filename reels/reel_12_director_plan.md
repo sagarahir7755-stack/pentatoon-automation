@@ -1,6 +1,6 @@
-# Reel 12 — Team Ka Panchayat (58s) — DRAFT HOLD
+# Reel 12 — Team Ka Panchayat (58s) — APPROVED STATIC REFERENCES / PREFLIGHT HOLD
 
-No paid generation. User's exact nine-shot story retained, including three-character shots 2, 5, 8 and two-character cameo. Proposed new reference packing requires separate approval under existing rules. No composite built. Provisional village_bg3 (village_bg4 fails current GitHub decode). Exact original dialogue retained; singing unspecified lyrics treated as original wordless Bhojpuri-style tune, not an existing song. Chase leftward preserves all sides. Title and timing details are editorial defaults.
+No paid generation. User's exact nine-shot story retained, including three-character shots 2, 5, 8 and two-character cameo. User approved static original PNG packing for clips 2, 5, 8 only. Runtime builds and pixel-verifies sheet (B left, G right) alongside standalone K and original background; no asset overwritten. Provisional village_bg3 (village_bg4 fails current GitHub decode). Exact original dialogue retained; singing unspecified lyrics treated as original wordless Bhojpuri-style tune, not an existing song. Chase leftward preserves all sides. Title and timing details are editorial defaults.
 
 ## Clip 1 — 0–3s
 Medium two-shot, same axis; lateral walking camera follows both
@@ -28,7 +28,7 @@ K seated on ground at right; B and G approaching outside left edge in same walki
 
 K remains seated at right; B far left and G center-left have entered and slowed to standing
 
-Reference status: HOLD: separate approved original-image packing strategy required
+Reference status: Approved static B-left/G-right PNG sheet + original Kodibhai + original background
 
 ## Clip 3 — 8–16s
 Medium two-shot, B left, G right; K remains offscreen right
@@ -77,7 +77,7 @@ B amused, G shocked, K seated on right in established spot
 
 B and G laughing, K furious and ready to stand; no movement across axis
 
-Reference status: HOLD: separate approved original-image packing strategy required
+Reference status: Approved static B-left/G-right PNG sheet + original Kodibhai + original background
 
 ## Clip 6 — 32–37s
 Solo low-angle close-up, 50mm subtle bokeh, K faces left toward offscreen B and G
@@ -130,7 +130,7 @@ B and G at left beginning to flee left, K at right recovering and starting pursu
 
 B and G continue sprinting left ahead of K, all exit toward left; cameo remains offscreen
 
-Reference status: HOLD: separate approved original-image packing strategy required
+Reference status: Approved static B-left/G-right PNG sheet + original Kodibhai + original background
 
 ## Clip 9 — 53–58s
 Medium two-shot cameo, O left S right; same village and afternoon lighting
@@ -148,5 +148,5 @@ O and S continue uncontrollable laughter, settle on shared final comic expressio
 Reference status: direct original PNG plan
 
 ## Post-production
-- Actual slap timing must be identified from generated media before BGM dip/FFmpeg 7% zoom, 4-frame micro-shake. No AI camera effect. Quiet J/L cuts only when compatible. Final fixed upper-left watermark. Full video assembly not implemented until reference strategy approved.
-- Audio helper: -25 dB, 1x, sidechain, 0.15s loop seams, 0.35s fade, measured 2-pass loudnorm, AAC true peak correction, final QA. Local synthetic audio and gray video fixture PASS; repository MP3 decode/fixture is the free CI gate. No paid provider or Telegram calls.
+- Actual slap timing must be identified from generated media before BGM dip/FFmpeg 7% zoom, 4-frame micro-shake. No AI camera effect. Quiet J/L cuts only when compatible. Final fixed upper-left watermark. Full nine-shot assembly implemented, 7% four-frame bounded zoom/shake only when actual onset and motion support the candidate; quiet L-cut only when safe. Full free runtime CI still required.
+- Audio helper: -25 dB, 1x, sidechain, 0.15s loop seams, 0.35s fade, measured 2-pass loudnorm, AAC true peak correction, final QA. Local synthetic audio and gray video fixture PASS; repository MP3 decode/fixture is the free CI gate. No paid provider or Telegram calls in preflight.

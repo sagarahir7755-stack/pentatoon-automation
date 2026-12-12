@@ -1,32 +1,35 @@
-name: Pentatoon Reel 12 Draft Preflight (NO PAID)
+name: Pentatoon Reel 12 Full Free Preflight (58s)
 on:
   push:
     branches: [main]
     paths:
       - 'generate_reel_12.py'
       - 'reel_12_audio.py'
+      - 'reel_12_polish.py'
       - 'reels/reel_12_cinematic.json'
       - '.github/workflows/reel_12_google.yml'
 permissions:
   contents: read
 jobs:
-  draft_preflight:
+  full_preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Verify pinned draft and real repository BGM with synthetic native audio
+      - name: Install local dependencies
         run: |
-          python -m py_compile generate_reel_12.py reel_12_audio.py asset_catalog.py
-          python generate_reel_12.py --validate-only
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt 'Pillow>=10,<13'
+      - name: Full original asset pins, reference sheet, nine-clip FFmpeg fixture and audio
+        run: |
+          python -m py_compile generate_reel_12.py reel_12_audio.py reel_12_polish.py generate_reel_11_engine.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_12.py --validate-only --manifest reels/reel_12_cinematic.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reel12-draft-audio-fixture
-          path: output_reel_12_preflight/
+          name: reel12-full-preflight
+          path: output_production_v2/
           if-no-files-found: warn
