@@ -13,7 +13,7 @@ from generate_reel import load_plan, synthetic_preflight
 
 OUT = ROOT / "output_reel_5"
 MANIFEST = ROOT / "reels/reel_5_manifest.json"
-EXPECTED = [["characters/pankwa.png","e3901502e8d4d95140640ffb0ec278cf8582db07"],["characters/gandurollins.png","4800a6125779b9b585fcd07831cde655cfddf22e"],["backgrounds/village_bg4.png","520c9fc17040def864b7e591508e61c65ab7fe10"]]
+EXPECTED = [["characters/pankwa.png","e3901502e8d4d95140640ffb0ec278cf8582db07"],["characters/gandurollins.png","4800a6125779b9b585fcd07831cde655cfddf22e"],["backgrounds/village_bg4.png","2d8d9974902cd9ee73ef41d795c8118a273d98a4"]]
 DIALOGUES = ["Rollins bhai, aaj zyada hawa mein mat udo, warna tohar saari akad abhi nikal dega!","Oye overacting ke dukaan! Ek thappad mein tohar bhoot utar jaayega, dekh abhi kaise naap deb!","Le pakad! Yeh lo tohar taare, ab thoda zameen par aaram kar le!"]
 LOGO_SHA = "4437211c459dadf8997d754d8f80e34cef343218"
 

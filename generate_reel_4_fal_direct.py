@@ -17,7 +17,7 @@ MODEL="kling/v4/reference-to-video"
 REFS=[
     ("characters/bhindimortan_original.png","60d88ba6669064b4c84b0f9524213a2e8ffb5b49"),
     ("characters/goncheena_original.png","ca6f7ff4e165c16e77725de20ffe43f4a9962c71"),
-    ("backgrounds/village_bg4.png","520c9fc17040def864b7e591508e61c65ab7fe10"),
+    ("backgrounds/village_bg4.png","2d8d9974902cd9ee73ef41d795c8118a273d98a4"),
 ]
 
 def git_blob(data):

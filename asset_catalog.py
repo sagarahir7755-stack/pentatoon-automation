@@ -16,6 +16,7 @@ BACKGROUNDS = tuple(ROOT / "backgrounds" / name for name in (
     "village_bg5.png", "village_bg6.png", "village_bg7.png",
 ))
 WATERMARK = ROOT / "assets" / "logo.png"
+BACKGROUND_MANIFEST = ROOT / "backgrounds_manifest.json"
 
 # Legacy spellings resolve to the corrected canonical filenames.
 CHARACTER_ALIASES = {
@@ -75,6 +76,21 @@ def validate_catalog():
         actual = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
         if len(data) != entry["size_bytes"] or actual != entry["git_blob"]:
             raise RuntimeError(f"Character file changed: {entry['path']}; review and sync characters_manifest.json")
+    bg_inventory = json.loads(BACKGROUND_MANIFEST.read_text(encoding="utf-8"))
+    bg_entries = bg_inventory["backgrounds"]
+    if (bg_inventory.get("schema_version") != 1 or bg_inventory.get("kind") != "canonical_background_inventory"
+            or bg_inventory.get("background_count") != 7 or len(bg_entries) != 7
+            or {entry["path"] for entry in bg_entries} != {p.relative_to(ROOT).as_posix() for p in BACKGROUNDS}
+            or {p.name for p in (ROOT / "backgrounds").iterdir() if p.suffix.lower() == ".png"} != {p.name for p in BACKGROUNDS}):
+        raise RuntimeError("Approved background inventory mismatch")
+    for entry in bg_entries:
+        path = ROOT / entry["path"]
+        if path.is_symlink() or not path.is_file():
+            raise RuntimeError(f"Missing or unsafe background: {entry['path']}")
+        data = path.read_bytes()
+        actual = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        if len(data) != entry["size_bytes"] or actual != entry["git_blob"]:
+            raise RuntimeError(f"Background file changed: {entry['path']}; review and sync backgrounds_manifest.json")
     for path in (*BACKGROUNDS, WATERMARK):
         if path.is_symlink() or not path.is_file():
             raise RuntimeError(f"Missing or unsafe asset: {path.relative_to(ROOT)}")

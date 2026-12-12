@@ -17,6 +17,7 @@ on:
       - '.github/workflows/reel_12_google.yml'
       - 'characters/**'
       - 'characters_manifest.json'
+      - 'backgrounds_manifest.json'
       - 'character_profiles.json'
       - 'asset_catalog.py'
       - 'backgrounds/**'

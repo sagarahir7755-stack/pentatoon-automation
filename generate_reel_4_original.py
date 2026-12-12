@@ -15,8 +15,8 @@ OUT = ROOT / "output_reel_4_original"
 MANIFEST = ROOT / "reels/reel_4_original_manifest.json"
 EXPECTED = [
     ("characters/bhindimortan.png", "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988"),
-    ("characters/goncheena.png", "8c62f22aa191b96a90adb0929cd05fdf085edde0"),
-    ("backgrounds/village_bg4.png", "520c9fc17040def864b7e591508e61c65ab7fe10"),
+    ("characters/goncheena.png", "b6243a1d58ae4a036cd754eea2162266648b144b"),
+    ("backgrounds/village_bg4.png", "2d8d9974902cd9ee73ef41d795c8118a273d98a4"),
 ]
 
 def git_blob(path):

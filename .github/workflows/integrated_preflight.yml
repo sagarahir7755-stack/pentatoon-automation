@@ -9,6 +9,7 @@ on:
       - 'generate_test_reel.py'
       - 'asset_catalog.py'
       - 'characters_manifest.json'
+      - 'backgrounds_manifest.json'
       - 'characters/**'
       - 'backgrounds/**'
       - 'assets/logo.png'

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "canonical_background_inventory",
+  "source_commit": "57315a9f538f9630ef9ca2f8040b76cdd37018e1",
+  "background_count": 7,
+  "backgrounds": [
+    {
+      "path": "backgrounds/village_bg.png",
+      "git_blob": "bab30951561ed9b725c92d627b3e4a06c6c232f5",
+      "size_bytes": 2927327
+    },
+    {
+      "path": "backgrounds/village_bg2.png",
+      "git_blob": "624e2e54450f89b46709c70001e8593950c44372",
+      "size_bytes": 3506608
+    },
+    {
+      "path": "backgrounds/village_bg3.png",
+      "git_blob": "3c8f86eff9899b4bc2d2a549444c4a4feca2f1fd",
+      "size_bytes": 3291716
+    },
+    {
+      "path": "backgrounds/village_bg4.png",
+      "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4",
+      "size_bytes": 3346557
+    },
+    {
+      "path": "backgrounds/village_bg5.png",
+      "git_blob": "fedc64263b0717380668ccf9a28cf4c1a88acb0a",
+      "size_bytes": 2892424
+    },
+    {
+      "path": "backgrounds/village_bg6.png",
+      "git_blob": "fd8b22cdfbff35a4d36ee832aaddd376d29424bb",
+      "size_bytes": 2926620
+    },
+    {
+      "path": "backgrounds/village_bg7.png",
+      "git_blob": "c3f0e6cf55155e98f60a93ef27b83a55ea81be23",
+      "size_bytes": 3247626
+    }
+  ]
+}

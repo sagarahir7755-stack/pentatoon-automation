@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "canonical_character_inventory",
-  "source_commit": "0b65cd2caba3abae4073c474744192fcad88f458",
+  "source_commit": "57315a9f538f9630ef9ca2f8040b76cdd37018e1",
   "character_count": 22,
   "characters": [
     {
@@ -43,8 +43,8 @@
     {
       "name": "goncheena",
       "path": "characters/goncheena.png",
-      "git_blob": "8c62f22aa191b96a90adb0929cd05fdf085edde0",
-      "size_bytes": 1586046
+      "git_blob": "b6243a1d58ae4a036cd754eea2162266648b144b",
+      "size_bytes": 735065
     },
     {
       "name": "jakofattu",

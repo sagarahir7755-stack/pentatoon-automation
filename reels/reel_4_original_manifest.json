@@ -18,16 +18,16 @@
     },
     {
       "path": "characters/goncheena.png",
-      "git_blob": "8c62f22aa191b96a90adb0929cd05fdf085edde0"
+      "git_blob": "b6243a1d58ae4a036cd754eea2162266648b144b"
     },
     {
       "path": "backgrounds/village_bg4.png",
-      "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+      "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
     }
   ],
   "watermark": "assets/logo.png",
   "watermark_git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
-  "source_candidate_git_blob": "c45b09be1091651665e08753e6707b233ef9f509",
+  "source_candidate_git_blob": "3902560e0f28b5ec9ded3c141bd89d41594ad291",
   "fal_policy": "disabled",
   "scenes": [
     {

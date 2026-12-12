@@ -59,7 +59,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Medium stable two-shot, Kenowins LEFT walks in, Seminobren RIGHT. Same side of encounter axis.",
@@ -205,7 +205,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "OTS behind LEFT shoulder of Kenowins, visible foreground shoulder LEFT, Seminobren sharply focused RIGHT; preserve same camera side and gaze.",
@@ -347,7 +347,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Medium two-shot, Kenowins LEFT, Seminobren RIGHT, same axis, faces and hands clear.",
@@ -510,7 +510,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Medium-wide action two-shot, both actors fully framed with ample crop margin, stable camera, Kenowins LEFT only attacker, Seminobren RIGHT only recipient; no AI impact shake or zoom.",
@@ -678,7 +678,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Solo slight low-angle close-up of Seminobren at RIGHT world mark; offscreen Kenowins LEFT eyeline, no other character.",
@@ -846,7 +846,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Wide stable action two-shot with ample crop margin, Kenowins LEFT recipient and Seminobren RIGHT only actor, no side swap; harmless exaggerated cartoon physics; no AI impact shake or zoom.",
@@ -1027,7 +1027,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Solo close-up of Kenowins at LEFT world mark, gentle high-to-low camera movement while rising, same axis; offscreen Seminobren RIGHT eyeline.",
@@ -1195,7 +1195,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Dynamic wide side tracking parallel to road RIGHT, Kenowins behind LEFT, Seminobren ahead RIGHT; coherent near/far parallax, real forward movement, no crossing, no capture, no treadmill.",
@@ -1363,7 +1363,7 @@
         },
         {
           "path": "backgrounds/village_bg4.png",
-          "git_blob": "520c9fc17040def864b7e591508e61c65ab7fe10"
+          "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4"
         }
       ],
       "camera": "Medium cameo two-shot, Kodibhai LEFT, Pankwa RIGHT, same path and camera side, chase remains offscreen RIGHT, no other people.",
