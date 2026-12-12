@@ -1,7 +1,6 @@
 {
-  "kind": "offline_test_plan",
-  "production_hold": true,
-  "hold_reason": "Exact Ortanwa reference was part of a prior Google likeness-refused request; individual trigger and provider eligibility unresolved. Do not send to any generation provider pending review.",
+  "kind": "manual_native_audio_test",
+  "production_hold": false,
   "provider": "fal.ai",
   "model": "kling/v4/reference-to-video",
   "duration": 10,
@@ -64,6 +63,10 @@
     "target_dbtp": -1.5,
     "watermark": "top-left safe zone",
     "ducking": "sidechain from dialogue",
-    "telegram": "sendDocument after confirmed final MP4; not implemented or enabled in this held test"
+    "telegram": "sendDocument after confirmed final MP4; retain raw and final artifact"
+  },
+  "eligibility": {
+    "status": "user_reported_kling_approved",
+    "note": "User explicitly confirms these references are Kling-approved. Historical Google request refusal retained; individual trigger was unknown. Exact archived Ortanwa blob unchanged. No independent fal acceptance verified. Do not bypass fal moderation; stop on refusal, no retries or fallback."
   }
 }
