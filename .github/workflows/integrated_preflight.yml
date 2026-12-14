@@ -4,15 +4,19 @@ on:
     branches: [main]
     paths:
       - 'asset_catalog.py'
+      - 'asset_integrity.py'
       - 'characters_manifest.json'
       - 'character_profiles.json'
       - 'backgrounds_manifest.json'
       - 'bgm_manifest.json'
+      - 'logo_manifest.json'
       - 'characters/**'
       - 'backgrounds/**'
       - 'bgm/**'
-      - 'assets/logo.png'
+      - 'assets/**'
       - '.github/workflows/integrated_preflight.yml'
+      - '.github/workflows/production_v2_shared.yml'
+      - '.github/workflows/production_cinematic_shared.yml'
 permissions:
   contents: read
 jobs:
@@ -24,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Python syntax and pinned asset catalog
+      - name: Compile every root Python script
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -32,17 +36,9 @@ jobs:
               compile(p.read_bytes(), str(p), "exec")
           print("PYTHON_SYNTAX_OK")
           PY
-          python asset_catalog.py
-      - name: Decode all approved assets locally
+      - name: Install credential-free decoder
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python - <<'PY'
-          import json, subprocess
-          from asset_catalog import ROOT, CHARACTERS, BACKGROUNDS, WATERMARK
-          for p in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
-              subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-threads","1","-i",str(p),"-frames:v","1","-f","null","-"],check=True,timeout=60)
-          for row in json.loads((ROOT/"bgm_manifest.json").read_text())["tracks"]:
-              subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(ROOT/row["path"]),"-f","null","-"],check=True,timeout=90)
-          print("APPROVED_MEDIA_DECODE_OK")
-          PY
+      - name: Verify all canonical pins, strict PNG structure and full media decode
+        run: python asset_integrity.py --check

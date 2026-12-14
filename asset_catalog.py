@@ -136,6 +136,19 @@ def validate_catalog():
     exact_files("bgm", expected_music)
     for entry in music["tracks"]:
         validate_pin(entry)
+    # Strict PNG structure and the watermark pin also protect older catalog callers.
+    from asset_integrity import png_end
+    logo = json.loads((ROOT / "logo_manifest.json").read_text(encoding="utf-8"))
+    if (logo.get("schema_version") != 1 or logo.get("kind") != "canonical_logo_inventory"
+            or logo["logo"]["path"] != "assets/logo.png"):
+        raise RuntimeError("Invalid canonical logo inventory")
+    validate_pin(logo["logo"])
+    for path in (*CHARACTERS.values(), *BACKGROUNDS, WATERMARK):
+        data = path.read_bytes()
+        end = png_end(data, str(path.relative_to(ROOT)))
+        if end != len(data):
+            raise RuntimeError(f"Unexpected bytes after PNG IEND: {path.relative_to(ROOT)}")
+    print("PNG_STRUCTURE_AND_LOGO_PIN_OK", flush=True)
     print(f"RAW_SHA256_OK: {len(CHARACTERS)} characters, {len(BACKGROUNDS)} backgrounds, {len(music['tracks'])} BGM tracks", flush=True)
     print(f"Asset catalog OK: {len(CHARACTERS)} characters, {len(BACKGROUNDS)} backgrounds, 1 logo", flush=True)
 
