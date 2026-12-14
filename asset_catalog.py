@@ -7,7 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parent
 ROSTER_MANIFEST = ROOT / "characters_manifest.json"
 ROSTER = json.loads(ROSTER_MANIFEST.read_text(encoding="utf-8"))
-EXPECTED_CHARACTER_COUNT = 22
+EXPECTED_CHARACTER_COUNT = 33
 CHARACTER_NAMES = [entry["name"] for entry in ROSTER["characters"]]
 CHARACTER_HASHES = {entry["name"]: entry["git_blob"] for entry in ROSTER["characters"]}
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}
@@ -136,7 +136,7 @@ def validate_catalog():
     exact_files("bgm", expected_music)
     for entry in music["tracks"]:
         validate_pin(entry)
-    print("RAW_SHA256_OK: 22 characters, 7 backgrounds, 3 BGM tracks", flush=True)
+    print(f"RAW_SHA256_OK: {len(CHARACTERS)} characters, {len(BACKGROUNDS)} backgrounds, {len(music['tracks'])} BGM tracks", flush=True)
     print(f"Asset catalog OK: {len(CHARACTERS)} characters, {len(BACKGROUNDS)} backgrounds, 1 logo", flush=True)
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "canonical_character_inventory",
-  "source_commit": "678a26c6790df9c144bab2eeb0fc093f332540ea",
-  "character_count": 22,
+  "source_commit": "a67c86c551b40d302fe9acca904b45aaa655c837",
+  "character_count": 33,
   "characters": [
     {
       "name": "bekli",
@@ -26,11 +26,46 @@
       "sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc"
     },
     {
+      "name": "bumbaga",
+      "path": "characters/bumbaga.png",
+      "git_blob": "b80109e9477518a75eeffc35ffe6045dca857420",
+      "size_bytes": 1537955,
+      "sha256": "02f797053fa661bf94245153b8d26b73628d6894058d624cc4affc007688a9cf"
+    },
+    {
+      "name": "chachacha",
+      "path": "characters/chachacha.png",
+      "git_blob": "ec68828875d8dff80da835a706daf269d2ba76dc",
+      "size_bytes": 1554454,
+      "sha256": "934168474554fd27e4ceb87f8976098620136871732634322ed678ef5d3a122b"
+    },
+    {
+      "name": "cobralee",
+      "path": "characters/cobralee.png",
+      "git_blob": "ad98e18894f728bb6e57402cf0f3c445151b83cd",
+      "size_bytes": 1589057,
+      "sha256": "9b059b0c9a3aba8eda1d4b3e7e8cf375edad18490dbfe62e967ed6a9a44948f0"
+    },
+    {
+      "name": "eddie",
+      "path": "characters/eddie.png",
+      "git_blob": "f9f0ae062622847458fb3971885492d06b9dfbef",
+      "size_bytes": 1633427,
+      "sha256": "e12f093b409f31a5e270ab974d33988babe19890d269bc7eb6dbe254ea46f425"
+    },
+    {
       "name": "eleraat",
       "path": "characters/eleraat.png",
       "git_blob": "5f1a9a1b8bf2f6234fc97c0521d68db98b63c353",
       "size_bytes": 926213,
       "sha256": "7dc9fe0f5e09aaceb2497f78693552a87acc16e98e9a18fb4562c420901669b4"
+    },
+    {
+      "name": "feyrinix",
+      "path": "characters/feyrinix.png",
+      "git_blob": "5ce52b0cd1eef9e27803c11b7dcac741d26c404b",
+      "size_bytes": 1503491,
+      "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
     },
     {
       "name": "gandurollins",
@@ -68,6 +103,13 @@
       "sha256": "dbff55feef80ec8e121a204cb1ad8865a5f4486e73dfb4fd06cac73e5b0ac73f"
     },
     {
+      "name": "kejetayals",
+      "path": "characters/kejetayals.png",
+      "git_blob": "4dc83e73c0181b0fc8f3d84e3a65f29890a5a252",
+      "size_bytes": 1465499,
+      "sha256": "62af5c4a29caa50c2007bc149246406a7d894bed039f5f7f739a634e153c9980"
+    },
+    {
       "name": "kenowins",
       "path": "characters/kenowins.png",
       "git_blob": "cf2af6ff176f73ecaebe34338095bdf00ab6d23d",
@@ -80,6 +122,13 @@
       "git_blob": "78634c3fc48b63f9c551001d24b6fcfd2e72fade",
       "size_bytes": 1703336,
       "sha256": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8"
+    },
+    {
+      "name": "lofi",
+      "path": "characters/lofi.png",
+      "git_blob": "919f1d6154b82e442c1afe0b9cbeaafdadab8749",
+      "size_bytes": 1509456,
+      "sha256": "44c5a0053fcdc076abc8be0c08944213d45d3f6dde6e647a2c8b558bd93eeab8"
     },
     {
       "name": "lokandkeys",
@@ -138,6 +187,13 @@
       "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
     },
     {
+      "name": "rudolph",
+      "path": "characters/rudolph.png",
+      "git_blob": "bdfe5bf040de63a75c6e289a96c757b4bda8e4ed",
+      "size_bytes": 1361933,
+      "sha256": "ed631f423afae8b514038e0c5f05b138d2f6f9b7a58fb87982c121a30bdb4bba"
+    },
+    {
       "name": "safedsaand",
       "path": "characters/safedsaand.png",
       "git_blob": "a2c1477d3fd49b2ee7e53b497d2b3e333fc30846",
@@ -157,6 +213,27 @@
       "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
       "size_bytes": 1610346,
       "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205"
+    },
+    {
+      "name": "taklubos",
+      "path": "characters/taklubos.png",
+      "git_blob": "9216464862c478b9fa8bcb3a51913f90ddd24946",
+      "size_bytes": 857643,
+      "sha256": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43"
+    },
+    {
+      "name": "tinbambroz",
+      "path": "characters/tinbambroz.png",
+      "git_blob": "4d2ccac5c64ee3ecfec013532772ce271efeadc1",
+      "size_bytes": 1580849,
+      "sha256": "02ef4f5f026ec5bb2e328d37ead0fa1ac0f68641fbf58f2c9888c3a442edc907"
+    },
+    {
+      "name": "zombista",
+      "path": "characters/zombista.png",
+      "git_blob": "dbbd7509fe43f1b2d3d984709ee3b0f2889d8851",
+      "size_bytes": 1495401,
+      "sha256": "3d09377b7e260642a9c6393d52b9509c3395d94cd48d01babb8e3152bbf3e7c4"
     }
   ]
 }

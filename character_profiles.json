@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "editorial_defaults_user_approved_feature_not_individually_voice_cast",
-  "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation. New entries eleraat and safedsaand are provisional neutral editorial defaults pending individual creative direction; no assumption of identity with retired names.",
+  "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation. New entries eleraat and safedsaand are provisional neutral editorial defaults pending individual creative direction; no assumption of identity with retired names. 2026-12-14: eleven new character visual profiles are based on inspection of the exact committed PNGs; newly assigned personality/voice directions are provisional editorial defaults, not individual user voice approvals. Current Goncheena visual profile inspected; its bytes remain identical to the previous registered version. Never infer real-world identity, imitate a real person, or claim Google approval. Preserve the exact reference outfit; do not remove garments or invent accessories.",
   "characters": {
     "bekli": {
       "personality": "quick-witted, mischievous",
@@ -30,6 +30,50 @@
       "size_bytes": 1994418,
       "sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc"
     },
+    "bumbaga": {
+      "personality": "boisterous, theatrical comic bravado",
+      "voice": "round low-register Hindi, expressive pauses",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Large, stocky muscular build; black braided hair with red beads, black angular face paint, short goatee, red/black bead necklace; dark geometric markings on torso, arms and one lower leg; black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/bumbaga.png",
+      "git_blob": "b80109e9477518a75eeffc35ffe6045dca857420",
+      "size_bytes": 1537955,
+      "sha256": "02f797053fa661bf94245153b8d26b73628d6894058d624cc4affc007688a9cf"
+    },
+    "chachacha": {
+      "personality": "strict, easily irritated straight man",
+      "voice": "firm, clipped medium-low Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Broad muscular build, long highlighted brown hair, brown beard, stern brows; black trunks with silver skull-like geometric crest, black elbow and knee pads, white hand wraps, tall black lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/chachacha.png",
+      "git_blob": "ec68828875d8dff80da835a706daf269d2ba76dc",
+      "size_bytes": 1554454,
+      "sha256": "934168474554fd27e4ceb87f8976098620136871732634322ed678ef5d3a122b"
+    },
+    "cobralee": {
+      "personality": "flamboyant, quick-witted showman",
+      "voice": "bright, precise Hindi with theatrical emphasis",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Red, white and gold flame-pattern mask with exposed mouth; matching long open coat with raised collar, gold shoulder trim, red lining, matching trunks, knee pads and white/red/gold tall boots; preserve complete mask and coat.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/cobralee.png",
+      "git_blob": "ad98e18894f728bb6e57402cf0f3c445151b83cd",
+      "size_bytes": 1589057,
+      "sha256": "9b059b0c9a3aba8eda1d4b3e7e8cf375edad18490dbfe62e967ed6a9a44948f0"
+    },
+    "eddie": {
+      "personality": "competitive, dryly humorous",
+      "voice": "controlled, slightly gravelly Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Short swept light-brown hair, thick light-brown beard, blue eyes; black stylized arm markings; white elbow sleeves with red details, white long trousers with red/black graphics and maple-leaf motifs, white/red knee pads and red/black/white lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/eddie.png",
+      "git_blob": "f9f0ae062622847458fb3971885492d06b9dfbef",
+      "size_bytes": 1633427,
+      "sha256": "e12f093b409f31a5e270ab974d33988babe19890d269bc7eb6dbe254ea46f425"
+    },
     "eleraat": {
       "personality": "Neutral original fictional character; story-specific direction pending",
       "voice": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
@@ -38,6 +82,17 @@
       "git_blob": "5f1a9a1b8bf2f6234fc97c0521d68db98b63c353",
       "size_bytes": 926213,
       "sha256": "7dc9fe0f5e09aaceb2497f78693552a87acc16e98e9a18fb4562c420901669b4"
+    },
+    "feyrinix": {
+      "personality": "agile, playful, adventurous",
+      "voice": "quick, clear mid-register Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/feyrinix.png",
+      "git_blob": "5ce52b0cd1eef9e27803c11b7dcac741d26c404b",
+      "size_bytes": 1503491,
+      "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
     },
     "gandurollins": {
       "personality": "sarcastic, confident comeback artist",
@@ -64,7 +119,9 @@
       "path": "characters/goncheena.png",
       "git_blob": "b6243a1d58ae4a036cd754eea2162266648b144b",
       "size_bytes": 735065,
-      "sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a"
+      "sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a",
+      "visual_profile": "Smiling muscular character with black baseball cap bearing a white diamond-like mark, short dark hair, light stubble, silver dog-tag necklace, black wristbands, blue denim cargo shorts with black belt, black knee pads and black shoes with bright green laces/soles. Preserve the exact reference accessories, appearance and costume.",
+      "visual_profile_source": "Direct inspection of current pinned PNG; replacement reported but Git blob and raw SHA-256 are unchanged."
     },
     "jakofattu": {
       "personality": "nervous, excitable",
@@ -84,6 +141,17 @@
       "size_bytes": 1593006,
       "sha256": "dbff55feef80ec8e121a204cb1ad8865a5f4486e73dfb4fd06cac73e5b0ac73f"
     },
+    "kejetayals": {
+      "personality": "clever, calmly competitive",
+      "voice": "smooth, measured medium-register Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Shoulder-length swept brown hair, trimmed brown beard, blue eyes; blue sleeveless open vest with white/black stripes and star motif, matching blue gloves, elbow sleeves and tights, black knee pads, blue/black shin guards with white lightning marks and black lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/kejetayals.png",
+      "git_blob": "4dc83e73c0181b0fc8f3d84e3a65f29890a5a252",
+      "size_bytes": 1465499,
+      "sha256": "62af5c4a29caa50c2007bc149246406a7d894bed039f5f7f739a634e153c9980"
+    },
     "kenowins": {
       "personality": "calm, skeptical",
       "voice": "steady, rounded Hindi",
@@ -101,6 +169,17 @@
       "git_blob": "78634c3fc48b63f9c551001d24b6fcfd2e72fade",
       "size_bytes": 1703336,
       "sha256": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8"
+    },
+    "lofi": {
+      "personality": "cheerful, playful, upbeat",
+      "voice": "buoyant, rhythmic Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Smiling dark-skinned muscular character with short black locs tipped blond, short beard, black upper-arm marking; bright turquoise/pink/yellow/orange sleeveless hooded vest with one white shoulder piece, matching tropical-pattern tights, black elbow pads, white wrist tape, pink knee pads and colorful lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/lofi.png",
+      "git_blob": "919f1d6154b82e442c1afe0b9cbeaafdadab8749",
+      "size_bytes": 1509456,
+      "sha256": "44c5a0053fcdc076abc8be0c08944213d45d3f6dde6e647a2c8b558bd93eeab8"
     },
     "lokandkeys": {
       "personality": "curious, tactical",
@@ -174,6 +253,17 @@
       "size_bytes": 1557194,
       "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
     },
+    "rudolph": {
+      "personality": "confident, charming, mischievous",
+      "voice": "light, conversational Hindi with comic timing",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Long wavy swept light-brown hair, clean-shaven smiling face, blue eyes; black wrist wraps, black long tights with hot-pink and silver trim, lightning and wing-like motifs, silver side studs, black/pink lace-up boots with white laces.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/rudolph.png",
+      "git_blob": "bdfe5bf040de63a75c6e289a96c757b4bda8e4ed",
+      "size_bytes": 1361933,
+      "sha256": "ed631f423afae8b514038e0c5f05b138d2f6f9b7a58fb87982c121a30bdb4bba"
+    },
     "safedsaand": {
       "personality": "Neutral original fictional character; story-specific direction pending",
       "voice": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
@@ -200,6 +290,39 @@
       "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
       "size_bytes": 1610346,
       "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205"
+    },
+    "taklubos": {
+      "personality": "loud, impatient, exaggerated comic reactions",
+      "voice": "strong, resonant Hindi with controlled emphatic delivery",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Bald muscular character, wide emphatic expression, dark geometric marking over one shoulder/chest and small opposite upper-arm marking; black trunks with silver horned motif, black elbow/knee pads, white wrist tape on one wrist and tall black lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/taklubos.png",
+      "git_blob": "9216464862c478b9fa8bcb3a51913f90ddd24946",
+      "size_bytes": 857643,
+      "sha256": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43"
+    },
+    "tinbambroz": {
+      "personality": "restless, stubborn, deadpan",
+      "voice": "casual, slightly raspy Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Tousled brown hair, light stubble, black ribbed tank top, white hand wraps with dark edges, dark blue jeans, black eyelet belt with silver buckle, dark lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/tinbambroz.png",
+      "git_blob": "4d2ccac5c64ee3ecfec013532772ce271efeadc1",
+      "size_bytes": 1580849,
+      "sha256": "02ef4f5f026ec5bb2e328d37ead0fa1ac0f68641fbf58f2c9888c3a442edc907"
+    },
+    "zombista": {
+      "personality": "stoic, intensely focused, dry comic reactions",
+      "voice": "deep, deliberate Hindi",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Bald muscular character with short dark beard; extensive dark geometric arm, torso and one lower-leg markings; plain black trunks, black elbow and knee pads, red/black/white lace-up boots.",
+      "visual_profile_source": "Direct inspection of pinned PNG; original reference is authoritative",
+      "path": "characters/zombista.png",
+      "git_blob": "dbbd7509fe43f1b2d3d984709ee3b0f2889d8851",
+      "size_bytes": 1495401,
+      "sha256": "3d09377b7e260642a9c6393d52b9509c3395d94cd48d01babb8e3152bbf3e7c4"
     }
   }
 }
