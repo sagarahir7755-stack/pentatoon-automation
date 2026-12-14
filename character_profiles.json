@@ -19,7 +19,9 @@
       "path": "characters/bhindimortan.png",
       "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
       "size_bytes": 1543865,
-      "sha256": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f"
+      "sha256": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f",
+      "visual_profile": "Muscular stylized character with close buzzcut, slightly tilted head and confident smirk; dark curved tattoos on both arms and shoulders, small dark marking at the side of the torso; black trunks with red and white angular accents, black wrist wraps, black knee pads and tall black lace-up boots. Reference has a bare upper torso; preserve reference details without inventing accessories. All existing production and provider eligibility rules remain applicable.",
+      "visual_profile_source": "Direct inspection of current pinned PNG on main, 2026-12-14; Git history shows no replacement since 2026-12-08."
     },
     "broklibadsha": {
       "personality": "boastful, easily flustered",
@@ -121,7 +123,7 @@
       "size_bytes": 735065,
       "sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a",
       "visual_profile": "Smiling muscular character with black baseball cap bearing a white diamond-like mark, short dark hair, light stubble, silver dog-tag necklace, black wristbands, blue denim cargo shorts with black belt, black knee pads and black shoes with bright green laces/soles. Preserve the exact reference accessories, appearance and costume.",
-      "visual_profile_source": "Direct inspection of current pinned PNG; replacement reported but Git blob and raw SHA-256 are unchanged."
+      "visual_profile_source": "Direct inspection of current pinned PNG on main, 2026-12-14; re-upload on 2026-12-14 has identical Git blob to the previously pinned replacement."
     },
     "jakofattu": {
       "personality": "nervous, excitable",
