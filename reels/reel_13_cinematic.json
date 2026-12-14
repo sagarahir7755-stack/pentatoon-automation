@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "reel": 13,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Sasur Ke Nati",
+  "total_seconds": 59,
+  "frames": 1416,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "cast": [
+    "pankwa",
+    "gandurollins",
+    "kejetayals"
+  ],
+  "background": "backgrounds/village_bg3.png",
+  "watermark": "assets/logo.png",
+  "reference_limit": 3,
+  "reference_strategy": "Direct original PNGs only; no sheets, no video frames",
+  "bgm": {
+    "path": "bgm/cartoon_comedy_1.mp3",
+    "speed": 1,
+    "base_gain_db": -22,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2
+  },
+  "postprocess": {
+    "impact_windows": [
+      {
+        "id": "clip6_slap",
+        "scene": 6,
+        "planned": 0.85,
+        "search": [
+          0.68,
+          0.98
+        ],
+        "zoom": true
+      },
+      {
+        "id": "clip9_slap",
+        "scene": 9,
+        "planned": 1.45,
+        "search": [
+          1.25,
+          1.65
+        ],
+        "zoom": false
+      },
+      {
+        "id": "clip9_slam",
+        "scene": 9,
+        "planned": 4.25,
+        "search": [
+          4.05,
+          4.5
+        ],
+        "zoom": true
+      }
+    ],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      48,
+      180
+    ],
+    "max_logo_dimensions": [
+      96,
+      96
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0.5
+  },
+  "assets": {
+    "characters/gandurollins.png": {
+      "sha256": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa",
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e",
+      "size": 1497281
+    },
+    "characters/kejetayals.png": {
+      "sha256": "62af5c4a29caa50c2007bc149246406a7d894bed039f5f7f739a634e153c9980",
+      "git_blob": "4dc83e73c0181b0fc8f3d84e3a65f29890a5a252",
+      "size": 1465499
+    },
+    "characters/pankwa.png": {
+      "sha256": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151",
+      "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07",
+      "size": 1443787
+    },
+    "backgrounds/village_bg3.png": {
+      "sha256": "63e01bb972c04943ec87fc8a98be079d4a84f077735b64b794c56a3f596e2f99",
+      "git_blob": "3c8f86eff9899b4bc2d2a549444c4a4feca2f1fd",
+      "size": 3291716
+    },
+    "bgm/cartoon_comedy_1.mp3": {
+      "sha256": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8",
+      "git_blob": "e7a8550705cdc53d207c9156e3bd9925e973e6e1",
+      "size": 2897720
+    },
+    "assets/logo.png": {
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b",
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+      "size": 4982302
+    }
+  },
+  "scenes": [
+    {
+      "visible": [
+        "pankwa"
+      ],
+      "camera": "Medium lateral walking shot, eye level, cinematic 35mm; follow real path displacement",
+      "opening": "Pankwa enters from screen left on the village path, moving right toward the seated Gandurollins farther ahead offscreen.",
+      "closing": "Pankwa continues right, approaching the seated area, still offscreen of shot 2.",
+      "beats": [
+        "0–3: brisk alternating heel-to-toe steps, natural arm swing, grounded weight transfer; subtle breeze and sunlit dust. Pankwa looks along the path."
+      ],
+      "dialogue_turns": [],
+      "number": 1,
+      "seconds": 3,
+      "start": 0,
+      "end": 3,
+      "offscreen": [
+        "gandurollins",
+        "kejetayals"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: pankwa. Offscreen, never visible: gandurollins, kejetayals. Reference order: characters/pankwa.png, backgrounds/village_bg3.png. Profiles: {\"pankwa\":{\"personality\":\"energetic, boastful but flustered\",\"voice\":\"slightly nasal, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium lateral walking shot, eye level, cinematic 35mm; follow real path displacement\nOpening: Pankwa enters from screen left on the village path, moving right toward the seated Gandurollins farther ahead offscreen.\nTimed action and listener reactions: 0–3: brisk alternating heel-to-toe steps, natural arm swing, grounded weight transfer; subtle breeze and sunlit dust. Pankwa looks along the path.\nExact dialogue in order and speaker timing: []\nClosing: Pankwa continues right, approaching the seated area, still offscreen of shot 2."
+    },
+    {
+      "visible": [
+        "gandurollins"
+      ],
+      "camera": "Medium solo, eye level, stable 35mm, same geography",
+      "opening": "Gandurollins sits on bare village ground at the right side of the seated area; Pankwa approaching from offscreen left.",
+      "closing": "Gandurollins remains seated on the right, finishing the song, relaxed and unaware.",
+      "beats": [
+        "0–0.25: happy sway and breath. 0.25–4.55: sings the exact line on a simple original improvised comedic melody, no recognizable tune. 4.55–5: settles, smiling toward the path, not camera."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "start": 0.25,
+          "end": 4.55,
+          "text": "Pal pal na maane Tinku jiya, haan Tinku jiya!",
+          "delivery": "Happy comic singing, original improvised melody, complete words"
+        }
+      ],
+      "number": 2,
+      "seconds": 5,
+      "start": 3,
+      "end": 8,
+      "offscreen": [
+        "pankwa",
+        "kejetayals"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: gandurollins. Offscreen, never visible: pankwa, kejetayals. Reference order: characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium solo, eye level, stable 35mm, same geography\nOpening: Gandurollins sits on bare village ground at the right side of the seated area; Pankwa approaching from offscreen left.\nTimed action and listener reactions: 0–0.25: happy sway and breath. 0.25–4.55: sings the exact line on a simple original improvised comedic melody, no recognizable tune. 4.55–5: settles, smiling toward the path, not camera.\nExact dialogue in order and speaker timing: [{\"speaker\":\"gandurollins\",\"start\":0.25,\"end\":4.55,\"text\":\"Pal pal na maane Tinku jiya, haan Tinku jiya!\",\"delivery\":\"Happy comic singing, original improvised melody, complete words\"}]\nClosing: Gandurollins remains seated on the right, finishing the song, relaxed and unaware."
+    },
+    {
+      "visible": [
+        "pankwa"
+      ],
+      "camera": "Solo close-up, 50mm shallow depth of field; gaze offscreen right; never photoreal",
+      "opening": "Pankwa is approaching the same seated area from the left as established in shot 1.",
+      "closing": "Pankwa plants feet briefly, fists tense, body angled right toward Gandurollins, about to march in.",
+      "beats": [
+        "0–1: stops with grounded foot plant, catches sight offscreen right. 1–2: brows knit and eyes narrow, annoyed breath. 2–3: cartoon anger rises, shoulders tense; turns his torso toward the right."
+      ],
+      "dialogue_turns": [],
+      "number": 3,
+      "seconds": 3,
+      "start": 8,
+      "end": 11,
+      "offscreen": [
+        "gandurollins",
+        "kejetayals"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: pankwa. Offscreen, never visible: gandurollins, kejetayals. Reference order: characters/pankwa.png, backgrounds/village_bg3.png. Profiles: {\"pankwa\":{\"personality\":\"energetic, boastful but flustered\",\"voice\":\"slightly nasal, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Solo close-up, 50mm shallow depth of field; gaze offscreen right; never photoreal\nOpening: Pankwa is approaching the same seated area from the left as established in shot 1.\nTimed action and listener reactions: 0–1: stops with grounded foot plant, catches sight offscreen right. 1–2: brows knit and eyes narrow, annoyed breath. 2–3: cartoon anger rises, shoulders tense; turns his torso toward the right.\nExact dialogue in order and speaker timing: []\nClosing: Pankwa plants feet briefly, fists tense, body angled right toward Gandurollins, about to march in."
+    },
+    {
+      "visible": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "camera": "Medium two-shot, Pankwa LEFT and Gandurollins RIGHT, same 180-degree axis; seated/standing height contrast",
+      "opening": "Pankwa enters from the left, furious and angled right; Gandurollins seated on the right, looking up at him.",
+      "closing": "Pankwa is planted LEFT facing RIGHT; Gandurollins remains seated RIGHT, shoulders hunched, eyes toward Pankwa.",
+      "beats": [
+        "0–0.4: Pankwa marches in and points at Gandurollins. 0.4–7.45: Pankwa speaks angrily; Gandurollins silently gulps, recoils slightly and blinks, active listener. 7.45–8: Pankwa holds accusatory gaze, Gandurollins inhales to reply."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pankwa",
+          "start": 0.4,
+          "end": 7.45,
+          "text": "Oye sun budbak, tuhar baje se ham pichle shanivar ko kushti ka match haar gaye sasur ke nati!",
+          "delivery": "Angry brisk Hindi/Bhojpuri, intelligible, all syllables"
+        }
+      ],
+      "number": 4,
+      "seconds": 8,
+      "start": 11,
+      "end": 19,
+      "offscreen": [
+        "kejetayals"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: pankwa, gandurollins. Offscreen, never visible: kejetayals. Reference order: characters/pankwa.png, characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"pankwa\":{\"personality\":\"energetic, boastful but flustered\",\"voice\":\"slightly nasal, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium two-shot, Pankwa LEFT and Gandurollins RIGHT, same 180-degree axis; seated/standing height contrast\nOpening: Pankwa enters from the left, furious and angled right; Gandurollins seated on the right, looking up at him.\nTimed action and listener reactions: 0–0.4: Pankwa marches in and points at Gandurollins. 0.4–7.45: Pankwa speaks angrily; Gandurollins silently gulps, recoils slightly and blinks, active listener. 7.45–8: Pankwa holds accusatory gaze, Gandurollins inhales to reply.\nExact dialogue in order and speaker timing: [{\"speaker\":\"pankwa\",\"start\":0.4,\"end\":7.45,\"text\":\"Oye sun budbak, tuhar baje se ham pichle shanivar ko kushti ka match haar gaye sasur ke nati!\",\"delivery\":\"Angry brisk Hindi/Bhojpuri, intelligible, all syllables\"}]\nClosing: Pankwa is planted LEFT facing RIGHT; Gandurollins remains seated RIGHT, shoulders hunched, eyes toward Pankwa."
+    },
+    {
+      "visible": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "camera": "50mm over-the-shoulder from behind Pankwa LEFT foreground, Gandurollins RIGHT in focus; never cross axis",
+      "opening": "Pankwa LEFT pointing and facing right; Gandurollins RIGHT seated, about to explain.",
+      "closing": "Gandurollins rises naturally into a nervous half-standing stance on RIGHT, Pankwa LEFT fumes, his striking arm still down.",
+      "beats": [
+        "0–0.2: Gandurollins breathes and looks at Pankwa. 0.2–7.65: frightened pleading, tiny hand gestures, eyebrows and eye blinks; Pankwa listens silently, clenches jaw. 7.65–8: Gandurollins shifts weight upward, ready to back away."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "start": 0.2,
+          "end": 7.65,
+          "text": "Pankwa bhai ham ka kare, u sasuri gang bahut hi khatarnak thi samne, aisa patak-patak ke maarte hai baat hi na pucho!",
+          "delivery": "Nervous brisk pleading, natural phrasing, do not truncate"
+        }
+      ],
+      "number": 5,
+      "seconds": 8,
+      "start": 19,
+      "end": 27,
+      "offscreen": [
+        "kejetayals"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: pankwa, gandurollins. Offscreen, never visible: kejetayals. Reference order: characters/pankwa.png, characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"pankwa\":{\"personality\":\"energetic, boastful but flustered\",\"voice\":\"slightly nasal, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: 50mm over-the-shoulder from behind Pankwa LEFT foreground, Gandurollins RIGHT in focus; never cross axis\nOpening: Pankwa LEFT pointing and facing right; Gandurollins RIGHT seated, about to explain.\nTimed action and listener reactions: 0–0.2: Gandurollins breathes and looks at Pankwa. 0.2–7.65: frightened pleading, tiny hand gestures, eyebrows and eye blinks; Pankwa listens silently, clenches jaw. 7.65–8: Gandurollins shifts weight upward, ready to back away.\nExact dialogue in order and speaker timing: [{\"speaker\":\"gandurollins\",\"start\":0.2,\"end\":7.65,\"text\":\"Pankwa bhai ham ka kare, u sasuri gang bahut hi khatarnak thi samne, aisa patak-patak ke maarte hai baat hi na pucho!\",\"delivery\":\"Nervous brisk pleading, natural phrasing, do not truncate\"}]\nClosing: Gandurollins rises naturally into a nervous half-standing stance on RIGHT, Pankwa LEFT fumes, his striking arm still down."
+    },
+    {
+      "visible": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "camera": "Stable action medium two-shot; Pankwa LEFT, Gandurollins RIGHT; keep contact and recoil visible, no generated camera shake",
+      "opening": "Pankwa LEFT facing right, Gandurollins RIGHT rises/backpedals from the prior shot.",
+      "closing": "Gandurollins RIGHT holds cheek, turns right to flee; Pankwa LEFT leans forward to pursue, no exit teleport.",
+      "beats": [
+        "0–0.35: Pankwa shifts weight and prepares; Gandurollins flinches. 0.35–0.75: exactly 0.4s anticipation wind-up, grounded feet. At 0.85: fast comic open-palm slap by Pankwa to Gandurollins, single harmless non-graphic contact, loud native slap SFX. 0.95–7.3: Pankwa shouts his exact line, Gandurollins recoils holding cheek, bright spinning cartoon stars transiently circle his head, no injury. 7.3–8: Gandurollins turns right and starts to flee, Pankwa starts pursuit."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pankwa",
+          "start": 1,
+          "end": 7.3,
+          "text": "Sasure tuhar baje se meri reputation kharab ho gayi, aaj tujhe nahi chhodunga!",
+          "delivery": "Furious animated shout immediately after contact, complete exact text"
+        }
+      ],
+      "impact_intervals": [
+        {
+          "start": 0.65,
+          "end": 1.15
+        }
+      ],
+      "number": 6,
+      "seconds": 8,
+      "start": 27,
+      "end": 35,
+      "offscreen": [
+        "kejetayals"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: pankwa, gandurollins. Offscreen, never visible: kejetayals. Reference order: characters/pankwa.png, characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"pankwa\":{\"personality\":\"energetic, boastful but flustered\",\"voice\":\"slightly nasal, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Stable action medium two-shot; Pankwa LEFT, Gandurollins RIGHT; keep contact and recoil visible, no generated camera shake\nOpening: Pankwa LEFT facing right, Gandurollins RIGHT rises/backpedals from the prior shot.\nTimed action and listener reactions: 0–0.35: Pankwa shifts weight and prepares; Gandurollins flinches. 0.35–0.75: exactly 0.4s anticipation wind-up, grounded feet. At 0.85: fast comic open-palm slap by Pankwa to Gandurollins, single harmless non-graphic contact, loud native slap SFX. 0.95–7.3: Pankwa shouts his exact line, Gandurollins recoils holding cheek, bright spinning cartoon stars transiently circle his head, no injury. 7.3–8: Gandurollins turns right and starts to flee, Pankwa starts pursuit.\nExact dialogue in order and speaker timing: [{\"speaker\":\"pankwa\",\"start\":1,\"end\":7.3,\"text\":\"Sasure tuhar baje se meri reputation kharab ho gayi, aaj tujhe nahi chhodunga!\",\"delivery\":\"Furious animated shout immediately after contact, complete exact text\"}]\nClosing: Gandurollins RIGHT holds cheek, turns right to flee; Pankwa LEFT leans forward to pursue, no exit teleport."
+    },
+    {
+      "visible": [
+        "pankwa",
+        "gandurollins"
+      ],
+      "camera": "Dynamic lateral tracking chase, moving camera with real rightward path displacement and foreground/background parallax; Pankwa LEFT behind, Gandurollins RIGHT ahead",
+      "opening": "Gandurollins leads rightward from the prior shot; Pankwa follows behind on the left.",
+      "closing": "Gandurollins runs farther right toward Kejetayals beyond the next framing; Pankwa falls behind, exits next frame naturally offscreen left.",
+      "beats": [
+        "0–1: accelerate with alternating planted steps, true translation relative to landmarks, dust only at footfalls. 1–4.7: Gandurollins ahead shouts in panic, Pankwa behind runs silently. 4.85–6.7: Pankwa shouts his reply while chasing, Gandurollins silent and keeps running. 6.7–8: camera follows Gandurollins toward the next area, Pankwa lags behind; consistent direction, no static treadmill."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "start": 1,
+          "end": 4.7,
+          "text": "Ae koi bachao re, ye Pankwa pagla gaya!",
+          "delivery": "Panicked shout while moving"
+        },
+        {
+          "speaker": "pankwa",
+          "start": 4.85,
+          "end": 6.7,
+          "text": "Ruk sasur ke nati!",
+          "delivery": "Angry shout behind him"
+        }
+      ],
+      "number": 7,
+      "seconds": 8,
+      "start": 35,
+      "end": 43,
+      "offscreen": [
+        "kejetayals"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: pankwa, gandurollins. Offscreen, never visible: kejetayals. Reference order: characters/pankwa.png, characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"pankwa\":{\"personality\":\"energetic, boastful but flustered\",\"voice\":\"slightly nasal, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Dynamic lateral tracking chase, moving camera with real rightward path displacement and foreground/background parallax; Pankwa LEFT behind, Gandurollins RIGHT ahead\nOpening: Gandurollins leads rightward from the prior shot; Pankwa follows behind on the left.\nTimed action and listener reactions: 0–1: accelerate with alternating planted steps, true translation relative to landmarks, dust only at footfalls. 1–4.7: Gandurollins ahead shouts in panic, Pankwa behind runs silently. 4.85–6.7: Pankwa shouts his reply while chasing, Gandurollins silent and keeps running. 6.7–8: camera follows Gandurollins toward the next area, Pankwa lags behind; consistent direction, no static treadmill.\nExact dialogue in order and speaker timing: [{\"speaker\":\"gandurollins\",\"start\":1,\"end\":4.7,\"text\":\"Ae koi bachao re, ye Pankwa pagla gaya!\",\"delivery\":\"Panicked shout while moving\"},{\"speaker\":\"pankwa\",\"start\":4.85,\"end\":6.7,\"text\":\"Ruk sasur ke nati!\",\"delivery\":\"Angry shout behind him\"}]\nClosing: Gandurollins runs farther right toward Kejetayals beyond the next framing; Pankwa falls behind, exits next frame naturally offscreen left."
+    },
+    {
+      "visible": [
+        "gandurollins",
+        "kejetayals"
+      ],
+      "camera": "Medium two-shot, new established axis on the same path; Gandurollins LEFT approaching from left, Kejetayals RIGHT facing left",
+      "opening": "Gandurollins enters from screen LEFT moving right as the camera reframes farther along the path. Kejetayals stands calmly on the RIGHT. Pankwa remains behind offscreen left, never visible.",
+      "closing": "Gandurollins stays LEFT at arm's length, trembling and facing right; Kejetayals RIGHT smirks and faces left, arms ready but not yet striking.",
+      "beats": [
+        "0–0.55: Gandurollins decelerates naturally, plants feet and pants, slight tremble. 0.55–7.45: he pleads exactly; Kejetayals listens silently with subtle head tilt, mischievous smirk. 7.45–8: Gandurollins inhales, Kejetayals's smirk grows."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "start": 0.55,
+          "end": 7.45,
+          "text": "Kejetayals bhai, hamka bachai lo bhai, ee Pankwa hamko maar-maar ke laal kar dega!",
+          "delivery": "Breathless frightened Bhojpuri/Hindi, full line"
+        }
+      ],
+      "number": 8,
+      "seconds": 8,
+      "start": 43,
+      "end": 51,
+      "offscreen": [
+        "pankwa"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/kejetayals.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: gandurollins, kejetayals. Offscreen, never visible: pankwa. Reference order: characters/gandurollins.png, characters/kejetayals.png, backgrounds/village_bg3.png. Profiles: {\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kejetayals\":{\"personality\":\"clever, calmly competitive\",\"voice\":\"smooth, measured medium-register Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\",\"visual_profile\":\"Shoulder-length swept brown hair, trimmed brown beard, blue eyes; blue sleeveless open vest with white/black stripes and star motif, matching blue gloves, elbow sleeves and tights, black knee pads, blue/black shin guards with white lightning marks and black lace-up boots.\"}}.\nCamera and side lock: Medium two-shot, new established axis on the same path; Gandurollins LEFT approaching from left, Kejetayals RIGHT facing left\nOpening: Gandurollins enters from screen LEFT moving right as the camera reframes farther along the path. Kejetayals stands calmly on the RIGHT. Pankwa remains behind offscreen left, never visible.\nTimed action and listener reactions: 0–0.55: Gandurollins decelerates naturally, plants feet and pants, slight tremble. 0.55–7.45: he pleads exactly; Kejetayals listens silently with subtle head tilt, mischievous smirk. 7.45–8: Gandurollins inhales, Kejetayals's smirk grows.\nExact dialogue in order and speaker timing: [{\"speaker\":\"gandurollins\",\"start\":0.55,\"end\":7.45,\"text\":\"Kejetayals bhai, hamka bachai lo bhai, ee Pankwa hamko maar-maar ke laal kar dega!\",\"delivery\":\"Breathless frightened Bhojpuri/Hindi, full line\"}]\nClosing: Gandurollins stays LEFT at arm's length, trembling and facing right; Kejetayals RIGHT smirks and faces left, arms ready but not yet striking."
+    },
+    {
+      "visible": [
+        "gandurollins",
+        "kejetayals"
+      ],
+      "camera": "Stable medium-wide action two-shot, slight low angle, Gandurollins LEFT, Kejetayals RIGHT, whole body and dusty ground visible; never cross axis or look at camera",
+      "opening": "Gandurollins LEFT trembling and facing right; Kejetayals RIGHT facing left and smirking; Pankwa offscreen behind.",
+      "closing": "Gandurollins rests on dusty ground LEFT with comic stars and embarrassed expression, Kejetayals stands RIGHT smugly, both in full costumes, no injury; settle on final pose by 7.5s.",
+      "beats": [
+        "0–0.95: Kejetayals chuckles mischievously; Gandurollins gulps. 0.95–1.35: brief wind-up. At 1.45: Kejetayals gives a single comic slap to Gandurollins, native slap SFX, Gandurollins recoils left. 1.7–3.75: Kejetayals alone lifts Gandurollins in an exaggerated controlled cartoon wrestling gag, feet visibly leave ground, safe non-graphic staging; no reversed roles, no teleport. At 4.25: Kejetayals brings Gandurollins down on the LEFT onto dusty ground in an exaggerated cartoon body slam, big dust puff, native thud, spinning stars, no blood, injury or pain realism. 4.6–7.3: Kejetayals smugly speaks exact line, Gandurollins silent and reacts. 7.3–8: settle on punchline pose, final half-second visual hold, no added words."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "kejetayals",
+          "start": 0.15,
+          "end": 0.95,
+          "text": "Hehehehe!",
+          "delivery": "Mischievous chuckle"
+        },
+        {
+          "speaker": "kejetayals",
+          "start": 4.7,
+          "end": 7.3,
+          "text": "Le budbak, tu isi ke layak hai!",
+          "delivery": "Smug comic punchline"
+        }
+      ],
+      "impact_intervals": [
+        {
+          "start": 1.15,
+          "end": 1.7
+        },
+        {
+          "start": 4.05,
+          "end": 4.55
+        }
+      ],
+      "number": 9,
+      "seconds": 8,
+      "start": 51,
+      "end": 59,
+      "offscreen": [
+        "pankwa"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/kejetayals.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "vocal_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: gandurollins, kejetayals. Offscreen, never visible: pankwa. Reference order: characters/gandurollins.png, characters/kejetayals.png, backgrounds/village_bg3.png. Profiles: {\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"kejetayals\":{\"personality\":\"clever, calmly competitive\",\"voice\":\"smooth, measured medium-register Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\",\"visual_profile\":\"Shoulder-length swept brown hair, trimmed brown beard, blue eyes; blue sleeveless open vest with white/black stripes and star motif, matching blue gloves, elbow sleeves and tights, black knee pads, blue/black shin guards with white lightning marks and black lace-up boots.\"}}.\nCamera and side lock: Stable medium-wide action two-shot, slight low angle, Gandurollins LEFT, Kejetayals RIGHT, whole body and dusty ground visible; never cross axis or look at camera\nOpening: Gandurollins LEFT trembling and facing right; Kejetayals RIGHT facing left and smirking; Pankwa offscreen behind.\nTimed action and listener reactions: 0–0.95: Kejetayals chuckles mischievously; Gandurollins gulps. 0.95–1.35: brief wind-up. At 1.45: Kejetayals gives a single comic slap to Gandurollins, native slap SFX, Gandurollins recoils left. 1.7–3.75: Kejetayals alone lifts Gandurollins in an exaggerated controlled cartoon wrestling gag, feet visibly leave ground, safe non-graphic staging; no reversed roles, no teleport. At 4.25: Kejetayals brings Gandurollins down on the LEFT onto dusty ground in an exaggerated cartoon body slam, big dust puff, native thud, spinning stars, no blood, injury or pain realism. 4.6–7.3: Kejetayals smugly speaks exact line, Gandurollins silent and reacts. 7.3–8: settle on punchline pose, final half-second visual hold, no added words.\nExact dialogue in order and speaker timing: [{\"speaker\":\"kejetayals\",\"start\":0.15,\"end\":0.95,\"text\":\"Hehehehe!\",\"delivery\":\"Mischievous chuckle\"},{\"speaker\":\"kejetayals\",\"start\":4.7,\"end\":7.3,\"text\":\"Le budbak, tu isi ke layak hai!\",\"delivery\":\"Smug comic punchline\"}]\nClosing: Gandurollins rests on dusty ground LEFT with comic stars and embarrassed expression, Kejetayals stands RIGHT smugly, both in full costumes, no injury; settle on final pose by 7.5s."
+    }
+  ],
+  "story_summary": "Pankwa blames Gandurollins for a wrestling loss, slaps and chases him; Gandurollins seeks Kejetayals's help and gets a comic slap and slam instead.",
+  "model": "gemini-omni-1.2-flash",
+  "estimated_usd_per_generated_second": 0.07,
+  "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
+  "production_hold": {
+    "active": false,
+    "authorization": "new_reel13_fresh_manual_only",
+    "prior_billing_reconciled": false
+  }
+}
