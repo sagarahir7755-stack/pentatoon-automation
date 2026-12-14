@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "canonical_background_inventory",
-  "source_commit": "678a26c6790df9c144bab2eeb0fc093f332540ea",
+  "source_commit": "5af78db5650079e7f8ed07f6676a851e6bb552d5",
   "background_count": 7,
   "backgrounds": [
     {
@@ -24,27 +24,28 @@
     },
     {
       "path": "backgrounds/village_bg4.png",
-      "git_blob": "2d8d9974902cd9ee73ef41d795c8118a273d98a4",
-      "size_bytes": 3346557,
-      "sha256": "ec4daeee2a988468dd41e85414554a695a5fa53c2117dbbbad459e1093a3bb03"
+      "git_blob": "d9eea0ffa19e9cfaa397c648d4532ced93480999",
+      "size_bytes": 3345953,
+      "sha256": "baf246af29c41221f1686662adbeaec8935c0f869a5c28793d2334068d826391"
     },
     {
       "path": "backgrounds/village_bg5.png",
-      "git_blob": "fedc64263b0717380668ccf9a28cf4c1a88acb0a",
-      "size_bytes": 2892424,
-      "sha256": "df9e2e4ae9d5fb1001df46816b00b0eb29349df9410c96510ae02e7cc2b3af79"
+      "git_blob": "3dc625b429147c0a38c5ca9cc480b292479faeb0",
+      "size_bytes": 2891820,
+      "sha256": "32a28a78d437c2d5aed9da42802de6daa8c41ed6909faa132df06c92a88890d9"
     },
     {
       "path": "backgrounds/village_bg6.png",
-      "git_blob": "fd8b22cdfbff35a4d36ee832aaddd376d29424bb",
-      "size_bytes": 2926620,
-      "sha256": "b28838f88c58e456a1cf0cd2b6c0da27459eb413263e81143e84c6ad77e9a4ec"
+      "git_blob": "c059da39380fe27519ef786512106c9c3bdecb15",
+      "size_bytes": 2926016,
+      "sha256": "6f61a16e4680a8dbad59ee79015b0dd332a409190798f912dfc4cd62b80c434b"
     },
     {
       "path": "backgrounds/village_bg7.png",
-      "git_blob": "c3f0e6cf55155e98f60a93ef27b83a55ea81be23",
-      "size_bytes": 3247626,
-      "sha256": "ec586ba6938bbccaf5eb261d041d9f54fad2e4a63669ce2108ff57935a77dbfc"
+      "git_blob": "48b5e30270f47783436c5738f2d828af843e6f44",
+      "size_bytes": 3247022,
+      "sha256": "80148c223577f5de4c538c1b844815478f7a5e6ade96fea2e96a56eb27d9a42b"
     }
-  ]
+  ],
+  "repair_note": "Only the 604 bytes after valid IEND removed from backgrounds 4-7; PNG chunk bytes unchanged."
 }

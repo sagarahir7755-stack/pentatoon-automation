@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "kind": "canonical_logo_inventory",
+  "source_commit": "5af78db5650079e7f8ed07f6676a851e6bb552d5",
+  "logo": {
+    "path": "assets/logo.png",
+    "size_bytes": 4982302,
+    "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b",
+    "git_blob": "4437211c459dadf8997d754d8f80e34cef343218"
+  }
+}
