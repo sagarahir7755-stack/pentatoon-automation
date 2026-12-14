@@ -40,6 +40,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install -r requirements.txt
+      - name: Verify all canonical assets without paid credentials
+        run: python asset_integrity.py --check
       - name: Verify syntax and story plan without credentials
         env:
           MANIFEST: ${{ inputs.manifest }}
