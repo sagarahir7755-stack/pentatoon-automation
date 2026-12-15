@@ -1,5 +1,6 @@
-"""Reel 14 R2: verified original artifact reuse, one revised scene only."""
+"""Reel 14 R3: verified original artifact reuse, one revised scene only."""
 import hashlib
+import re
 import json
 import os
 import shutil
@@ -17,7 +18,7 @@ ROOT = original.ROOT
 MANIFEST = ROOT/'reels/reel_14_resume.json'
 SOURCE = {'run_id':49472753146,'artifact_id':16847394548,'head_sha':'1c0bf3c393e087b93215708e54458d3e6103f319','zip_sha256':'8f92c97acc45f680068cf7c383bf1fa66769b8e3a8e2f0dbdc124469254b27f8','reuse_scenes':list(range(1,10)),'generate_scene':10}
 REPO='sagarahir7755-stack/pentatoon-automation'
-LINE='Main toh pehle hi samajh gaya, isiliye maine ee Rollinwa ka saath chhod diya, warna u gang hamri bhi band baja deti!'
+LINE='Achha hua maine Rollinwa ka saath chhod diya, warna mere saath bhi yahi hota, hehehe!'
 require=cin.require
 ORIGINAL_GENERATE=cin.generate
 STORY=None
@@ -94,7 +95,7 @@ def plan(path):
     require(Path(path).resolve()==MANIFEST,'Resume manifest only')
     old,plans=original.plan(original.MANIFEST)
     m=json.loads(MANIFEST.read_text(encoding='utf-8'))
-    require(m['revision']==2 and m['status']=='resume_scene10_manual_only' and m['resume_source']==SOURCE and m['production_hold']=={'active':False,'authorization':'one_revised_scene10_manual_only','prior_billing_reconciled':False},'Resume scope lock')
+    require(m['revision']==3 and m['status']=='resume_scene10_manual_only' and m['resume_source']==SOURCE and m['production_hold']=={'active':False,'authorization':'one_revised_scene10_r3_manual_only','prior_billing_reconciled':False},'Resume scope lock')
     require(m['scenes'][:9]==old['scenes'][:9],'Scenes 1-9 changed')
     ignored={'revision','status','resume_source','production_hold','scenes'}
     require({k:v for k,v in m.items() if k not in ignored}=={k:v for k,v in old.items() if k not in ignored},'Unrelated production configuration changed')
@@ -102,6 +103,7 @@ def plan(path):
     for k in ('number','seconds','start','end','visible','offscreen','references','camera','closing','vocal_intervals','impact_intervals'):
         require(s[k]==prev[k],'Cameo timing/cast changed '+k)
     require(s['dialogue_turns']==[{'speaker':'pankwa','text':LINE,'start':0.2,'end':6.2}] and LINE in s['prompt'] and original.EMPTY in s['prompt'],'Revised exact dialogue/background required')
+    require(not re.search(r'\b(gang|fight|slap|beat|hit|chase|angry|revenge|attack|violence|threats?|conflict)\b',s['prompt'],re.I),'Scene 10 must be a cheerful conversation')
     telegram_delivery.messages(m)
     VERIFIED=verify_source(old,plans)
     refs=[ROOT/p for p in s['references']]

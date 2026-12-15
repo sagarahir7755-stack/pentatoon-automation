@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reel": 14,
-  "revision": 2,
+  "revision": 3,
   "status": "resume_scene10_manual_only",
   "title": "Rollins Ka Reputation",
   "story_summary": "Two friends offer Rollins a way out of his troubles; he refuses and a cartoon chase follows, with a cameo punchline.",
@@ -519,15 +519,15 @@
         "backgrounds/village_bg3.png"
       ],
       "camera": "Medium two-shot 35mm, Pankwa LEFT, Romanbhau RIGHT, same village path at a separate observation spot",
-      "opening": "Pankwa and Romanbhau are seated together at the same sunny village path, chatting casually about their friend's comic predicament. Nobody else appears.",
+      "opening": "Pankwa and Romanbhau are seated comfortably together on a sunny village bench, smiling and chatting.",
       "closing": "Both laugh loudly together toward one another, then settle into final comic expression.",
       "beats": [
-        "Pankwa tells Romanbhau the supplied lighthearted joke about choosing not to join the group. Romanbhau reacts silently with a smile. After the line both laugh together, then settle into the final comic expression. Entire scene is a peaceful conversation."
+        "Pankwa smiles playfully and delivers the exact line to Romanbhau. Romanbhau listens with a warm smile. Both friends laugh cheerfully together and settle into a happy expression."
       ],
       "dialogue_turns": [
         {
           "speaker": "pankwa",
-          "text": "Main toh pehle hi samajh gaya, isiliye maine ee Rollinwa ka saath chhod diya, warna u gang hamri bhi band baja deti!",
+          "text": "Achha hua maine Rollinwa ka saath chhod diya, warna mere saath bhi yahi hota, hehehe!",
           "start": 0.2,
           "end": 6.2
         }
@@ -544,7 +544,7 @@
         }
       ],
       "impact_intervals": [],
-      "prompt": "Exactly 8 seconds, 9:16 vertical, 720p, one stable cinematic medium two-shot, 35mm. Family-friendly, original fictional stylized 3D cartoon village comedy. First supplied original PNG is Pankwa on LEFT; second supplied original PNG is Romanbhau on RIGHT; third is the same sunny village path. Preserve the supplied characters' exact cartoon proportions, faces, hair, clothes, footwear and accessories. Keep them seated comfortably, looking at each other with expressive brows and natural blinking, never looking into camera. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Consistent warm afternoon sunlight, subtle rim light, grounded contact shadows, natural breathing and secondary cloth/hair motion, soft background depth, light foliage movement and dust motes. Stable camera, no AI impact shake or punch zoom. The whole shot is a peaceful friendly conversation, followed by shared laughter; no physical conflict, threats or other action. Pankwa, slightly nasal brisk Hindi/Bhojpuri voice, speaks the complete exact line from 0.2 to 6.2 seconds: \"Main toh pehle hi samajh gaya, isiliye maine ee Rollinwa ka saath chhod diya, warna u gang hamri bhi band baja deti!\" The phrase describes a funny social embarrassment, not a physical incident. Romanbhau stays silent, smiles and reacts naturally. Both laugh together from 6.25 to 7.5 seconds, then settle. No extra dialogue, repeated words or cut-off syllables. Native speech and laughter only, no music, no added text or watermark. Original still references only. Keep all characters strictly stylized cartoon."
+      "prompt": "An eight-second vertical 9:16 720p family-friendly stylized 3D animated cartoon comedy scene. One steady medium two-shot, 35mm lens. Two original fictional cartoon friends sit comfortably together on a sunny village bench. The first supplied character reference is Pankwa, seated LEFT. The second is Romanbhau, seated RIGHT. The third is the village environment reference. Preserve their original stylized cartoon appearance, facial proportions, hairstyle, complete costume, footwear and accessories. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Warm afternoon sunlight, gentle rim light, soft background depth, grounded contact shadows, subtle foliage and cloth movement, natural breathing, expressive eyebrows and blinking. Both friends look at one another throughout. Pankwa smiles playfully and says the exact Hindi/Bhojpuri line between 0.2 and 6.2 seconds in his natural slightly nasal voice: \"Achha hua maine Rollinwa ka saath chhod diya, warna mere saath bhi yahi hota, hehehe!\" Romanbhau listens with a friendly smile and reacts naturally. From 6.25 to 7.5 seconds both friends laugh cheerfully together, then settle into happy expressions. Native spoken dialogue and cheerful laughter with quiet outdoor ambience. Stable camera, continuous natural motion, clear speech, exact words, comfortable pacing, original still references and consistent cartoon rendering."
     }
   ],
   "model": "gemini-omni-1.2-flash",
@@ -552,7 +552,7 @@
   "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
   "production_hold": {
     "active": false,
-    "authorization": "one_revised_scene10_manual_only",
+    "authorization": "one_revised_scene10_r3_manual_only",
     "prior_billing_reconciled": false
   },
   "telegram_delivery": {

@@ -1,4 +1,4 @@
-name: Pentatoon Reel 14 Rollins Ka Reputation Google RESUME - only revised Scene 10 (70s)
+name: Pentatoon Reel 14 Rollins Ka Reputation Google RESUME R3 - sunny bench Scene 10 only (70s)
 on:
   push:
     branches: [main]
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Approve ONE revised Scene 10 request; reuse saved scenes 1-9; prior rejected request billing unknown'
+        description: 'Approve ONE new R3 sunny-bench scene10 request; reuse saved scenes 1-9; previous billing unknown'
         type: boolean
         required: true
         default: false
