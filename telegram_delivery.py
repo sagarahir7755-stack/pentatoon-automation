@@ -1,5 +1,9 @@
 """Reel 14+ delivery only. No generation calls; --self-test is offline."""
 import json
+import hashlib
+import math
+import struct
+import subprocess
 import re
 import sys
 from pathlib import Path
@@ -39,7 +43,56 @@ def messages(manifest):
     check(isinstance(images, list) and len(set(images)) == len(images), 'Image list invalid')
     for name in images:
         check(isinstance(name, str) and Path(name).name == name and Path(name).suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp'), 'Generated image must be an explicit output filename')
+    keyframe_plan(manifest)
     return teaser, reels
+
+
+def keyframe_plan(manifest):
+    d=manifest['telegram_delivery']
+    spec=d.get('keyframe_fallback')
+    if spec is None: return []
+    check(isinstance(spec,list) and len(spec)==4,'Four fallback keyframes required')
+    scenes={s['number']:s for s in manifest['scenes']}
+    result=[]
+    for item in spec:
+        n=item['scene']; off=item['offset_seconds']
+        check(type(n) is int and n in scenes and type(off) in (int,float) and math.isfinite(off) and 0<=off<scenes[n]['seconds']-.1,'Invalid keyframe position')
+        result.append((n,scenes[n]['start']+off))
+    check(len(set(n for n,t in result))==4 and result==sorted(result),'Keyframe scene order')
+    return result
+
+
+def extract_keyframes(manifest,final,out):
+    """Native final-frame PNGs for delivery only, never generation references."""
+    result=[]; report=[]
+    for n,t in keyframe_plan(manifest):
+        p=out/f'teaser_scene_{n:02d}.png'
+        check(not p.is_symlink(),'Unsafe PNG output')
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(t),'-i',str(final),'-map','0:v:0','-frames:v','1','-c:v','png','-threads','1',str(p)],check=True,timeout=45)
+        data=p.read_bytes()
+        check(data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==(720,1280) and 0<len(data)<=LIMIT,'Keyframe PNG geometry/size invalid')
+        result.append(p)
+        report.append({'scene':n,'seconds':t,'path':p.name,'sha256':hashlib.sha256(data).hexdigest(),'source':'final_polished_video'})
+    (out/'telegram_keyframes.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    return result
+
+
+def keyframe_mock_check(manifest,final,out):
+    class Response:
+        status_code=200
+        def __init__(self,result): self.result=result
+        def json(self): return {'ok':True,'result':self.result}
+    class Fake:
+        def __init__(self): self.calls=[]
+        def post(self,url,**kw):
+            self.calls.append(url.rsplit('/',1)[-1])
+            result={'message_id':len(self.calls)}
+            for k,(_,f) in kw.get('files',{}).items(): result[k]={'file_size':len(f.read())}
+            return Response(result)
+    f=Fake()
+    entries=deliver(manifest,final,out,'offline','offline',f)
+    check(f.calls==['sendDocument']*4+['sendMessage']*3+['sendVideo']+['sendMessage']*3 and len(entries)==11,'Keyframe delivery order failure')
+    print('TELEGRAM_FOUR_KEYFRAME_ORDER_OFFLINE_OK',flush=True)
 
 
 def deliver(manifest, final, out, token, chat, session=None):
@@ -83,6 +136,8 @@ def deliver(manifest, final, out, token, chat, session=None):
         with requests.Session() as client:
             client.mount('https://', requests.adapters.HTTPAdapter(max_retries=0))
             return deliver(manifest, final, out, token, chat, client)
+    if not images and keyframe_plan(manifest):
+        images = extract_keyframes(manifest,final,out)
     for i, file in enumerate(images, 1): send('sendDocument', f'image_{i}', file=file)
     for label, text in zip('ABC', teaser): send('sendMessage', label, text=text)
     send('sendVideo', 'video', file=final)
