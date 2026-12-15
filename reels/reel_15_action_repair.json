@@ -1,0 +1,707 @@
+{
+  "schema_version": 1,
+  "reel": 15,
+  "revision": 3,
+  "status": "selective_action_repair_manual_only",
+  "title": "Bhai Ka Sahara",
+  "story_summary": "Feyrinix alerts Romanbhau, who rushes to help Solocholo; a playful village cartoon action comedy ends with a grateful cameo.",
+  "total_seconds": 64,
+  "frames": 1536,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "cast": [
+    "bumbaga",
+    "solocholo",
+    "feyrinix",
+    "romanbhau",
+    "cobralee"
+  ],
+  "background": "backgrounds/village_bg3.png",
+  "watermark": "assets/logo.png",
+  "reference_limit": 3,
+  "reference_strategy": "Direct original PNGs only, maximum two visible characters plus original background; no pair sheets",
+  "bgm": {
+    "path": "bgm/cartoon_comedy_1.mp3",
+    "speed": 1,
+    "base_gain_db": -19,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2
+  },
+  "postprocess": {
+    "impact_windows": [
+      {
+        "id": "clip1_bounce1",
+        "scene": 1,
+        "planned": 0.95,
+        "search": [
+          0.76,
+          1.16
+        ],
+        "zoom": true
+      },
+      {
+        "id": "clip1_bounce2",
+        "scene": 1,
+        "planned": 2.1,
+        "search": [
+          1.9,
+          2.32
+        ],
+        "zoom": true
+      },
+      {
+        "id": "clip1_bounce3",
+        "scene": 1,
+        "planned": 3.4,
+        "search": [
+          3.2,
+          3.62
+        ],
+        "zoom": true
+      },
+      {
+        "id": "clip9_slap",
+        "scene": 9,
+        "planned": 1.25,
+        "search": [
+          1.02,
+          1.5
+        ],
+        "zoom": true
+      },
+      {
+        "id": "clip9_bounce",
+        "scene": 9,
+        "planned": 4.2,
+        "search": [
+          3.97,
+          4.5
+        ],
+        "zoom": true
+      }
+    ],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      48,
+      180
+    ],
+    "max_logo_dimensions": [
+      96,
+      96
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0.5,
+    "action_speed_segments": {
+      "1": [
+        {
+          "start_frame": 0,
+          "end_frame": 96,
+          "output_frames": 74
+        }
+      ],
+      "3": [
+        {
+          "start_frame": 0,
+          "end_frame": 120,
+          "output_frames": 92
+        }
+      ],
+      "6": [
+        {
+          "start_frame": 0,
+          "end_frame": 120,
+          "output_frames": 92
+        }
+      ],
+      "9": [
+        {
+          "start_frame": 18,
+          "end_frame": 44,
+          "output_frames": 20
+        },
+        {
+          "start_frame": 72,
+          "end_frame": 124,
+          "output_frames": 40
+        }
+      ]
+    }
+  },
+  "assets": {
+    "characters/bumbaga.png": {
+      "size": 1537955,
+      "git_blob": "b80109e9477518a75eeffc35ffe6045dca857420",
+      "sha256": "02f797053fa661bf94245153b8d26b73628d6894058d624cc4affc007688a9cf"
+    },
+    "characters/cobralee.png": {
+      "size": 1589057,
+      "git_blob": "ad98e18894f728bb6e57402cf0f3c445151b83cd",
+      "sha256": "9b059b0c9a3aba8eda1d4b3e7e8cf375edad18490dbfe62e967ed6a9a44948f0"
+    },
+    "characters/feyrinix.png": {
+      "size": 1503491,
+      "git_blob": "5ce52b0cd1eef9e27803c11b7dcac741d26c404b",
+      "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
+    },
+    "characters/romanbhau.png": {
+      "size": 1557194,
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
+    },
+    "characters/solocholo.png": {
+      "size": 1610346,
+      "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
+      "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205"
+    },
+    "backgrounds/village_bg3.png": {
+      "size": 3291716,
+      "git_blob": "3c8f86eff9899b4bc2d2a549444c4a4feca2f1fd",
+      "sha256": "63e01bb972c04943ec87fc8a98be079d4a84f077735b64b794c56a3f596e2f99"
+    },
+    "bgm/cartoon_comedy_1.mp3": {
+      "size": 2897720,
+      "git_blob": "e7a8550705cdc53d207c9156e3bd9925e973e6e1",
+      "sha256": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8"
+    },
+    "assets/logo.png": {
+      "size": 4982302,
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 5,
+      "start": 0,
+      "end": 5,
+      "visible": [
+        "bumbaga",
+        "solocholo"
+      ],
+      "offscreen": [
+        "feyrinix",
+        "romanbhau",
+        "cobralee"
+      ],
+      "references": [
+        "characters/bumbaga.png",
+        "characters/solocholo.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Stable readable full-body medium two-shot 35mm, Bumbaga LEFT, Solocholo RIGHT; continuous action framing.",
+      "opening": "Bumbaga and Solocholo already facing each other at established ground marks.",
+      "closing": "Solocholo rests on RIGHT, eyes squeezed shut, mouth open in a comical groan, grimacing and rubbing his back, no smiling or laughter; Bumbaga remains LEFT.",
+      "beats": [
+        "Rapid exaggerated cartoon ragdoll slapstick: Bumbaga visibly holds Solocholo by the arm/shoulder with coherent physical contact during exactly three quick side-to-side comic lift-and-ground-bounce gags around 0.95, 2.10 and 3.40 seconds. Each bounce has a distinct dust burst and comic pop; Bumbaga never jumps alone or performs disconnected motion. Preserve their screen order and separate identities, no realistic injury. After the third bounce Solocholo remains on RIGHT, groans 'Aaaah!' in cartoon discomfort, eyes squeezed shut, grimaces and rubs his back, strictly no smiling or laughing. Bumbaga delivers exact dialogue; victim groan after the line."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "bumbaga",
+          "text": "Aaj nahi chhodunga tujhe sasur ke nati!",
+          "start": 0.25,
+          "end": 3.9
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 4.1,
+          "end": 4.85,
+          "speakers": [
+            "solocholo"
+          ],
+          "action": "Aaaah! Comical groan; eyes squeezed shut, no laughter."
+        }
+      ],
+      "impact_intervals": [
+        {
+          "start": 0.75,
+          "end": 1.2
+        },
+        {
+          "start": 1.9,
+          "end": 2.35
+        },
+        {
+          "start": 3.2,
+          "end": 3.65
+        }
+      ],
+      "prompt": "Exactly 5s, 9:16 vertical 720p, one continuous cinematic shot. Original fictional strictly stylized 3D animated cartoon comedy, no copied IP or real-person likeness. Exactly TWO distinct visible characters. LEFT bumbaga: original PNG 1; Large, stocky muscular build; black braided hair with red beads, black angular face paint, short goatee, red/black bead necklace; dark geometric markings on torso, arms and one lower leg; black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps.; voice round low-register Hindi, expressive pauses. RIGHT solocholo: original PNG 2; preserve exact original reference face, hairstyle, body shape, markings, full outfit and accessories; voice compact, deadpan Hindi. Last reference is the same sunny village environment. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Each character retains their own face, hair/mask, outfit, body, assigned voice and screen mark. No identity blend, duplicate character, extra limb, side flip, camera stare, teleport or role swap. Warm afternoon light, subtle rim light, grounded contact shadows, natural secondary hair/cloth motion, expressive micro-movements, cinematic depth and subtle dust motes. Family-friendly exaggerated cartoon comedy, squash-and-stretch, no realistic injury. Clear natural Hindi/Hinglish/Bhojpuri dialogue and distinct comic SFX, only assigned speaker lip-syncs, no invented words or music. Original still references only. No generated text or watermark. Stable readable framing; no AI impact shake or punch zoom.\nCamera: Stable readable full-body medium two-shot 35mm, Bumbaga LEFT, Solocholo RIGHT; continuous action framing.\nOpening: Bumbaga and Solocholo already facing each other at established ground marks.\nAction: Rapid exaggerated cartoon ragdoll slapstick: Bumbaga visibly holds Solocholo by the arm/shoulder with coherent physical contact during exactly three quick side-to-side comic lift-and-ground-bounce gags around 0.95, 2.10 and 3.40 seconds. Each bounce has a distinct dust burst and comic pop; Bumbaga never jumps alone or performs disconnected motion. Preserve their screen order and separate identities, no realistic injury. After the third bounce Solocholo remains on RIGHT, groans 'Aaaah!' in cartoon discomfort, eyes squeezed shut, grimaces and rubs his back, strictly no smiling or laughing. Bumbaga delivers exact dialogue; victim groan after the line.\nExact dialogue and speaker timing: [{\"speaker\":\"bumbaga\",\"text\":\"Aaj nahi chhodunga tujhe sasur ke nati!\",\"start\":0.25,\"end\":3.9}]\nVocal reactions: [{\"start\":4.1,\"end\":4.85,\"speakers\":[\"solocholo\"],\"action\":\"Aaaah! Comical groan; eyes squeezed shut, no laughter.\"}]\nClosing: Solocholo rests on RIGHT, eyes squeezed shut, mouth open in a comical groan, grimacing and rubbing his back, no smiling or laughter; Bumbaga remains LEFT."
+    },
+    {
+      "number": 2,
+      "seconds": 3,
+      "start": 5,
+      "end": 8,
+      "visible": [
+        "feyrinix"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "solocholo",
+        "romanbhau",
+        "cobralee"
+      ],
+      "references": [
+        "characters/feyrinix.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Solo close-up 50mm, shallow bokeh, Feyrinix at tree trunk",
+      "opening": "Feyrinix peeks from behind the village tree, watching the event entirely offscreen.",
+      "closing": "His expression lights up with an idea and he leans toward the path ready to run.",
+      "beats": [
+        "Eyes widen nervously, natural blink, then eyebrows lift and a clever smile appears. Keep exact silver-black angular full-head mask and lime accents; no new people or drawn thought text. No dialogue."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, vertical 9:16 720p, one continuous cinematic shot. Strictly original fictional stylized 3D animated cartoon comedy throughout, including close-ups. Exactly ONE visible character. SOLE visible character feyrinix: original image 1, Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots., voice quick, clear mid-register Hindi. Never blend identities, change outfits, duplicate faces, add limbs, swap dialogue or switch screen positions within this shot. Reference 2 is the same sunny village environment; preserve layout and warm afternoon sunlight. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Offscreen characters stay entirely outside the frame, including reflections or silhouettes. Subtle rim light, grounded contact shadows, cinematic depth, subtle dust motes and foliage, secondary hair/cloth/accessory motion, expressive eyebrows, natural breathing and blinks. Physically coherent foot plants, hand contact, weight transfer and real displacement where applicable; no frozen bodies, treadmill, teleport or reset. Characters look at each other or the specified offscreen action target, never the camera. Stable cinematic camera, no AI impact shake or punch zoom. Lighthearted exaggerated family-friendly cartoon action, all characters visibly unharmed. Natural exact Hindi/Hinglish/Bhojpuri speech, distinct voices, only the assigned speaker lip-syncs; finish each line completely, no invented words, stutter, overlapping dialogue or native music. Only original still references, no generated frame reference. No generated text or watermark. Respect provider refusal.\nCamera: Solo close-up 50mm, shallow bokeh, Feyrinix at tree trunk\nOpening: Feyrinix peeks from behind the village tree, watching the event entirely offscreen.\nAction: Eyes widen nervously, natural blink, then eyebrows lift and a clever smile appears. Keep exact silver-black angular full-head mask and lime accents; no new people or drawn thought text. No dialogue.\nExact dialogue and speaker timing: []\nVocal reactions: []\nClosing: His expression lights up with an idea and he leans toward the path ready to run."
+    },
+    {
+      "number": 3,
+      "seconds": 5,
+      "start": 8,
+      "end": 13,
+      "visible": [
+        "feyrinix"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "solocholo",
+        "romanbhau",
+        "cobralee"
+      ],
+      "references": [
+        "characters/feyrinix.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Solo dynamic lateral tracking 35mm, full-speed camera moving alongside Feyrinix, moving toward bench.",
+      "opening": "Feyrinix launches from his previous leaning pose into an explosive sprint.",
+      "closing": "Feyrinix still sprinting toward the bench, naturally prepares for arrival in clip 4.",
+      "beats": [
+        "full-speed explosive sprint, rapid lateral tracking camera moving fast alongside the runner, strong motion blur on rushing background trees/huts. Powerful rapid alternating foot plants, long running strides, arms driving, real forward displacement and fast background parallax. Dust flies under boots, subject face and mask remain sharp. No treadmill, slow jog, floating or static background. Feyrinix calls toward Romanbhau offscreen ahead, never looks at camera."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "feyrinix",
+          "text": "Romanbhau! Are oh Romanbhau, suno Romanbhau!",
+          "start": 0.5,
+          "end": 4.5
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 9:16 vertical 720p, one continuous cinematic shot. Original fictional strictly stylized 3D animated cartoon comedy, no copied IP or real-person likeness. Exactly ONE visible character. SOLE feyrinix: original PNG 1; Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots.; voice quick, clear mid-register Hindi. Last reference is the same sunny village environment. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Each character retains their own face, hair/mask, outfit, body, assigned voice and screen mark. No identity blend, duplicate character, extra limb, side flip, camera stare, teleport or role swap. Warm afternoon light, subtle rim light, grounded contact shadows, natural secondary hair/cloth motion, expressive micro-movements, cinematic depth and subtle dust motes. Family-friendly exaggerated cartoon comedy, squash-and-stretch, no realistic injury. Clear natural Hindi/Hinglish/Bhojpuri dialogue and distinct comic SFX, only assigned speaker lip-syncs, no invented words or music. Original still references only. No generated text or watermark. Stable readable framing; no AI impact shake or punch zoom.\nCamera: Solo dynamic lateral tracking 35mm, full-speed camera moving alongside Feyrinix, moving toward bench.\nOpening: Feyrinix launches from his previous leaning pose into an explosive sprint.\nAction: full-speed explosive sprint, rapid lateral tracking camera moving fast alongside the runner, strong motion blur on rushing background trees/huts. Powerful rapid alternating foot plants, long running strides, arms driving, real forward displacement and fast background parallax. Dust flies under boots, subject face and mask remain sharp. No treadmill, slow jog, floating or static background. Feyrinix calls toward Romanbhau offscreen ahead, never looks at camera.\nExact dialogue and speaker timing: [{\"speaker\":\"feyrinix\",\"text\":\"Romanbhau! Are oh Romanbhau, suno Romanbhau!\",\"start\":0.5,\"end\":4.5}]\nVocal reactions: []\nClosing: Feyrinix still sprinting toward the bench, naturally prepares for arrival in clip 4."
+    },
+    {
+      "number": 4,
+      "seconds": 7,
+      "start": 13,
+      "end": 20,
+      "visible": [
+        "romanbhau",
+        "feyrinix"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "solocholo",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/feyrinix.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm, Romanbhau LEFT on bench, Feyrinix RIGHT; same axis for clip 5",
+      "opening": "Romanbhau sits calmly holding a small teacup; Feyrinix enters from screen right and slows to his mark.",
+      "closing": "Feyrinix catches his breath on RIGHT; Romanbhau holds the same cup on LEFT, looking at him.",
+      "beats": [
+        "0–1.15s Feyrinix arrives and bends slightly, natural breath; Romanbhau takes a small sip. Feyrinix speaks briefly then pauses, Romanbhau replies amused with a mildly annoyed comic expression. Only speaker lip-syncs, no overlapping words. Cup remains in Romanbhau's hand."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "feyrinix",
+          "text": "Romanbhau suno toh...",
+          "start": 1.2,
+          "end": 2.15
+        },
+        {
+          "speaker": "romanbhau",
+          "text": "Ka hua re cartoon ki dukaan, itna chilla kahe raha hai?",
+          "start": 2.85,
+          "end": 6.5
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 0.25,
+          "end": 1.15,
+          "speakers": [
+            "feyrinix"
+          ],
+          "action": "Short audible panting before speech"
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s, vertical 9:16 720p, one continuous cinematic shot. Strictly original fictional stylized 3D animated cartoon comedy throughout, including close-ups. Exactly TWO distinct visible characters, one instance per supplied character reference. LEFT romanbhau: original image 1, preserve exact original reference face, hairstyle, complete costume, markings, proportions and accessories, voice steady, firm Hindi. RIGHT feyrinix: original image 2, Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots., voice quick, clear mid-register Hindi. Never blend identities, change outfits, duplicate faces, add limbs, swap dialogue or switch screen positions within this shot. Reference 3 is the same sunny village environment; preserve layout and warm afternoon sunlight. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Offscreen characters stay entirely outside the frame, including reflections or silhouettes. Subtle rim light, grounded contact shadows, cinematic depth, subtle dust motes and foliage, secondary hair/cloth/accessory motion, expressive eyebrows, natural breathing and blinks. Physically coherent foot plants, hand contact, weight transfer and real displacement where applicable; no frozen bodies, treadmill, teleport or reset. Characters look at each other or the specified offscreen action target, never the camera. Stable cinematic camera, no AI impact shake or punch zoom. Lighthearted exaggerated family-friendly cartoon action, all characters visibly unharmed. Natural exact Hindi/Hinglish/Bhojpuri speech, distinct voices, only the assigned speaker lip-syncs; finish each line completely, no invented words, stutter, overlapping dialogue or native music. Only original still references, no generated frame reference. No generated text or watermark. Respect provider refusal.\nCamera: Medium two-shot 35mm, Romanbhau LEFT on bench, Feyrinix RIGHT; same axis for clip 5\nOpening: Romanbhau sits calmly holding a small teacup; Feyrinix enters from screen right and slows to his mark.\nAction: 0–1.15s Feyrinix arrives and bends slightly, natural breath; Romanbhau takes a small sip. Feyrinix speaks briefly then pauses, Romanbhau replies amused with a mildly annoyed comic expression. Only speaker lip-syncs, no overlapping words. Cup remains in Romanbhau's hand.\nExact dialogue and speaker timing: [{\"speaker\":\"feyrinix\",\"text\":\"Romanbhau suno toh...\",\"start\":1.2,\"end\":2.15},{\"speaker\":\"romanbhau\",\"text\":\"Ka hua re cartoon ki dukaan, itna chilla kahe raha hai?\",\"start\":2.85,\"end\":6.5}]\nVocal reactions: [{\"start\":0.25,\"end\":1.15,\"speakers\":[\"feyrinix\"],\"action\":\"Short audible panting before speech\"}]\nClosing: Feyrinix catches his breath on RIGHT; Romanbhau holds the same cup on LEFT, looking at him."
+    },
+    {
+      "number": 5,
+      "seconds": 7,
+      "start": 20,
+      "end": 27,
+      "visible": [
+        "romanbhau",
+        "feyrinix"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "solocholo",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/feyrinix.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "50mm medium two-shot/over-the-shoulder, Romanbhau LEFT and Feyrinix RIGHT, maintain prior axis",
+      "opening": "Match end of clip 4: Romanbhau seated, cup in hand; Feyrinix leaning on RIGHT.",
+      "closing": "Romanbhau rises, cup visibly left on bench, turning toward path; Feyrinix remains beside bench offscreen in next shot.",
+      "beats": [
+        "Feyrinix reports the event urgently. Romanbhau reacts with widened eyes and a determined comic expression, places cup securely on bench and stands with real weight transfer, then declares his response. No reenactment or other characters appear."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "feyrinix",
+          "text": "Udhar woh Bumbaga tohre bhai ko patak-patak ke maar raha!",
+          "start": 0.25,
+          "end": 3.6
+        },
+        {
+          "speaker": "romanbhau",
+          "text": "Bumbaga, main aa raha hoon!",
+          "start": 4.5,
+          "end": 6.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s, vertical 9:16 720p, one continuous cinematic shot. Strictly original fictional stylized 3D animated cartoon comedy throughout, including close-ups. Exactly TWO distinct visible characters, one instance per supplied character reference. LEFT romanbhau: original image 1, preserve exact original reference face, hairstyle, complete costume, markings, proportions and accessories, voice steady, firm Hindi. RIGHT feyrinix: original image 2, Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots., voice quick, clear mid-register Hindi. Never blend identities, change outfits, duplicate faces, add limbs, swap dialogue or switch screen positions within this shot. Reference 3 is the same sunny village environment; preserve layout and warm afternoon sunlight. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Offscreen characters stay entirely outside the frame, including reflections or silhouettes. Subtle rim light, grounded contact shadows, cinematic depth, subtle dust motes and foliage, secondary hair/cloth/accessory motion, expressive eyebrows, natural breathing and blinks. Physically coherent foot plants, hand contact, weight transfer and real displacement where applicable; no frozen bodies, treadmill, teleport or reset. Characters look at each other or the specified offscreen action target, never the camera. Stable cinematic camera, no AI impact shake or punch zoom. Lighthearted exaggerated family-friendly cartoon action, all characters visibly unharmed. Natural exact Hindi/Hinglish/Bhojpuri speech, distinct voices, only the assigned speaker lip-syncs; finish each line completely, no invented words, stutter, overlapping dialogue or native music. Only original still references, no generated frame reference. No generated text or watermark. Respect provider refusal.\nCamera: 50mm medium two-shot/over-the-shoulder, Romanbhau LEFT and Feyrinix RIGHT, maintain prior axis\nOpening: Match end of clip 4: Romanbhau seated, cup in hand; Feyrinix leaning on RIGHT.\nAction: Feyrinix reports the event urgently. Romanbhau reacts with widened eyes and a determined comic expression, places cup securely on bench and stands with real weight transfer, then declares his response. No reenactment or other characters appear.\nExact dialogue and speaker timing: [{\"speaker\":\"feyrinix\",\"text\":\"Udhar woh Bumbaga tohre bhai ko patak-patak ke maar raha!\",\"start\":0.25,\"end\":3.6},{\"speaker\":\"romanbhau\",\"text\":\"Bumbaga, main aa raha hoon!\",\"start\":4.5,\"end\":6.65}]\nVocal reactions: []\nClosing: Romanbhau rises, cup visibly left on bench, turning toward path; Feyrinix remains beside bench offscreen in next shot."
+    },
+    {
+      "number": 6,
+      "seconds": 5,
+      "start": 27,
+      "end": 32,
+      "visible": [
+        "romanbhau"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "solocholo",
+        "feyrinix",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Solo rapid lateral tracking 35mm, full-speed alongside Romanbhau along the sunny path.",
+      "opening": "Romanbhau continues his turn away from the bench into an immediate explosive sprint.",
+      "closing": "Romanbhau reaches the area near Solocholo offscreen, naturally preparing to stop.",
+      "beats": [
+        "full-speed explosive sprint, rapid lateral tracking camera moving fast alongside the runner, strong motion blur on rushing background trees/huts. Determined urgent cartoon expression, strong arm drive, rapid real alternating strides and full forward displacement, fast parallax, flying dust beneath boots, sharp face. No slow jogging, treadmill or floating. Romanbhau delivers exact urgent line toward his destination offscreen."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "text": "Bumbaga, aaj main tujhe nahi chhodunga budbak!",
+          "start": 0.5,
+          "end": 4.5
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 9:16 vertical 720p, one continuous cinematic shot. Original fictional strictly stylized 3D animated cartoon comedy, no copied IP or real-person likeness. Exactly ONE visible character. SOLE romanbhau: original PNG 1; preserve exact original reference face, hairstyle, body shape, markings, full outfit and accessories; voice steady, firm Hindi. Last reference is the same sunny village environment. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Each character retains their own face, hair/mask, outfit, body, assigned voice and screen mark. No identity blend, duplicate character, extra limb, side flip, camera stare, teleport or role swap. Warm afternoon light, subtle rim light, grounded contact shadows, natural secondary hair/cloth motion, expressive micro-movements, cinematic depth and subtle dust motes. Family-friendly exaggerated cartoon comedy, squash-and-stretch, no realistic injury. Clear natural Hindi/Hinglish/Bhojpuri dialogue and distinct comic SFX, only assigned speaker lip-syncs, no invented words or music. Original still references only. No generated text or watermark. Stable readable framing; no AI impact shake or punch zoom.\nCamera: Solo rapid lateral tracking 35mm, full-speed alongside Romanbhau along the sunny path.\nOpening: Romanbhau continues his turn away from the bench into an immediate explosive sprint.\nAction: full-speed explosive sprint, rapid lateral tracking camera moving fast alongside the runner, strong motion blur on rushing background trees/huts. Determined urgent cartoon expression, strong arm drive, rapid real alternating strides and full forward displacement, fast parallax, flying dust beneath boots, sharp face. No slow jogging, treadmill or floating. Romanbhau delivers exact urgent line toward his destination offscreen.\nExact dialogue and speaker timing: [{\"speaker\":\"romanbhau\",\"text\":\"Bumbaga, aaj main tujhe nahi chhodunga budbak!\",\"start\":0.5,\"end\":4.5}]\nVocal reactions: []\nClosing: Romanbhau reaches the area near Solocholo offscreen, naturally preparing to stop."
+    },
+    {
+      "number": 7,
+      "seconds": 8,
+      "start": 32,
+      "end": 40,
+      "visible": [
+        "romanbhau",
+        "solocholo"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "feyrinix",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/solocholo.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm, Romanbhau LEFT, Solocholo RIGHT on ground",
+      "opening": "Romanbhau enters from screen left, settles beside Solocholo who is seated and blinking with funny dizzy stars.",
+      "closing": "Romanbhau rises on LEFT and looks toward the offscreen location of Bumbaga; Solocholo stays seated on RIGHT.",
+      "beats": [
+        "Romanbhau crouches beside Solocholo, reassures him warmly and gives a supportive hand near his shoulder. Solocholo reacts with grateful relief, silent. He remains seated for the later help-up. Only the two referenced characters appear."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "text": "Solocholo chinta mat kar, main aa gaya hoon!",
+          "start": 2,
+          "end": 5.2
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Strictly original fictional stylized 3D animated cartoon comedy throughout, including close-ups. Exactly TWO distinct visible characters, one instance per supplied character reference. LEFT romanbhau: original image 1, preserve exact original reference face, hairstyle, complete costume, markings, proportions and accessories, voice steady, firm Hindi. RIGHT solocholo: original image 2, preserve exact original reference face, hairstyle, complete costume, markings, proportions and accessories, voice compact, deadpan Hindi. Never blend identities, change outfits, duplicate faces, add limbs, swap dialogue or switch screen positions within this shot. Reference 3 is the same sunny village environment; preserve layout and warm afternoon sunlight. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Offscreen characters stay entirely outside the frame, including reflections or silhouettes. Subtle rim light, grounded contact shadows, cinematic depth, subtle dust motes and foliage, secondary hair/cloth/accessory motion, expressive eyebrows, natural breathing and blinks. Physically coherent foot plants, hand contact, weight transfer and real displacement where applicable; no frozen bodies, treadmill, teleport or reset. Characters look at each other or the specified offscreen action target, never the camera. Stable cinematic camera, no AI impact shake or punch zoom. Lighthearted exaggerated family-friendly cartoon action, all characters visibly unharmed. Natural exact Hindi/Hinglish/Bhojpuri speech, distinct voices, only the assigned speaker lip-syncs; finish each line completely, no invented words, stutter, overlapping dialogue or native music. Only original still references, no generated frame reference. No generated text or watermark. Respect provider refusal.\nCamera: Medium two-shot 35mm, Romanbhau LEFT, Solocholo RIGHT on ground\nOpening: Romanbhau enters from screen left, settles beside Solocholo who is seated and blinking with funny dizzy stars.\nAction: Romanbhau crouches beside Solocholo, reassures him warmly and gives a supportive hand near his shoulder. Solocholo reacts with grateful relief, silent. He remains seated for the later help-up. Only the two referenced characters appear.\nExact dialogue and speaker timing: [{\"speaker\":\"romanbhau\",\"text\":\"Solocholo chinta mat kar, main aa gaya hoon!\",\"start\":2,\"end\":5.2}]\nVocal reactions: []\nClosing: Romanbhau rises on LEFT and looks toward the offscreen location of Bumbaga; Solocholo stays seated on RIGHT."
+    },
+    {
+      "number": 8,
+      "seconds": 8,
+      "start": 40,
+      "end": 48,
+      "visible": [
+        "romanbhau",
+        "bumbaga"
+      ],
+      "offscreen": [
+        "solocholo",
+        "feyrinix",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/bumbaga.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm, Romanbhau LEFT and Bumbaga RIGHT, same camera axis through scene 9.",
+      "opening": "Romanbhau and Bumbaga stand comfortably on the sunny village ground, facing each other at separate marks.",
+      "closing": "Romanbhau listens with an amused expression; Bumbaga stands on RIGHT smiling playfully.",
+      "beats": [
+        "Bumbaga smiles playfully and delivers the exact comic banter to Romanbhau, who listens with expressive eyebrows and a quiet smile. Both remain at their marks, with natural gestures and clearly distinct identities."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "bumbaga",
+          "text": "Oho, aa gaye gaon ke sabse bade pehlwan! Ka re Romanwa, aaj teri bhi chhutti kar doon ka? Hehehehe!",
+          "start": 0.5,
+          "end": 6.8
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, 9:16 vertical, 720p, steady medium two-shot, 35mm. Family-friendly original fictional stylized 3D animated cartoon comedy. Exactly TWO distinct visible characters, each matching their own supplied original PNG. Romanbhau LEFT, original face, hair, complete costume, proportions and accessories. Bumbaga RIGHT, large stocky build, black braided hair with red beads, angular black face paint, short goatee, red-black necklace, original geometric markings, black cropped trousers with red motifs, original wraps and footwear. Third reference is the sunny village ground. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve separate identities, readable heads and fixed screen positions. Warm afternoon sunlight, subtle rim light, grounded contact shadows, soft background depth, gentle foliage and cloth motion, expressive brows, blinks and natural breathing. Both look at each other, not at the camera. Playful friendly cartoon banter. Bumbaga smiles and speaks the exact Hindi/Bhojpuri line from 0.5 to 6.8 seconds in his round low-register voice: \"Oho, aa gaye gaon ke sabse bade pehlwan! Ka re Romanwa, aaj teri bhi chhutti kar doon ka? Hehehehe!\" Romanbhau listens with a quiet amused expression and reacts naturally. Bumbaga finishes the cheerful laugh included in his line, then both settle at their marks. Exact words, natural lip sync, no extra speech or music, stable camera, original still references, no generated text or watermark."
+    },
+    {
+      "number": 9,
+      "seconds": 8,
+      "start": 48,
+      "end": 56,
+      "visible": [
+        "romanbhau",
+        "bumbaga"
+      ],
+      "offscreen": [
+        "solocholo",
+        "feyrinix",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/bumbaga.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Stable readable medium full-body two-shot 35mm; Romanbhau LEFT, Bumbaga RIGHT, match scene 8 axis.",
+      "opening": "Continue from scene 8 with Romanbhau LEFT, Bumbaga RIGHT, facing each other.",
+      "closing": "Bumbaga rests on dusty ground RIGHT with spinning cartoon stars, eyes squeezed shut, mouth open groaning, grimacing and rubbing his head/back, strictly no smiling or laughing. Romanbhau stays LEFT.",
+      "beats": [
+        "Exaggerated family-friendly cartoon slapstick: rapid comic anticipation and a distinct brisk open-hand cartoon cheek slap around 1.25s (clear brief contact and comic pop, not a head pat). Romanbhau then visibly takes hold of Bumbaga's arm/shoulder and performs a fast comic ragdoll lift-and-ground-bounce around 4.2s with distinct dust burst and cartoon thud, never jumping alone or making disconnected gestures. Preserve both distinct identities and screen marks. Bumbaga settles on RIGHT with bright spinning stars, eyes squeezed shut, mouth open groaning 'Aaaah!', comical grimace, rubbing his head/back, strictly no smiling or laughing; no realistic injury. Romanbhau remains LEFT."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [
+        {
+          "start": 5.4,
+          "end": 7.5,
+          "speakers": [
+            "bumbaga"
+          ],
+          "action": "Aaaah! Comical groan, eyes squeezed shut, no laughter."
+        }
+      ],
+      "impact_intervals": [
+        {
+          "start": 1,
+          "end": 1.55
+        },
+        {
+          "start": 3.95,
+          "end": 4.55
+        }
+      ],
+      "prompt": "Exactly 8s, 9:16 vertical 720p, one continuous cinematic shot. Original fictional strictly stylized 3D animated cartoon comedy, no copied IP or real-person likeness. Exactly TWO distinct visible characters. LEFT romanbhau: original PNG 1; preserve exact original reference face, hairstyle, body shape, markings, full outfit and accessories; voice steady, firm Hindi. RIGHT bumbaga: original PNG 2; Large, stocky muscular build; black braided hair with red beads, black angular face paint, short goatee, red/black bead necklace; dark geometric markings on torso, arms and one lower leg; black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps.; voice round low-register Hindi, expressive pauses. Last reference is the same sunny village environment. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Each character retains their own face, hair/mask, outfit, body, assigned voice and screen mark. No identity blend, duplicate character, extra limb, side flip, camera stare, teleport or role swap. Warm afternoon light, subtle rim light, grounded contact shadows, natural secondary hair/cloth motion, expressive micro-movements, cinematic depth and subtle dust motes. Family-friendly exaggerated cartoon comedy, squash-and-stretch, no realistic injury. Clear natural Hindi/Hinglish/Bhojpuri dialogue and distinct comic SFX, only assigned speaker lip-syncs, no invented words or music. Original still references only. No generated text or watermark. Stable readable framing; no AI impact shake or punch zoom.\nCamera: Stable readable medium full-body two-shot 35mm; Romanbhau LEFT, Bumbaga RIGHT, match scene 8 axis.\nOpening: Continue from scene 8 with Romanbhau LEFT, Bumbaga RIGHT, facing each other.\nAction: Exaggerated family-friendly cartoon slapstick: rapid comic anticipation and a distinct brisk open-hand cartoon cheek slap around 1.25s (clear brief contact and comic pop, not a head pat). Romanbhau then visibly takes hold of Bumbaga's arm/shoulder and performs a fast comic ragdoll lift-and-ground-bounce around 4.2s with distinct dust burst and cartoon thud, never jumping alone or making disconnected gestures. Preserve both distinct identities and screen marks. Bumbaga settles on RIGHT with bright spinning stars, eyes squeezed shut, mouth open groaning 'Aaaah!', comical grimace, rubbing his head/back, strictly no smiling or laughing; no realistic injury. Romanbhau remains LEFT.\nExact dialogue and speaker timing: []\nVocal reactions: [{\"start\":5.4,\"end\":7.5,\"speakers\":[\"bumbaga\"],\"action\":\"Aaaah! Comical groan, eyes squeezed shut, no laughter.\"}]\nClosing: Bumbaga rests on dusty ground RIGHT with spinning cartoon stars, eyes squeezed shut, mouth open groaning, grimacing and rubbing his head/back, strictly no smiling or laughing. Romanbhau stays LEFT."
+    },
+    {
+      "number": 10,
+      "seconds": 6,
+      "start": 56,
+      "end": 62,
+      "visible": [
+        "romanbhau",
+        "solocholo"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "feyrinix",
+        "cobralee"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/solocholo.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm, Romanbhau LEFT and Solocholo RIGHT, return to seated area from clip 7",
+      "opening": "Solocholo still seated on ground as in clip 7; Romanbhau approaches from left and reaches out a hand.",
+      "closing": "Solocholo now stands on RIGHT, both exchange warm relieved smiles.",
+      "beats": [
+        "Romanbhau holds Solocholo's hand, gently helps him stand using coordinated grip, planted feet, natural weight transfer and release. Eye contact with each other, soft smiles, no spoken words. Bumbaga fully offscreen."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s, vertical 9:16 720p, one continuous cinematic shot. Strictly original fictional stylized 3D animated cartoon comedy throughout, including close-ups. Exactly TWO distinct visible characters, one instance per supplied character reference. LEFT romanbhau: original image 1, preserve exact original reference face, hairstyle, complete costume, markings, proportions and accessories, voice steady, firm Hindi. RIGHT solocholo: original image 2, preserve exact original reference face, hairstyle, complete costume, markings, proportions and accessories, voice compact, deadpan Hindi. Never blend identities, change outfits, duplicate faces, add limbs, swap dialogue or switch screen positions within this shot. Reference 3 is the same sunny village environment; preserve layout and warm afternoon sunlight. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Offscreen characters stay entirely outside the frame, including reflections or silhouettes. Subtle rim light, grounded contact shadows, cinematic depth, subtle dust motes and foliage, secondary hair/cloth/accessory motion, expressive eyebrows, natural breathing and blinks. Physically coherent foot plants, hand contact, weight transfer and real displacement where applicable; no frozen bodies, treadmill, teleport or reset. Characters look at each other or the specified offscreen action target, never the camera. Stable cinematic camera, no AI impact shake or punch zoom. Lighthearted exaggerated family-friendly cartoon action, all characters visibly unharmed. Natural exact Hindi/Hinglish/Bhojpuri speech, distinct voices, only the assigned speaker lip-syncs; finish each line completely, no invented words, stutter, overlapping dialogue or native music. Only original still references, no generated frame reference. No generated text or watermark. Respect provider refusal.\nCamera: Medium two-shot 35mm, Romanbhau LEFT and Solocholo RIGHT, return to seated area from clip 7\nOpening: Solocholo still seated on ground as in clip 7; Romanbhau approaches from left and reaches out a hand.\nAction: Romanbhau holds Solocholo's hand, gently helps him stand using coordinated grip, planted feet, natural weight transfer and release. Eye contact with each other, soft smiles, no spoken words. Bumbaga fully offscreen.\nExact dialogue and speaker timing: []\nVocal reactions: []\nClosing: Solocholo now stands on RIGHT, both exchange warm relieved smiles."
+    },
+    {
+      "number": 11,
+      "seconds": 6,
+      "start": 62,
+      "end": 68,
+      "visible": [
+        "feyrinix",
+        "cobralee"
+      ],
+      "offscreen": [
+        "bumbaga",
+        "solocholo",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/feyrinix.png",
+        "characters/cobralee.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium cameo two-shot 35mm, Feyrinix LEFT, Cobralee RIGHT, separate viewing spot",
+      "opening": "Both standing comfortably side by side watching from a distance, only the two referenced characters visible.",
+      "closing": "Both exchange a quiet smile, settle naturally for final 0.5s hold.",
+      "beats": [
+        "Cobralee smiles at Feyrinix and says the exact line; Feyrinix silently reacts with expressive eyes and nod. Both share a subtle silent smile afterward. Preserve both distinct masks and original complete outfits."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "cobralee",
+          "text": "Aaj tuhar baje se Romanbhau ne apne bhai ko bacha liya!",
+          "start": 0.35,
+          "end": 4.5
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s, vertical 9:16 720p, one continuous cinematic shot. Strictly original fictional stylized 3D animated cartoon comedy throughout, including close-ups. Exactly TWO distinct visible characters, one instance per supplied character reference. LEFT feyrinix: original image 1, Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots., voice quick, clear mid-register Hindi. RIGHT cobralee: original image 2, Red, white and gold flame-pattern mask with exposed mouth; matching long open coat with raised collar, gold shoulder trim, red lining, matching trunks, knee pads and white/red/gold tall boots; preserve complete mask and coat., voice bright, precise Hindi with theatrical emphasis. Never blend identities, change outfits, duplicate faces, add limbs, swap dialogue or switch screen positions within this shot. Reference 3 is the same sunny village environment; preserve layout and warm afternoon sunlight. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Offscreen characters stay entirely outside the frame, including reflections or silhouettes. Subtle rim light, grounded contact shadows, cinematic depth, subtle dust motes and foliage, secondary hair/cloth/accessory motion, expressive eyebrows, natural breathing and blinks. Physically coherent foot plants, hand contact, weight transfer and real displacement where applicable; no frozen bodies, treadmill, teleport or reset. Characters look at each other or the specified offscreen action target, never the camera. Stable cinematic camera, no AI impact shake or punch zoom. Lighthearted exaggerated family-friendly cartoon action, all characters visibly unharmed. Natural exact Hindi/Hinglish/Bhojpuri speech, distinct voices, only the assigned speaker lip-syncs; finish each line completely, no invented words, stutter, overlapping dialogue or native music. Only original still references, no generated frame reference. No generated text or watermark. Respect provider refusal.\nCamera: Medium cameo two-shot 35mm, Feyrinix LEFT, Cobralee RIGHT, separate viewing spot\nOpening: Both standing comfortably side by side watching from a distance, only the two referenced characters visible.\nAction: Cobralee smiles at Feyrinix and says the exact line; Feyrinix silently reacts with expressive eyes and nod. Both share a subtle silent smile afterward. Preserve both distinct masks and original complete outfits.\nExact dialogue and speaker timing: [{\"speaker\":\"cobralee\",\"text\":\"Aaj tuhar baje se Romanbhau ne apne bhai ko bacha liya!\",\"start\":0.35,\"end\":4.5}]\nVocal reactions: []\nClosing: Both exchange a quiet smile, settle naturally for final 0.5s hold."
+    }
+  ],
+  "model": "gemini-omni-1.2-flash",
+  "estimated_usd_per_generated_second": 0.07,
+  "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
+  "production_hold": {
+    "active": false,
+    "authorization": "four_action_repairs_reel15_r3_manual_only",
+    "prior_billing_reconciled": false
+  },
+  "telegram_delivery": {
+    "schema_version": 1,
+    "editorial_review": true,
+    "public_names": {
+      "bumbaga": "Bumbaga",
+      "solocholo": "Solocholo",
+      "feyrinix": "Feyrinix",
+      "romanbhau": "Romanbhau",
+      "cobralee": "Cobralee"
+    },
+    "generated_images": [],
+    "keyframe_fallback": [
+      {
+        "scene": 1,
+        "offset_seconds": 4.5
+      },
+      {
+        "scene": 4,
+        "offset_seconds": 5.5
+      },
+      {
+        "scene": 7,
+        "offset_seconds": 5.5
+      },
+      {
+        "scene": 11,
+        "offset_seconds": 4.5
+      }
+    ],
+    "teasers": {
+      "youtube": "New Reel Coming Tomorrow! Romanbhau aur Solocholo ki dosti ka ek naya funny adventure. #PentaToon #CartoonComedy",
+      "facebook": "New Reel Coming Tomorrow — Feyrinix ki ek khabar se gaon ki kahani mein naya twist! #PentaToon #DesiComedy",
+      "instagram": "New Reel Coming Tomorrow! Bhaiyon ki dosti aur gaon ki masti — ending miss mat karna. #PentaToon #3DAnimation #ComedyReels"
+    },
+    "reels": {
+      "youtube": {
+        "title": "Romanbhau Aaya Apne Bhai Ke Liye! | PentaToon Cartoon Comedy",
+        "description": "Feyrinix ki khabar sunte hi Romanbhau nikal pada. Solocholo aur doston ki funny village adventure ka ending zaroor dekho! Original AI-assisted fictional cartoon animation.\n\nYouTube: https://youtube.com/@pentatoon7\nInstagram: https://www.instagram.com/pentatoon7\nFacebook: https://www.facebook.com/pentatoon7\n\n#PentaToon #HindiCartoon #DesiComedy #Shorts",
+        "seo_tags": "PentaToon, Romanbhau, Solocholo, Feyrinix, Bumbaga, Hindi cartoon comedy, animated shorts, village comedy, 3D cartoon"
+      },
+      "facebook": "Jab bhai ko dost ki zaroorat ho, Romanbhau ka andaaz hi alag hai! Dekhiye gaon ki nayi comedy kahani. AI-assisted fictional animation. #PentaToon #FacebookReels #HindiComedy #CartoonComedy",
+      "instagram": "Feyrinix ki khabar, Romanbhau ki entry aur ek funny ending! AI-assisted fictional animation. #PentaToon #ReelsIndia #3DAnimation #DesiComedy"
+    }
+  },
+  "resume_source": {
+    "run_id": 49563349516,
+    "artifact_id": 16892702968,
+    "head_sha": "c68d444c91da6b77a47fd0e828e293e6dbf79a8b",
+    "zip_sha256": "53303faa62227290b4f516512127a2db97bfe0a869322bac2a0d754723e2c7b3",
+    "reuse_scenes": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "generate_scenes": [
+      1,
+      3,
+      6,
+      9
+    ]
+  },
+  "native_total_seconds": 68
+}
