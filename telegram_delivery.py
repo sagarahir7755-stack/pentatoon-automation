@@ -1,0 +1,131 @@
+"""Reel 14+ delivery only. No generation calls; --self-test is offline."""
+import json
+import re
+import sys
+from pathlib import Path
+
+LINKS = ('https://youtube.com/@pentatoon7', 'https://www.instagram.com/pentatoon7', 'https://www.facebook.com/pentatoon7')
+PLATFORMS = ('youtube', 'facebook', 'instagram')
+LIMIT = 49_000_000
+BLOCKED = re.compile(r'(?i)\b(?:gandu|chutiya|madarchod|behenchod|bhosdike|fuck|shit|bitch|asshole|sasur\s+ke\s+nati)\b|[\w-]+\.(?:png|jpg|jpeg|webp|mp4)\b')
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def messages(manifest):
+    d = manifest['telegram_delivery']
+    check(d['schema_version'] == 1 and d['editorial_review'] is True, 'Delivery schema/review missing')
+    names = d['public_names']
+    check(set(names) == set(manifest['cast']), 'Public name mapping must cover cast')
+    forbidden = [k for k, v in names.items() if k.casefold() != v.casefold()]
+    def clean(s, limit=4096):
+        check(isinstance(s, str) and s.strip() and len(s.encode('utf-16-le')) // 2 <= limit, 'Empty or oversized public text')
+        check(not BLOCKED.search(s) and not any(re.search(r'(?<!\w)'+re.escape(k)+r'(?!\w)', s, re.I) for k in forbidden), 'Unsafe public text/internal name')
+        return s
+    for name in names.values(): clean(name, 80)
+    check(set(d['teasers']) == set(PLATFORMS) and set(d['reels']) == set(PLATFORMS), 'Six platform messages required')
+    teaser = [clean(d['teasers'][p]) for p in PLATFORMS]
+    check(all('#' in s for s in teaser), 'Teaser hashtags required')
+    yt = d['reels']['youtube']
+    title, desc, tags = clean(yt['title'], 100), clean(yt['description'], 4096), clean(yt['seo_tags'], 500)
+    check(all(link in desc for link in LINKS) and '#' in desc and ',' in tags, 'YouTube links/hashtags/comma-separated tags required')
+    reels = [clean(f'Title: {title}\n\nDescription:\n{desc}\n\nSEO Tags:\n{tags}'), clean(d['reels']['facebook']), clean(d['reels']['instagram'])]
+    check(all('#' in s for s in reels), 'Reel hashtags required')
+    check(len(set(teaser)) == 3 and reels[1] != reels[2], 'Platform copy must be distinct')
+    images = d['generated_images']
+    check(isinstance(images, list) and len(set(images)) == len(images), 'Image list invalid')
+    for name in images:
+        check(isinstance(name, str) and Path(name).name == name and Path(name).suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp'), 'Generated image must be an explicit output filename')
+    return teaser, reels
+
+
+def deliver(manifest, final, out, token, chat, session=None):
+    """Explicit generated files only; no refs, fixtures, or paid image creation."""
+    teaser, reels = messages(manifest)
+    out, final = Path(out), Path(final)
+    images = [out / name for name in manifest['telegram_delivery']['generated_images']]
+    for path in [*images, final]:
+        check(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= LIMIT, 'Missing/oversized delivery file; artifact retained')
+    journal = out / 'telegram_delivery.json'
+    check(not journal.exists(), 'Delivery already attempted; check channel and journal before any resend')
+    entries = []
+    def record():
+        tmp = journal.with_suffix('.tmp')
+        tmp.write_text(json.dumps(entries, indent=2), encoding='utf-8')
+        tmp.replace(journal)
+    def send(method, label, text=None, file=None):
+        entry = {'step': label, 'status': 'attempted_not_confirmed'}
+        entries.append(entry); record()
+        data = {'chat_id': chat}
+        try:
+            if file is None:
+                data['text'] = text
+                response = session.post(f'https://api.telegram.org/bot{token}/{method}', data=data, timeout=(30, 300), allow_redirects=False)
+            else:
+                field = 'document' if method == 'sendDocument' else 'video'
+                data.update({'disable_content_type_detection': 'true'} if field == 'document' else {'supports_streaming': 'true'})
+                with file.open('rb') as stream:
+                    response = session.post(f'https://api.telegram.org/bot{token}/{method}', data=data, files={field: (file.name, stream)}, timeout=(30, 300), allow_redirects=False)
+            body = response.json()
+            check(response.status_code == 200 and body.get('ok') is True, 'Telegram rejected delivery')
+            result = body['result']; mid = result['message_id']
+            check(isinstance(mid, int) and mid > 0, 'Missing Telegram message ID')
+            if file is not None:
+                check(result[field]['file_size'] == file.stat().st_size, 'Telegram file size mismatch')
+            entry.update(status='confirmed', message_id=mid); record()
+        except Exception:
+            raise RuntimeError(f'Telegram delivery stopped at {label}; inspect channel and journal; no automatic retry') from None
+    if session is None:
+        import requests
+        with requests.Session() as client:
+            client.mount('https://', requests.adapters.HTTPAdapter(max_retries=0))
+            return deliver(manifest, final, out, token, chat, client)
+    for i, file in enumerate(images, 1): send('sendDocument', f'image_{i}', file=file)
+    for label, text in zip('ABC', teaser): send('sendMessage', label, text=text)
+    send('sendVideo', 'video', file=final)
+    for label, text in zip('DEF', reels): send('sendMessage', label, text=text)
+    return entries
+
+
+def self_test():
+    import tempfile
+    class Response:
+        status_code = 200
+        def __init__(self, result): self.result = result
+        def json(self): return {'ok': True, 'result': self.result}
+    class Fake:
+        def __init__(self, fail=None): self.calls = []; self.fail = fail
+        def post(self, url, **kw):
+            self.calls.append(url.rsplit('/', 1)[-1]); i = len(self.calls)
+            if i == self.fail: raise OSError('secret must not escape')
+            result = {'message_id': i}
+            for k, (_, f) in kw.get('files', {}).items(): result[k] = {'file_size': len(f.read())}
+            return Response(result)
+    m = {'cast':['gandurollins'], 'telegram_delivery':{'schema_version':1,'editorial_review':True,'public_names':{'gandurollins':'Rollins'},'generated_images':['one.png','two.png'],'teasers':{p:f'Coming tomorrow on {p}! #PentaToon' for p in PLATFORMS},'reels':{'youtube':{'title':'Rollins has a surprise','description':'\n'.join(LINKS)+'\n#PentaToon','seo_tags':'cartoon, comedy'},'facebook':'Watch now! #PentaToon','instagram':'See the twist! #PentaToon'}}}
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp); final = out/'final.mp4'
+        for p in [out/'one.png', out/'two.png', final]: p.write_bytes(b'fixture')
+        f = Fake(); entries = deliver(m, final, out, 'fake', 'fake', f)
+        assert f.calls == ['sendDocument']*2 + ['sendMessage']*3 + ['sendVideo'] + ['sendMessage']*3
+        assert len(entries) == 9 and all(e['status']=='confirmed' for e in entries)
+        (out/'telegram_delivery.json').unlink(); f = Fake(4)
+        try: deliver(m, final, out, 'fake', 'fake', f)
+        except RuntimeError as e: assert 'secret' not in str(e)
+        else: raise AssertionError('Expected delivery stop')
+        assert len(f.calls)==4 and json.loads((out/'telegram_delivery.json').read_text())[-1]['status']=='attempted_not_confirmed'
+        (out/'telegram_delivery.json').unlink(); m['telegram_delivery']['generated_images']=[]
+        f=Fake(); deliver(m, final, out, 'fake', 'fake', f)
+        assert f.calls == ['sendMessage']*3+['sendVideo']+['sendMessage']*3
+        m['telegram_delivery']['reels']['facebook']='gandurollins #PentaToon'
+        try: messages(m)
+        except ValueError: pass
+        else: raise AssertionError('Unsafe text accepted')
+    print('TELEGRAM_DELIVERY_OFFLINE_OK')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] != ['--self-test']: raise SystemExit('Use --self-test for credential-free validation')
+    self_test()

@@ -5,6 +5,8 @@ on:
     paths:
       - 'asset_catalog.py'
       - 'asset_integrity.py'
+      - 'telegram_delivery.py'
+      - 'generate_reel_delivery_engine.py'
       - 'characters_manifest.json'
       - 'character_profiles.json'
       - 'backgrounds_manifest.json'
@@ -36,6 +38,8 @@ jobs:
               compile(p.read_bytes(), str(p), "exec")
           print("PYTHON_SYNTAX_OK")
           PY
+      - name: Verify ordered Telegram delivery with offline mocks
+        run: python telegram_delivery.py --self-test
       - name: Install credential-free decoder
         run: |
           sudo apt-get update
