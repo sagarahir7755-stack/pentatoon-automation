@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "reel": 14,
+  "revision": 5,
+  "status": "scene4_two_shot_manual_only",
+  "title": "Rollins Ka Reputation",
+  "story_summary": "Two friends offer Rollins a way out of his troubles; he refuses and a cartoon chase follows, with a cameo punchline.",
+  "requested_durations": [
+    5,
+    3,
+    5,
+    6,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "total_seconds": 70,
+  "frames": 1680,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "cast": [
+    "solocholo",
+    "jakofattu",
+    "gandurollins",
+    "pankwa",
+    "romanbhau"
+  ],
+  "background": "backgrounds/village_bg3.png",
+  "watermark": "assets/logo.png",
+  "reference_limit": 3,
+  "reference_strategy": {
+    "status": "requires_explicit_reel14_manual_approval",
+    "scenes": [
+      6,
+      8,
+      9
+    ],
+    "source_paths": [
+      "characters/solocholo.png",
+      "characters/jakofattu.png"
+    ],
+    "sheet_path": "output_production_v2/reel14_reference_pair.png"
+  },
+  "bgm": {
+    "path": "bgm/cartoon_comedy_2.mp3",
+    "speed": 1,
+    "base_gain_db": -19,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2
+  },
+  "postprocess": {
+    "impact_windows": [
+      {
+        "id": "clip8_solo_slap",
+        "scene": 8,
+        "planned": 1.3,
+        "search": [
+          1.1,
+          1.55
+        ],
+        "zoom": true
+      },
+      {
+        "id": "clip8_jako_slap",
+        "scene": 8,
+        "planned": 2.8,
+        "search": [
+          2.55,
+          3.1
+        ],
+        "zoom": true
+      }
+    ],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      48,
+      180
+    ],
+    "max_logo_dimensions": [
+      96,
+      96
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0.5
+  },
+  "assets": {
+    "characters/gandurollins.png": {
+      "size": 1497281,
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e",
+      "sha256": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa"
+    },
+    "characters/jakofattu.png": {
+      "size": 1521223,
+      "git_blob": "379df11395459a7a65ef9fd5dcbf687282aee0ca",
+      "sha256": "0495e212c58723664add670313375c84616fe223f2a0c00562d978477583222c"
+    },
+    "characters/pankwa.png": {
+      "size": 1443787,
+      "git_blob": "e3901502e8d4d95140640ffb0ec278cf8582db07",
+      "sha256": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151"
+    },
+    "characters/romanbhau.png": {
+      "size": 1557194,
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
+    },
+    "characters/solocholo.png": {
+      "size": 1610346,
+      "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
+      "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205"
+    },
+    "backgrounds/village_bg3.png": {
+      "size": 3291716,
+      "git_blob": "3c8f86eff9899b4bc2d2a549444c4a4feca2f1fd",
+      "sha256": "63e01bb972c04943ec87fc8a98be079d4a84f077735b64b794c56a3f596e2f99"
+    },
+    "bgm/cartoon_comedy_2.mp3": {
+      "size": 3618073,
+      "git_blob": "a5fda741d8e6cfcbe7290f13b9cb77e0498a0147",
+      "sha256": "a2edc62afe142a3a388eb344cc0936dc8f15e559222ddd83ccd940225deb8a04"
+    },
+    "assets/logo.png": {
+      "size": 4982302,
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 5,
+      "start": 0,
+      "end": 5,
+      "visible": [
+        "solocholo",
+        "jakofattu"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/solocholo.png",
+        "characters/jakofattu.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot, 35mm lateral tracking, Solocholo LEFT and Jakofattu RIGHT",
+      "opening": "Both walk together along the village path, moving screen-left with Solocholo slightly ahead.",
+      "closing": "Both keep walking happily, about to notice the seated area offscreen.",
+      "beats": [
+        "Grounded alternating steps, naturally moving limbs, Solocholo sings the exact provided line in his own original comic tune (no copied melody or backing track); Jakofattu laughs silently with expressive shoulders."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "solocholo",
+          "text": "Tu lagavelu jab lipstick, jila top lagelu, ho jila top lagelu!",
+          "start": 0.15,
+          "end": 4.75
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: solocholo, jakofattu. Offscreen, never visible: gandurollins, pankwa, romanbhau. Reference order: characters/solocholo.png, characters/jakofattu.png, backgrounds/village_bg3.png. Profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium two-shot, 35mm lateral tracking, Solocholo LEFT and Jakofattu RIGHT\nOpening: Both walk together along the village path, moving screen-left with Solocholo slightly ahead.\nTimed action and listener reactions: Grounded alternating steps, naturally moving limbs, Solocholo sings the exact provided line in his own original comic tune (no copied melody or backing track); Jakofattu laughs silently with expressive shoulders.\nExact dialogue and speaker timing: [{\"speaker\":\"solocholo\",\"text\":\"Tu lagavelu jab lipstick, jila top lagelu, ho jila top lagelu!\",\"start\":0.15,\"end\":4.75}]\nVocal reactions: []\nClosing: Both keep walking happily, about to notice the seated area offscreen."
+    },
+    {
+      "number": 2,
+      "seconds": 3,
+      "start": 5,
+      "end": 8,
+      "visible": [
+        "gandurollins"
+      ],
+      "offscreen": [
+        "solocholo",
+        "jakofattu",
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Solo medium shot, eye-level 50mm, Rollins on RIGHT of frame looking down and left",
+      "opening": "Rollins already seated on the ground by the same path, miserable.",
+      "closing": "Still seated, looks down toward the left as approaching footsteps remain offscreen.",
+      "beats": [
+        "A sad cartoon sigh, shoulders droop, subtle blink and natural breathing; no spoken words."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: gandurollins. Offscreen, never visible: solocholo, jakofattu, pankwa, romanbhau. Reference order: characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Solo medium shot, eye-level 50mm, Rollins on RIGHT of frame looking down and left\nOpening: Rollins already seated on the ground by the same path, miserable.\nTimed action and listener reactions: A sad cartoon sigh, shoulders droop, subtle blink and natural breathing; no spoken words.\nExact dialogue and speaker timing: []\nVocal reactions: []\nClosing: Still seated, looks down toward the left as approaching footsteps remain offscreen."
+    },
+    {
+      "number": 3,
+      "seconds": 5,
+      "start": 8,
+      "end": 13,
+      "visible": [
+        "solocholo",
+        "jakofattu"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/solocholo.png",
+        "characters/jakofattu.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm, Solocholo LEFT and Jakofattu RIGHT, stable 180-degree axis",
+      "opening": "Continue clip 1 walking posture and placement; stop naturally on seeing Rollins offscreen right.",
+      "closing": "Both look offscreen right, Jakofattu pointing toward Rollins, ready to approach.",
+      "beats": [
+        "Jakofattu brakes with a real planted step and points toward the seated area; Solocholo silently follows his eyeline."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "text": "Ae Solocholo, ee dekh udhar sasura Rollinwa baitha hai!",
+          "start": 0.6,
+          "end": 4.3
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: solocholo, jakofattu. Offscreen, never visible: gandurollins, pankwa, romanbhau. Reference order: characters/solocholo.png, characters/jakofattu.png, backgrounds/village_bg3.png. Profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium two-shot 35mm, Solocholo LEFT and Jakofattu RIGHT, stable 180-degree axis\nOpening: Continue clip 1 walking posture and placement; stop naturally on seeing Rollins offscreen right.\nTimed action and listener reactions: Jakofattu brakes with a real planted step and points toward the seated area; Solocholo silently follows his eyeline.\nExact dialogue and speaker timing: [{\"speaker\":\"jakofattu\",\"text\":\"Ae Solocholo, ee dekh udhar sasura Rollinwa baitha hai!\",\"start\":0.6,\"end\":4.3}]\nVocal reactions: []\nClosing: Both look offscreen right, Jakofattu pointing toward Rollins, ready to approach."
+    },
+    {
+      "number": 4,
+      "seconds": 6,
+      "start": 13,
+      "end": 19,
+      "visible": [
+        "solocholo",
+        "jakofattu"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/solocholo.png",
+        "characters/jakofattu.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm; Solocholo LEFT, Jakofattu RIGHT; both look toward an offscreen point to the right, stable axis.",
+      "opening": "Continue the approach from clip 3: Solocholo LEFT and Jakofattu RIGHT walk up together, then naturally plant their feet and look toward Rollins offscreen to the right.",
+      "closing": "Both friends laugh aloud while looking offscreen right, retaining their two distinct identities and side marks.",
+      "beats": [
+        "0–0.7s: walk up and settle with natural grounded steps; 0.7–4.3s: Jakofattu on RIGHT delivers his exact playful teasing dialogue toward Rollins offscreen right while Solocholo on LEFT reacts silently; 4.35–5.9s: both laugh aloud together."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "text": "Ae budbak Rollinwa, aajkal lagta hai teri lagi padi hai!",
+          "start": 0.7,
+          "end": 4.3
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 4.35,
+          "end": 5.9,
+          "speakers": [
+            "solocholo",
+            "jakofattu"
+          ],
+          "action": "Both laugh loudly, no words"
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s, 9:16 vertical, 720p, one continuous medium two-shot with a stable 35mm cinematic camera. Original fictional stylized 3D animated cartoon village comedy. Exactly TWO visible cartoon friends. Reference image 1 is Solocholo, always LEFT, retaining his exact original face, hairstyle, body, complete costume and accessories. Reference image 2 is Jakofattu, always RIGHT, with thick braided dreadlocks with golden/tan beads, broader face, thick full beard, and black sleeveless vest with grey chevron, preserving his original complete outfit, proportions and footwear. Reference image 3 is the same sunny village environment. Distinct original identities, no facial or hair blending, no duplicate characters, no side flip, no wardrobe change, no teleport. Keep both heads clearly separated and readable. Rollins is entirely offscreen to the right, mentioned only in the dialogue; he never appears, including in reflections, shadows or the background. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Warm afternoon sunlight, subtle rim light, grounded contact shadows, soft cinematic depth, gentle foliage and cloth motion, natural breathing, blinking and expressive eyebrows. Continue the approach from clip 3: both friends walk up with real alternating steps, then naturally plant their feet and look toward the offscreen right. No camera stare. From 0.7 to 4.3 seconds only Jakofattu speaks in his quick, slightly tremulous Hindi/Bhojpuri voice, with a smug playful smile: \"Ae budbak Rollinwa, aajkal lagta hai teri lagi padi hai!\" Solocholo reacts silently with a grin. From 4.35 to 5.9 seconds both laugh aloud together, looking offscreen right. Keep exact speech, natural lip sync, no extra dialogue or cut-off syllables, no native music, no text or watermark. Preserve both original separate reference identities in every frame."
+    },
+    {
+      "number": 5,
+      "seconds": 11,
+      "start": 19,
+      "end": 30,
+      "visible": [
+        "jakofattu",
+        "gandurollins"
+      ],
+      "offscreen": [
+        "solocholo",
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/jakofattu.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "50mm OTS from Jakofattu's left-side shoulder edge, Rollins RIGHT in focus; Solocholo stays offscreen FAR LEFT",
+      "opening": "Rollins seated as at end clip 4, Jakofattu's shoulder left edge, same eyeline and light.",
+      "closing": "Rollins finishes completely, stressed and looking at the two men offscreen left.",
+      "beats": [
+        "Rollins delivers entire exact line with expressive breaths and brief phrase breaks, no acceleration or cut-off. Foreground Jakofattu stays still and silent. No six-person gang appears."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "text": "Ka kare Fattu bhai, u sasuri 6 logon ki gang hi aisi hai, har episode mein aake baja dete aur kehte hai 'We told you, we told you!' Ab toh sasura episode mein entry karne se bhi dar lagta hai, bahut hi khatarnak log hai!",
+          "start": 0.15,
+          "end": 10.7
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 11s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: jakofattu, gandurollins. Offscreen, never visible: solocholo, pankwa, romanbhau. Reference order: characters/jakofattu.png, characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: 50mm OTS from Jakofattu's left-side shoulder edge, Rollins RIGHT in focus; Solocholo stays offscreen FAR LEFT\nOpening: Rollins seated as at end clip 4, Jakofattu's shoulder left edge, same eyeline and light.\nTimed action and listener reactions: Rollins delivers entire exact line with expressive breaths and brief phrase breaks, no acceleration or cut-off. Foreground Jakofattu stays still and silent. No six-person gang appears.\nExact dialogue and speaker timing: [{\"speaker\":\"gandurollins\",\"text\":\"Ka kare Fattu bhai, u sasuri 6 logon ki gang hi aisi hai, har episode mein aake baja dete aur kehte hai 'We told you, we told you!' Ab toh sasura episode mein entry karne se bhi dar lagta hai, bahut hi khatarnak log hai!\",\"start\":0.15,\"end\":10.7}]\nVocal reactions: []\nClosing: Rollins finishes completely, stressed and looking at the two men offscreen left."
+    },
+    {
+      "number": 6,
+      "seconds": 8,
+      "start": 30,
+      "end": 38,
+      "visible": [
+        "solocholo",
+        "jakofattu",
+        "gandurollins"
+      ],
+      "offscreen": [
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "output_production_v2/reel14_reference_pair.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium three-shot 35mm, same camera axis; Solocholo FAR LEFT, Jakofattu CENTER-LEFT, Rollins RIGHT",
+      "opening": "Return to same three-shot positions: Rollins seated, two men standing left.",
+      "closing": "Solocholo finishes confident invitation; Jakofattu nods and Rollins looks skeptical.",
+      "beats": [
+        "Solocholo leans in with confident gestures, Jakofattu nods smugly, Rollins listens without lip movement; finish words with settling."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "solocholo",
+          "text": "Agar tu ee gang se badla lena chahta hai toh ham bhaiyon ki toli mein shamil ho ja, phir dekh ham sab milke u logon ko kaisa sabak sikhate hai!",
+          "start": 0.25,
+          "end": 7.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "STRICT THREE-IDENTITY LOCK — FAR LEFT Solocholo: the left half of reference image 1. CENTER-LEFT Jakofattu: the RIGHT HALF of reference image 1, with thick braided dreadlocks with golden/tan beads, broader face, thick full beard, and black sleeveless vest with grey chevron. RIGHT Rollins: reference image 2, with wavy dark shoulder-length hair, slimmer face, and grey-black zippered tactical vest. Exactly one of each character, three distinct heads, faces, hair silhouettes, bodies and outfits, maintained in every frame. Center Jakofattu always retains his own thick braided beaded dreadlocks, broad face, full beard and chevron vest even during turns, occlusion, reactions and action; he never acquires Rollins's face, hair, vest or body. Rollins remains the unique right-side character. Do not blend, duplicate, swap, interpolate or transfer identity features. Keep readable separation between their heads and shoulders, with stable depth ordering and clear profiles; no overlapping faces. Match original references, not another character's features. Preserve original side marks, exact actor-specific dialogue, pose continuity and action ownership.\nExactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: solocholo, jakofattu, gandurollins. Offscreen, never visible: pankwa, romanbhau. Reference order: output_production_v2/reel14_reference_pair.png, characters/gandurollins.png, backgrounds/village_bg3.png. First image is a two-character original-pixel identity sheet: Solocholo left and Jakofattu right; render as separate characters in the scene, not as a sheet. Second is Rollins. Third is fixed village. Profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium three-shot 35mm, same camera axis; Solocholo FAR LEFT, Jakofattu CENTER-LEFT, Rollins RIGHT\nOpening: Return to same three-shot positions: Rollins seated, two men standing left.\nTimed action and listener reactions: Solocholo leans in with confident gestures, Jakofattu nods smugly, Rollins listens without lip movement; finish words with settling.\nExact dialogue and speaker timing: [{\"speaker\":\"solocholo\",\"text\":\"Agar tu ee gang se badla lena chahta hai toh ham bhaiyon ki toli mein shamil ho ja, phir dekh ham sab milke u logon ko kaisa sabak sikhate hai!\",\"start\":0.25,\"end\":7.65}]\nVocal reactions: []\nClosing: Solocholo finishes confident invitation; Jakofattu nods and Rollins looks skeptical.\nFinal identity check throughout: Jakofattu center with his braided beaded dreadlocks and grey-chevron black vest; Rollins right with his wavy hair and zippered tactical vest. Three unique characters."
+    },
+    {
+      "number": 7,
+      "seconds": 8,
+      "start": 38,
+      "end": 46,
+      "visible": [
+        "jakofattu",
+        "gandurollins"
+      ],
+      "offscreen": [
+        "solocholo",
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/jakofattu.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "50mm shallow-depth medium close-up OTS, Jakofattu left shoulder edge, Rollins RIGHT",
+      "opening": "Rollins keeps his skeptical seated position and scoffs at left.",
+      "closing": "Rollins finishes refusal arrogantly, left-side duo still present offscreen/foreground.",
+      "beats": [
+        "Rollins scoffs and speaks briskly, expressive eyebrows and natural head movement; Jakofattu silent; no extra voices."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "text": "Nai, tum log bhi kaunse doodh ke dhule ho! Tum logon ki toli mein shamil hone se meri reputation kharab hogi, aisa toh ham kabhi nahi karenge!",
+          "start": 0.35,
+          "end": 7.55
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: jakofattu, gandurollins. Offscreen, never visible: solocholo, pankwa, romanbhau. Reference order: characters/jakofattu.png, characters/gandurollins.png, backgrounds/village_bg3.png. Profiles: {\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: 50mm shallow-depth medium close-up OTS, Jakofattu left shoulder edge, Rollins RIGHT\nOpening: Rollins keeps his skeptical seated position and scoffs at left.\nTimed action and listener reactions: Rollins scoffs and speaks briskly, expressive eyebrows and natural head movement; Jakofattu silent; no extra voices.\nExact dialogue and speaker timing: [{\"speaker\":\"gandurollins\",\"text\":\"Nai, tum log bhi kaunse doodh ke dhule ho! Tum logon ki toli mein shamil hone se meri reputation kharab hogi, aisa toh ham kabhi nahi karenge!\",\"start\":0.35,\"end\":7.55}]\nVocal reactions: []\nClosing: Rollins finishes refusal arrogantly, left-side duo still present offscreen/foreground."
+    },
+    {
+      "number": 8,
+      "seconds": 8,
+      "start": 46,
+      "end": 54,
+      "visible": [
+        "solocholo",
+        "jakofattu",
+        "gandurollins"
+      ],
+      "offscreen": [
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "output_production_v2/reel14_reference_pair.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium three-shot action, 35mm, Solocholo FAR LEFT, Jakofattu CENTER-LEFT, Rollins RIGHT; stable camera no AI shake",
+      "opening": "Same refusal positions. Rollins begins to rise naturally as left pair step forward.",
+      "closing": "Rollins upright, furious but unharmed; left pair turn toward screen-left ready to flee.",
+      "beats": [
+        "0–1.1s Solocholo closes distance without crossing axis. Around 1.3s Solocholo alone delivers one exaggerated harmless cartoon slap; separate clear loud native impact and bright spinning stars. Solocholo retracts, Jakofattu steps up while remaining left of Rollins. Around 2.8s Jakofattu alone delivers second distinct harmless cartoon slap, with separate pop and stars. Rollins recoils comically, no injury. Jakofattu speaks only after both impacts; left pair turn left to run."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "text": "Toh phir isi tarah se bajata reh apni har episode mein!",
+          "start": 3.65,
+          "end": 7.15
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [
+        {
+          "start": 1.05,
+          "end": 1.6
+        },
+        {
+          "start": 2.5,
+          "end": 3.15
+        }
+      ],
+      "prompt": "STRICT THREE-IDENTITY LOCK — FAR LEFT Solocholo: the left half of reference image 1. CENTER-LEFT Jakofattu: the RIGHT HALF of reference image 1, with thick braided dreadlocks with golden/tan beads, broader face, thick full beard, and black sleeveless vest with grey chevron. RIGHT Rollins: reference image 2, with wavy dark shoulder-length hair, slimmer face, and grey-black zippered tactical vest. Exactly one of each character, three distinct heads, faces, hair silhouettes, bodies and outfits, maintained in every frame. Center Jakofattu always retains his own thick braided beaded dreadlocks, broad face, full beard and chevron vest even during turns, occlusion, reactions and action; he never acquires Rollins's face, hair, vest or body. Rollins remains the unique right-side character. Do not blend, duplicate, swap, interpolate or transfer identity features. Keep readable separation between their heads and shoulders, with stable depth ordering and clear profiles; no overlapping faces. Match original references, not another character's features. Preserve original side marks, exact actor-specific dialogue, pose continuity and action ownership.\nExactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: solocholo, jakofattu, gandurollins. Offscreen, never visible: pankwa, romanbhau. Reference order: output_production_v2/reel14_reference_pair.png, characters/gandurollins.png, backgrounds/village_bg3.png. First image is a two-character original-pixel identity sheet: Solocholo left and Jakofattu right; render as separate characters in the scene, not as a sheet. Second is Rollins. Third is fixed village. Profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Medium three-shot action, 35mm, Solocholo FAR LEFT, Jakofattu CENTER-LEFT, Rollins RIGHT; stable camera no AI shake\nOpening: Same refusal positions. Rollins begins to rise naturally as left pair step forward.\nTimed action and listener reactions: 0–1.1s Solocholo closes distance without crossing axis. Around 1.3s Solocholo alone delivers one exaggerated harmless cartoon slap; separate clear loud native impact and bright spinning stars. Solocholo retracts, Jakofattu steps up while remaining left of Rollins. Around 2.8s Jakofattu alone delivers second distinct harmless cartoon slap, with separate pop and stars. Rollins recoils comically, no injury. Jakofattu speaks only after both impacts; left pair turn left to run.\nExact dialogue and speaker timing: [{\"speaker\":\"jakofattu\",\"text\":\"Toh phir isi tarah se bajata reh apni har episode mein!\",\"start\":3.65,\"end\":7.15}]\nVocal reactions: []\nClosing: Rollins upright, furious but unharmed; left pair turn toward screen-left ready to flee.\nFinal identity check throughout: Jakofattu center with his braided beaded dreadlocks and grey-chevron black vest; Rollins right with his wavy hair and zippered tactical vest. Three unique characters."
+    },
+    {
+      "number": 9,
+      "seconds": 8,
+      "start": 54,
+      "end": 62,
+      "visible": [
+        "solocholo",
+        "jakofattu",
+        "gandurollins"
+      ],
+      "offscreen": [
+        "pankwa",
+        "romanbhau"
+      ],
+      "references": [
+        "output_production_v2/reel14_reference_pair.png",
+        "characters/gandurollins.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Dynamic lateral tracking chase, travel screen-left so Solocholo FAR LEFT leads, Jakofattu CENTER-LEFT follows, Rollins RIGHT trails",
+      "opening": "Continue clip 8 turn into leftward acceleration, Rollins follows from right.",
+      "closing": "All three run out toward left, no teleport; cameo next shot is separate viewpoint.",
+      "beats": [
+        "Full-body real forward displacement with moving background parallax, alternating strides, grounded feet and dust puffs under boots, no treadmill. Duo laughs first; Rollins shouts afterward while chasing. Keep separation and screen order."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "text": "Ruko budbak, aaj nahi chhodunga tum logon ko!",
+          "start": 2.1,
+          "end": 6.3
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 0.25,
+          "end": 1.9,
+          "speakers": [
+            "solocholo",
+            "jakofattu"
+          ],
+          "action": "Hahaha! Both laugh loudly"
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "STRICT THREE-IDENTITY LOCK — FAR LEFT Solocholo: the left half of reference image 1. CENTER-LEFT Jakofattu: the RIGHT HALF of reference image 1, with thick braided dreadlocks with golden/tan beads, broader face, thick full beard, and black sleeveless vest with grey chevron. RIGHT Rollins: reference image 2, with wavy dark shoulder-length hair, slimmer face, and grey-black zippered tactical vest. Exactly one of each character, three distinct heads, faces, hair silhouettes, bodies and outfits, maintained in every frame. Center Jakofattu always retains his own thick braided beaded dreadlocks, broad face, full beard and chevron vest even during turns, occlusion, reactions and action; he never acquires Rollins's face, hair, vest or body. Rollins remains the unique right-side character. Do not blend, duplicate, swap, interpolate or transfer identity features. Keep readable separation between their heads and shoulders, with stable depth ordering and clear profiles; no overlapping faces. Match original references, not another character's features. Preserve original side marks, exact actor-specific dialogue, pose continuity and action ownership.\nExactly 8s, vertical 9:16 720p, one continuous cinematic shot. Original fictional, strictly stylized non-photorealistic 3D animated cartoon village comedy, including close-ups; no real-person likeness or copied IP. Preserve the exact original PNG reference identity, facial proportions, skin, hairstyle, existing tattoos, complete outfit, footwear and accessories. No added logos, wardrobe changes, extra limbs, role swap, duplicate characters, morphing or disappearing props. Characters look at one another when speaking/reacting, or toward assigned action targets in solo/movement shots; never camera stare or break the fourth wall. Empty background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. No reflections or silhouettes of offscreen people. Same sunny village layout, warm afternoon sunlight, subtle rim light separating shoulders/hair, crisp grounded contact shadows with correct airborne phases, gentle breeze swaying tree leaves/grass and sunlit dust motes, natural secondary hair/beard/cloth/accessory motion, natural blinks/expressive eyebrows/head bobs in sync with speech. Physically coherent weight transfer, hand/foot contact, full-body animation, no static feet or treadmill running, no teleport, no side flip, no activity/dialogue swap, no frame reset. Stable cinematic camera, no AI impact shake or punch zoom; postproduction only. Native exact Hindi/Bhojpuri audio and assigned original vocal gag or user-provided sung line only, natural expressive distinct voices; only speaker lip-syncs, silent listeners visibly react. No extra words, stutters, overlapping dialogue, clipped final syllables or music in native audio. Harmless stylized slapstick, no graphic injury, realistic violence or blood. Only supplied original still references; no generated frame reference. No text or watermark in generated footage; fixed watermark in post. Stop on provider refusal.\nVisible cast only: solocholo, jakofattu, gandurollins. Offscreen, never visible: pankwa, romanbhau. Reference order: output_production_v2/reel14_reference_pair.png, characters/gandurollins.png, backgrounds/village_bg3.png. First image is a two-character original-pixel identity sheet: Solocholo left and Jakofattu right; render as separate characters in the scene, not as a sheet. Second is Rollins. Third is fixed village. Profiles: {\"solocholo\":{\"personality\":\"straight-faced, unpredictable\",\"voice\":\"compact, deadpan Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"jakofattu\":{\"personality\":\"nervous, excitable\",\"voice\":\"quick, slightly tremulous Hindi\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"},\"gandurollins\":{\"personality\":\"sarcastic, confident comeback artist\",\"voice\":\"deeper, brisk Hindi with light Bhojpuri accent\",\"language\":\"Natural Hindi/Hinglish; occasional story-appropriate regional comedy words\"}}.\nCamera and side lock: Dynamic lateral tracking chase, travel screen-left so Solocholo FAR LEFT leads, Jakofattu CENTER-LEFT follows, Rollins RIGHT trails\nOpening: Continue clip 8 turn into leftward acceleration, Rollins follows from right.\nTimed action and listener reactions: Full-body real forward displacement with moving background parallax, alternating strides, grounded feet and dust puffs under boots, no treadmill. Duo laughs first; Rollins shouts afterward while chasing. Keep separation and screen order.\nExact dialogue and speaker timing: [{\"speaker\":\"gandurollins\",\"text\":\"Ruko budbak, aaj nahi chhodunga tum logon ko!\",\"start\":2.1,\"end\":6.3}]\nVocal reactions: [{\"start\":0.25,\"end\":1.9,\"speakers\":[\"solocholo\",\"jakofattu\"],\"action\":\"Hahaha! Both laugh loudly\"}]\nClosing: All three run out toward left, no teleport; cameo next shot is separate viewpoint.\nFinal identity check throughout: Jakofattu center with his braided beaded dreadlocks and grey-chevron black vest; Rollins right with his wavy hair and zippered tactical vest. Three unique characters."
+    },
+    {
+      "number": 10,
+      "seconds": 8,
+      "start": 62,
+      "end": 70,
+      "visible": [
+        "pankwa",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "solocholo",
+        "jakofattu",
+        "gandurollins"
+      ],
+      "references": [
+        "characters/pankwa.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg3.png"
+      ],
+      "camera": "Medium two-shot 35mm, Pankwa LEFT, Romanbhau RIGHT, same village path at a separate observation spot",
+      "opening": "Pankwa and Romanbhau are seated comfortably together on a sunny village bench, smiling and chatting.",
+      "closing": "Both laugh loudly together toward one another, then settle into final comic expression.",
+      "beats": [
+        "Pankwa smiles playfully and delivers the exact line to Romanbhau. Romanbhau listens with a warm smile. Both friends laugh cheerfully together and settle into a happy expression."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pankwa",
+          "text": "Achha hua maine Rollinwa ka saath chhod diya, warna mere saath bhi yahi hota, hehehe!",
+          "start": 0.2,
+          "end": 6.2
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 6.25,
+          "end": 7.5,
+          "speakers": [
+            "pankwa",
+            "romanbhau"
+          ],
+          "action": "Both laugh loudly together"
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "An eight-second vertical 9:16 720p family-friendly stylized 3D animated cartoon comedy scene. One steady medium two-shot, 35mm lens. Two original fictional cartoon friends sit comfortably together on a sunny village bench. The first supplied character reference is Pankwa, seated LEFT. The second is Romanbhau, seated RIGHT. The third is the village environment reference. Preserve their original stylized cartoon appearance, facial proportions, hairstyle, complete costume, footwear and accessories. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Warm afternoon sunlight, gentle rim light, soft background depth, grounded contact shadows, subtle foliage and cloth movement, natural breathing, expressive eyebrows and blinking. Both friends look at one another throughout. Pankwa smiles playfully and says the exact Hindi/Bhojpuri line between 0.2 and 6.2 seconds in his natural slightly nasal voice: \"Achha hua maine Rollinwa ka saath chhod diya, warna mere saath bhi yahi hota, hehehe!\" Romanbhau listens with a friendly smile and reacts naturally. From 6.25 to 7.5 seconds both friends laugh cheerfully together, then settle into happy expressions. Native spoken dialogue and cheerful laughter with quiet outdoor ambience. Stable camera, continuous natural motion, clear speech, exact words, comfortable pacing, original still references and consistent cartoon rendering."
+    }
+  ],
+  "model": "gemini-omni-1.2-flash",
+  "estimated_usd_per_generated_second": 0.07,
+  "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
+  "production_hold": {
+    "active": false,
+    "authorization": "one_scene4_two_shot_r5_manual_only",
+    "prior_billing_reconciled": false
+  },
+  "telegram_delivery": {
+    "schema_version": 1,
+    "editorial_review": true,
+    "public_names": {
+      "solocholo": "Solocholo",
+      "jakofattu": "Jako",
+      "gandurollins": "Rollins",
+      "pankwa": "Pankwa",
+      "romanbhau": "Romanbhau"
+    },
+    "generated_images": [],
+    "teasers": {
+      "youtube": "New Reel Coming Tomorrow! Rollins ko doston ka offer mila... par uska jawab kya hoga? #PentaToon #CartoonComedy",
+      "facebook": "Kal gaon mein ek zabardast comedy twist! Rollins aur uske doston ki nayi kahani dekhna mat bhoolna. #PentaToon #DesiComedy",
+      "instagram": "Tomorrow: Rollins ki reputation ka kya hoga? Nayi animated comedy aa rahi hai! #PentaToon #3DAnimation #ComedyReels"
+    },
+    "reels": {
+      "youtube": {
+        "title": "Rollins Ne Offer Thukraya... Phir Kya Hua? | PentaToon",
+        "description": "Rollins ki reputation bachane ki koshish mein gaon ki kahani ek funny twist le leti hai! Original AI-assisted animated fictional comedy.\n\nYouTube: https://youtube.com/@pentatoon7\nInstagram: https://www.instagram.com/pentatoon7\nFacebook: https://www.facebook.com/pentatoon7\n\n#PentaToon #CartoonComedy #DesiComedy #Shorts",
+        "seo_tags": "PentaToon, Hindi cartoon comedy, desi comedy, Rollins, animated shorts, village comedy, funny animation, 3D cartoon"
+      },
+      "facebook": "Doston ka offer aur Rollins ka attitude — aage kya hua dekh kar hasi nahi rukegi! AI-assisted fictional animation. #PentaToon #FacebookReels #HindiComedy #CartoonComedy",
+      "instagram": "Rollins ki reputation vs doston ka master plan! Ending miss mat karna. AI-assisted fictional animation. #PentaToon #ReelsIndia #DesiComedy #3DAnimation"
+    },
+    "keyframe_fallback": [
+      {
+        "scene": 1,
+        "offset_seconds": 2
+      },
+      {
+        "scene": 5,
+        "offset_seconds": 4
+      },
+      {
+        "scene": 8,
+        "offset_seconds": 3.5
+      },
+      {
+        "scene": 10,
+        "offset_seconds": 3
+      }
+    ]
+  },
+  "resume_source": {
+    "run_id": 49483520447,
+    "artifact_id": 16853795073,
+    "head_sha": "b56bec54292f9b53c2c0a80513024011f537340a",
+    "zip_sha256": "25e59bdaf08f5c0300bdf008edafd0708ba408840d7d599d3835f924fa79138c",
+    "reuse_scenes": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "generate_scenes": [
+      4
+    ]
+  }
+}

@@ -1,8 +1,10 @@
-name: Pentatoon Reel 14 Rollins Ka Reputation Google RESUME R4 - identity repair scenes 4 6 8 9 (70s)
+name: Pentatoon Reel 14 Rollins Ka Reputation Google RESUME R5 - Scene 4 two-shot only (70s)
 on:
   push:
     branches: [main]
     paths:
+      - 'reels/reel_14_scene4.json'
+      - 'generate_reel_14_scene4.py'
       - 'reels/reel_14_selective.json'
       - 'generate_reel_14_selective.py'
       - 'telegram_delivery.py'
@@ -16,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Approve exactly four identity repair requests (4,6,8,9); reuse 1,2,3,5,7,10'
+        description: 'Approve ONE 6-second scene4 two-shot; reuse all nine other clips'
         type: boolean
         required: true
         default: false
@@ -45,21 +47,21 @@ jobs:
       - name: Fetch pinned source artifact (read-only; no paid credentials)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python generate_reel_14_selective.py --fetch-source
-      - name: Validate six saved clips, canonical assets, metadata, ten-clip fixture and four keyframes
+        run: python generate_reel_14_scene4.py --fetch-source
+      - name: Validate nine saved clips, canonical assets, metadata, ten-clip fixture and four keyframes
         run: |
           python asset_integrity.py --check
           python telegram_delivery.py --self-test
-          python -m py_compile generate_reel_14_selective.py generate_reel_14_resume.py generate_reel_14.py reel_14_audio.py reel_14_polish.py generate_reel_delivery_engine.py telegram_delivery.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
-          python generate_reel_14_selective.py --validate-only --manifest reels/reel_14_selective.json
-      - name: 'Approved four identity repairs and ordered Telegram package'
+          python -m py_compile generate_reel_14_scene4.py generate_reel_14_selective.py generate_reel_14_resume.py generate_reel_14.py reel_14_audio.py reel_14_polish.py generate_reel_delivery_engine.py telegram_delivery.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_14_scene4.py --validate-only --manifest reels/reel_14_scene4.json
+      - name: 'Approved one scene4 two-shot and ordered Telegram package'
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_paid }}
         env:
-          REEL14_SELECTIVE_APPROVED: 'true'
+          REEL14_SCENE4_APPROVED: 'true'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python generate_reel_14_selective.py --approve-paid --manifest reels/reel_14_selective.json
+        run: python generate_reel_14_scene4.py --approve-paid --manifest reels/reel_14_scene4.json
       - name: Retain raw clips, prompts, QA, BGM, ledger and final MP4
         if: always()
         uses: actions/upload-artifact@v4
