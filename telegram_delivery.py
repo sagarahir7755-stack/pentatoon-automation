@@ -91,7 +91,7 @@ def keyframe_mock_check(manifest,final,out):
             return Response(result)
     f=Fake()
     entries=deliver(manifest,final,out,'offline','offline',f)
-    check(f.calls==['sendDocument']*4+['sendMessage']*3+['sendVideo']+['sendMessage']*3 and len(entries)==11,'Keyframe delivery order failure')
+    check(f.calls==['sendDocument']*4+['sendMessage']*3+['sendDocument']+['sendMessage']*3 and len(entries)==11,'Keyframe delivery order failure')
     print('TELEGRAM_FOUR_KEYFRAME_ORDER_OFFLINE_OK',flush=True)
 
 
@@ -110,7 +110,9 @@ def deliver(manifest, final, out, token, chat, session=None):
         tmp.write_text(json.dumps(entries, indent=2), encoding='utf-8')
         tmp.replace(journal)
     def send(method, label, text=None, file=None):
-        entry = {'step': label, 'status': 'attempted_not_confirmed'}
+        entry = {'step': label, 'status': 'attempted_not_confirmed', 'method': method}
+        if file is not None:
+            entry.update(filename=file.name, file_size=file.stat().st_size, local_sha256=hashlib.sha256(file.read_bytes()).hexdigest())
         entries.append(entry); record()
         data = {'chat_id': chat}
         try:
@@ -140,7 +142,8 @@ def deliver(manifest, final, out, token, chat, session=None):
         images = extract_keyframes(manifest,final,out)
     for i, file in enumerate(images, 1): send('sendDocument', f'image_{i}', file=file)
     for label, text in zip('ABC', teaser): send('sendMessage', label, text=text)
-    send('sendVideo', 'video', file=final)
+    # User-approved quality lock: upload the existing final MP4 as a file.
+    send('sendDocument', 'video', file=final)
     for label, text in zip('DEF', reels): send('sendMessage', label, text=text)
     return entries
 
@@ -164,8 +167,10 @@ def self_test():
         out = Path(tmp); final = out/'final.mp4'
         for p in [out/'one.png', out/'two.png', final]: p.write_bytes(b'fixture')
         f = Fake(); entries = deliver(m, final, out, 'fake', 'fake', f)
-        assert f.calls == ['sendDocument']*2 + ['sendMessage']*3 + ['sendVideo'] + ['sendMessage']*3
+        assert f.calls == ['sendDocument']*2 + ['sendMessage']*3 + ['sendDocument'] + ['sendMessage']*3
         assert len(entries) == 9 and all(e['status']=='confirmed' for e in entries)
+        assert entries[5]['step']=='video' and entries[5]['method']=='sendDocument'
+        assert entries[5]['local_sha256']==hashlib.sha256(final.read_bytes()).hexdigest()
         (out/'telegram_delivery.json').unlink(); f = Fake(4)
         try: deliver(m, final, out, 'fake', 'fake', f)
         except RuntimeError as e: assert 'secret' not in str(e)
@@ -173,7 +178,7 @@ def self_test():
         assert len(f.calls)==4 and json.loads((out/'telegram_delivery.json').read_text())[-1]['status']=='attempted_not_confirmed'
         (out/'telegram_delivery.json').unlink(); m['telegram_delivery']['generated_images']=[]
         f=Fake(); deliver(m, final, out, 'fake', 'fake', f)
-        assert f.calls == ['sendMessage']*3+['sendVideo']+['sendMessage']*3
+        assert f.calls == ['sendMessage']*3+['sendDocument']+['sendMessage']*3
         m['telegram_delivery']['reels']['facebook']='gandurollins #PentaToon'
         try: messages(m)
         except ValueError: pass
