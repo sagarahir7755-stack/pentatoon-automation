@@ -52,11 +52,22 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python generate_reel_16_zombista.py --approve-paid --manifest reels/reel_16_zombista.json
-      - name: Retain raw clips, prompts, QA, BGM, PNGs, ledger and original Full HD MP4
+      - name: Publish final MP4 only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pentatoon-v2-${{ github.run_id }}
-          path: output_production_v2/
+          name: final-reel-mp4
+          path: output_production_v2/pentatoon_reel_16_r2.mp4
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 90
+      - name: Retain raw clips and logs separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-clips-and-logs-backup
+          path: |
+            output_production_v2/
+            !output_production_v2/pentatoon_reel_16_r2.mp4
           if-no-files-found: warn
           retention-days: 90

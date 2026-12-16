@@ -1,0 +1,61 @@
+name: Pentatoon Reel 16 - saved package delivery ONLY (zero Google)
+on:
+  workflow_dispatch:
+    inputs:
+      approve_delivery:
+        description: 'Send saved Reel 16 package once; confirm not already delivered. No Google generation.'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pentatoon-reel16-saved-delivery
+  cancel-in-progress: false
+jobs:
+  deliver_saved:
+    if: ${{ github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.approve_delivery }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install read-only delivery dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install requests
+      - name: Validate delivery logic without credentials
+        run: |
+          python -m py_compile deliver_saved_reel_16.py telegram_delivery.py reel_16_speed.py
+          python telegram_delivery.py --self-test
+      - name: Retrieve pinned saved artifact and verify original MP4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python deliver_saved_reel_16.py --prepare
+      - name: Publish original final MP4 only
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-reel-mp4
+          path: saved_reel16_package/pentatoon_reel_16_r2.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Send saved Telegram package (no Google credentials)
+        env:
+          APPROVE_DELIVERY: 'true'
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python deliver_saved_reel_16.py --deliver
+      - name: Keep raw media and delivery audit separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-clips-and-logs-backup
+          path: |
+            saved_reel16_package/
+            !saved_reel16_package/pentatoon_reel_16_r2.mp4
+          if-no-files-found: warn
+          retention-days: 90
