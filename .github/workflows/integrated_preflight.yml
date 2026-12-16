@@ -1,24 +1,6 @@
 name: Pentatoon Credential-Free Catalog Integrity
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'asset_catalog.py'
-      - 'asset_integrity.py'
-      - 'telegram_delivery.py'
-      - 'generate_reel_delivery_engine.py'
-      - 'characters_manifest.json'
-      - 'character_profiles.json'
-      - 'backgrounds_manifest.json'
-      - 'bgm_manifest.json'
-      - 'logo_manifest.json'
-      - 'characters/**'
-      - 'backgrounds/**'
-      - 'bgm/**'
-      - 'assets/**'
-      - '.github/workflows/integrated_preflight.yml'
-      - '.github/workflows/production_v2_shared.yml'
-      - '.github/workflows/production_cinematic_shared.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

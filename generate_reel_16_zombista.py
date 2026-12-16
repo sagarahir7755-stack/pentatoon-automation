@@ -56,7 +56,7 @@ def validate_story(path):
         require(len(raw)==pin['size'] and hashlib.sha256(raw).hexdigest()==pin['sha256'] and blob==head==pin['git_blob'],'Asset pin '+name)
     require([s['seconds'] for s in m['scenes']]==DURATIONS and [s['visible'] for s in m['scenes']]==VISIBLE,'Timeline/cast lock')
     require(m['assets']['characters/zombista.png']['sha256']=='3d09377b7e260642a9c6393d52b9509c3395d94cd48d01babb8e3152bbf3e7c4','Zombista exact pin')
-    require(all('bhindimortan' not in s['prompt'].lower() and 'close buzzcut' not in s['prompt'].lower() for s in m['scenes']),'Prior cast appearance forbidden')
+    require(hashlib.sha256(MANIFEST.read_bytes()).hexdigest()=='8c153d99b29a5a7f92474d95ab56c040851f4788290131dbe0d0ce2f09818de2','Exact approved Zombista R2 manifest and prompt lock; prior cast forbidden')
     require(all('characters/safedsaand.png' not in s['references'] for s in m['scenes'][1:]),'Safedsaand scene1 only')
     t=0
     for i,s in enumerate(m['scenes'],1):

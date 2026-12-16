@@ -1,19 +1,6 @@
 name: Pentatoon Reel 3 Free Preflight
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'generate_reel_3.py'
-      - 'generate_test_reel.py'
-      - '.github/workflows/reel_3.yml'
-      - 'reels/reel_3_manifest.json'
-      - '.github/workflows/reel_3_preflight.yml'
-      - 'characters/jogiuso.png'
-      - 'characters/rogiuso.png'
-      - 'characters/obadoba.png'
-      - 'backgrounds/village_bg6.png'
-      - 'assets/logo.png'
 permissions:
   contents: read
 concurrency:

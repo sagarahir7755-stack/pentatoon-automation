@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "editorial_defaults_user_approved_feature_not_individually_voice_cast",
-  "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation. New entries eleraat and safedsaand are provisional neutral editorial defaults pending individual creative direction; no assumption of identity with retired names. 2026-12-14: eleven new character visual profiles are based on inspection of the exact committed PNGs; newly assigned personality/voice directions are provisional editorial defaults, not individual user voice approvals. Current Goncheena visual profile inspected; its bytes remain identical to the previous registered version. Never infer real-world identity, imitate a real person, or claim Google approval. Preserve the exact reference outfit; do not remove garments or invent accessories.",
+  "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation. New entries eleraat and safedsaand are provisional neutral editorial defaults pending individual creative direction; no assumption of identity with retired names. 2026-12-14: eleven new character visual profiles are based on inspection of the exact committed PNGs; newly assigned personality/voice directions are provisional editorial defaults, not individual user voice approvals. Never infer real-world identity, imitate a real person, or claim Google approval. Preserve the exact reference outfit; do not remove garments or invent accessories. 2026-12-16: Two newly registered PNGs were visually inspected; their personality and voice suggestions remain provisional editorial defaults, not individual casting or provider approvals.",
   "characters": {
     "bekli": {
       "personality": "quick-witted, mischievous",
@@ -11,17 +11,6 @@
       "git_blob": "762e2fc612ffbcf34e275a8d4c4f62b006709673",
       "size_bytes": 1962910,
       "sha256": "9abd79ee11d4b03f40fda5131873aeb721de6a34f5883b956ae5c9351754990a"
-    },
-    "bhindimortan": {
-      "personality": "dry, confident, deadpan",
-      "voice": "low, calm, crisp Hindi with occasional Bhojpuri",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
-      "path": "characters/bhindimortan.png",
-      "git_blob": "8ad55e71c5c3bc14bf13771e054f9fba8c0b5988",
-      "size_bytes": 1543865,
-      "sha256": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f",
-      "visual_profile": "Muscular stylized character with close buzzcut, slightly tilted head and confident smirk; dark curved tattoos on both arms and shoulders, small dark marking at the side of the torso; black trunks with red and white angular accents, black wrist wraps, black knee pads and tall black lace-up boots. Reference has a bare upper torso; preserve reference details without inventing accessories. All existing production and provider eligibility rules remain applicable.",
-      "visual_profile_source": "Direct inspection of current pinned PNG on main, 2026-12-14; Git history shows no replacement since 2026-12-08."
     },
     "broklibadsha": {
       "personality": "boastful, easily flustered",
@@ -96,6 +85,17 @@
       "size_bytes": 1503491,
       "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
     },
+    "fonchheena": {
+      "personality": "upbeat, friendly, playful comic bravado",
+      "voice": "bright energetic Hindi, warm comic delivery",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Stylized muscular 3D cartoon athlete with warm smile, expressive brown eyes and short dark stubble; black cap with a white geometric emblem, silver pendant on a chain, black wristbands, blue denim cargo shorts with black belt, black knee pads, black athletic shoes with lime-green laces and soles. Preserve the exact reference outfit and accessories.",
+      "visual_profile_source": "Direct visual inspection of exact pinned PNG on main, 2026-12-16; original reference is authoritative",
+      "path": "characters/fonchheena.png",
+      "git_blob": "940a7380ba19bf4abe993c62de38baea775d43f8",
+      "size_bytes": 1630058,
+      "sha256": "7319ac1e930e1ddf5fb6f6b4ad791815e10fd744a1e4311959008bba6bfc8170"
+    },
     "gandurollins": {
       "personality": "sarcastic, confident comeback artist",
       "voice": "deeper, brisk Hindi with light Bhojpuri accent",
@@ -113,17 +113,6 @@
       "git_blob": "ca2f550fb849064ba17d20fca3ba1673f89e0744",
       "size_bytes": 1753139,
       "sha256": "62bc1ee3a1ce511465a075df68070fc2bb85f948a2018de1ef90da597847d8ad"
-    },
-    "goncheena": {
-      "personality": "energetic, boastful",
-      "voice": "bright, energetic Hindi with occasional Bhojpuri",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
-      "path": "characters/goncheena.png",
-      "git_blob": "b6243a1d58ae4a036cd754eea2162266648b144b",
-      "size_bytes": 735065,
-      "sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a",
-      "visual_profile": "Smiling muscular character with black baseball cap bearing a white diamond-like mark, short dark hair, light stubble, silver dog-tag necklace, black wristbands, blue denim cargo shorts with black belt, black knee pads and black shoes with bright green laces/soles. Preserve the exact reference accessories, appearance and costume.",
-      "visual_profile_source": "Direct inspection of current pinned PNG on main, 2026-12-14; re-upload on 2026-12-14 has identical Git blob to the previously pinned replacement."
     },
     "jakofattu": {
       "personality": "nervous, excitable",
@@ -274,6 +263,17 @@
       "git_blob": "a2c1477d3fd49b2ee7e53b497d2b3e333fc30846",
       "size_bytes": 890852,
       "sha256": "ea8a9294d637be808e03abf047ecfdd88c9bc56582bab03b7191323349f0f73b"
+    },
+    "sandyviper": {
+      "personality": "self-assured, dry-witted, expressive reactions",
+      "voice": "steady low-register Hindi, crisp comic timing",
+      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
+      "visual_profile": "Stylized muscular 3D cartoon athlete with close-cropped brown hair, raised brows and a confident crooked smile; dark flowing geometric markings on both arms and one side of the torso. Black sports trunks with red/silver angular accents and a silver S emblem, black wrist wraps and knee pads, tall black lace-up boots. Preserve the exact reference outfit and markings.",
+      "visual_profile_source": "Direct visual inspection of exact pinned PNG on main, 2026-12-16; original reference is authoritative",
+      "path": "characters/sandyviper.png",
+      "git_blob": "7c7c9238ff50be618e51ed7db0be3b119d57f4b3",
+      "size_bytes": 1489195,
+      "sha256": "253f8203585d0e97718fb37e93a5d504a0a850bdabe62b24a521a278f945248d"
     },
     "seminobren": {
       "personality": "stern, sarcastic",
