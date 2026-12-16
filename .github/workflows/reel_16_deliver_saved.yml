@@ -9,7 +9,7 @@ on:
         default: false
 permissions:
   contents: read
-  actions: read
+  actions: write
 concurrency:
   group: pentatoon-reel16-saved-delivery
   cancel-in-progress: false
@@ -31,18 +31,21 @@ jobs:
         run: |
           python -m py_compile deliver_saved_reel_16.py telegram_delivery.py reel_16_speed.py
           python telegram_delivery.py --self-test
+          python -m py_compile artifact_cleanup.py
+          python artifact_cleanup.py --self-test
       - name: Retrieve pinned saved artifact and verify original MP4
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python deliver_saved_reel_16.py --prepare
       - name: Publish original final MP4 only
+        id: final_upload
         uses: actions/upload-artifact@v4
         with:
           name: final-reel-mp4
           path: saved_reel16_package/pentatoon_reel_16_r2.mp4
           if-no-files-found: error
           compression-level: 0
-          retention-days: 90
+          retention-days: 3
       - name: Send saved Telegram package (no Google credentials)
         env:
           APPROVE_DELIVERY: 'true'
@@ -50,6 +53,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python deliver_saved_reel_16.py --deliver
       - name: Keep raw media and delivery audit separately
+        id: backup_upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -58,4 +62,12 @@ jobs:
             saved_reel16_package/
             !saved_reel16_package/pentatoon_reel_16_r2.mp4
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
+      - name: Remove older completed-run artifacts after successful delivery and verified replacements
+        if: ${{ success() && steps.final_upload.outputs.artifact-id != '' && steps.backup_upload.outputs.artifact-id != '' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FINAL_ARTIFACT_ID: ${{ steps.final_upload.outputs.artifact-id }}
+          BACKUP_ARTIFACT_ID: ${{ steps.backup_upload.outputs.artifact-id }}
+        run: python artifact_cleanup.py --journal saved_reel16_package/telegram_delivery.json --final-id "$FINAL_ARTIFACT_ID" --backup-id "$BACKUP_ARTIFACT_ID"

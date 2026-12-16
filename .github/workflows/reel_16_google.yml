@@ -19,6 +19,7 @@ on:
         default: false
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: pentatoon-reel16
   cancel-in-progress: false
@@ -42,6 +43,8 @@ jobs:
         run: |
           python asset_integrity.py --check
           python telegram_delivery.py --self-test
+          python -m py_compile artifact_cleanup.py
+          python artifact_cleanup.py --self-test
           python -m py_compile generate_reel_16_zombista.py reel_16_speed.py reel_16_audio.py reel_16_polish.py reel_15_polish.py generate_reel_delivery_engine.py telegram_delivery.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
           python generate_reel_16_zombista.py --validate-only --manifest reels/reel_16_zombista.json
       - name: Approved fresh Google production and original Full HD Telegram document
@@ -53,6 +56,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python generate_reel_16_zombista.py --approve-paid --manifest reels/reel_16_zombista.json
       - name: Publish final MP4 only
+        id: final_upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -60,8 +64,9 @@ jobs:
           path: output_production_v2/pentatoon_reel_16_r2.mp4
           if-no-files-found: warn
           compression-level: 0
-          retention-days: 90
+          retention-days: 3
       - name: Retain raw clips and logs separately
+        id: backup_upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -70,4 +75,12 @@ jobs:
             output_production_v2/
             !output_production_v2/pentatoon_reel_16_r2.mp4
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
+      - name: Remove older completed-run artifacts after successful delivery and verified replacements
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.approve_paid && steps.final_upload.outputs.artifact-id != '' && steps.backup_upload.outputs.artifact-id != '' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FINAL_ARTIFACT_ID: ${{ steps.final_upload.outputs.artifact-id }}
+          BACKUP_ARTIFACT_ID: ${{ steps.backup_upload.outputs.artifact-id }}
+        run: python artifact_cleanup.py --journal output_production_v2/telegram_delivery.json --final-id "$FINAL_ARTIFACT_ID" --backup-id "$BACKUP_ARTIFACT_ID"
