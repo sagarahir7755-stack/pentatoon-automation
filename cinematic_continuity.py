@@ -66,7 +66,7 @@ def bridge_audio(audios, rendered):
     result=[]
     for i,(s,t) in enumerate(zip(rendered['scenes'], rendered['scenes'][1:])):
         a,b=audios[i:i+2]; applied=False
-        for duration in (.30,.25):
+        for duration in (.25,):
             n=round(duration*RATE)*2
             if len(a)<n or len(b)<n or busy(s,s['seconds']-duration-.05,s['seconds']) or busy(t,0,duration+.05):
                 continue

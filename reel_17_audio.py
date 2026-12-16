@@ -67,7 +67,7 @@ def mix_audio(native, track, work, confirmed_hits=(), story=None):
         planned=f",volume='{expr}':eval=frame"
     graph = (f'[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={total:.9f},asetpts=PTS-STARTPTS,asplit=2[fg][key];'
              '[1:a][key]sidechaincompress=threshold=0.015:ratio=8:attack=12:release=220:makeup=1'
-             + planned + dip + '[duck];[duck]asplit=2[bedout][music];[fg][music]amix=inputs=2:duration=first:normalize=0[mix]')
+             + planned + dip + '[duck];[duck]asplit=2[bedout][music];[fg][music]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=false:latency=1[mix]')
     mixed = work/'mixed_audio.wav'
     ff('-i', native, '-i', bed, '-filter_complex', graph, '-map', '[mix]', '-c:a', 'pcm_f32le', mixed, '-map', '[bedout]', '-c:a', 'pcm_f32le', work/'ducked_bgm.wav')
     stats = measure(mixed)

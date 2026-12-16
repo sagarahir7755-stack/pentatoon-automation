@@ -38,6 +38,10 @@ def messages(manifest):
     title, desc, tags = clean(yt['title'], 100), clean(yt['description'], 4096), clean(yt['seo_tags'], 500)
     check(all(link in desc for link in LINKS) and '#' in desc and ',' in tags, 'YouTube links/hashtags/comma-separated tags required')
     reels = [clean(f'Title: {title}\n\nDescription:\n{desc}\n\nSEO Tags:\n{tags}'), clean(d['reels']['facebook']), clean(d['reels']['instagram'])]
+    if manifest.get('reel',0)>=17:
+        pinned=clean(d['pinned_comment'],280)
+        check('\n' not in pinned,'Pinned comment must be one line')
+        reels=[clean(s+'\n\nPinned Comment: '+pinned) for s in reels]
     check(all('#' in s for s in reels), 'Reel hashtags required')
     check(len(set(teaser)) == 3 and reels[1] != reels[2], 'Platform copy must be distinct')
     images = d['generated_images']
