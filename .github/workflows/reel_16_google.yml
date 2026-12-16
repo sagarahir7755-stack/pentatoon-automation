@@ -1,10 +1,10 @@
-name: Pentatoon Reel 16 Kushti Ka Chakkar - Google production (61s Full HD)
+name: Pentatoon Reel 16 Kushti Ka Chakkar - Google R2 Zombista (61s Full HD)
 on:
   push:
     branches: [main]
     paths:
-      - 'reels/reel_16_cinematic.json'
-      - 'generate_reel_16.py'
+      - 'reels/reel_16_zombista.json'
+      - 'generate_reel_16_zombista.py'
       - 'reel_16_speed.py'
       - 'reel_16_audio.py'
       - 'reel_16_polish.py'
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Approve fresh Reel 16: ten requests, 65 native seconds, 61s Full HD document; prior different-pair eligibility unverified'
+        description: 'Approve fresh Reel 16 R2 Zombista cast: ten requests, 65 native seconds, 61s Full HD document'
         type: boolean
         required: true
         default: false
@@ -42,16 +42,16 @@ jobs:
         run: |
           python asset_integrity.py --check
           python telegram_delivery.py --self-test
-          python -m py_compile generate_reel_16.py reel_16_speed.py reel_16_audio.py reel_16_polish.py reel_15_polish.py generate_reel_delivery_engine.py telegram_delivery.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
-          python generate_reel_16.py --validate-only --manifest reels/reel_16_cinematic.json
+          python -m py_compile generate_reel_16_zombista.py reel_16_speed.py reel_16_audio.py reel_16_polish.py reel_15_polish.py generate_reel_delivery_engine.py telegram_delivery.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_16_zombista.py --validate-only --manifest reels/reel_16_zombista.json
       - name: Approved fresh Google production and original Full HD Telegram document
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_paid }}
         env:
-          REEL16_APPROVED: 'true'
+          REEL16_R2_APPROVED: 'true'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python generate_reel_16.py --approve-paid --manifest reels/reel_16_cinematic.json
+        run: python generate_reel_16_zombista.py --approve-paid --manifest reels/reel_16_zombista.json
       - name: Retain raw clips, prompts, QA, BGM, PNGs, ledger and original Full HD MP4
         if: always()
         uses: actions/upload-artifact@v4
