@@ -43,8 +43,17 @@ def messages(manifest):
     check(isinstance(images, list) and len(set(images)) == len(images), 'Image list invalid')
     for name in images:
         check(isinstance(name, str) and Path(name).name == name and Path(name).suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp'), 'Generated image must be an explicit output filename')
+    final_geometry(manifest)
     keyframe_plan(manifest)
     return teaser, reels
+
+
+def final_geometry(manifest):
+    dimensions=manifest.get('final_dimensions',[720,1280])
+    check(dimensions in ([720,1280],[1080,1920]),'Invalid final render geometry')
+    if manifest.get('reel',0)>=16:
+        check(dimensions==[1080,1920],'Reel 16+ Full HD required')
+    return tuple(dimensions)
 
 
 def keyframe_plan(manifest):
@@ -70,7 +79,7 @@ def extract_keyframes(manifest,final,out):
         check(not p.is_symlink(),'Unsafe PNG output')
         subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(t),'-i',str(final),'-map','0:v:0','-frames:v','1','-c:v','png','-threads','1',str(p)],check=True,timeout=45)
         data=p.read_bytes()
-        check(data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==(720,1280) and 0<len(data)<=LIMIT,'Keyframe PNG geometry/size invalid')
+        check(data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==final_geometry(manifest) and 0<len(data)<=LIMIT,'Keyframe PNG geometry/size invalid')
         result.append(p)
         report.append({'scene':n,'seconds':t,'path':p.name,'sha256':hashlib.sha256(data).hexdigest(),'source':'final_polished_video'})
     (out/'telegram_keyframes.json').write_text(json.dumps(report,indent=2),encoding='utf-8')

@@ -1,0 +1,62 @@
+name: Pentatoon Reel 16 Kushti Ka Chakkar - Google production (61s Full HD)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reels/reel_16_cinematic.json'
+      - 'generate_reel_16.py'
+      - 'reel_16_speed.py'
+      - 'reel_16_audio.py'
+      - 'reel_16_polish.py'
+      - 'telegram_delivery.py'
+      - '.github/workflows/reel_16_google.yml'
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Approve fresh Reel 16: ten requests, 65 native seconds, 61s Full HD document; prior different-pair eligibility unverified'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pentatoon-reel16
+  cancel-in-progress: false
+jobs:
+  production:
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt 'Pillow>=10,<13'
+      - name: Canonical asset pins, ten-clip Full HD fixture, running pan and document order
+        run: |
+          python asset_integrity.py --check
+          python telegram_delivery.py --self-test
+          python -m py_compile generate_reel_16.py reel_16_speed.py reel_16_audio.py reel_16_polish.py reel_15_polish.py generate_reel_delivery_engine.py telegram_delivery.py generate_reel_v2.py generate_test_reel.py asset_catalog.py
+          python generate_reel_16.py --validate-only --manifest reels/reel_16_cinematic.json
+      - name: Approved fresh Google production and original Full HD Telegram document
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_paid }}
+        env:
+          REEL16_APPROVED: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_16.py --approve-paid --manifest reels/reel_16_cinematic.json
+      - name: Retain raw clips, prompts, QA, BGM, PNGs, ledger and original Full HD MP4
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pentatoon-v2-${{ github.run_id }}
+          path: output_production_v2/
+          if-no-files-found: warn
+          retention-days: 90
