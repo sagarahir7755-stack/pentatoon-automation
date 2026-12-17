@@ -121,18 +121,18 @@ import re
 
 CHARACTER_CONTRAST_LOCKS = {
     "bekli": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black long-sleeved high-neck cross-laced top, black shorts with yellow studded side stripes, fishnet tights, black/yellow knee pads and black lace-up boots",
+        "skin": "Covered torso and arms, small original chest cutout; no added tattoos",
+        "hands": "Black wristbands, black nail polish, bare fingers",
+        "face": "Long vivid orange wavy hair with small side braids, angular brows, dark eye makeup",
+        "exclude": "NO masculine beard, red gloves, grey zipper vest or borrowed tattoos"
     },
     "broklibadsha": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black athletic shorts with white angular stripes, black lace-up boots",
+        "skin": "Bare massive torso with large central dark mountain/lightning chest marking; no Roman arm tattoo",
+        "hands": "Black padded fingerless gloves on both hands",
+        "face": "Blond topknot and shaved sides, thick full blond beard, broad angry brow and jaw",
+        "exclude": "NO Roman long dark hair, red glove, cargo pants, or grey zippered vest"
     },
     "bumbaga": {
         "outfit": "Large, stocky muscular build; black braided hair with red beads, black angular face paint, short goatee, red/black bead necklace; dark geometric markings on torso, arms and one lower leg; black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps.",
@@ -476,8 +476,14 @@ def validate_quality18(story, roster):
             stages[k]=slot
             if who in visible:
                 actual=c['sides'][who]
-                require(slot==actual or (len(visible)>2 and slot=='CENTER' and actual in ('mid-left','mid-right')),'stage_positions contradicts continuity')
+                # Canonical stage LEFT/CENTER/RIGHT survives group-to-solo reframing.
+                compatible={'LEFT':('far-left','mid-left'),'CENTER':('mid-left','mid-right'),
+                            'RIGHT':('mid-right','far-right')}
+                require(slot==actual or (len(visible)>2 and actual in compatible.get(slot,())) or
+                        (len(visible)<=2 and slot in compatible.get(actual,()) and actual!='CENTER'),
+                        'stage_positions contradicts continuity')
         require(set(s.get('subject_boxes',{}))<=visible,'Subject box for nonvisible character')
+        require(s.get('composite_layout') in (None,'equal_adult_baseline'),'Unsupported Reel 18+ composite layout')
         targets=set()
         for turn in s['dialogue_turns']:
             found=addressed(turn,roster)
