@@ -64,6 +64,27 @@ def pack(scene, roster, bg, root):
     if len(refs)<=2: return refs+[bg]
     from PIL import Image, ImageOps
     ordered=sorted(scene['visible'],key=lambda x:SLOTS.index(scene['continuity']['sides'][x]))
+    if scene.get('composite_layout') == 'equal_adult_baseline':
+        require(len(ordered)==3 and set(ordered)=={'gandurollins','tinbambroz','romanbhau'},'Equal adult layout cast mismatch')
+        key=hashlib.sha256(b'pentatoon-equal-baseline-v1'+b''.join(Path(roster[x]).read_bytes() for x in ordered)).hexdigest()
+        folder=root/'output_production_v2'/'composite_anchors'; folder.mkdir(parents=True,exist_ok=True)
+        dest=folder/(key+'.png')
+        sheet=Image.new('RGB',(1080,1920),(235,235,235))
+        images=[]
+        for x in ordered:
+            with Image.open(roster[x]) as src:
+                im=src.convert('RGBA')
+                box=im.getbbox()
+                require(box is not None,'Empty character reference')
+                images.append(im.crop(box))
+        ratios=[.95 if x=='tinbambroz' else 1.0 for x in ordered]
+        height=min(1150,*(344*im.height/im.width/r for im,r in zip(images,ratios)))
+        for i,(im,r) in enumerate(zip(images,ratios)):
+            h=round(height*r)
+            im=im.resize((round(im.width*h/im.height),h),Image.Resampling.LANCZOS)
+            sheet.paste(im,(i*360+(360-im.width)//2,1500-h),im)
+        sheet.save(dest)
+        return [dest,bg]
     key=hashlib.sha256(b'pentatoon-composite-v2'+b''.join(Path(roster[x]).read_bytes() for x in ordered)).hexdigest()
     folder=root/'output_production_v2'/'composite_anchors'; folder.mkdir(parents=True,exist_ok=True)
     dest=folder/(key+'.png')
