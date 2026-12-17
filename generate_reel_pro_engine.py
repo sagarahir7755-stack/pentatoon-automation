@@ -39,7 +39,7 @@ def plan(path):
     require(isinstance(m["object_inventory"],dict) and all(isinstance(x,str) and x.strip() for x in m["object_inventory"].values()),"Object inventory missing")
     require(m.get("estimated_usd_per_generated_second") is None or (0<=m["estimated_usd_per_generated_second"]<=100 and m.get("rate_source")),"Invalid rate")
     shots=m["scenes"]; plans=[]; t=0; prev=None
-    require(3<=len(shots)<=13,"Invalid shot count")
+    require(len(shots)>=1,"At least one shot required")
     for i,s in enumerate(shots,1):
         d=s["seconds"]; vis=s["visible"]
         require(type(d) is int and d in DURATIONS and s["number"]==i and s["start"]==t and s["end"]==t+d,"Shot timecode mismatch")
@@ -96,7 +96,7 @@ def plan(path):
         fp=digest(canonical({"prompt":prompt,"refs":s["references"],"format":body["response_format"],"model":MODEL,"runner_sha":sha(Path(__file__)),"core_sha":sha(ROOT/"generate_test_reel.py")}))
         plans.append({"number":i,"seconds":d,"refs":refs,"prompt":prompt,"fingerprint":fp,"has_dialogue":bool(s["dialogue_turns"] or vocal)})
         t+=d
-    require(t==57 and t==m["total_seconds"],"Reel 11 total duration mismatch")
+    require(t==m["total_seconds"],"Declared timeline duration mismatch")
     require(any(p["has_dialogue"] for p in plans),"No dialogue")
     reuse=m.get("reuse",{})
     require(isinstance(reuse,dict) and set(reuse)<={str(p["number"]) for p in plans},"Invalid reuse map")

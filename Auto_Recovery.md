@@ -1055,3 +1055,6 @@ Apply these additive visual requirements to every applicable future new reel and
 
 ## Tiered extension checkpoint — 2026-12-17
 - Separate PRODUCTION_RULES_ADDENDUM_V2.md and pentatoon_v2_extensions.py, opt-in group packing and reaction/zoom hooks. Locked rules blob 8fedba575c2bad2260d6739156756ed4a847a39c untouched. Reel 8 logs verify native 3s. Offline unit tests supplied; execution and full integrated story fixture pending. No paid calls or dispatch. Digital cross-clip reaction reuse not implemented.
+
+## Quality-first unrestricted story length — 2026-12-17
+- User approves no total reel length or clip-count cap; 3s reactions for timing only, not cost. Historical 37s evidence is not a cap. Remove inherited Pro engine 13-shot/57s checks; retain timeline equality and all per-request, approval and delivery safety. Manual-only V2 Offline Verify (No Paid API) checks syntax, unit tests, four local zoom modes and locked rules hash; not dispatched. Historical reel-specific runners untouched.
