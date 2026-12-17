@@ -109,13 +109,19 @@ class Quality18(unittest.TestCase):
             root=Path(tmp); bg=root/'master.png'
             im=Image.new('RGB',(941,1672),'white')
             im.paste('red',(0,0,470,1672)); im.paste('blue',(470,0,941,1672)); im.save(bg)
+            source=bg.read_bytes()
             paths=[e.background_crop(bg,mode,root) for mode in e.BG_ANGLES]
             self.assertEqual(len(set(paths)),4)
             self.assertEqual(len({p.read_bytes() for p in paths}),4)
             for p in paths:
                 with Image.open(p) as img: self.assertEqual(img.size,(936,1664))
             self.assertEqual(e.background_crop(bg,e.BG_ANGLES[0],root),paths[0])
-            self.assertEqual(bg.read_bytes(),(root/'master.png').read_bytes())
+            self.assertEqual(bg.read_bytes(),source)
+
+    def test_camera_stare(self):
+        s=self.scene(['gandurollins','romanbhau']); s['prompt']='No camera stare. Looks directly at the lens.'
+        with self.assertRaisesRegex(ValueError,'Direct camera eye contact'):
+            self.validate(self.story(s))
 
     def test_vision_flags(self):
         from pentatoon_vision_qa import flag_observations
