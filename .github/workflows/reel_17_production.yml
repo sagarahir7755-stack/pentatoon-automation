@@ -1,0 +1,66 @@
+name: Pentatoon Reel 17 Toli Ka Dhoka - Pro Production
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: Approve 15 clips and 98 native seconds after offline preflight
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: pentatoon-reel17
+  cancel-in-progress: false
+jobs:
+  production:
+    if: ${{ github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt pillow
+      - name: Credential-free story preflight
+        run: |
+          test "$(git hash-object PRODUCTION_RULES.md)" = "8fedba575c2bad2260d6739156756ed4a847a39c"
+          python -m unittest test_pentatoon_v2_extensions -v
+          python artifact_cleanup.py --self-test
+          python generate_reel_pro.py --validate-only --manifest reels/reel_17_toli_ka_dhoka.json
+      - name: Cleanup older generated artifacts
+        if: ${{ inputs.approve_paid }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python artifact_cleanup.py --before-new-reel 17
+      - name: Approved production
+        if: ${{ inputs.approve_paid }}
+        env:
+          REEL_PRO_APPROVED: 'true'
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_pro.py --approve-paid --manifest reels/reel_17_toli_ka_dhoka.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.approve_paid }}
+        with:
+          name: final-reel-mp4
+          path: output_production_v2/pentatoon_reel_17_r1.mp4
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.approve_paid }}
+        with:
+          name: raw-clips-and-logs-backup
+          path: |
+            output_production_v2/
+            !output_production_v2/pentatoon_reel_17_r1.mp4
+          retention-days: 3
+          if-no-files-found: warn
