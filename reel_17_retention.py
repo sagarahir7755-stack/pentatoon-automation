@@ -13,7 +13,7 @@ def require(ok,message):
     if not ok: raise ValueError(message)
 
 def validate(story):
-    from cinematic_continuity import validate_plan
+    from cinematic_continuity import validate_plan, stage_side
     validate_plan(story)
     pp=story['postprocess']
     require(pp['final_visual_hold_seconds']==0.0,'No final freeze')
@@ -24,8 +24,8 @@ def validate(story):
         c=s['continuity']; prompt=s['prompt'].lower()
         for who,side in c['sides'].items():
             key=(c['stage'],who)
-            require(key not in stage_sides or stage_sides[key]==side,'Stage side changed after cutaway')
-            stage_sides[key]=side
+            require(key not in stage_sides or stage_sides[key]==stage_side(side),'Stage side changed after cutaway')
+            stage_sides[key]=stage_side(side)
         turns=s['dialogue_turns']
         if turns:
             require(max(x['end'] for x in turns)<=s['seconds']-.35+1e-7 and '0.35s' in prompt and 'silently' in prompt,'Dialogue reaction tail missing')
