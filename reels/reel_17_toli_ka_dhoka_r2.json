@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "reel": 17,
+  "revision": 2,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Toli Ka Dhoka",
+  "story_summary": "Village friends discuss a rival group, an old betrayal sparks a cartoon chase and a second comic encounter.",
+  "native_total_seconds": 98,
+  "total_seconds": 98,
+  "frames": 2352,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "native_dimensions": [
+    720,
+    1280
+  ],
+  "final_dimensions": [
+    1080,
+    1920
+  ],
+  "cast": [
+    "gandurollins",
+    "romanbhau",
+    "tinbambroz",
+    "lokandkeys"
+  ],
+  "background": "backgrounds/village_bg.png",
+  "watermark": "assets/logo.png",
+  "reference_limit": 3,
+  "reference_strategy": "Direct 1–2 or local composite 3–4 plus background",
+  "bgm": {
+    "path": "bgm/cartoon_comedy_2.mp3",
+    "speed": 1,
+    "base_gain_db": -19,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2
+  },
+  "postprocess": {
+    "impact_windows": [
+      {
+        "id": "hit0",
+        "scene": 12,
+        "planned": 2.8,
+        "search": [
+          2.2,
+          3
+        ],
+        "sfx": "slap",
+        "zoom": true,
+        "allow_planned_fallback": true
+      },
+      {
+        "id": "hit1",
+        "scene": 14,
+        "planned": 2.8,
+        "search": [
+          2.2,
+          3
+        ],
+        "sfx": "slap",
+        "zoom": true,
+        "allow_planned_fallback": true
+      },
+      {
+        "id": "hit2",
+        "scene": 14,
+        "planned": 5.5,
+        "search": [
+          3.2,
+          5.8
+        ],
+        "sfx": "slam",
+        "zoom": true,
+        "allow_planned_fallback": true
+      }
+    ],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      72,
+      270
+    ],
+    "max_logo_dimensions": [
+      144,
+      144
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0,
+    "action_speed_segments": {},
+    "running_pan": {
+      "13": {
+        "zoom": 1.12,
+        "direction": "right"
+      }
+    },
+    "visual_filter": "scale=1080:1920:flags=lanczos,cas=0.35,eq=contrast=1.04:saturation=1.06,setsar=1",
+    "encoder": {
+      "codec": "libx264",
+      "crf": 17,
+      "preset": "medium",
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart"
+    },
+    "bgm_dip_scenes": [
+      12,
+      14
+    ],
+    "sfx_events": [
+      {
+        "scene": 13,
+        "at": 0,
+        "kind": "chase"
+      },
+      {
+        "scene": 15,
+        "at": 0,
+        "kind": "dizzy"
+      }
+    ]
+  },
+  "assets": {
+    "characters/gandurollins.png": {
+      "size": 1497281,
+      "git_blob": "4800a6125779b9b585fcd07831cde655cfddf22e",
+      "sha256": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa"
+    },
+    "characters/lokandkeys.png": {
+      "size": 2115958,
+      "git_blob": "79b20a6d6db28a0963ce08b4819903184de59b55",
+      "sha256": "ce3024d1b696235e5c74dcd7b6146c00b3874499cebe5bee5499bab51b9cd7c5"
+    },
+    "characters/romanbhau.png": {
+      "size": 1557194,
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
+    },
+    "characters/tinbambroz.png": {
+      "size": 1580849,
+      "git_blob": "4d2ccac5c64ee3ecfec013532772ce271efeadc1",
+      "sha256": "02ef4f5f026ec5bb2e328d37ead0fa1ac0f68641fbf58f2c9888c3a442edc907"
+    },
+    "backgrounds/village_bg.png": {
+      "size": 2927327,
+      "git_blob": "bab30951561ed9b725c92d627b3e4a06c6c232f5",
+      "sha256": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8"
+    },
+    "bgm/cartoon_comedy_2.mp3": {
+      "size": 3618073,
+      "git_blob": "a5fda741d8e6cfcbe7290f13b9cb77e0498a0147",
+      "sha256": "a2edc62afe142a3a388eb344cc0936dc8f15e559222ddd83ccd940225deb8a04"
+    },
+    "assets/logo.png": {
+      "size": 4982302,
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 10,
+      "start": 0,
+      "end": 10,
+      "visible": [
+        "gandurollins",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "tinbambroz",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "opening": "Frame 1 mid-action forehead slap and wild gestures; Roman arms crossed annoyed.",
+      "closing": "Frame 1 mid-action forehead slap and wild gestures; Roman arms crossed annoyed.",
+      "beats": [
+        "Frame 1 mid-action forehead slap and wild gestures; Roman arms crossed annoyed."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "text": "Are o romanwa, u sasuri numbers wali toli ne aajkal har episode me jeena haram kar diya hai, har episode me aake baja dete hain! Tohri to us se bilkul nahi banti, tu leader hai kuch kar na iska!",
+          "start": 0,
+          "end": 9.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins LEFT standing; romanbhau RIGHT standing. Frame 1 mid-action forehead slap and wild gestures; Roman arms crossed annoyed. Exact dialogue: [{\"speaker\":\"gandurollins\",\"text\":\"Are o romanwa, u sasuri numbers wali toli ne aajkal har episode me jeena haram kar diya hai, har episode me aake baja dete hain! Tohri to us se bilkul nahi banti, tu leader hai kuch kar na iska!\",\"start\":0,\"end\":9.65}]. Vocal reactions: []. gandurollins speaks with clear expressive lip-sync; romanbhau listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "LEFT",
+          "romanbhau": "RIGHT"
+        },
+        "poses": {
+          "gandurollins": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left",
+        "mid_action_hook": true
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 2,
+      "seconds": 5,
+      "start": 10,
+      "end": 15,
+      "visible": [
+        "gandurollins",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "tinbambroz",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "opening": "Over-the-shoulder 3/4 Roman, Rollins blurred left shoulder; exasperated head shake.",
+      "closing": "Over-the-shoulder 3/4 Roman, Rollins blurred left shoulder; exasperated head shake.",
+      "beats": [
+        "Over-the-shoulder 3/4 Roman, Rollins blurred left shoulder; exasperated head shake."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "text": "Ka kare rollinwa budbad, u toli hi aisi hai!",
+          "start": 0,
+          "end": 4.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins LEFT standing; romanbhau RIGHT standing. Over-the-shoulder 3/4 Roman, Rollins blurred left shoulder; exasperated head shake. Exact dialogue: [{\"speaker\":\"romanbhau\",\"text\":\"Ka kare rollinwa budbad, u toli hi aisi hai!\",\"start\":0,\"end\":4.65}]. Vocal reactions: []. romanbhau speaks with clear expressive lip-sync; gandurollins listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "LEFT",
+          "romanbhau": "RIGHT"
+        },
+        "poses": {
+          "gandurollins": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 3,
+      "seconds": 5,
+      "start": 15,
+      "end": 20,
+      "visible": [
+        "tinbambroz"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "romanbhau",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/tinbambroz.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "front_3_4_chase",
+      "opening": "Original funny sung jingle, brisk walking front 3/4 tracking, moving village background, no treadmill.",
+      "closing": "Original funny sung jingle, brisk walking front 3/4 tracking, moving village background, no treadmill.",
+      "beats": [
+        "Original funny sung jingle, brisk walking front 3/4 tracking, moving village background, no treadmill."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "tinbambroz",
+          "text": "Arre jhoom-jhoom ke chale bambrozwa, gali-gali sab dekhe ho!",
+          "start": 0,
+          "end": 4.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. tinbambroz LEFT standing. Original funny sung jingle, brisk walking front 3/4 tracking, moving village background, no treadmill. Exact dialogue: [{\"speaker\":\"tinbambroz\",\"text\":\"Arre jhoom-jhoom ke chale bambrozwa, gali-gali sab dekhe ho!\",\"start\":0,\"end\":4.65}]. Vocal reactions: []. tinbambroz speaks with clear expressive lip-sync; . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "front_3_4_chase",
+        "kind": "other",
+        "stage": "arrival",
+        "sides": {
+          "tinbambroz": "LEFT"
+        },
+        "poses": {
+          "tinbambroz": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      }
+    },
+    {
+      "number": 4,
+      "seconds": 5,
+      "start": 20,
+      "end": 25,
+      "visible": [
+        "gandurollins",
+        "tinbambroz",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/tinbambroz.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "group_medium",
+      "opening": "Same level dirt road, equal adult heights, boots on one baseline, Bambroz 95% of Rollins standing height, broad adult build. Conversational semicircle, Rollins left facing right, Roman right facing inward, Bambroz enters from right then settles mid-left center angled 3/4 LEFT toward both men, never lens. No foreground enlargement or background shrinking.",
+      "closing": "Same level dirt road, equal adult heights, boots on one baseline, Bambroz 95% of Rollins standing height, broad adult build. Conversational semicircle, Rollins left facing right, Roman right facing inward, Bambroz enters from right then settles mid-left center angled 3/4 LEFT toward both men, never lens. No foreground enlargement or background shrinking.",
+      "beats": [
+        "Same level dirt road, equal adult heights, boots on one baseline, Bambroz 95% of Rollins standing height, broad adult build. Conversational semicircle, Rollins left facing right, Roman right facing inward, Bambroz enters from right then settles mid-left center angled 3/4 LEFT toward both men, never lens. No foreground enlargement or background shrinking."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "tinbambroz",
+          "text": "Ka haal bhailog, sab maje me?",
+          "start": 0,
+          "end": 4.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins far-left standing; tinbambroz mid-left standing; romanbhau far-right standing. Composite sheet identifies three separate characters; staggered 9:16 no overlap max-1 active speaker, equal-height Bambroz on shared baseline. Same level dirt road, equal adult heights, boots on one baseline, Bambroz 95% of Rollins standing height, broad adult build. Conversational semicircle, Rollins left facing right, Roman right facing inward, Bambroz enters from right then settles mid-left center angled 3/4 LEFT toward both men, never lens. No foreground enlargement or background shrinking. Exact dialogue: [{\"speaker\":\"tinbambroz\",\"text\":\"Ka haal bhailog, sab maje me?\",\"start\":0,\"end\":4.65}]. Vocal reactions: []. tinbambroz speaks with clear expressive lip-sync; gandurollins listens silently with mouth firmly closed and reactive eyebrows; romanbhau listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "group_medium",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "far-left",
+          "tinbambroz": "mid-left",
+          "romanbhau": "far-right"
+        },
+        "poses": {
+          "gandurollins": "standing",
+          "tinbambroz": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "shot_type": "GROUP_3_4",
+      "camera_zoom_mode": "DIALOGUE_BREATH",
+      "composite_layout": "equal_adult_baseline"
+    },
+    {
+      "number": 5,
+      "seconds": 10,
+      "start": 25,
+      "end": 35,
+      "visible": [
+        "tinbambroz",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/tinbambroz.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "opening": "Over-the-shoulder 3/4 Roman gestures, Bambroz serious.",
+      "closing": "Over-the-shoulder 3/4 Roman gestures, Bambroz serious.",
+      "beats": [
+        "Over-the-shoulder 3/4 Roman gestures, Bambroz serious."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "text": "Kahe ka maja bhai, hamri kushti me ek number wali toli aayi hai jo har episode me sabki baja de rahe, usi ko lekar pareshan hain ham log!",
+          "start": 0,
+          "end": 9.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. tinbambroz LEFT standing; romanbhau RIGHT standing. Over-the-shoulder 3/4 Roman gestures, Bambroz serious. Exact dialogue: [{\"speaker\":\"romanbhau\",\"text\":\"Kahe ka maja bhai, hamri kushti me ek number wali toli aayi hai jo har episode me sabki baja de rahe, usi ko lekar pareshan hain ham log!\",\"start\":0,\"end\":9.65}]. Vocal reactions: []. romanbhau speaks with clear expressive lip-sync; tinbambroz listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "tinbambroz": "LEFT",
+          "romanbhau": "RIGHT"
+        },
+        "poses": {
+          "tinbambroz": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 6,
+      "seconds": 7,
+      "start": 35,
+      "end": 42,
+      "visible": [
+        "tinbambroz"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "romanbhau",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/tinbambroz.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "50mm bokeh, 3/4 right, suspicious eyebrow.",
+      "closing": "50mm bokeh, 3/4 right, suspicious eyebrow.",
+      "beats": [
+        "50mm bokeh, 3/4 right, suspicious eyebrow."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "tinbambroz",
+          "text": "Achha, aaj se jaise 10 saal pehle ham logon ki toli thi, uka copy kiye ka ee log?",
+          "start": 0,
+          "end": 6.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. tinbambroz LEFT standing. 50mm bokeh, 3/4 right, suspicious eyebrow. Exact dialogue: [{\"speaker\":\"tinbambroz\",\"text\":\"Achha, aaj se jaise 10 saal pehle ham logon ki toli thi, uka copy kiye ka ee log?\",\"start\":0,\"end\":6.65}]. Vocal reactions: []. tinbambroz speaks with clear expressive lip-sync; . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "tinbambroz": "LEFT"
+        },
+        "poses": {
+          "tinbambroz": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 7,
+      "seconds": 7,
+      "start": 42,
+      "end": 49,
+      "visible": [
+        "gandurollins"
+      ],
+      "offscreen": [
+        "romanbhau",
+        "tinbambroz",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reverse_medium",
+      "opening": "50mm waist-up reverse 3/4 LEFT profile, eyes strictly off-camera LEFT at Bambroz eye height, hand gestures toward left edge. Never turns or smiles toward lens throughout 0–7s.",
+      "closing": "50mm waist-up reverse 3/4 LEFT profile, eyes strictly off-camera LEFT at Bambroz eye height, hand gestures toward left edge. Never turns or smiles toward lens throughout 0–7s.",
+      "beats": [
+        "50mm waist-up reverse 3/4 LEFT profile, eyes strictly off-camera LEFT at Bambroz eye height, hand gestures toward left edge. Never turns or smiles toward lens throughout 0–7s."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "text": "Ek dam sahi samjhe, lekin audience ko ee toli hamri toli jaisi thi utni pasand nahi aa rahi!",
+          "start": 0,
+          "end": 6.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins LEFT standing. 50mm waist-up reverse 3/4 LEFT profile, eyes strictly off-camera LEFT at Bambroz eye height, hand gestures toward left edge. Never turns or smiles toward lens throughout 0–7s. Exact dialogue: [{\"speaker\":\"gandurollins\",\"text\":\"Ek dam sahi samjhe, lekin audience ko ee toli hamri toli jaisi thi utni pasand nahi aa rahi!\",\"start\":0,\"end\":6.65}]. Vocal reactions: []. gandurollins speaks with clear expressive lip-sync; . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "reverse_medium",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "LEFT"
+        },
+        "poses": {
+          "gandurollins": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 8,
+      "seconds": 8,
+      "start": 49,
+      "end": 57,
+      "visible": [
+        "gandurollins",
+        "tinbambroz",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/tinbambroz.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "group_medium",
+      "opening": "Same level dirt road, feet aligned, Bambroz 95% of Rollins standing height, broad adult build, no miniature or distant placement. Tight conversational triangle, Rollins far-left looks at Bambroz, Bambroz mid-left center angled 3/4 LEFT points at Rollins chest, Roman far-right angry glare at Rollins. Nobody looks at lens throughout, especially 6.5–8s.",
+      "closing": "Same level dirt road, feet aligned, Bambroz 95% of Rollins standing height, broad adult build, no miniature or distant placement. Tight conversational triangle, Rollins far-left looks at Bambroz, Bambroz mid-left center angled 3/4 LEFT points at Rollins chest, Roman far-right angry glare at Rollins. Nobody looks at lens throughout, especially 6.5–8s.",
+      "beats": [
+        "Same level dirt road, feet aligned, Bambroz 95% of Rollins standing height, broad adult build, no miniature or distant placement. Tight conversational triangle, Rollins far-left looks at Bambroz, Bambroz mid-left center angled 3/4 LEFT points at Rollins chest, Roman far-right angry glare at Rollins. Nobody looks at lens throughout, especially 6.5–8s."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "tinbambroz",
+          "text": "Hamri toli achhi thi lekin tu sasur ke nati tune bigaad din thi, tune ee romanwa ke peeth peeche kursi de maari thi!",
+          "start": 0,
+          "end": 7.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins far-left standing; tinbambroz mid-left standing; romanbhau far-right standing. Composite sheet identifies three separate characters; staggered 9:16 no overlap max-1 active speaker, equal-height Bambroz on shared baseline. Same level dirt road, feet aligned, Bambroz 95% of Rollins standing height, broad adult build, no miniature or distant placement. Tight conversational triangle, Rollins far-left looks at Bambroz, Bambroz mid-left center angled 3/4 LEFT points at Rollins chest, Roman far-right angry glare at Rollins. Nobody looks at lens throughout, especially 6.5–8s. Exact dialogue: [{\"speaker\":\"tinbambroz\",\"text\":\"Hamri toli achhi thi lekin tu sasur ke nati tune bigaad din thi, tune ee romanwa ke peeth peeche kursi de maari thi!\",\"start\":0,\"end\":7.65}]. Vocal reactions: []. tinbambroz speaks with clear expressive lip-sync; gandurollins listens silently with mouth firmly closed and reactive eyebrows; romanbhau listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "group_medium",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "far-left",
+          "tinbambroz": "mid-left",
+          "romanbhau": "far-right"
+        },
+        "poses": {
+          "gandurollins": "standing",
+          "tinbambroz": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "shot_type": "GROUP_3_4",
+      "camera_zoom_mode": "DIALOGUE_BREATH",
+      "composite_layout": "equal_adult_baseline"
+    },
+    {
+      "number": 9,
+      "seconds": 3,
+      "start": 57,
+      "end": 60,
+      "visible": [
+        "gandurollins",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "tinbambroz",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reaction_medium",
+      "opening": "Chest-up double reaction, guilty sweating grin and angry sideways stare, both mouths closed.",
+      "closing": "Chest-up double reaction, guilty sweating grin and angry sideways stare, both mouths closed.",
+      "beats": [
+        "Chest-up double reaction, guilty sweating grin and angry sideways stare, both mouths closed."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins LEFT standing; romanbhau RIGHT standing. Chest-up double reaction, guilty sweating grin and angry sideways stare, both mouths closed. Exact dialogue: []. Vocal reactions: []. . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "reaction_medium",
+        "kind": "reaction",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "LEFT",
+          "romanbhau": "RIGHT"
+        },
+        "poses": {
+          "gandurollins": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "shot_type": "REACTION_DOUBLE",
+      "camera_zoom_mode": "REACTION_ZOOM_IN"
+    },
+    {
+      "number": 10,
+      "seconds": 7,
+      "start": 60,
+      "end": 67,
+      "visible": [
+        "tinbambroz"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "romanbhau",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/tinbambroz.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Low-angle solo, proud collar pop and grin.",
+      "closing": "Low-angle solo, proud collar pop and grin.",
+      "beats": [
+        "Low-angle solo, proud collar pop and grin."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "tinbambroz",
+          "text": "Aur sun romanwa, main to ab doosri company me bahut bada star hoon, achha hua maine tohri company chhod di!",
+          "start": 0,
+          "end": 6.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. tinbambroz LEFT standing. Low-angle solo, proud collar pop and grin. Exact dialogue: [{\"speaker\":\"tinbambroz\",\"text\":\"Aur sun romanwa, main to ab doosri company me bahut bada star hoon, achha hua maine tohri company chhod di!\",\"start\":0,\"end\":6.65}]. Vocal reactions: []. tinbambroz speaks with clear expressive lip-sync; . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "tinbambroz": "LEFT"
+        },
+        "poses": {
+          "tinbambroz": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 11,
+      "seconds": 6,
+      "start": 67,
+      "end": 73,
+      "visible": [
+        "tinbambroz",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/tinbambroz.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "opening": "Reverse over-the-shoulder 3/4 warning, Roman grim nod.",
+      "closing": "Reverse over-the-shoulder 3/4 warning, Roman grim nod.",
+      "beats": [
+        "Reverse over-the-shoulder 3/4 warning, Roman grim nod."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "tinbambroz",
+          "text": "Aur tu bhi ee sasure rollinwa ke saath zyada na ghoom, ee phir se dhoka dega!",
+          "start": 0,
+          "end": 5.65
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. tinbambroz LEFT standing; romanbhau RIGHT standing. Reverse over-the-shoulder 3/4 warning, Roman grim nod. Exact dialogue: [{\"speaker\":\"tinbambroz\",\"text\":\"Aur tu bhi ee sasure rollinwa ke saath zyada na ghoom, ee phir se dhoka dega!\",\"start\":0,\"end\":5.65}]. Vocal reactions: []. tinbambroz speaks with clear expressive lip-sync; romanbhau listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "village_conversation",
+        "sides": {
+          "tinbambroz": "LEFT",
+          "romanbhau": "RIGHT"
+        },
+        "poses": {
+          "tinbambroz": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 12,
+      "seconds": 6,
+      "start": 73,
+      "end": 79,
+      "visible": [
+        "gandurollins",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "tinbambroz",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "opening": "Knee-up action, Roman standing right delivers cartoon slap 2.2–3.0s, Rollins recoils left clutching red cheek, spins stumbling 3–5.6s, Roman winds up.",
+      "closing": "Knee-up action, Roman standing right delivers cartoon slap 2.2–3.0s, Rollins recoils left clutching red cheek, spins stumbling 3–5.6s, Roman winds up.",
+      "beats": [
+        "Knee-up action, Roman standing right delivers cartoon slap 2.2–3.0s, Rollins recoils left clutching red cheek, spins stumbling 3–5.6s, Roman winds up."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "text": "Sahi kaha bambroz bhai!",
+          "start": 0,
+          "end": 1.8
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [
+        {
+          "start": 2.2,
+          "end": 3
+        }
+      ],
+      "prompt": "Exactly 6s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins LEFT standing; romanbhau RIGHT standing. Knee-up action, Roman standing right delivers cartoon slap 2.2–3.0s, Rollins recoils left clutching red cheek, spins stumbling 3–5.6s, Roman winds up. Exact dialogue: [{\"speaker\":\"romanbhau\",\"text\":\"Sahi kaha bambroz bhai!\",\"start\":0,\"end\":1.8}]. Vocal reactions: []. romanbhau speaks with clear expressive lip-sync; gandurollins listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "village_conversation",
+        "sides": {
+          "gandurollins": "LEFT",
+          "romanbhau": "RIGHT"
+        },
+        "poses": {
+          "gandurollins": "standing",
+          "romanbhau": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "FIGHT_COMEDY_ZOOM"
+    },
+    {
+      "number": 13,
+      "seconds": 8,
+      "start": 79,
+      "end": 87,
+      "visible": [
+        "gandurollins",
+        "romanbhau"
+      ],
+      "offscreen": [
+        "tinbambroz",
+        "lokandkeys"
+      ],
+      "references": [
+        "characters/gandurollins.png",
+        "characters/romanbhau.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "opening": "Pure 90-degree side-profile lateral tracking, village reference only side-view color lighting trees fences, no central vanishing point. Rollins RIGHT x72–80% ahead, Roman LEFT x16–26% behind, clear 40% gap throughout. Both sprint LEFT to RIGHT, long explosive strides, high knees, forward lean, pumping arms, dust, Rollins looks back over left shoulder. Camera tracks parallel at sprint speed, background streaks RIGHT to LEFT with strong motion blur. No treadmill, no frontal view, no side-by-side, no pauses. Say dhokebaaz ONCE only.",
+      "closing": "Pure 90-degree side-profile lateral tracking, village reference only side-view color lighting trees fences, no central vanishing point. Rollins RIGHT x72–80% ahead, Roman LEFT x16–26% behind, clear 40% gap throughout. Both sprint LEFT to RIGHT, long explosive strides, high knees, forward lean, pumping arms, dust, Rollins looks back over left shoulder. Camera tracks parallel at sprint speed, background streaks RIGHT to LEFT with strong motion blur. No treadmill, no frontal view, no side-by-side, no pauses. Say dhokebaaz ONCE only.",
+      "beats": [
+        "Pure 90-degree side-profile lateral tracking, village reference only side-view color lighting trees fences, no central vanishing point. Rollins RIGHT x72–80% ahead, Roman LEFT x16–26% behind, clear 40% gap throughout. Both sprint LEFT to RIGHT, long explosive strides, high knees, forward lean, pumping arms, dust, Rollins looks back over left shoulder. Camera tracks parallel at sprint speed, background streaks RIGHT to LEFT with strong motion blur. No treadmill, no frontal view, no side-by-side, no pauses. Say dhokebaaz ONCE only."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "gandurollins",
+          "text": "Ae bachao re koi!",
+          "start": 0,
+          "end": 3.2
+        },
+        {
+          "speaker": "romanbhau",
+          "text": "Ruk sasure dhokebaaz!",
+          "start": 3.6,
+          "end": 6.8
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. gandurollins RIGHT running; romanbhau LEFT running. Pure 90-degree side-profile lateral tracking, village reference only side-view color lighting trees fences, no central vanishing point. Rollins RIGHT x72–80% ahead, Roman LEFT x16–26% behind, clear 40% gap throughout. Both sprint LEFT to RIGHT, long explosive strides, high knees, forward lean, pumping arms, dust, Rollins looks back over left shoulder. Camera tracks parallel at sprint speed, background streaks RIGHT to LEFT with strong motion blur. No treadmill, no frontal view, no side-by-side, no pauses. Say dhokebaaz ONCE only. Exact dialogue: [{\"speaker\":\"gandurollins\",\"text\":\"Ae bachao re koi!\",\"start\":0,\"end\":3.2},{\"speaker\":\"romanbhau\",\"text\":\"Ruk sasure dhokebaaz!\",\"start\":3.6,\"end\":6.8}]. Vocal reactions: []. gandurollins speaks with clear expressive lip-sync; romanbhau listens silently with mouth firmly closed and reactive eyebrows. romanbhau speaks with clear expressive lip-sync; gandurollins listens silently with mouth firmly closed and reactive eyebrows. Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "chase",
+        "stage": "lateral_chase_new_axis",
+        "sides": {
+          "gandurollins": "RIGHT",
+          "romanbhau": "LEFT"
+        },
+        "poses": {
+          "gandurollins": "running",
+          "romanbhau": "running"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "travel": "right"
+      }
+    },
+    {
+      "number": 14,
+      "seconds": 8,
+      "start": 87,
+      "end": 95,
+      "visible": [
+        "lokandkeys",
+        "tinbambroz"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/lokandkeys.png",
+        "characters/tinbambroz.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "opening": "Lokandkeys struts and laughs 0–2s, Bambroz slap 2.2–3s then connected rapid ragdoll lift and slam 3.2–5.8s, Lokandkeys flat left, Bambroz standing right glaring, dust, no realistic injury.",
+      "closing": "Lokandkeys struts and laughs 0–2s, Bambroz slap 2.2–3s then connected rapid ragdoll lift and slam 3.2–5.8s, Lokandkeys flat left, Bambroz standing right glaring, dust, no realistic injury.",
+      "beats": [
+        "Lokandkeys struts and laughs 0–2s, Bambroz slap 2.2–3s then connected rapid ragdoll lift and slam 3.2–5.8s, Lokandkeys flat left, Bambroz standing right glaring, dust, no realistic injury."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [
+        {
+          "start": 0,
+          "end": 2,
+          "speakers": [
+            "lokandkeys"
+          ],
+          "action": "Hehehehe!"
+        }
+      ],
+      "impact_intervals": [
+        {
+          "start": 2.2,
+          "end": 3
+        },
+        {
+          "start": 3.2,
+          "end": 5.8
+        }
+      ],
+      "prompt": "Exactly 8s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. lokandkeys LEFT standing then fallen; tinbambroz RIGHT standing. Lokandkeys struts and laughs 0–2s, Bambroz slap 2.2–3s then connected rapid ragdoll lift and slam 3.2–5.8s, Lokandkeys flat left, Bambroz standing right glaring, dust, no realistic injury. Exact dialogue: []. Vocal reactions: [{\"start\":0,\"end\":2,\"speakers\":[\"lokandkeys\"],\"action\":\"Hehehehe!\"}]. . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "second_encounter",
+        "sides": {
+          "lokandkeys": "LEFT",
+          "tinbambroz": "RIGHT"
+        },
+        "poses": {
+          "lokandkeys": "standing then fallen",
+          "tinbambroz": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "camera_zoom_mode": "FIGHT_COMEDY_ZOOM"
+    },
+    {
+      "number": 15,
+      "seconds": 3,
+      "start": 95,
+      "end": 98,
+      "visible": [
+        "lokandkeys"
+      ],
+      "offscreen": [
+        "gandurollins",
+        "romanbhau",
+        "tinbambroz"
+      ],
+      "references": [
+        "characters/lokandkeys.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reaction_medium",
+      "opening": "High-angle ground close-up, Lokandkeys clutching cheek and lower back, teary pain grimace, no smile, groans Aaaaiiyyaa...",
+      "closing": "High-angle ground close-up, Lokandkeys clutching cheek and lower back, teary pain grimace, no smile, groans Aaaaiiyyaa...",
+      "beats": [
+        "High-angle ground close-up, Lokandkeys clutching cheek and lower back, teary pain grimace, no smile, groans Aaaaiiyyaa..."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [
+        {
+          "start": 0,
+          "end": 2.6,
+          "speakers": [
+            "lokandkeys"
+          ],
+          "action": "Aaaaiiyyaa..."
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s 9:16 original fictional 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, contact shadows, rim light, secondary motion, dust, 35–50mm lens, no AI impact shake or punch zoom. lokandkeys LEFT lying on ground. High-angle ground close-up, Lokandkeys clutching cheek and lower back, teary pain grimace, no smile, groans Aaaaiiyyaa... Exact dialogue: []. Vocal reactions: [{\"start\":0,\"end\":2.6,\"speakers\":[\"lokandkeys\"],\"action\":\"Aaaaiiyyaa...\"}]. . Finish dialogue 0.35s before end and hold silently. No invented speech, no overlap, no role swap. Non-graphic cartoon comedy.",
+      "continuity": {
+        "shot": "reaction_medium",
+        "kind": "reaction",
+        "stage": "second_encounter",
+        "sides": {
+          "lokandkeys": "LEFT"
+        },
+        "poses": {
+          "lokandkeys": "lying on ground"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left"
+      },
+      "shot_type": "REACTION_SOLO",
+      "camera_zoom_mode": "REACTION_ZOOM_IN"
+    }
+  ],
+  "model": "gemini-omni-1.2-flash",
+  "estimated_usd_per_generated_second": null,
+  "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
+  "production_hold": {
+    "active": false,
+    "authorization": "new_reel17_r2_manual_only"
+  },
+  "telegram_delivery": {
+    "schema_version": 1,
+    "editorial_review": true,
+    "public_names": {
+      "gandurollins": "Rollins",
+      "romanbhau": "Roman",
+      "tinbambroz": "Bambroz",
+      "lokandkeys": "Keys"
+    },
+    "generated_images": [],
+    "keyframe_fallback": [
+      {
+        "scene": 4,
+        "offset_seconds": 2
+      },
+      {
+        "scene": 8,
+        "offset_seconds": 4
+      },
+      {
+        "scene": 9,
+        "offset_seconds": 1
+      },
+      {
+        "scene": 14,
+        "offset_seconds": 6.5
+      }
+    ],
+    "teasers": {
+      "youtube": "New Reel Coming Tomorrow! Toli ka purana raaz. #PentaToon",
+      "facebook": "Kal dekhiye gaon ki nayi comedy! #PentaToon",
+      "instagram": "Purani dosti, naya hungama! #PentaToon"
+    },
+    "reels": {
+      "youtube": {
+        "title": "Toli Ka Dhoka | PentaToon",
+        "description": "Purani dosti ka raaz aur gaon ki cartoon comedy.\nhttps://youtube.com/@pentatoon7\nhttps://www.instagram.com/pentatoon7\nhttps://www.facebook.com/pentatoon7\n#PentaToon #HindiComedy",
+        "seo_tags": "PentaToon, Hindi cartoon, village comedy"
+      },
+      "facebook": "Purani toli ka raaz khula! #PentaToon #DesiComedy",
+      "instagram": "Dosti mein dhoka ya comedy? #PentaToon #ReelsIndia"
+    },
+    "pinned_comment": "Batao, purani toli mein sabse bada nautankibaaz kaun tha?"
+  },
+  "cache_source": {
+    "run_id": 49974610073,
+    "artifact_id": 17081650175,
+    "head_sha": "62e12fd1d659055f4f9f19707b05f7ac44f38a00",
+    "zip_sha256": "f62ed9b9ac11b1ba33e624ac717ffa6a61466b8cdd2916e1616214b215fcc401"
+  },
+  "repair_only": [
+    4,
+    7,
+    8,
+    13
+  ]
+}
