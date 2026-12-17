@@ -30,12 +30,18 @@ def plan(path):
     cast=m['cast']; bg=ROOT/m['background']
     cin.require(len(CHARACTERS)==33 and len(cast)==len(set(cast)) and set(cast)<=set(CHARACTERS),'Roster lock')
     cin.require(bg in BACKGROUNDS and m['watermark']=='assets/logo.png' and m['model']==cin.MODEL and m['fps']==24 and m['resolution']=='720p' and m['aspect_ratio']=='9:16' and m['native_dimensions']==[720,1280] and m['final_dimensions']==[1080,1920],'Format/asset lock')
-    cin.require(m['bgm']['path'] in ('bgm/cartoon_comedy_1.mp3','bgm/cartoon_comedy_2.mp3','bgm/cartoon_chase_1.mp3') and m['bgm']['speed']==1 and -19<=m['bgm']['base_gain_db']<=-18,'BGM lock')
+    gain=m['bgm']['base_gain_db']
+    cin.require(m['bgm']['path'] in ext.TRACKS and m['bgm']['speed']==1 and (-26<=gain<=-24 if m['reel']>=18 else -19<=gain<=-18),'BGM lock')
     expected={f'characters/{x}.png' for x in cast}|{m['background'],m['watermark'],m['bgm']['path']}
     cin.require(set(m['assets'])==expected,'Exact asset inventory')
     for name,pin in m['assets'].items():
         f=ROOT/name
         cin.require(f.is_file() and not f.is_symlink() and f.stat().st_size==pin['size'] and cin.sha(f)==pin['sha256'] and cin.git_blob(f)==pin['git_blob'],'Asset pin '+name)
+    # Reel 18+ effective prompts become the exact plan, snapshot and cache inputs.
+    # Never alter historical Reel 17 prompt bytes or packed references.
+    if m['reel']>=18:
+        ext.validate_quality18(m,CHARACTERS)
+    PACKED.clear()
     plans=[]; t=0; STORY=m
     for i,s in enumerate(m['scenes'],1):
         d=s['seconds']; vis=s['visible']; prompt=s['prompt']
@@ -50,7 +56,7 @@ def plan(path):
         for event in s.get('vocal_intervals',[])+s.get('impact_intervals',[]):
             cin.require(0<=event['start']<event['end']<=d,'Event timing lock')
         ext.validate(s,CHARACTERS)
-        refs=ext.pack(s,CHARACTERS,bg,ROOT)
+        refs=ext.pack_quality18(s,CHARACTERS,bg,ROOT) if m['reel']>=18 else ext.pack(s,CHARACTERS,bg,ROOT)
         PACKED[i]=refs
         body=payload(refs,prompt,d)
         fp=cin.digest(cin.canonical({'prompt':prompt,'refs':[{'path':r.relative_to(ROOT).as_posix(),'sha256':cin.sha(r)} for r in refs],'format':body['response_format'],'runner':cin.sha(Path(__file__)),'engine':cin.sha(Path(cin.__file__))}))
@@ -73,7 +79,10 @@ def plan(path):
 
 def payload(refs,prompt,seconds):
     cin.require(STORY is not None and type(seconds) is int and seconds in (3,5,6,7,8,10) and 2<=len(refs)<=3 and len(set(refs))==len(refs),'Request scope')
-    cin.require(refs[-1]==ROOT/STORY['background'] and (all(p in CHARACTERS.values() for p in refs[:-1]) or refs in PACKED.values()),'Original references only')
+    if STORY['reel']>=18:
+        cin.require(refs in PACKED.values(),'Only validated deterministic packed references')
+    else:
+        cin.require(refs[-1]==ROOT/STORY['background'] and (all(p in CHARACTERS.values() for p in refs[:-1]) or refs in PACKED.values()),'Original references only')
     return {'model':cin.MODEL,'input':[cin.core.image_part(p) for p in refs]+[{'type':'text','text':prompt}],'store':True,'background':False,'response_format':{'type':'video','duration':f'{seconds}s','aspect_ratio':'9:16','resolution':'720p','delivery':'uri'}}
 
 
