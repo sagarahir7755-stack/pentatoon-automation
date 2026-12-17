@@ -223,7 +223,10 @@ def main():
         local_assembly_check([p["seconds"] for p in plans])
         return
     # Same job must have passed its no-credential syntax, manifest and assembly check.
-    reuse=cache.prepare(m,plans,OUT); rate=m.get("estimated_usd_per_generated_second")
+    reuse=cache.prepare(m,plans,OUT)
+    if "repair_only" in m:
+        require(set(reuse)=={str(p["number"]) for p in plans if p["number"] not in m["repair_only"]},"Selective repair cache mismatch; no paid requests")
+    rate=m.get("estimated_usd_per_generated_second")
     ledger={"schema_version":3,"reel":m["reel"],"revision":m["revision"],"title":m["title"],"story_summary":m["story_summary"],"cast":m["cast"],"model":MODEL,"run_id":os.getenv("GITHUB_RUN_ID"),"commit":os.getenv("GITHUB_SHA"),"manifest_sha256":sha(args.manifest),"planned_seconds":m["total_seconds"],"planned_new_clips":len(plans)-len(reuse),"generation_attempts":0,"attempted_seconds":0,"generated_seconds_confirmed":0,"estimated_usd_per_generated_second":rate,"estimated_attempt_cost_usd":0 if rate is not None else None,"actual_billed_usd":None,"delivery":"not_started","scenes":{str(p["number"]):{"fingerprint":p["fingerprint"],"prompt_hash":p["prompt_hash"],"seconds":p["seconds"],"status":"pending"} for p in plans}}
     def save(): v2.write_json(OUT/"production_ledger.json",ledger)
     save(); paths={}
