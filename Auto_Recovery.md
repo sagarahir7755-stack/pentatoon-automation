@@ -1061,3 +1061,6 @@ Apply these additive visual requirements to every applicable future new reel and
 
 ## Reel 17 story preflight correction
 - Reel 17 manifest and manual production workflow committed separately; 15 clips, 98 native seconds. First credential-free run stopped at Shot or kind invalid. Support group_medium (clips 4/8) and reverse_medium (clip 7), with explicit cast/framing checks; normalize group slots to screen sides in both continuity validators. Static audit of all 15 scenes, timeline, dialogue rates, impact windows, delivery metadata and prompt hash path completed; full synthetic assembly execution still pending. No paid calls or dispatch. Locked rules blob unchanged.
+
+## Reel 17 R2 selective repair
+- Run 49974610073 (#2) successful; pinned raw artifact 17081650175, SHA256 f62ed9b9ac11b1ba33e624ac717ffa6a61466b8cdd2916e1616214b215fcc401. R2 repairs only 4,7,8,13 (28s); exact eleven cached clips required before any paid submission. Opt-in equal baseline composite, off-lens reverse eyeline and new rightward lateral chase axis. Manual workflow reel_17_r2_repair.yml; unchecked preflight validates source archive and cache; no cleanup during repair. No dispatch or paid calls; runtime preflight pending. Locked rules unchanged.
