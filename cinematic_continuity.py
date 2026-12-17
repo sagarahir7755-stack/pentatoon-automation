@@ -1,5 +1,6 @@
 """Reel 17+ continuity: frame-preserving visual joins and safe ambience bridges."""
 import math
+import pentatoon_v2_extensions as ext
 import subprocess
 from pathlib import Path
 
@@ -25,9 +26,9 @@ def validate_plan(story):
         c = s['continuity']; visible = s['visible']; prompt = s['prompt'].lower()
         require(c['shot'] in SHOTS and c['kind'] in ('dialogue','action','chase','reaction','other'), 'Shot or kind invalid')
         require(isinstance(c['stage'], str) and c['stage'], 'Stage required')
-        require(1 <= len(visible) <= 2 and len(set(visible)) == len(visible), 'Two-character cap')
+        ext.validate(s,visible)
         require(set(c['sides']) == set(visible) == set(c['poses']), 'Side/pose assignments required')
-        require(all(v in ('LEFT','RIGHT','CENTER') for v in c['sides'].values()) and len(set(c['sides'].values())) == len(visible), 'Side lock invalid')
+        require(all(v in (ext.SLOTS if len(visible)>2 else ('LEFT','RIGHT','CENTER')) for v in c['sides'].values()) and len(set(c['sides'].values())) == len(visible), 'Side lock invalid')
         require(all(isinstance(v,str) and v.strip() for v in c['poses'].values()), 'Explicit standing/falling role required')
         require(c['headroom_percent'] == 15 and c['eye_line'] == 'upper_third', 'Medium framing scale targets')
         require('15% headroom' in prompt and 'upper-third' in prompt and 'no camera stare' in prompt, 'Actual prompt scale/eyeline lock required')

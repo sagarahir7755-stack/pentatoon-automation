@@ -1,5 +1,6 @@
 """Local, frame-exact action retiming. No external service or generation call."""
 import array
+import pentatoon_v2_extensions as ext
 import copy
 import sys
 import wave
@@ -36,7 +37,7 @@ def render_story(story):
     result=copy.deepcopy(story); cursor=0; maps={}
     spec=story['postprocess']['action_speed_segments']
     for s in result['scenes']:
-        n=s['number']; parts=segments(round(s['seconds']*FPS),spec.get(str(n),[])); maps[n]=parts
+        n=s['number']; parts=segments(round(s['seconds']*FPS),spec.get(str(n),[])); parts=ext.parts(s,parts); maps[n]=parts
         frames=sum(c for a,b,c in parts)
         s['start']=cursor/FPS; s['seconds']=frames/FPS; cursor+=frames; s['end']=cursor/FPS
         for e in s['dialogue_turns']+s.get('vocal_intervals',[])+s.get('impact_intervals',[]):
@@ -77,7 +78,7 @@ def audio_graph(parts):
 
 
 def retime_audio(cin, samples, parts, work, n):
-    if all(b-a==c for a,b,c in parts): return samples
+    if all(b-a==c for a,b,c in parts): return samples[parts[0][0]*SPF*2:parts[-1][1]*SPF*2]
     src=Path(work)/f'action_{n}_source.wav'; dest=Path(work)/f'action_{n}_retimed.wav'
     data=array.array('h',samples)
     if sys.byteorder!='little': data.byteswap()

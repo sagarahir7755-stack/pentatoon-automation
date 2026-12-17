@@ -10,6 +10,8 @@ import reel_17_retention as retention
 import reel_17_polish as polish
 import reel_16_speed as speed
 import telegram_delivery as delivery
+import pentatoon_v2_extensions as ext
+PACKED={}
 
 STORY=None
 SUBMITTED=set()
@@ -38,7 +40,7 @@ def plan(path):
     for i,s in enumerate(m['scenes'],1):
         d=s['seconds']; vis=s['visible']; prompt=s['prompt']
         cin.require(s['number']==i and s['start']==t and s['end']==t+d and type(d) is int and d in (3,5,6,7,8,10),'Native timeline lock')
-        cin.require(1<=len(vis)<=2 and len(set(vis))==len(vis) and set(vis)<=set(cast) and set(s['offscreen'])==set(cast)-set(vis),'Cast/offscreen lock')
+        cin.require(1<=len(vis)<=4 and len(set(vis))==len(vis) and set(vis)<=set(cast) and set(s['offscreen'])==set(cast)-set(vis),'Cast/offscreen lock')
         refs=[CHARACTERS[x] for x in vis]+[bg]
         cin.require(s['references']==[x.relative_to(ROOT).as_posix() for x in refs] and EMPTY in prompt and 'no AI impact shake or punch zoom' in prompt and not re.search(r'\b(hulk|avengers|marvel|superhero)\b',prompt,re.I),'Direct reference/prompt lock')
         end=0
@@ -47,6 +49,9 @@ def plan(path):
             end=turn['end']
         for event in s.get('vocal_intervals',[])+s.get('impact_intervals',[]):
             cin.require(0<=event['start']<event['end']<=d,'Event timing lock')
+        ext.validate(s,CHARACTERS)
+        refs=ext.pack(s,CHARACTERS,bg,ROOT)
+        PACKED[i]=refs
         body=payload(refs,prompt,d)
         fp=cin.digest(cin.canonical({'prompt':prompt,'refs':[{'path':r.relative_to(ROOT).as_posix(),'sha256':cin.sha(r)} for r in refs],'format':body['response_format'],'runner':cin.sha(Path(__file__)),'engine':cin.sha(Path(cin.__file__))}))
         plans.append({'number':i,'seconds':d,'refs':refs,'prompt':prompt,'fingerprint':fp,'has_dialogue':bool(s['dialogue_turns'] or s.get('vocal_intervals'))})
@@ -68,14 +73,14 @@ def plan(path):
 
 def payload(refs,prompt,seconds):
     cin.require(STORY is not None and type(seconds) is int and seconds in (3,5,6,7,8,10) and 2<=len(refs)<=3 and len(set(refs))==len(refs),'Request scope')
-    cin.require(refs[-1]==ROOT/STORY['background'] and all(p in CHARACTERS.values() for p in refs[:-1]),'Original references only')
+    cin.require(refs[-1]==ROOT/STORY['background'] and (all(p in CHARACTERS.values() for p in refs[:-1]) or refs in PACKED.values()),'Original references only')
     return {'model':cin.MODEL,'input':[cin.core.image_part(p) for p in refs]+[{'type':'text','text':prompt}],'store':True,'background':False,'response_format':{'type':'video','duration':f'{seconds}s','aspect_ratio':'9:16','resolution':'720p','delivery':'uri'}}
 
 
 def generate(session,number,refs,prompt,output_dir,seconds):
     cin.require(STORY is not None and 1<=number<=len(STORY['scenes']) and number not in SUBMITTED,'One submission per scene')
     s=STORY['scenes'][number-1]
-    cin.require(prompt==s['prompt'] and seconds==s['seconds'] and refs==[ROOT/x for x in s['references']],'Paid request scope')
+    cin.require(prompt==s['prompt'] and seconds==s['seconds'] and refs==PACKED[number],'Paid request scope')
     SUBMITTED.add(number)
     path=ORIGINAL_GENERATE(session,number,refs,prompt,output_dir,seconds)
     v=next(x for x in cin.core.inspect(path)['streams'] if x['codec_type']=='video')

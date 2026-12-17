@@ -7,6 +7,7 @@ import reel_15_polish as prior
 from reel_17_audio import mix_audio, check_final
 import cinematic_continuity as continuity
 import reel_17_retention as pro
+import pentatoon_v2_extensions as ext
 
 FPS=24
 RATE=48000
@@ -48,11 +49,12 @@ def assemble(cin,story,paths,durations,final,logo):
                 if w['zoom']: zoom.append(mapped)
         vf=prior.video_filter(zoom)
         if story['scenes'][i-1]['continuity']['kind']=='dialogue': dialogue_index+=1
-        vf+=pro.camera_filter(story['scenes'][i-1],frames,dialogue_index)
+        custom=ext.zoom_filter(story['scenes'][i-1],frames,dialogue_index,zoom)
+        vf+=custom if custom is not None else pro.camera_filter(story['scenes'][i-1],frames,dialogue_index)
         vf+=pro.flash_filter(zoom)
         if h or t: vf+=f',trim=start_frame={h}:end_frame={frames-t},setpts=PTS-STARTPTS'
         vid=work/f'shot_{i}_video.mp4'
-        if any(b-a!=c for a,b,c in parts):
+        if any(b-a!=c for a,b,c in parts) or parts[0][0]!=0 or parts[-1][1]!=d*FPS:
             filters=['-filter_complex_threads','1','-filter_complex',speed.video_graph(parts,vf),'-map','[vout]']
         else:
             filters=['-map','0:v:0','-vf',vf]
