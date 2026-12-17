@@ -40,6 +40,15 @@ def prepare(story,plans,out):
         return {}
     require(story['revision']>1 and os.environ.get('GITHUB_REPOSITORY')==REPO,'Cache source scope')
     require(type(source['run_id']) is int and type(source['artifact_id']) is int and re.fullmatch(r'[0-9a-f]{40}',source['head_sha']) and re.fullmatch(r'[0-9a-f]{64}',source['zip_sha256']),'Invalid cache provenance pins')
+    repair=story.get('repair_only')
+    if repair is not None:
+        require(out.is_dir() and not out.is_symlink(),'Invalid repair output directory')
+        # A fresh repair may have preflight raw clips, never prior submission state.
+        targets=[out/'production_ledger.json',out/f"pentatoon_reel_{story['reel']}_r{story['revision']}.mp4"]
+        targets += [out/f"scene_{p['number']}_interaction_id.txt" for p in plans]
+        targets += [out/f"scene_{p['number']}_raw.mp4" for p in plans if p['number'] in repair]
+        for target in targets:
+            require(not target.exists() and not target.is_symlink(),'Repair target must be fresh: '+str(target))
     base=f'https://api.github.com/repos/{REPO}/actions/artifacts/{source["artifact_id"]}'
     headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
     with tempfile.TemporaryDirectory() as temp, requests.Session() as client:
@@ -67,13 +76,20 @@ def prepare(story,plans,out):
                 if old is None: continue
                 require(re.fullmatch(r'[0-9a-f]{64}',old.get('prompt_hash','')),'Previous clip lacks compatible prompt hash')
                 if old['prompt_hash']!=p['prompt_hash']: continue
+                require(repair is None or p['number'] not in repair,'Repair clip must have a changed prompt hash: '+k)
                 if old['status']=='pending': continue
                 require(old['status'] in ('generated','reused') and not old.get('qa',{}).get('hard_fail'),'Unchanged prior attempted/failed clip; manual reconciliation required')
                 raw=member(z,f'scene_{k}_raw.mp4',100_000_000)
                 expected=old['qa']['sha256']
                 require(hashlib.sha256(raw).hexdigest()==expected,'Cached raw SHA mismatch')
                 dest=out/f'scene_{k}_raw.mp4'
-                require(not dest.exists(),'Cache target already exists')
-                dest.write_bytes(raw)
+                if dest.exists() or dest.is_symlink():
+                    # The R2 no-provider preflight already seeds this same directory.
+                    # Accept only the exact pinned raw bytes; never replace a target.
+                    require(repair is not None and dest.is_file() and not dest.is_symlink() and sha(dest)==expected,
+                            'Cache target already exists or differs: '+str(dest))
+                else:
+                    with dest.open('xb') as f:
+                        f.write(raw)
                 result[k]={'run_id':source['run_id'],'artifact_id':source['artifact_id'],'sha256':expected}
         return result
