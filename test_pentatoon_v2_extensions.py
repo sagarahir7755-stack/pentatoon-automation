@@ -93,6 +93,12 @@ class Quality18(unittest.TestCase):
         s['prompt']='No camera stare. Looks screen-RIGHT.'
         self.assertTrue(self.validate(self.story(s,a)))
 
+    def test_canonical_group_stage(self):
+        s=self.scene(['gandurollins','tinbambroz','romanbhau'])
+        s['continuity']['sides']={'gandurollins':'far-left','tinbambroz':'mid-left','romanbhau':'far-right'}
+        s['stage_positions']={'gandurollins':'LEFT','tinbambroz':'CENTER','romanbhau':'RIGHT'}
+        self.assertTrue(self.validate(self.story(s)))
+
     def test_addressed_character_presence(self):
         s=self.scene(['gandurollins','romanbhau'])
         s['dialogue_turns']=[dict(speaker='romanbhau',text='Sahi kaha bambroz bhai!')]
