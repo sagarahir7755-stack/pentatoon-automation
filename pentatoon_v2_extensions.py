@@ -135,46 +135,46 @@ CHARACTER_CONTRAST_LOCKS = {
         "exclude": "NO Roman long dark hair, red glove, cargo pants, or grey zippered vest"
     },
     "bumbaga": {
-        "outfit": "Large, stocky muscular build; black braided hair with red beads, black angular face paint, short goatee, red/black bead necklace; dark geometric markings on torso, arms and one lower leg; black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Red/black bead necklace, black cropped trousers with red motifs, black elbow sleeves, open-toed foot wraps",
+        "skin": "Bare torso with dark geometric markings on torso, arms and one lower leg",
+        "hands": "Asymmetric white and black wrist wraps",
+        "face": "Black braided hair with red beads, black angular face paint, short goatee, stocky build",
+        "exclude": "NO Obadoba unpainted face, blue armbands or red-blue boot fringe"
     },
     "chachacha": {
-        "outfit": "Broad muscular build, long highlighted brown hair, brown beard, stern brows; black trunks with silver skull-like geometric crest, black elbow and knee pads, white hand wraps, tall black lace-up boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black trunks with silver skull-like geometric crest, black elbow and knee pads, tall black lace-up boots",
+        "skin": "Bare torso; preserve original exposed skin/markings exactly",
+        "hands": "White hand wraps",
+        "face": "Long highlighted brown hair, brown beard, stern brows",
+        "exclude": "NO Rollins zippered vest, Roman red glove, Seminobren white belt or ginger beard"
     },
     "cobralee": {
-        "outfit": "Red, white and gold flame-pattern mask with exposed mouth; matching long open coat with raised collar, gold shoulder trim, red lining, matching trunks, knee pads and white/red/gold tall boots; preserve complete mask and coat.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Red/white/gold flame-pattern mask, long open matching coat with raised collar/gold trim, matching trunks/pads and white-red-gold boots",
+        "skin": "Exposed skin only as in reference beneath open coat; preserve mask coverage",
+        "hands": "Preserve original hand accessories from reference",
+        "face": "Flame-pattern full-head mask with exposed mouth; no unmasking",
+        "exclude": "NO Pentabro skull star mask, silver-lime mask, or Kodibhai blond unmasked face"
     },
     "eddie": {
-        "outfit": "Short swept light-brown hair, thick light-brown beard, blue eyes; black stylized arm markings; white elbow sleeves with red details, white long trousers with red/black graphics and maple-leaf motifs, white/red knee pads and red/black/white lace-up boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "White long trousers with red/black graphics and maple-leaf motifs, white elbow sleeves with red details, white/red pads and red-black-white boots",
+        "skin": "Bare torso and black stylized arm markings, exact reference coverage",
+        "hands": "Preserve original hand/wrist coverage from reference",
+        "face": "Short swept light-brown hair, thick light-brown beard, blue eyes",
+        "exclude": "NO Kenowins black OK top, black-red cargo pants, ginger long hair or red glove"
     },
     "eleraat": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Red trunks with black diagonal details, black knee pads, black-red boots; black elbow sleeve with white stripe, red upper-arm band",
+        "skin": "Bare chest with natural chest hair, no visible tattoos",
+        "hands": "Black fingerless wrap on left, white finger tape on right",
+        "face": "Short styled brown hair, blue eyes, trimmed brown beard, raised brow",
+        "exclude": "NO red star trunks, dark long hair, tribal markings, or grey vest"
     },
     "feyrinix": {
-        "outfit": "Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking; black geometric chest and arm markings; black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Silver-black angular mask with lime accents and red forehead emblem, black/silver long tights, white waistband, black elbow sleeve, patterned pads/boots",
+        "skin": "Bare torso with black geometric chest and arm markings",
+        "hands": "White wrist wraps",
+        "face": "Silver-black angular mask with exposed mouth and dark chin marking",
+        "exclude": "NO Pentabro red star skull mask, Cobralee flame coat or bare unmasked face"
     },
     "fonchheena": {
         "outfit": "Black cap, silver pendant, blue denim cargo shorts, black knee pads, lime-laced black shoes",
@@ -191,53 +191,53 @@ CHARACTER_CONTRAST_LOCKS = {
         "exclude": "NO bare torso, NO tribal tattoos, NO red gloves, NO Roman heavy jaw or beard"
     },
     "gatar": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Plain black trunks with shiny waistband, black knee pads and tall lace-up boots",
+        "skin": "Bare unmarked torso and arms",
+        "hands": "Bare hands, no gloves or wraps",
+        "face": "Short dark side-parted hair, clean-shaven square stern face",
+        "exclude": "NO beard, tattoos, coloured gloves, logos or clothing on chest"
     },
     "jakofattu": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black sleeveless tank with grey chevrons, black trousers with grey stripes, black lace-up boots",
+        "skin": "Covered torso, bare arms with original black elbow sleeve and upper-arm band",
+        "hands": "Black wrap on right wrist, left bare",
+        "face": "Long dark locs with tan beads, dense black beard, intense round brow",
+        "exclude": "NO red glove, grey zipper vest, bare chest, or Rogiuso red jersey"
     },
     "jogiuso": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black joggers with electric blue/white lightning stripes, white socks and sneakers",
+        "skin": "Bare chest with sweeping symmetric black chest markings and extensive arm markings; white sleeve on right arm",
+        "hands": "White right wrist wrap and black left wristband; bare fingers",
+        "face": "Short dark curly mullet, shaved sides, shaped dark beard, small hoop earring",
+        "exclude": "NO Rogiuso red jersey, braided hair, silver chain, red gloves or vest"
     },
     "kejetayals": {
-        "outfit": "Shoulder-length swept brown hair, trimmed brown beard, blue eyes; blue sleeveless open vest with white/black stripes and star motif, matching blue gloves, elbow sleeves and tights, black knee pads, blue/black shin guards with white lightning marks and black lace-up boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Blue open sleeveless vest with white/black stripes and star motif, matching blue tights, elbow sleeves, black knee pads, blue-black shin guards and black boots",
+        "skin": "Exposed chest only within approved open vest; preserve original skin",
+        "hands": "Blue gloves",
+        "face": "Shoulder-length swept brown hair, trimmed brown beard, blue eyes",
+        "exclude": "NO Rollins grey zippered vest, Roman red glove or Kenowins black OK top"
     },
     "kenowins": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black sleeveless OK top with white lettering and red accents, matching black/red shorts, black pads and black-red-white boots",
+        "skin": "Covered torso; distinctive animal, skull and geometric arm tattoos",
+        "hands": "Black wrap on right hand, black finger markings on left",
+        "face": "Short spiked brown hair, very full long brown beard, stern brows",
+        "exclude": "NO Seminobren red beard, bare chest, white belt or Roman cargo trousers"
     },
     "kodibhai": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Open white/red/blue/gold long coat, gold epaulettes, blue tights, white belt with gold star and white boots",
+        "skin": "Exposed chest within open coat; preserve unmarked visible skin",
+        "hands": "White wrap on right hand, left bare",
+        "face": "Short platinum-blond hair, blue eyes, clean-shaven smiling face",
+        "exclude": "NO mask, beard, red gloves, black vest or borrowed coat"
     },
     "lofi": {
-        "outfit": "Smiling dark-skinned muscular character with short black locs tipped blond, short beard, black upper-arm marking; bright turquoise/pink/yellow/orange sleeveless hooded vest with one white shoulder piece, matching tropical-pattern tights, black elbow pads, white wrist tape, pink knee pads and colorful lace-up boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Bright turquoise/pink/yellow/orange sleeveless hooded vest with one white shoulder piece, tropical tights, black elbow pads, pink knee pads and colorful boots",
+        "skin": "Covered torso as reference, distinctive black upper-arm marking",
+        "hands": "White wrist tape",
+        "face": "Short black locs with blond tips, short beard, smiling face",
+        "exclude": "NO Rogiuso red jersey, Obadoba red beads, grey zipper vest or transferred tattoos"
     },
     "lokandkeys": {
         "outfit": "White low-cut singlet with gold/teal geometric trim, matching short trunks, black-gold pads and boots",
@@ -247,46 +247,46 @@ CHARACTER_CONTRAST_LOCKS = {
         "exclude": "NO Roman long hair, red glove, Rollins grey vest"
     },
     "menghusen": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black high-collar cape with purple lining, black tights with red/silver lightning panels, black lace-up boots",
+        "skin": "Bare torso with purple crescent moon and stars on chest and arms",
+        "hands": "Black wristbands, bare fingers",
+        "face": "Messy brown hair, white face paint with purple eye shapes and black diamond details, wide grin",
+        "exclude": "NO Pentingpappu red/black monster paint, mask, Roman beard or tribal arm markings"
     },
     "obadoba": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black shorts with red-blue side stripes, red bead necklace, blue armbands, black elbow pads and red/blue/black boots with red fringe",
+        "skin": "Bare chest, retain unmarked original torso and arms",
+        "hands": "White wrist wraps, bare fingers",
+        "face": "Long dark locs, thick short black beard, broad cheerful face",
+        "exclude": "NO Bumbaga black face paint, tribal torso markings, black-red bead necklace or grey vest"
     },
     "pankwa": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black trunks with bright pink stars and white trim, black knee pads, pink/white/black star-pattern boots",
+        "skin": "Bare chest with natural chest hair, colourful tattoo sleeves on both arms",
+        "hands": "White hand wraps with blue X marks",
+        "face": "Short swept dark hair with grey temples, salt-and-pepper beard, playful raised brow",
+        "exclude": "NO Roman long dark hair, solid red glove, black cargo trousers or Rudolfs long hair"
     },
     "pentabro": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black/red/white sleeveless geometric costume, red belt, white chevron waist panel, matching pads and boots",
+        "skin": "Covered torso; both arms have distinct original tattoo sleeves",
+        "hands": "Black-white fingerless gloves with white wrist tape",
+        "face": "White/red/black skull-style mask with red forehead star and side flaps, exposed eyes/mouth, short dark curls",
+        "exclude": "NO unmasked face, green/silver mask, red flame coat or borrowed tattoos"
     },
     "pentingpappu": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Red ragged waist drape with silver accents, black-red headpiece and hanging strips, black/red knee pads and lace-up boots",
+        "skin": "Exposed torso with distinctive red-black-white stylized monster body paint",
+        "hands": "Red-black forearm wraps, white finger tape",
+        "face": "Red-black-white face paint with distinctive headpiece and visible mouth",
+        "exclude": "NO plain face, Menghusen purple crescent paint, white skull mask or vest"
     },
     "rogiuso": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Red patterned basketball-style sleeveless top and matching shorts with white trim, white leggings, red-black sneakers, silver chain",
+        "skin": "Covered torso; black geometric tattoo sleeves on both arms",
+        "hands": "White and black beaded bracelets, bare fingers",
+        "face": "Long tight dark braids, thick black-grey beard, wide smile",
+        "exclude": "NO Jogiuso blue lightning joggers, bare chest, white arm sleeve or red glove"
     },
     "romanbhau": {
         "outfit": "SHIRTLESS bare chest, black cargo trousers, belt and boots",
@@ -296,18 +296,18 @@ CHARACTER_CONTRAST_LOCKS = {
         "exclude": "NO grey vest, zipper, straps or tank top anywhere on chest; NO Rollins face"
     },
     "rudolph": {
-        "outfit": "Long wavy swept light-brown hair, clean-shaven smiling face, blue eyes; black wrist wraps, black long tights with hot-pink and silver trim, lightning and wing-like motifs, silver side studs, black/pink lace-up boots with white laces.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black long tights with hot-pink and silver trim, lightning/wing motifs, silver side studs, black-pink boots with white laces",
+        "skin": "Bare torso; preserve original skin exactly",
+        "hands": "Black wrist wraps",
+        "face": "Long wavy swept light-brown hair, clean-shaven smiling face, blue eyes",
+        "exclude": "NO Pankwa pink-star trunks, tattoo sleeves, white X wraps or beard"
     },
     "safedsaand": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Navy/red/white striped trunks, navy knee pads, navy-red-white lace-up boots",
+        "skin": "Bare freckled torso and arms; no visible tattoos",
+        "hands": "Red forearm wraps, bare fingers",
+        "face": "Short spiked orange-red hair, distinctive red sideburns/moustache, blue eyes",
+        "exclude": "NO full dark beard, red fingerless gloves, tribal tattoos or shirt"
     },
     "sandyviper": {
         "outfit": "Black trunks with red/silver angular S emblem, black knee pads and boots",
@@ -317,25 +317,25 @@ CHARACTER_CONTRAST_LOCKS = {
         "exclude": "NO long hair, red gloves, zipper vest or borrowed markings"
     },
     "seminobren": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black trousers with white angular side stripes, white belt and black boots with white laces",
+        "skin": "Bare naturally hairy chest and arms, no visible tattoos",
+        "hands": "White wraps on both wrists/hands, bare fingers",
+        "face": "Shoulder-length wavy reddish-brown hair, full ginger beard, expressive rounded eyes",
+        "exclude": "NO Kenowins OK top, black-red shorts, arm tattoos or Rollins vest"
     },
     "solocholo": {
-        "outfit": "Exact outfit and accessories of own pinned PNG; no borrowed garment",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black towel draped around neck, black-red graphic shorts, black knee pads and black boots with red accents",
+        "skin": "Bare torso with original right-arm/right-chest geometric marking under towel",
+        "hands": "White wrap on left hand; right hand bare",
+        "face": "Short blond curls on top, dark faded sides, short dark beard, broad smirk",
+        "exclude": "NO Roman long hair, red glove, cargo trousers; towel is not a vest"
     },
     "taklubos": {
-        "outfit": "Bald muscular character, wide emphatic expression, dark geometric marking over one shoulder/chest and small opposite upper-arm marking; black trunks with silver horned motif, black elbow/knee pads, white wrist tape on one wrist and tall black lace-up boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Black trunks with silver horned motif, black elbow/knee pads, tall black lace-up boots",
+        "skin": "Bare torso with dark geometric marking on one shoulder/chest and small opposite upper-arm marking",
+        "hands": "White tape on one wrist, original opposite hand unchanged",
+        "face": "Bald head, broad emphatic expression",
+        "exclude": "NO Gatar clean unmarked torso, Zombista full torso/leg marking, red glove or grey vest"
     },
     "tinbambroz": {
         "outfit": "Black ribbed tank top, dark blue jeans, black eyelet belt, dark boots",
@@ -345,11 +345,11 @@ CHARACTER_CONTRAST_LOCKS = {
         "exclude": "NO grey zipper vest, red glove, Roman beard, or miniature body"
     },
     "zombista": {
-        "outfit": "Bald muscular character with short dark beard; extensive dark geometric arm, torso and one lower-leg markings; plain black trunks, black elbow and knee pads, red/black/white lace-up boots.",
-        "skin": "Match own reference torso coverage and exact tattoo placement; do not invent or transfer markings",
-        "hands": "Match own reference gloves, wraps and wrist tape only",
-        "face": "Match own reference hair, beard, brow, jaw and face shape independently",
-        "exclude": "NO facial features, garments, gloves, tattoos or accessories from any other character"
+        "outfit": "Plain black trunks, black elbow and knee pads, red/black/white lace-up boots",
+        "skin": "Bare torso with extensive dark geometric arm, torso and one lower-leg markings",
+        "hands": "Preserve own wrist/hand coverage from original",
+        "face": "Bald head, short dark beard, stoic broad face",
+        "exclude": "NO Taklubos silver horned crest, Roman long hair/red glove, or grey vest"
     }
 }
 FLAT_GROUND = ("All characters stand side-by-side on the exact same horizontal ground plane "
