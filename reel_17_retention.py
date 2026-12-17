@@ -24,6 +24,8 @@ def validate(story):
         c=s['continuity']; prompt=s['prompt'].lower()
         for who,side in c['sides'].items():
             key=(c['stage'],who)
+            if story['reel'] >= 18:
+                side=s.get('stage_positions',{}).get(who,side)
             require(key not in stage_sides or stage_sides[key]==stage_side(side),'Stage side changed after cutaway')
             stage_sides[key]=stage_side(side)
         turns=s['dialogue_turns']
