@@ -48,7 +48,8 @@ def mix_audio(native, track, work, confirmed_hits=(), story=None):
     work = Path(work)
     total=story['frames']/24
     gain=story['bgm']['base_gain_db']
-    if not -19<=gain<=-18: raise ValueError('BGM gain lock')
+    if not (-26<=gain<=-24 if story['reel']>=18 else -19<=gain<=-18):
+        raise ValueError('BGM gain lock')
     bed, loops = music_bed(track, work, total, gain)
     dip = ''
     for hit in confirmed_hits:
