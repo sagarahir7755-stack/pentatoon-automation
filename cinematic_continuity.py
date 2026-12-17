@@ -9,6 +9,12 @@ RATE = 48000
 SHOTS = {'knee_up_two_shot', 'ots_medium_close_up', 'waist_up_medium_close_up',
          'full_body_action', 'side_lateral_tracking', 'front_3_4_chase', 'reaction_medium'}
 DIALOGUE = {'knee_up_two_shot', 'ots_medium_close_up', 'waist_up_medium_close_up'}
+SHOTS.update({'group_medium','reverse_medium'})
+DIALOGUE.update({'group_medium','reverse_medium'})
+
+def stage_side(slot):
+    return {'far-left':'LEFT','mid-left':'LEFT','mid-right':'RIGHT','far-right':'RIGHT'}.get(slot,slot)
+
 CHASE = {'side_lateral_tracking', 'front_3_4_chase'}
 
 
@@ -24,7 +30,10 @@ def validate_plan(story):
     require(len(scenes) >= 1, 'No scenes')
     for s in scenes:
         c = s['continuity']; visible = s['visible']; prompt = s['prompt'].lower()
-        require(c['shot'] in SHOTS and c['kind'] in ('dialogue','action','chase','reaction','other'), 'Shot or kind invalid')
+        require(c['shot'] in SHOTS and c['kind'] in ('dialogue','action','chase','reaction','other'), f"Shot or kind invalid: clip {s['number']} {c['shot']}/{c['kind']}")
+        require((c['shot']=='group_medium') == (len(visible)>2), 'Group camera/cast mismatch')
+        if c['shot']=='reverse_medium':
+            require(len(visible)==1 and 'reverse' in prompt and '3/4' in prompt, 'Reverse medium framing required')
         require(isinstance(c['stage'], str) and c['stage'], 'Stage required')
         ext.validate(s,visible)
         require(set(c['sides']) == set(visible) == set(c['poses']), 'Side/pose assignments required')
@@ -49,7 +58,7 @@ def validate_plan(story):
             require((x['shot'],y['shot']) == ('side_lateral_tracking','front_3_4_chase') and x['travel']==y['travel'], 'Chase requires distinct side-to-front camera and same travel')
         if x['stage']==y['stage']:
             for who in set(a['visible']) & set(b['visible']):
-                require(x['sides'][who]==y['sides'][who], 'Same-stage screen-side flip')
+                require(stage_side(x['sides'][who])==stage_side(y['sides'][who]), 'Same-stage screen-side flip')
     return True
 
 
