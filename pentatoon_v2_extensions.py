@@ -416,12 +416,13 @@ def background_crop(bg, mode, root):
         im=src.convert('RGB')
     # Crops preserve the source geography/axis; they are not new 3D viewpoints.
     w,h=im.size
-    require(w*16==h*9,'Background must be 9:16')
+    # Pinned masters are 941x1672 or 940x1672 (near 9:16, not exact).
+    require(abs(w/h-9/16)<.02,'Background must be approximately 9:16')
     factors={'CENTER_WIDE':(1.0,.5,.5),'LEFT_TREE_CROP':(.8,0,.5),
              'RIGHT_FENCE_CROP':(.8,1,.5),'SOFT_BOKEH_MCU':(.7,.5,.35)}
     scale,x,y=factors[mode]; unit=min(w//9,h//16); u=max(1,int(unit*scale))
     cw,ch=u*9,u*16; l=round((w-cw)*x); t=round((h-ch)*y)
-    im=im.crop((l,t,l+cw,t+ch)).resize((w,h),Image.Resampling.LANCZOS)
+    im=im.crop((l,t,l+cw,t+ch)).resize((unit*9,unit*16),Image.Resampling.LANCZOS)
     if mode=='SOFT_BOKEH_MCU': im=im.filter(ImageFilter.GaussianBlur(max(1,w/180)))
     key=hashlib.sha256(b'pentatoon-bg-crop-v1\0'+mode.encode()+b'\0'+Path(bg).read_bytes()).hexdigest()
     return derived_png(im,root,'background_anchors',key)
