@@ -19,7 +19,7 @@ jobs:
       - name: Locked rules integrity
         run: test "$(git hash-object PRODUCTION_RULES.md)" = "8fedba575c2bad2260d6739156756ed4a847a39c"
       - name: Python syntax
-        run: python -m py_compile pentatoon_v2_extensions.py test_pentatoon_v2_extensions.py generate_reel_pro.py generate_reel_pro_engine.py cinematic_continuity.py reel_16_speed.py reel_17_polish.py
+        run: python -m py_compile pentatoon_v2_extensions.py test_pentatoon_v2_extensions.py generate_reel_pro.py generate_reel_pro_engine.py cinematic_continuity.py reel_16_speed.py reel_17_polish.py reel_17_audio.py pentatoon_vision_qa.py
       - name: Offline unit tests
         run: python -m unittest test_pentatoon_v2_extensions -v
       - name: FFmpeg zoom smoke test
