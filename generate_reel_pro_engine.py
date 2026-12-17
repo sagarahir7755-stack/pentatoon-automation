@@ -201,11 +201,13 @@ def main():
     ap.add_argument("--manifest",type=Path,required=True)
     ap.add_argument("--validate-only",action="store_true")
     ap.add_argument("--approve-paid",action="store_true")
+    ap.add_argument("--enable-vision-qa",action="store_true",help="Local advisory frame report only; no remote API")
     args=ap.parse_args()
     if not args.validate_only:
         require(args.approve_paid and os.getenv("GITHUB_EVENT_NAME")=="workflow_dispatch" and os.getenv("GITHUB_RUN_ATTEMPT")=="1" and os.getenv("GITHUB_REF")=="refs/heads/main","Fresh approved manual main run required")
     m,plans=plan(args.manifest)
     require(m["reel"] >= 17, "New production engine is for Reel 17 onward only")
+    require(not args.enable_vision_qa or m["reel"]>=18,"Vision QA is prospective Reel 18+ only")
     retention.validate(m)
     require(not m.get("reuse"),"Use pinned prompt-hash cache, not legacy reuse")
     for p in plans: p["prompt_hash"]=cache.prompt_hash(p,MODEL)
@@ -268,6 +270,14 @@ def main():
         ledger["rendered_seconds"]=rendered["total_seconds"]; ledger["rendered_frames"]=rendered["frames"]
         q=quality(final,rendered["total_seconds"],True);ledger["final_qa"]=q;save()
         require(not q["hard_fail"],"Final technical QA failed")
+        if args.enable_vision_qa:
+            import pentatoon_vision_qa
+            try:
+                qa_report=pentatoon_vision_qa.report(final,rendered,OUT)
+                ledger["vision_qa"]={"mode":qa_report["mode"],"report":"vision_qa_report.json","remote_model_enabled":False}
+            except Exception as exc:
+                ledger["vision_qa"]={"mode":"advisory_only","status":"report_failed_manual_review_required","error_type":type(exc).__name__}
+            save()
         ledger["stage"]="telegram_ordered_delivery";ledger["delivery"]="attempted_not_confirmed";save()
         ledger["telegram_messages"]=delivery.deliver(rendered,final,OUT,token,chat)
         ledger["delivery"]="confirmed_ordered_package";ledger["stage"]="complete";ledger["status"]="complete_manual_visual_review_required";save()
