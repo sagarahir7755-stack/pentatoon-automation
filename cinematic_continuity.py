@@ -58,7 +58,11 @@ def validate_plan(story):
             require((x['shot'],y['shot']) == ('side_lateral_tracking','front_3_4_chase') and x['travel']==y['travel'], 'Chase requires distinct side-to-front camera and same travel')
         if x['stage']==y['stage']:
             for who in set(a['visible']) & set(b['visible']):
-                require(stage_side(x['sides'][who])==stage_side(y['sides'][who]), 'Same-stage screen-side flip')
+                p, q = x['sides'][who], y['sides'][who]
+                if story['reel'] >= 18:
+                    p = a.get('stage_positions', {}).get(who, p)
+                    q = b.get('stage_positions', {}).get(who, q)
+                require(stage_side(p)==stage_side(q), 'Same-stage screen-side flip')
     return True
 
 
