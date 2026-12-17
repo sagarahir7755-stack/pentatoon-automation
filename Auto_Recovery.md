@@ -1058,3 +1058,6 @@ Apply these additive visual requirements to every applicable future new reel and
 
 ## Quality-first unrestricted story length — 2026-12-17
 - User approves no total reel length or clip-count cap; 3s reactions for timing only, not cost. Historical 37s evidence is not a cap. Remove inherited Pro engine 13-shot/57s checks; retain timeline equality and all per-request, approval and delivery safety. Manual-only V2 Offline Verify (No Paid API) checks syntax, unit tests, four local zoom modes and locked rules hash; not dispatched. Historical reel-specific runners untouched.
+
+## Reel 17 story preflight correction
+- Reel 17 manifest and manual production workflow committed separately; 15 clips, 98 native seconds. First credential-free run stopped at Shot or kind invalid. Support group_medium (clips 4/8) and reverse_medium (clip 7), with explicit cast/framing checks; normalize group slots to screen sides in both continuity validators. Static audit of all 15 scenes, timeline, dialogue rates, impact windows, delivery metadata and prompt hash path completed; full synthetic assembly execution still pending. No paid calls or dispatch. Locked rules blob unchanged.
