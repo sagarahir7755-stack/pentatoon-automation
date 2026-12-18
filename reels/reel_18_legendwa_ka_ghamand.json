@@ -332,11 +332,12 @@
         "characters/pentabro.png",
         "backgrounds/village_bg.png"
       ],
-      "camera": "waist_up_medium_close_up",
-      "opening": "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody.",
-      "closing": "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody.",
+      "camera": "reverse_medium",
+      "opening": "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody. Reverse medium 3/4 framing of Pentabro's solo, preserve the stall screen axis and the RIGHT_FENCE_CROP reference.",
+      "closing": "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody. Reverse medium 3/4 framing of Pentabro's solo, preserve the stall screen axis and the RIGHT_FENCE_CROP reference.",
       "beats": [
-        "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody."
+        "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody.",
+        "Reverse medium 3/4 framing of Pentabro's solo, preserve the stall screen axis and the RIGHT_FENCE_CROP reference."
       ],
       "dialogue_turns": [
         {
@@ -348,9 +349,9 @@
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. pentabro RIGHT standing at his roadside stall. Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody. Exact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0,\"end\":5.3,\"text\":\"Chai ki dukaanwa, mast hai samaanwa, khush rahe hamaar gaonwa!\"}]. Vocal reactions: []. pentabro speaks with clear expressive lip-sync (0s–5.3s); . Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. pentabro RIGHT standing at his roadside stall. Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody. Exact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0,\"end\":5.3,\"text\":\"Chai ki dukaanwa, mast hai samaanwa, khush rahe hamaar gaonwa!\"}]. Vocal reactions: []. pentabro speaks with clear expressive lip-sync (0s–5.3s); . Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only. Reverse medium 3/4 framing of Pentabro's solo, preserve the stall screen axis and the RIGHT_FENCE_CROP reference.",
       "continuity": {
-        "shot": "waist_up_medium_close_up",
+        "shot": "reverse_medium",
         "kind": "dialogue",
         "stage": "stall",
         "sides": {
