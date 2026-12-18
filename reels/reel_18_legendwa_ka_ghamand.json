@@ -1,0 +1,1069 @@
+{
+  "schema_version": 1,
+  "reel": 18,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Legendwa Ka Ghamand",
+  "story_summary": "Two boastful village legends tease and slap a cheerful stall owner, his friends rush to help, the bullies flee, and two tea-drinking friends laugh at the reversal.",
+  "native_total_seconds": 93,
+  "total_seconds": 93,
+  "frames": 2232,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "native_dimensions": [
+    720,
+    1280
+  ],
+  "final_dimensions": [
+    1080,
+    1920
+  ],
+  "cast": [
+    "fonchheena",
+    "sandyviper",
+    "pentabro",
+    "cobralee",
+    "feyrinix",
+    "romanbhau",
+    "solocholo"
+  ],
+  "background": "backgrounds/village_bg.png",
+  "watermark": "assets/logo.png",
+  "reference_limit": 3,
+  "reference_strategy": "Direct original 1–2 character references plus deterministic 9:16 crop of one pinned village master",
+  "bgm": {
+    "path": "bgm/cartoon_comedy_1.mp3",
+    "speed": 1,
+    "base_gain_db": -25,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2
+  },
+  "postprocess": {
+    "impact_windows": [
+      {
+        "id": "slap6",
+        "scene": 6,
+        "planned": 7.6,
+        "search": [
+          7.1,
+          9.5
+        ],
+        "sfx": "slap",
+        "zoom": true,
+        "allow_planned_fallback": true
+      },
+      {
+        "id": "slam7",
+        "scene": 7,
+        "planned": 2.2,
+        "search": [
+          0.2,
+          3.1
+        ],
+        "sfx": "slam",
+        "zoom": true,
+        "allow_planned_fallback": true
+      }
+    ],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      72,
+      270
+    ],
+    "max_logo_dimensions": [
+      144,
+      144
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0,
+    "action_speed_segments": {},
+    "running_pan": {
+      "9": {
+        "zoom": 1.12,
+        "direction": "right"
+      },
+      "11": {
+        "zoom": 1.12,
+        "direction": "right"
+      }
+    },
+    "visual_filter": "scale=1080:1920:flags=lanczos,cas=0.35,eq=contrast=1.04:saturation=1.06,setsar=1",
+    "encoder": {
+      "codec": "libx264",
+      "crf": 17,
+      "preset": "medium",
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart"
+    },
+    "bgm_dip_scenes": [
+      6,
+      7
+    ],
+    "sfx_events": [
+      {
+        "scene": 7,
+        "at": 2.9,
+        "kind": "dizzy"
+      },
+      {
+        "scene": 9,
+        "at": 0.2,
+        "kind": "chase"
+      },
+      {
+        "scene": 11,
+        "at": 0,
+        "kind": "chase"
+      }
+    ]
+  },
+  "assets": {
+    "characters/cobralee.png": {
+      "size": 1589057,
+      "git_blob": "ad98e18894f728bb6e57402cf0f3c445151b83cd",
+      "sha256": "9b059b0c9a3aba8eda1d4b3e7e8cf375edad18490dbfe62e967ed6a9a44948f0"
+    },
+    "characters/feyrinix.png": {
+      "size": 1503491,
+      "git_blob": "5ce52b0cd1eef9e27803c11b7dcac741d26c404b",
+      "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
+    },
+    "characters/fonchheena.png": {
+      "size": 1630058,
+      "git_blob": "940a7380ba19bf4abe993c62de38baea775d43f8",
+      "sha256": "7319ac1e930e1ddf5fb6f6b4ad791815e10fd744a1e4311959008bba6bfc8170"
+    },
+    "characters/pentabro.png": {
+      "size": 1689023,
+      "git_blob": "1e898ca88d8707610e8c517841718a4d0e6879a5",
+      "sha256": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee"
+    },
+    "characters/romanbhau.png": {
+      "size": 1557194,
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
+    },
+    "characters/sandyviper.png": {
+      "size": 1489195,
+      "git_blob": "7c7c9238ff50be618e51ed7db0be3b119d57f4b3",
+      "sha256": "253f8203585d0e97718fb37e93a5d504a0a850bdabe62b24a521a278f945248d"
+    },
+    "characters/solocholo.png": {
+      "size": 1610346,
+      "git_blob": "12ac86ccc604d62ad0c8f416793e694ec01c5137",
+      "sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205"
+    },
+    "backgrounds/village_bg.png": {
+      "size": 2927327,
+      "git_blob": "bab30951561ed9b725c92d627b3e4a06c6c232f5",
+      "sha256": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8"
+    },
+    "bgm/cartoon_comedy_1.mp3": {
+      "size": 2897720,
+      "git_blob": "e7a8550705cdc53d207c9156e3bd9925e973e6e1",
+      "sha256": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8"
+    },
+    "assets/logo.png": {
+      "size": 4982302,
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 10,
+      "start": 0,
+      "end": 10,
+      "visible": [
+        "fonchheena",
+        "sandyviper"
+      ],
+      "offscreen": [
+        "pentabro",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/fonchheena.png",
+        "characters/sandyviper.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "opening": "Frame 1 mid-action: Fonchheena proudly gestures to himself, Sandyviper nods smugly; expressive banter and competitive swagger.",
+      "closing": "Frame 1 mid-action: Fonchheena proudly gestures to himself, Sandyviper nods smugly; expressive banter and competitive swagger.",
+      "beats": [
+        "Frame 1 mid-action: Fonchheena proudly gestures to himself, Sandyviper nods smugly; expressive banter and competitive swagger."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "fonchheena",
+          "start": 0,
+          "end": 4.5,
+          "text": "Bhai, hum dono legendwa hain! Ee gaon mein apna hi jalwa chalta hai!"
+        },
+        {
+          "speaker": "sandyviper",
+          "start": 4.7,
+          "end": 9.3,
+          "text": "Bilkul! Hamre saamne sabki bolti band ho jaati hai!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. fonchheena LEFT standing; sandyviper RIGHT standing. Frame 1 mid-action: Fonchheena proudly gestures to himself, Sandyviper nods smugly; expressive banter and competitive swagger. Exact dialogue turns: [{\"speaker\":\"fonchheena\",\"start\":0,\"end\":4.5,\"text\":\"Bhai, hum dono legendwa hain! Ee gaon mein apna hi jalwa chalta hai!\"},{\"speaker\":\"sandyviper\",\"start\":4.7,\"end\":9.3,\"text\":\"Bilkul! Hamre saamne sabki bolti band ho jaati hai!\"}]. Vocal reactions: []. fonchheena speaks with clear expressive lip-sync (0s–4.5s); sandyviper listens silently with mouth firmly closed and reactive eyebrows. sandyviper speaks with clear expressive lip-sync (4.7s–9.3s); fonchheena listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "boast_road",
+        "sides": {
+          "fonchheena": "LEFT",
+          "sandyviper": "RIGHT"
+        },
+        "poses": {
+          "fonchheena": "standing",
+          "sandyviper": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "mid_action_hook": true
+      },
+      "background_angle": "CENTER_WIDE",
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 2,
+      "seconds": 7,
+      "start": 10,
+      "end": 17,
+      "visible": [
+        "fonchheena",
+        "sandyviper"
+      ],
+      "offscreen": [
+        "pentabro",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/fonchheena.png",
+        "characters/sandyviper.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "opening": "Over-the-shoulder 3/4 exchange, Fonchheena gestures toward the roadside stall; Sandyviper gives a mischievous nod. Retain screen axis.",
+      "closing": "Over-the-shoulder 3/4 exchange, Fonchheena gestures toward the roadside stall; Sandyviper gives a mischievous nod. Retain screen axis.",
+      "beats": [
+        "Over-the-shoulder 3/4 exchange, Fonchheena gestures toward the roadside stall; Sandyviper gives a mischievous nod. Retain screen axis."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "fonchheena",
+          "start": 0,
+          "end": 3,
+          "text": "Dekho bhai, udhar ee cartoon bada maze mein baitha hai!"
+        },
+        {
+          "speaker": "sandyviper",
+          "start": 3.2,
+          "end": 6.3,
+          "text": "Chalo, aaj uska thoda ghamand nikaalte hain!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. fonchheena LEFT standing; sandyviper RIGHT standing. Over-the-shoulder 3/4 exchange, Fonchheena gestures toward the roadside stall; Sandyviper gives a mischievous nod. Retain screen axis. Exact dialogue turns: [{\"speaker\":\"fonchheena\",\"start\":0,\"end\":3,\"text\":\"Dekho bhai, udhar ee cartoon bada maze mein baitha hai!\"},{\"speaker\":\"sandyviper\",\"start\":3.2,\"end\":6.3,\"text\":\"Chalo, aaj uska thoda ghamand nikaalte hain!\"}]. Vocal reactions: []. fonchheena speaks with clear expressive lip-sync (0s–3s); sandyviper listens silently with mouth firmly closed and reactive eyebrows. sandyviper speaks with clear expressive lip-sync (3.2s–6.3s); fonchheena listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "boast_road",
+        "sides": {
+          "fonchheena": "LEFT",
+          "sandyviper": "RIGHT"
+        },
+        "poses": {
+          "fonchheena": "standing",
+          "sandyviper": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "LEFT_TREE_CROP",
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 3,
+      "seconds": 6,
+      "start": 17,
+      "end": 23,
+      "visible": [
+        "pentabro"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "sandyviper",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/pentabro.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody.",
+      "closing": "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody.",
+      "beats": [
+        "Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentabro",
+          "start": 0,
+          "end": 5.3,
+          "text": "Chai ki dukaanwa, mast hai samaanwa, khush rahe hamaar gaonwa!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. pentabro RIGHT standing at his roadside stall. Pentabro alone, happily arranging his small roadside stall, singing an original comic tune to himself, eyes on the cups and counter, no known melody. Exact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0,\"end\":5.3,\"text\":\"Chai ki dukaanwa, mast hai samaanwa, khush rahe hamaar gaonwa!\"}]. Vocal reactions: []. pentabro speaks with clear expressive lip-sync (0s–5.3s); . Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "stall",
+        "sides": {
+          "pentabro": "RIGHT"
+        },
+        "poses": {
+          "pentabro": "standing at his roadside stall"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "RIGHT_FENCE_CROP",
+      "camera_zoom_mode": "DIALOGUE_BREATH",
+      "eyeline_target": null,
+      "eyeline_direction": null
+    },
+    {
+      "number": 4,
+      "seconds": 8,
+      "start": 23,
+      "end": 31,
+      "visible": [
+        "fonchheena",
+        "sandyviper"
+      ],
+      "offscreen": [
+        "pentabro",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/fonchheena.png",
+        "characters/sandyviper.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Soft bokeh conspiratorial medium two-shot; both smirk and glance toward the stall without changing their positions.",
+      "closing": "Soft bokeh conspiratorial medium two-shot; both smirk and glance toward the stall without changing their positions.",
+      "beats": [
+        "Soft bokeh conspiratorial medium two-shot; both smirk and glance toward the stall without changing their positions."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "fonchheena",
+          "start": 0,
+          "end": 4.4,
+          "text": "Ee cartoonwa ko dekho, apne aap mein bada khush hai!"
+        },
+        {
+          "speaker": "sandyviper",
+          "start": 4.6,
+          "end": 7.4,
+          "text": "Chal bhai, isko legendwa ka jalwa dikhate hain!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. fonchheena LEFT standing; sandyviper RIGHT standing. Soft bokeh conspiratorial medium two-shot; both smirk and glance toward the stall without changing their positions. Exact dialogue turns: [{\"speaker\":\"fonchheena\",\"start\":0,\"end\":4.4,\"text\":\"Ee cartoonwa ko dekho, apne aap mein bada khush hai!\"},{\"speaker\":\"sandyviper\",\"start\":4.6,\"end\":7.4,\"text\":\"Chal bhai, isko legendwa ka jalwa dikhate hain!\"}]. Vocal reactions: []. fonchheena speaks with clear expressive lip-sync (0s–4.4s); sandyviper listens silently with mouth firmly closed and reactive eyebrows. sandyviper speaks with clear expressive lip-sync (4.6s–7.4s); fonchheena listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "boast_road",
+        "sides": {
+          "fonchheena": "LEFT",
+          "sandyviper": "RIGHT"
+        },
+        "poses": {
+          "fonchheena": "standing",
+          "sandyviper": "standing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "SOFT_BOKEH_MCU",
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 5,
+      "seconds": 8,
+      "start": 31,
+      "end": 39,
+      "visible": [
+        "fonchheena",
+        "pentabro"
+      ],
+      "offscreen": [
+        "sandyviper",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/fonchheena.png",
+        "characters/pentabro.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "opening": "Fonchheena approaches from screen left and teases Pentabro at his stall. Pentabro looks back bewildered, protects the counter; no contact yet.",
+      "closing": "Fonchheena approaches from screen left and teases Pentabro at his stall. Pentabro looks back bewildered, protects the counter; no contact yet.",
+      "beats": [
+        "Fonchheena approaches from screen left and teases Pentabro at his stall. Pentabro looks back bewildered, protects the counter; no contact yet."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "fonchheena",
+          "start": 0,
+          "end": 3.5,
+          "text": "Are cartoonwa, ee dukaan chala ke bada hero ban raha hai ka?"
+        },
+        {
+          "speaker": "pentabro",
+          "start": 3.7,
+          "end": 7.4,
+          "text": "Bhai, hum apna kaam kar rahe hain, humko kaahe pareshaan karte ho?"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. fonchheena LEFT standing; pentabro RIGHT standing at his roadside stall. Fonchheena approaches from screen left and teases Pentabro at his stall. Pentabro looks back bewildered, protects the counter; no contact yet. Exact dialogue turns: [{\"speaker\":\"fonchheena\",\"start\":0,\"end\":3.5,\"text\":\"Are cartoonwa, ee dukaan chala ke bada hero ban raha hai ka?\"},{\"speaker\":\"pentabro\",\"start\":3.7,\"end\":7.4,\"text\":\"Bhai, hum apna kaam kar rahe hain, humko kaahe pareshaan karte ho?\"}]. Vocal reactions: []. fonchheena speaks with clear expressive lip-sync (0s–3.5s); pentabro listens silently with mouth firmly closed and reactive eyebrows. pentabro speaks with clear expressive lip-sync (3.7s–7.4s); fonchheena listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "stall",
+        "sides": {
+          "fonchheena": "LEFT",
+          "pentabro": "RIGHT"
+        },
+        "poses": {
+          "fonchheena": "standing",
+          "pentabro": "standing at his roadside stall"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "CENTER_WIDE",
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 6,
+      "seconds": 10,
+      "start": 39,
+      "end": 49,
+      "visible": [
+        "sandyviper",
+        "pentabro"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/sandyviper.png",
+        "characters/pentabro.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "opening": "Sandyviper enters from screen left, Pentabro stays right. 0–7.0s taunt; 7.1–9.5s one exaggerated non-graphic cartoon slap with readable hand-to-cheek contact and brief dust/star recoil. No repeated hit or injury.",
+      "closing": "Sandyviper enters from screen left, Pentabro stays right. 0–7.0s taunt; 7.1–9.5s one exaggerated non-graphic cartoon slap with readable hand-to-cheek contact and brief dust/star recoil. No repeated hit or injury.",
+      "beats": [
+        "Sandyviper enters from screen left, Pentabro stays right. 0–7.0s taunt; 7.1–9.5s one exaggerated non-graphic cartoon slap with readable hand-to-cheek contact and brief dust/star recoil. No repeated hit or injury."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "sandyviper",
+          "start": 0,
+          "end": 7,
+          "text": "Are cartoonwa, hum legendwa hain! Hamre saamne itna jawaab dega? Ab dekh hamaar jalwa!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [
+        {
+          "start": 7.1,
+          "end": 9.5
+        }
+      ],
+      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. sandyviper LEFT standing ready to slap; pentabro RIGHT standing then staggering. Sandyviper enters from screen left, Pentabro stays right. 0–7.0s taunt; 7.1–9.5s one exaggerated non-graphic cartoon slap with readable hand-to-cheek contact and brief dust/star recoil. No repeated hit or injury. Exact dialogue turns: [{\"speaker\":\"sandyviper\",\"start\":0,\"end\":7,\"text\":\"Are cartoonwa, hum legendwa hain! Hamre saamne itna jawaab dega? Ab dekh hamaar jalwa!\"}]. Vocal reactions: []. sandyviper speaks with clear expressive lip-sync (0s–7s); pentabro listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "stall",
+        "sides": {
+          "sandyviper": "LEFT",
+          "pentabro": "RIGHT"
+        },
+        "poses": {
+          "sandyviper": "standing ready to slap",
+          "pentabro": "standing then staggering"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "RIGHT_FENCE_CROP"
+    },
+    {
+      "number": 7,
+      "seconds": 5,
+      "start": 49,
+      "end": 54,
+      "visible": [
+        "sandyviper",
+        "pentabro"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/sandyviper.png",
+        "characters/pentabro.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "opening": "Continue from stagger: Sandyviper remains left and performs one quick exaggerated cartoon body slam 0–3.1s; Pentabro lands on soft dusty ground at right, spinning comic stars, complains at 3.2s. No graphic injury, no teleport, clear landing and held reaction.",
+      "closing": "Continue from stagger: Sandyviper remains left and performs one quick exaggerated cartoon body slam 0–3.1s; Pentabro lands on soft dusty ground at right, spinning comic stars, complains at 3.2s. No graphic injury, no teleport, clear landing and held reaction.",
+      "beats": [
+        "Continue from stagger: Sandyviper remains left and performs one quick exaggerated cartoon body slam 0–3.1s; Pentabro lands on soft dusty ground at right, spinning comic stars, complains at 3.2s. No graphic injury, no teleport, clear landing and held reaction."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentabro",
+          "start": 3.2,
+          "end": 4.4,
+          "text": "Ui... lag gai re!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [
+        {
+          "start": 0,
+          "end": 3.1
+        }
+      ],
+      "prompt": "Exactly 5s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. sandyviper LEFT standing and performing comic slam; pentabro RIGHT staggering then safely landing. Continue from stagger: Sandyviper remains left and performs one quick exaggerated cartoon body slam 0–3.1s; Pentabro lands on soft dusty ground at right, spinning comic stars, complains at 3.2s. No graphic injury, no teleport, clear landing and held reaction. Exact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":3.2,\"end\":4.4,\"text\":\"Ui... lag gai re!\"}]. Vocal reactions: []. pentabro speaks with clear expressive lip-sync (3.2s–4.4s); sandyviper listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "stall",
+        "sides": {
+          "sandyviper": "LEFT",
+          "pentabro": "RIGHT"
+        },
+        "poses": {
+          "sandyviper": "standing and performing comic slam",
+          "pentabro": "staggering then safely landing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "LEFT_TREE_CROP"
+    },
+    {
+      "number": 8,
+      "seconds": 6,
+      "start": 54,
+      "end": 60,
+      "visible": [
+        "pentabro"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "sandyviper",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/pentabro.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Pentabro rubs his cheek and calls his friend offscreen, eyes screen-LEFT. Same ground position; no extra visible character.",
+      "closing": "Pentabro rubs his cheek and calls his friend offscreen, eyes screen-LEFT. Same ground position; no extra visible character.",
+      "beats": [
+        "Pentabro rubs his cheek and calls his friend offscreen, eyes screen-LEFT. Same ground position; no extra visible character."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentabro",
+          "start": 0,
+          "end": 5.4,
+          "text": "Are o Cobralee, dost ko leke jaldi bachao re! Ee do legendwa ka ghamandwa todo re!",
+          "addressee": "cobralee"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. pentabro RIGHT seated recovering on ground. Pentabro rubs his cheek and calls his friend offscreen, eyes screen-LEFT. Same ground position; no extra visible character. Exact dialogue turns: [{\"speaker\":\"pentabro\",\"start\":0,\"end\":5.4,\"text\":\"Are o Cobralee, dost ko leke jaldi bachao re! Ee do legendwa ka ghamandwa todo re!\",\"addressee\":\"cobralee\"}]. Vocal reactions: []. pentabro speaks with clear expressive lip-sync (0s–5.4s); . Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "stall",
+        "sides": {
+          "pentabro": "RIGHT"
+        },
+        "poses": {
+          "pentabro": "seated recovering on ground"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "SOFT_BOKEH_MCU",
+      "camera_zoom_mode": "DIALOGUE_BREATH",
+      "offscreen_addressed_ok": true,
+      "eyeline_target": "cobralee",
+      "eyeline_direction": "screen-LEFT",
+      "stage_positions": {
+        "pentabro": "RIGHT",
+        "cobralee": "LEFT"
+      }
+    },
+    {
+      "number": 9,
+      "seconds": 8,
+      "start": 60,
+      "end": 68,
+      "visible": [
+        "cobralee",
+        "feyrinix"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "sandyviper",
+        "pentabro",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/cobralee.png",
+        "characters/feyrinix.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "opening": "Immediate visible reaction to Pentabro's shout at frame one: Cobralee and Feyrinix turn sharply toward the voice and instantly sprint left-to-right in a continuous side-profile lateral tracking shot. Genuine foot contact, moving background and parallax, no treadmill or frontal running.",
+      "closing": "Immediate visible reaction to Pentabro's shout at frame one: Cobralee and Feyrinix turn sharply toward the voice and instantly sprint left-to-right in a continuous side-profile lateral tracking shot. Genuine foot contact, moving background and parallax, no treadmill or frontal running.",
+      "beats": [
+        "Immediate visible reaction to Pentabro's shout at frame one: Cobralee and Feyrinix turn sharply toward the voice and instantly sprint left-to-right in a continuous side-profile lateral tracking shot. Genuine foot contact, moving background and parallax, no treadmill or frontal running."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "feyrinix",
+          "start": 0,
+          "end": 3.7,
+          "text": "Ka baat hai bhai? Hamaar dost ko kisne pareshaan kiya?"
+        },
+        {
+          "speaker": "cobralee",
+          "start": 3.9,
+          "end": 7.4,
+          "text": "Chalo jaldi! Aaj unka ghamandwa door karte hain!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. cobralee LEFT reacting then sprinting; feyrinix RIGHT reacting then sprinting. Immediate visible reaction to Pentabro's shout at frame one: Cobralee and Feyrinix turn sharply toward the voice and instantly sprint left-to-right in a continuous side-profile lateral tracking shot. Genuine foot contact, moving background and parallax, no treadmill or frontal running. Exact dialogue turns: [{\"speaker\":\"feyrinix\",\"start\":0,\"end\":3.7,\"text\":\"Ka baat hai bhai? Hamaar dost ko kisne pareshaan kiya?\"},{\"speaker\":\"cobralee\",\"start\":3.9,\"end\":7.4,\"text\":\"Chalo jaldi! Aaj unka ghamandwa door karte hain!\"}]. Vocal reactions: []. feyrinix speaks with clear expressive lip-sync (0s–3.7s); cobralee listens silently with mouth firmly closed and reactive eyebrows. cobralee speaks with clear expressive lip-sync (3.9s–7.4s); feyrinix listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "reaction",
+        "stage": "approach_lane",
+        "sides": {
+          "cobralee": "LEFT",
+          "feyrinix": "RIGHT"
+        },
+        "poses": {
+          "cobralee": "reacting then sprinting",
+          "feyrinix": "reacting then sprinting"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "CENTER_WIDE",
+      "reacts_to_scene": 8
+    },
+    {
+      "number": 10,
+      "seconds": 3,
+      "start": 68,
+      "end": 71,
+      "visible": [
+        "fonchheena",
+        "sandyviper"
+      ],
+      "offscreen": [
+        "pentabro",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/fonchheena.png",
+        "characters/sandyviper.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reaction_medium",
+      "opening": "Silent panic double reaction: both notice incoming friends, eyes widen, eyebrows shoot up, mouths firmly closed, knees wobble; no spoken words or laughter.",
+      "closing": "Silent panic double reaction: both notice incoming friends, eyes widen, eyebrows shoot up, mouths firmly closed, knees wobble; no spoken words or laughter.",
+      "beats": [
+        "Silent panic double reaction: both notice incoming friends, eyes widen, eyebrows shoot up, mouths firmly closed, knees wobble; no spoken words or laughter."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. fonchheena LEFT standing frozen in comic panic; sandyviper RIGHT standing frozen in comic panic. Silent panic double reaction: both notice incoming friends, eyes widen, eyebrows shoot up, mouths firmly closed, knees wobble; no spoken words or laughter. Exact dialogue turns: []. Vocal reactions: [].  Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "reaction_medium",
+        "kind": "reaction",
+        "stage": "boast_road",
+        "sides": {
+          "fonchheena": "LEFT",
+          "sandyviper": "RIGHT"
+        },
+        "poses": {
+          "fonchheena": "standing frozen in comic panic",
+          "sandyviper": "standing frozen in comic panic"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "SOFT_BOKEH_MCU",
+      "shot_type": "REACTION_DOUBLE",
+      "camera_zoom_mode": "REACTION_ZOOM_IN"
+    },
+    {
+      "number": 11,
+      "seconds": 10,
+      "start": 71,
+      "end": 81,
+      "visible": [
+        "fonchheena",
+        "sandyviper"
+      ],
+      "offscreen": [
+        "pentabro",
+        "cobralee",
+        "feyrinix",
+        "romanbhau",
+        "solocholo"
+      ],
+      "references": [
+        "characters/fonchheena.png",
+        "characters/sandyviper.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "opening": "One uninterrupted side-profile panic sprint LEFT to RIGHT, no frontal running. Lateral tracking keeps both faces readable, physical footfalls and continuously translating background with parallax, no treadmill, no side switch. Their expressions switch from terror to blame.",
+      "closing": "One uninterrupted side-profile panic sprint LEFT to RIGHT, no frontal running. Lateral tracking keeps both faces readable, physical footfalls and continuously translating background with parallax, no treadmill, no side switch. Their expressions switch from terror to blame.",
+      "beats": [
+        "One uninterrupted side-profile panic sprint LEFT to RIGHT, no frontal running. Lateral tracking keeps both faces readable, physical footfalls and continuously translating background with parallax, no treadmill, no side switch. Their expressions switch from terror to blame."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "fonchheena",
+          "start": 0,
+          "end": 4.2,
+          "text": "Bhai Sandyviper bhaag, warna aaj to ee log bahut maarenge!",
+          "addressee": "sandyviper"
+        },
+        {
+          "speaker": "sandyviper",
+          "start": 4.4,
+          "end": 9.4,
+          "text": "Ee sab tuhar vajah se hua Fonchheena! Ka zaroorat thi u sasure cartoon ki dukaan ko chhedne ki!",
+          "addressee": "fonchheena"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. fonchheena LEFT sprinting; sandyviper RIGHT sprinting. One uninterrupted side-profile panic sprint LEFT to RIGHT, no frontal running. Lateral tracking keeps both faces readable, physical footfalls and continuously translating background with parallax, no treadmill, no side switch. Their expressions switch from terror to blame. Exact dialogue turns: [{\"speaker\":\"fonchheena\",\"start\":0,\"end\":4.2,\"text\":\"Bhai Sandyviper bhaag, warna aaj to ee log bahut maarenge!\",\"addressee\":\"sandyviper\"},{\"speaker\":\"sandyviper\",\"start\":4.4,\"end\":9.4,\"text\":\"Ee sab tuhar vajah se hua Fonchheena! Ka zaroorat thi u sasure cartoon ki dukaan ko chhedne ki!\",\"addressee\":\"fonchheena\"}]. Vocal reactions: []. fonchheena speaks with clear expressive lip-sync (0s–4.2s); sandyviper listens silently with mouth firmly closed and reactive eyebrows. sandyviper speaks with clear expressive lip-sync (4.4s–9.4s); fonchheena listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "chase",
+        "stage": "escape_lane",
+        "sides": {
+          "fonchheena": "LEFT",
+          "sandyviper": "RIGHT"
+        },
+        "poses": {
+          "fonchheena": "sprinting",
+          "sandyviper": "sprinting"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "travel": "right"
+      },
+      "background_angle": "LEFT_TREE_CROP"
+    },
+    {
+      "number": 12,
+      "seconds": 7,
+      "start": 81,
+      "end": 88,
+      "visible": [
+        "romanbhau",
+        "solocholo"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "sandyviper",
+        "pentabro",
+        "cobralee",
+        "feyrinix"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/solocholo.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "opening": "Same outdoor village master, roadside rustic bench or charpai near fence; both hold earthen chai cups and laugh 0–1.8s; Romanbhau delivers punchline while Solocholo reacts. Preserve seated scale and hands.",
+      "closing": "Same outdoor village master, roadside rustic bench or charpai near fence; both hold earthen chai cups and laugh 0–1.8s; Romanbhau delivers punchline while Solocholo reacts. Preserve seated scale and hands.",
+      "beats": [
+        "Same outdoor village master, roadside rustic bench or charpai near fence; both hold earthen chai cups and laugh 0–1.8s; Romanbhau delivers punchline while Solocholo reacts. Preserve seated scale and hands."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "start": 2,
+          "end": 6.4,
+          "text": "Dekha bhai, legendwa banne chale the, ab jaan bachake bhaag rahe hain!"
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 0,
+          "end": 1.8,
+          "speakers": [
+            "romanbhau",
+            "solocholo"
+          ],
+          "action": "Natural hearty wordless laugh"
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. romanbhau LEFT seated on rustic roadside bench holding kulhad chai; solocholo RIGHT seated on rustic roadside bench holding kulhad chai. Same outdoor village master, roadside rustic bench or charpai near fence; both hold earthen chai cups and laugh 0–1.8s; Romanbhau delivers punchline while Solocholo reacts. Preserve seated scale and hands. Exact dialogue turns: [{\"speaker\":\"romanbhau\",\"start\":2,\"end\":6.4,\"text\":\"Dekha bhai, legendwa banne chale the, ab jaan bachake bhaag rahe hain!\"}]. Vocal reactions: [{\"start\":0,\"end\":1.8,\"speakers\":[\"romanbhau\",\"solocholo\"],\"action\":\"Natural hearty wordless laugh\"}]. romanbhau speaks with clear expressive lip-sync (2s–6.4s); solocholo listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "chai_bench",
+        "sides": {
+          "romanbhau": "LEFT",
+          "solocholo": "RIGHT"
+        },
+        "poses": {
+          "romanbhau": "seated on rustic roadside bench holding kulhad chai",
+          "solocholo": "seated on rustic roadside bench holding kulhad chai"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "RIGHT_FENCE_CROP",
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 13,
+      "seconds": 5,
+      "start": 88,
+      "end": 93,
+      "visible": [
+        "romanbhau",
+        "solocholo"
+      ],
+      "offscreen": [
+        "fonchheena",
+        "sandyviper",
+        "pentabro",
+        "cobralee",
+        "feyrinix"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/solocholo.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Same seated bench and cups, tighter soft bokeh; Solocholo says his short reply, then both laugh heartily 1.9–5.0s with natural shoulder motion. End on moving laughter, no freeze or extra dialogue.",
+      "closing": "Same seated bench and cups, tighter soft bokeh; Solocholo says his short reply, then both laugh heartily 1.9–5.0s with natural shoulder motion. End on moving laughter, no freeze or extra dialogue.",
+      "beats": [
+        "Same seated bench and cups, tighter soft bokeh; Solocholo says his short reply, then both laugh heartily 1.9–5.0s with natural shoulder motion. End on moving laughter, no freeze or extra dialogue."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "solocholo",
+          "start": 0,
+          "end": 1.8,
+          "text": "Sahi kaha bhai!"
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 1.9,
+          "end": 5,
+          "speakers": [
+            "romanbhau",
+            "solocholo"
+          ],
+          "action": "Both laugh heartily, wordless"
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve original identities, outfits, proportions, distinct voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. romanbhau LEFT seated on rustic roadside bench holding kulhad chai; solocholo RIGHT seated on rustic roadside bench holding kulhad chai. Same seated bench and cups, tighter soft bokeh; Solocholo says his short reply, then both laugh heartily 1.9–5.0s with natural shoulder motion. End on moving laughter, no freeze or extra dialogue. Exact dialogue turns: [{\"speaker\":\"solocholo\",\"start\":0,\"end\":1.8,\"text\":\"Sahi kaha bhai!\"}]. Vocal reactions: [{\"start\":1.9,\"end\":5,\"speakers\":[\"romanbhau\",\"solocholo\"],\"action\":\"Both laugh heartily, wordless\"}]. solocholo speaks with clear expressive lip-sync (0s–1.8s); romanbhau listens silently with mouth firmly closed and reactive eyebrows. Finish spoken words at least 0.35s before end, hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip, no face or costume blend, no extra limbs, no teleport. Non-graphic slapstick only.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "chai_bench",
+        "sides": {
+          "romanbhau": "LEFT",
+          "solocholo": "RIGHT"
+        },
+        "poses": {
+          "romanbhau": "seated on rustic roadside bench holding kulhad chai",
+          "solocholo": "seated on rustic roadside bench holding kulhad chai"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "background_angle": "SOFT_BOKEH_MCU",
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    }
+  ],
+  "model": "gemini-omni-1.2-flash",
+  "estimated_usd_per_generated_second": null,
+  "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
+  "production_hold": {
+    "active": false,
+    "authorization": "new_reel18_r1_manual_only"
+  },
+  "telegram_delivery": {
+    "schema_version": 1,
+    "editorial_review": true,
+    "public_names": {
+      "fonchheena": "Fonchheena",
+      "sandyviper": "Sandyviper",
+      "pentabro": "Pentabro",
+      "cobralee": "Cobralee",
+      "feyrinix": "Feyrinix",
+      "romanbhau": "Roman",
+      "solocholo": "Solo"
+    },
+    "generated_images": [],
+    "keyframe_fallback": [
+      {
+        "scene": 1,
+        "offset_seconds": 2
+      },
+      {
+        "scene": 6,
+        "offset_seconds": 8
+      },
+      {
+        "scene": 9,
+        "offset_seconds": 2
+      },
+      {
+        "scene": 12,
+        "offset_seconds": 4
+      }
+    ],
+    "teasers": {
+      "youtube": "Kal aayega legendwa ka naya hungama! #PentaToon #Shorts",
+      "facebook": "Gaon mein legendwa ka ghamand dekhna mat bhoolna! #PentaToon",
+      "instagram": "Dukaan, dosti aur zabardast comedy! Kal milte hain. #PentaToon #Reels"
+    },
+    "reels": {
+      "youtube": {
+        "title": "Legendwa Ka Ghamand | PentaToon Hindi Comedy",
+        "description": "Do legendwa ka ghamand aur gaon ki dukaan par hungama! Dekhiye dosti aur desi cartoon comedy.\nhttps://youtube.com/@pentatoon7\nhttps://www.instagram.com/pentatoon7\nhttps://www.facebook.com/pentatoon7\n#PentaToon #HindiComedy #Shorts",
+        "seo_tags": "PentaToon, Hindi cartoon comedy, desi village comedy, funny animation, Bhojpuri comedy"
+      },
+      "facebook": "Legendwa ka ghamand tik nahi paya! Gaon ki mast comedy. #PentaToon #DesiComedy",
+      "instagram": "Jalwa dikhane chale the, bhaagna pad gaya! #PentaToon #HindiComedy #ReelsIndia"
+    },
+    "pinned_comment": "Batao, legendwa ko sabse achha sabak kisne sikhaya?"
+  },
+  "dialogue_review": {
+    "status": "draft_lines_require_user_review_before_paid_approval",
+    "exact_user_supplied_scenes": [
+      7,
+      8,
+      11,
+      13
+    ],
+    "draft_dialogue_scenes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      12
+    ],
+    "note": "Exact earlier wording was not available in the current conversation; draft lines preserve the supplied story and scene timings. Review before checking approve_paid."
+  }
+}
