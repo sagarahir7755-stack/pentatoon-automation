@@ -78,6 +78,26 @@ def mix_audio(native, track, work, confirmed_hits=(), story=None):
     norm = work/'normalized_audio.wav'
     ff('-i', mixed, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:'+':'.join(f'{k}={v}' for k,v in vals.items()), '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', norm)
     encoded = work/'normalized_audio.m4a'
+    if story['reel'] >= 18:
+        # Protect the decoded AAC peak, not just the pre-encode PCM peak.
+        # Oversampled limiting catches inter-sample peaks before the lossy encode.
+        gain = 0.0
+        for _ in range(4):
+            filters = ('aresample=192000,alimiter=limit=0.82:attack=5:release=50:'
+                       'level=false:latency=1,aresample=48000,'
+                       f'volume={gain:.3f}dB,apad,atrim=duration={total:.9f}')
+            ff('-i', norm, '-af', filters, '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '160k', encoded)
+            decoded = measure(encoded)
+            loudness, peak = float(decoded['input_i']), float(decoded['input_tp'])
+            if not (math.isfinite(loudness) and math.isfinite(peak)):
+                raise ValueError('Invalid encoded loudness/peak')
+            if peak <= -1.5:
+                if not -16.5 <= loudness <= -12:
+                    raise ValueError(f'Encoded audio loudness QA failed: {loudness} LUFS, {peak} dBTP')
+                return encoded, loops
+            # AAC quantization is not monotonic: measure again after every encode.
+            gain -= max(0.5, peak + 2.0)
+        raise ValueError(f'Encoded audio peak QA failed after bounded local correction: {loudness} LUFS, {peak} dBTP')
     def encode(gain):
         ff('-i', norm, '-af', f'volume={gain:.3f}dB', '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '160k', encoded)
     encode(0)
