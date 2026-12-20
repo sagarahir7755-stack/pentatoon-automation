@@ -1,0 +1,1285 @@
+{
+  "schema_version": 1,
+  "reel": 20,
+  "revision": 1,
+  "status": "approved_story_pending_paid_confirmation",
+  "title": "Asli King Vs Broklibadsha",
+  "story_summary": "Two village rivals mock an overconfident third contender, who delivers two comic slaps and flees; two friends laugh at the outcome.",
+  "native_total_seconds": 92,
+  "total_seconds": 89,
+  "frames": 2136,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "native_dimensions": [
+    720,
+    1280
+  ],
+  "final_dimensions": [
+    1080,
+    1920
+  ],
+  "cast": [
+    "eddie",
+    "chachacha",
+    "broklibadsha",
+    "taklubos",
+    "romanbhau"
+  ],
+  "background": "backgrounds/village_bg.png",
+  "watermark": "assets/logo.png",
+  "reference_limit": 3,
+  "reference_strategy": "Original pinned one/two-character references; deterministic equal-height three-character composite and one same-master village crop in clips 5 and 6.",
+  "bgm": {
+    "path": "bgm/cartoon_comedy_2.mp3",
+    "speed": 1,
+    "base_gain_db": -25,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2
+  },
+  "postprocess": {
+    "impact_windows": [
+      {
+        "id": "slap1",
+        "scene": 7,
+        "planned": 3.35,
+        "search": [
+          2.7,
+          4.4
+        ],
+        "sfx": "slap",
+        "zoom": true,
+        "allow_planned_fallback": true
+      },
+      {
+        "id": "slap2",
+        "scene": 8,
+        "planned": 0.85,
+        "search": [
+          0.2,
+          1.8
+        ],
+        "sfx": "slap",
+        "zoom": true,
+        "allow_planned_fallback": true
+      }
+    ],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      72,
+      270
+    ],
+    "max_logo_dimensions": [
+      144,
+      144
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0,
+    "action_speed_segments": {
+      "10": [
+        {
+          "start_frame": 0,
+          "end_frame": 120,
+          "output_frames": 96
+        }
+      ],
+      "12": [
+        {
+          "start_frame": 0,
+          "end_frame": 240,
+          "output_frames": 192
+        }
+      ]
+    },
+    "running_pan": {
+      "10": {
+        "zoom": 1.12,
+        "direction": "right"
+      },
+      "12": {
+        "zoom": 1.12,
+        "direction": "right"
+      }
+    },
+    "visual_filter": "scale=1080:1920:flags=lanczos,cas=0.35,eq=contrast=1.04:saturation=1.06,setsar=1",
+    "encoder": {
+      "codec": "libx264",
+      "crf": 17,
+      "preset": "medium",
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart"
+    },
+    "bgm_dip_scenes": [
+      7,
+      8
+    ],
+    "sfx_events": []
+  },
+  "assets": {
+    "characters/eddie.png": {
+      "size": 1633427,
+      "git_blob": "f9f0ae062622847458fb3971885492d06b9dfbef",
+      "sha256": "e12f093b409f31a5e270ab974d33988babe19890d269bc7eb6dbe254ea46f425"
+    },
+    "characters/chachacha.png": {
+      "size": 1554454,
+      "git_blob": "ec68828875d8dff80da835a706daf269d2ba76dc",
+      "sha256": "934168474554fd27e4ceb87f8976098620136871732634322ed678ef5d3a122b"
+    },
+    "characters/broklibadsha.png": {
+      "size": 1994418,
+      "git_blob": "be3341f0ceef05e07d714943d813d3db40393cef",
+      "sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc"
+    },
+    "characters/taklubos.png": {
+      "size": 857643,
+      "git_blob": "9216464862c478b9fa8bcb3a51913f90ddd24946",
+      "sha256": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43"
+    },
+    "characters/romanbhau.png": {
+      "size": 1557194,
+      "git_blob": "1678f8eff09b46ac40c02298bf51c624a54a065a",
+      "sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a"
+    },
+    "backgrounds/village_bg.png": {
+      "size": 2927327,
+      "git_blob": "bab30951561ed9b725c92d627b3e4a06c6c232f5",
+      "sha256": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8"
+    },
+    "assets/logo.png": {
+      "size": 4982302,
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218",
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b"
+    },
+    "bgm/cartoon_comedy_2.mp3": {
+      "size": 3618073,
+      "git_blob": "a5fda741d8e6cfcbe7290f13b9cb77e0498a0147",
+      "sha256": "a2edc62afe142a3a388eb344cc0936dc8f15e559222ddd83ccd940225deb8a04"
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 6,
+      "start": 0,
+      "end": 6,
+      "visible": [
+        "eddie"
+      ],
+      "offscreen": [
+        "chachacha",
+        "broklibadsha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Frame 1 mid-action, Eddie already proudly strutting in 3/4 sideways profile, gaze sideways off-screen. Continuous lateral tracking from frame 0.0s: actual forward world-space travel, grounded alternating footfalls, steady dirt road, trees and fences scrolling past at different parallax depths from the very first frame. No treadmill, no frozen background, no legs pumping in place.",
+      "closing": "Continues proud steps and finishes once at 5.2s; 0.8s quiet moving tail.",
+      "beats": [
+        "Frame 1 mid-action, Eddie already proudly strutting in 3/4 sideways profile, gaze sideways off-screen. Continuous lateral tracking from frame 0.0s: actual forward world-space travel, grounded alternating footfalls, steady dirt road, trees and fences scrolling past at different parallax depths from the very first frame. No treadmill, no frozen background, no legs pumping in place.",
+        "Continues proud steps and finishes once at 5.2s; 0.8s quiet moving tail."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "eddie",
+          "start": 0,
+          "end": 5.2,
+          "text": "Suno re suno, ham hain kushti ke asli king!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie CENTER strutting proudly in 3/4 sideways profile. Frame 1 mid-action, Eddie already proudly strutting in 3/4 sideways profile, gaze sideways off-screen. Continuous lateral tracking from frame 0.0s: actual forward world-space travel, grounded alternating footfalls, steady dirt road, trees and fences scrolling past at different parallax depths from the very first frame. No treadmill, no frozen background, no legs pumping in place. Continues proud steps and finishes once at 5.2s; 0.8s quiet moving tail. Exact dialogue turns: [{\"speaker\":\"eddie\",\"start\":0,\"end\":5.2,\"text\":\"Suno re suno, ham hain kushti ke asli king!\"}]. Vocal reactions: []. eddie speaks with clear expressive lip-sync (0s–5.2s); . Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "eddie_entry",
+        "sides": {
+          "eddie": "CENTER"
+        },
+        "poses": {
+          "eddie": "strutting proudly in 3/4 sideways profile"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "mid_action_hook": true
+      },
+      "scene_id": "eddie_entry",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "eddie": "CENTER"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 2,
+      "seconds": 10,
+      "start": 6,
+      "end": 16,
+      "visible": [
+        "eddie",
+        "chachacha"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/chachacha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "opening": "Eddie halts LEFT facing screen-RIGHT at Chachacha; Chachacha RIGHT faces screen-LEFT. At 3.8s Chachacha laughs once then replies.",
+      "closing": "Both hold rivalry eyeline, finish at 9.3s and react silently.",
+      "beats": [
+        "Eddie halts LEFT facing screen-RIGHT at Chachacha; Chachacha RIGHT faces screen-LEFT. At 3.8s Chachacha laughs once then replies.",
+        "Both hold rivalry eyeline, finish at 9.3s and react silently."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "eddie",
+          "start": 0,
+          "end": 3.6,
+          "text": "Oye sun budbak Chachacha, ham hain kushti ke asli king, samjha budbak!",
+          "addressee": "chachacha"
+        },
+        {
+          "speaker": "chachacha",
+          "start": 5.1,
+          "end": 9.3,
+          "text": "Lekin hamne to suna 2027 me tu retire ho raha hai!",
+          "addressee": "eddie"
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 3.8,
+          "end": 5.0,
+          "speakers": [
+            "chachacha"
+          ],
+          "action": "Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character."
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT halted proudly facing rival; chachacha RIGHT standing and smirking. Eddie halts LEFT facing screen-RIGHT at Chachacha; Chachacha RIGHT faces screen-LEFT. At 3.8s Chachacha laughs once then replies. Both hold rivalry eyeline, finish at 9.3s and react silently. Exact dialogue turns: [{\"speaker\":\"eddie\",\"start\":0,\"end\":3.6,\"text\":\"Oye sun budbak Chachacha, ham hain kushti ke asli king, samjha budbak!\",\"addressee\":\"chachacha\"},{\"speaker\":\"chachacha\",\"start\":5.1,\"end\":9.3,\"text\":\"Lekin hamne to suna 2027 me tu retire ho raha hai!\",\"addressee\":\"eddie\"}]. Vocal reactions: [{\"start\":3.8,\"end\":5.0,\"speakers\":[\"chachacha\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. eddie speaks with clear expressive lip-sync (0s–3.6s); chachacha listens silently with mouth firmly closed and reactive eyebrows. chachacha speaks with clear expressive lip-sync (5.1s–9.3s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "debate_pair",
+        "sides": {
+          "eddie": "LEFT",
+          "chachacha": "RIGHT"
+        },
+        "poses": {
+          "eddie": "halted proudly facing rival",
+          "chachacha": "standing and smirking"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "debate_pair",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "eddie": "LEFT",
+        "chachacha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 3,
+      "seconds": 8,
+      "start": 16,
+      "end": 24,
+      "visible": [
+        "eddie",
+        "chachacha"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/chachacha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "opening": "Eddie nods once; Chachacha points screen-LEFT at Eddie and delivers the roast, then laughs hysterically. Eddie clenches teeth, shakes with exaggerated cartoon fury.",
+      "closing": "Laugh stops at 7.4s; silent 0.6s angry reaction, no impact.",
+      "beats": [
+        "Eddie nods once; Chachacha points screen-LEFT at Eddie and delivers the roast, then laughs hysterically. Eddie clenches teeth, shakes with exaggerated cartoon fury.",
+        "Laugh stops at 7.4s; silent 0.6s angry reaction, no impact."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "eddie",
+          "start": 0,
+          "end": 1.3,
+          "text": "Haan!",
+          "addressee": "chachacha"
+        },
+        {
+          "speaker": "chachacha",
+          "start": 1.5,
+          "end": 4.3,
+          "text": "Matlab tu buddha ho gaya ab!",
+          "addressee": "eddie"
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 4.4,
+          "end": 7.4,
+          "speakers": [
+            "chachacha"
+          ],
+          "action": "Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character."
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT nodding then trembling red-faced; chachacha RIGHT pointing mockingly then laughing. Over-the-shoulder 3/4 medium close-up on the same established axis; both identities readable. Eddie nods once; Chachacha points screen-LEFT at Eddie and delivers the roast, then laughs hysterically. Eddie clenches teeth, shakes with exaggerated cartoon fury. Laugh stops at 7.4s; silent 0.6s angry reaction, no impact. Exact dialogue turns: [{\"speaker\":\"eddie\",\"start\":0,\"end\":1.3,\"text\":\"Haan!\",\"addressee\":\"chachacha\"},{\"speaker\":\"chachacha\",\"start\":1.5,\"end\":4.3,\"text\":\"Matlab tu buddha ho gaya ab!\",\"addressee\":\"eddie\"}]. Vocal reactions: [{\"start\":4.4,\"end\":7.4,\"speakers\":[\"chachacha\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. eddie speaks with clear expressive lip-sync (0s–1.3s); chachacha listens silently with mouth firmly closed and reactive eyebrows. chachacha speaks with clear expressive lip-sync (1.5s–4.3s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "debate_pair",
+        "sides": {
+          "eddie": "LEFT",
+          "chachacha": "RIGHT"
+        },
+        "poses": {
+          "eddie": "nodding then trembling red-faced",
+          "chachacha": "pointing mockingly then laughing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "debate_pair",
+      "background_angle": "RIGHT_FENCE_CROP",
+      "background_crop_mode": "RIGHT_FENCE_CROP",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "eddie": "LEFT",
+        "chachacha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 4,
+      "seconds": 6,
+      "start": 24,
+      "end": 30,
+      "visible": [
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "eddie",
+        "chachacha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Broklibadsha in 3/4 sideways profile sings a tight original copyright-safe Bhojpuri melody, not any existing tune. Continuous lateral tracking from frame 0.0s: actual forward world-space travel, grounded alternating footfalls, steady dirt road, trees and fences scrolling past at different parallax depths from the very first frame. No treadmill, no frozen background, no legs pumping in place.",
+      "closing": "Singing ends exactly 4.1s, 1.9s clean vocal buffer; at 4.2s stops and spots Eddie and Chachacha off-screen LEFT, never at lens.",
+      "beats": [
+        "Broklibadsha in 3/4 sideways profile sings a tight original copyright-safe Bhojpuri melody, not any existing tune. Continuous lateral tracking from frame 0.0s: actual forward world-space travel, grounded alternating footfalls, steady dirt road, trees and fences scrolling past at different parallax depths from the very first frame. No treadmill, no frozen background, no legs pumping in place.",
+        "Singing ends exactly 4.1s, 1.9s clean vocal buffer; at 4.2s stops and spots Eddie and Chachacha off-screen LEFT, never at lens."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0,
+          "end": 4.1,
+          "text": "Ta-ra-ra-ra, gaonwa me chale apna hi raaj re, sabse bada badshah ham hi hain re!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. broklibadsha CENTER walking confidently and singing then stopping. Broklibadsha in 3/4 sideways profile sings a tight original copyright-safe Bhojpuri melody, not any existing tune. Continuous lateral tracking from frame 0.0s: actual forward world-space travel, grounded alternating footfalls, steady dirt road, trees and fences scrolling past at different parallax depths from the very first frame. No treadmill, no frozen background, no legs pumping in place. Singing ends exactly 4.1s, 1.9s clean vocal buffer; at 4.2s stops and spots Eddie and Chachacha off-screen LEFT, never at lens. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":4.1,\"text\":\"Ta-ra-ra-ra, gaonwa me chale apna hi raaj re, sabse bada badshah ham hi hain re!\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–4.1s); . Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "brok_entry",
+        "sides": {
+          "broklibadsha": "CENTER"
+        },
+        "poses": {
+          "broklibadsha": "walking confidently and singing then stopping"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "brok_entry",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "broklibadsha": "CENTER"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 5,
+      "seconds": 10,
+      "start": 30,
+      "end": 40,
+      "visible": [
+        "eddie",
+        "chachacha",
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/chachacha.png",
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "group_medium",
+      "opening": "Broklibadsha RIGHT points screen-LEFT at both listeners. Eddie LEFT and Chachacha CENTER keep lips shut and react only with eyebrows. Same scale, no impacts or fighting.",
+      "closing": "Ends once at 9.2s; all three hold their positions and react silently for 0.8s.",
+      "beats": [
+        "Broklibadsha RIGHT points screen-LEFT at both listeners. Eddie LEFT and Chachacha CENTER keep lips shut and react only with eyebrows. Same scale, no impacts or fighting.",
+        "Ends once at 9.2s; all three hold their positions and react silently for 0.8s."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0,
+          "end": 9.2,
+          "text": "Oye suno do langoors! Jab ham samne se guzarte hain to hamka salaam thokne ka kya... samjhe sasur ke natiyo! Hamra naam hai Broklibadsha!",
+          "addressee": "eddie"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie far-left standing silently on left; chachacha mid-right standing silently in center; broklibadsha far-right puffing chest and pointing arrogantly. Staggered 9:16 group, no overlap, max-1 active speaker; equal adult standing height on one flat dirt baseline. All three full crown-to-boot standing silhouettes; center adult not smaller. Broklibadsha RIGHT points screen-LEFT at both listeners. Eddie LEFT and Chachacha CENTER keep lips shut and react only with eyebrows. Same scale, no impacts or fighting. Ends once at 9.2s; all three hold their positions and react silently for 0.8s. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":9.2,\"text\":\"Oye suno do langoors! Jab ham samne se guzarte hain to hamka salaam thokne ka kya... samjhe sasur ke natiyo! Hamra naam hai Broklibadsha!\",\"addressee\":\"eddie\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–9.2s); eddie listens silently with mouth firmly closed and reactive eyebrows; chachacha listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "group_medium",
+        "kind": "dialogue",
+        "stage": "group_confrontation",
+        "sides": {
+          "eddie": "far-left",
+          "chachacha": "mid-right",
+          "broklibadsha": "far-right"
+        },
+        "poses": {
+          "eddie": "standing silently on left",
+          "chachacha": "standing silently in center",
+          "broklibadsha": "puffing chest and pointing arrogantly"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "group_confrontation",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "camera_zoom_mode": "DIALOGUE_BREATH",
+      "stage_positions": {
+        "eddie": "LEFT",
+        "chachacha": "CENTER",
+        "broklibadsha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false,
+      "shot_type": "GROUP_3_4",
+      "subject_boxes": {
+        "eddie": [
+          201,
+          4,
+          796,
+          1525
+        ],
+        "chachacha": [
+          136,
+          4,
+          871,
+          1534
+        ],
+        "broklibadsha": [
+          44,
+          5,
+          976,
+          1534
+        ]
+      },
+      "composite_layout": "equal_adult_baseline"
+    },
+    {
+      "number": 6,
+      "seconds": 5,
+      "start": 40,
+      "end": 45,
+      "visible": [
+        "eddie",
+        "chachacha",
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/chachacha.png",
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "group_medium",
+      "opening": "Eddie LEFT and Chachacha CENTER point screen-RIGHT at Broklibadsha and double over laughing together; Broklibadsha RIGHT turns cartoon-red with shaking fists. All three remain equal standing-scale; no impact or fighting.",
+      "closing": "Laughter stops at 4.4s; all three keep original positions and silent reaction.",
+      "beats": [
+        "Eddie LEFT and Chachacha CENTER point screen-RIGHT at Broklibadsha and double over laughing together; Broklibadsha RIGHT turns cartoon-red with shaking fists. All three remain equal standing-scale; no impact or fighting.",
+        "Laughter stops at 4.4s; all three keep original positions and silent reaction."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [
+        {
+          "start": 0,
+          "end": 4.4,
+          "speakers": [
+            "eddie",
+            "chachacha"
+          ],
+          "action": "Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character."
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie far-left doubling over laughing and pointing; chachacha mid-right doubling over laughing and pointing; broklibadsha far-right standing furiously with shaking fists. Staggered 9:16 group, no overlap, max-1 active speaker; equal adult standing height on one flat dirt baseline. All three full crown-to-boot standing silhouettes; center adult not smaller. Eddie LEFT and Chachacha CENTER point screen-RIGHT at Broklibadsha and double over laughing together; Broklibadsha RIGHT turns cartoon-red with shaking fists. All three remain equal standing-scale; no impact or fighting. Laughter stops at 4.4s; all three keep original positions and silent reaction. Exact dialogue turns: []. Vocal reactions: [{\"start\":0,\"end\":4.4,\"speakers\":[\"eddie\",\"chachacha\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "group_medium",
+        "kind": "reaction",
+        "stage": "group_confrontation",
+        "sides": {
+          "eddie": "far-left",
+          "chachacha": "mid-right",
+          "broklibadsha": "far-right"
+        },
+        "poses": {
+          "eddie": "doubling over laughing and pointing",
+          "chachacha": "doubling over laughing and pointing",
+          "broklibadsha": "standing furiously with shaking fists"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "group_confrontation",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "eddie": "LEFT",
+        "chachacha": "CENTER",
+        "broklibadsha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false,
+      "shot_type": "GROUP_3_4",
+      "subject_boxes": {
+        "eddie": [
+          201,
+          4,
+          796,
+          1525
+        ],
+        "chachacha": [
+          136,
+          4,
+          871,
+          1534
+        ],
+        "broklibadsha": [
+          44,
+          5,
+          976,
+          1534
+        ]
+      },
+      "composite_layout": "equal_adult_baseline"
+    },
+    {
+      "number": 7,
+      "seconds": 5,
+      "start": 45,
+      "end": 50,
+      "visible": [
+        "eddie",
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "chachacha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "opening": "Broklibadsha RIGHT faces screen-LEFT, shouts once until 2.6s; between 2.7 and 4.4s swings exactly one fast loud comic slap across Eddie’s cheek, contact near 3.35s. Crisp native slap hit synchronized to contact, Eddie’s head snaps back in cartoon shock.",
+      "closing": "After the hit both recoil and hold their sides; clean silent tail. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "beats": [
+        "Broklibadsha RIGHT faces screen-LEFT, shouts once until 2.6s; between 2.7 and 4.4s swings exactly one fast loud comic slap across Eddie’s cheek, contact near 3.35s. Crisp native slap hit synchronized to contact, Eddie’s head snaps back in cartoon shock.",
+        "After the hit both recoil and hold their sides; clean silent tail. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0,
+          "end": 2.6,
+          "text": "Bahut hasi aa rahi hai sasur ke natiyo!",
+          "addressee": "eddie"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [
+        {
+          "start": 2.7,
+          "end": 4.4
+        }
+      ],
+      "prompt": "Exactly 5s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT standing then staggering in shock; broklibadsha RIGHT standing then delivering one comic slap. Broklibadsha RIGHT faces screen-LEFT, shouts once until 2.6s; between 2.7 and 4.4s swings exactly one fast loud comic slap across Eddie’s cheek, contact near 3.35s. Crisp native slap hit synchronized to contact, Eddie’s head snaps back in cartoon shock. After the hit both recoil and hold their sides; clean silent tail. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":2.6,\"text\":\"Bahut hasi aa rahi hai sasur ke natiyo!\",\"addressee\":\"eddie\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–2.6s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "slap_eddie",
+        "sides": {
+          "eddie": "LEFT",
+          "broklibadsha": "RIGHT"
+        },
+        "poses": {
+          "eddie": "standing then staggering in shock",
+          "broklibadsha": "standing then delivering one comic slap"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "slap_eddie",
+      "background_angle": "RIGHT_FENCE_CROP",
+      "background_crop_mode": "RIGHT_FENCE_CROP",
+      "camera_zoom_mode": "FIGHT_COMEDY_ZOOM",
+      "stage_positions": {
+        "eddie": "LEFT",
+        "broklibadsha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 8,
+      "seconds": 3,
+      "start": 50,
+      "end": 53,
+      "visible": [
+        "chachacha",
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "eddie",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/chachacha.png",
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "opening": "Broklibadsha RIGHT immediately swings exactly one fast loud comic slap across Chachacha’s cheek, contact near 0.85s. Crisp native slap SFX at contact; Chachacha LEFT reels back wide-eyed.",
+      "closing": "Hold shock and side positions silently; no repeat hit. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "beats": [
+        "Broklibadsha RIGHT immediately swings exactly one fast loud comic slap across Chachacha’s cheek, contact near 0.85s. Crisp native slap SFX at contact; Chachacha LEFT reels back wide-eyed.",
+        "Hold shock and side positions silently; no repeat hit. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [
+        {
+          "start": 0.2,
+          "end": 1.8
+        }
+      ],
+      "prompt": "Exactly 3s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. chachacha LEFT standing then reeling back wide-eyed; broklibadsha RIGHT delivering one immediate comic slap. Broklibadsha RIGHT immediately swings exactly one fast loud comic slap across Chachacha’s cheek, contact near 0.85s. Crisp native slap SFX at contact; Chachacha LEFT reels back wide-eyed. Hold shock and side positions silently; no repeat hit. Exact dialogue turns: []. Vocal reactions: []. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "slap_chachacha",
+        "sides": {
+          "chachacha": "LEFT",
+          "broklibadsha": "RIGHT"
+        },
+        "poses": {
+          "chachacha": "standing then reeling back wide-eyed",
+          "broklibadsha": "delivering one immediate comic slap"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "slap_chachacha",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "camera_zoom_mode": "FIGHT_COMEDY_ZOOM",
+      "stage_positions": {
+        "chachacha": "LEFT",
+        "broklibadsha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 9,
+      "seconds": 3,
+      "start": 53,
+      "end": 56,
+      "visible": [
+        "eddie",
+        "chachacha"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/chachacha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reaction_medium",
+      "opening": "Both rub slapped cheeks, steaming cartoon rage. One sharp native angry comic sting; glare strictly off-screen screen-RIGHT at Broklibadsha; raise fists and lunge, NOT a chase.",
+      "closing": "Glare off-screen screen-RIGHT through very last frame; no lens glance.",
+      "beats": [
+        "Both rub slapped cheeks, steaming cartoon rage. One sharp native angry comic sting; glare strictly off-screen screen-RIGHT at Broklibadsha; raise fists and lunge, NOT a chase.",
+        "Glare off-screen screen-RIGHT through very last frame; no lens glance."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT rubbing cheek then raising fists; chachacha RIGHT rubbing cheek then raising fists. Both rub slapped cheeks, steaming cartoon rage. One sharp native angry comic sting; glare strictly off-screen screen-RIGHT at Broklibadsha; raise fists and lunge, NOT a chase. Glare off-screen screen-RIGHT through very last frame; no lens glance. Exact dialogue turns: []. Vocal reactions: []. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "reaction_medium",
+        "kind": "reaction",
+        "stage": "furious_pair",
+        "sides": {
+          "eddie": "LEFT",
+          "chachacha": "RIGHT"
+        },
+        "poses": {
+          "eddie": "rubbing cheek then raising fists",
+          "chachacha": "rubbing cheek then raising fists"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "furious_pair",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "camera_zoom_mode": "REACTION_ZOOM_IN",
+      "stage_positions": {
+        "eddie": "LEFT",
+        "chachacha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false,
+      "shot_type": "REACTION_DOUBLE"
+    },
+    {
+      "number": 10,
+      "seconds": 7,
+      "start": 56,
+      "end": 63,
+      "visible": [
+        "eddie",
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "chachacha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "opening": "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT panicked glances back over shoulder at Eddie LEFT. First 5 raw seconds will be retimed 1.25x locally; sustain the same rapid sprint through remaining two raw seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "closing": "Exact line ends at raw 6.2s (edited 5.2s); 0.8s clean silent sprint tail.",
+      "beats": [
+        "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT panicked glances back over shoulder at Eddie LEFT. First 5 raw seconds will be retimed 1.25x locally; sustain the same rapid sprint through remaining two raw seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+        "Exact line ends at raw 6.2s (edited 5.2s); 0.8s clean silent sprint tail."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0,
+          "end": 6.2,
+          "text": "Ae maaf kardo re bhaiyo, galti ho gayi re!",
+          "addressee": "eddie"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT sprinting furiously behind; broklibadsha RIGHT sprinting ahead and glancing backward. Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT panicked glances back over shoulder at Eddie LEFT. First 5 raw seconds will be retimed 1.25x locally; sustain the same rapid sprint through remaining two raw seconds. Exact line ends at raw 6.2s (edited 5.2s); 0.8s clean silent sprint tail. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":6.2,\"text\":\"Ae maaf kardo re bhaiyo, galti ho gayi re!\",\"addressee\":\"eddie\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–6.2s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "chase",
+        "stage": "lateral_chase",
+        "sides": {
+          "eddie": "LEFT",
+          "broklibadsha": "RIGHT"
+        },
+        "poses": {
+          "eddie": "sprinting furiously behind",
+          "broklibadsha": "sprinting ahead and glancing backward"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "travel": "right"
+      },
+      "scene_id": "lateral_chase",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "eddie": "LEFT",
+        "broklibadsha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 11,
+      "seconds": 6,
+      "start": 63,
+      "end": 69,
+      "visible": [
+        "eddie",
+        "chachacha"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/eddie.png",
+        "characters/chachacha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Tight dynamic tracking MCU cutaway, strong scrolling background parallax from 0.0s, both already advancing rightward at high speed; Eddie shouts furiously forward-RIGHT then Chachacha pumps fist and shouts forward-RIGHT toward off-screen Broklibadsha. No treadmill. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "closing": "Chachacha finishes at 5.3s; keep moving through 0.7s quiet tail.",
+      "beats": [
+        "Tight dynamic tracking MCU cutaway, strong scrolling background parallax from 0.0s, both already advancing rightward at high speed; Eddie shouts furiously forward-RIGHT then Chachacha pumps fist and shouts forward-RIGHT toward off-screen Broklibadsha. No treadmill. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+        "Chachacha finishes at 5.3s; keep moving through 0.7s quiet tail."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "eddie",
+          "start": 0,
+          "end": 2.5,
+          "text": "Ruk sasur ke nati!"
+        },
+        {
+          "speaker": "chachacha",
+          "start": 2.7,
+          "end": 5.3,
+          "text": "Abhi batate hain tujhe, ruk!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT running and shouting forward; chachacha RIGHT running and pumping fist. Tight dynamic tracking MCU cutaway, strong scrolling background parallax from 0.0s, both already advancing rightward at high speed; Eddie shouts furiously forward-RIGHT then Chachacha pumps fist and shouts forward-RIGHT toward off-screen Broklibadsha. No treadmill. Chachacha finishes at 5.3s; keep moving through 0.7s quiet tail. Exact dialogue turns: [{\"speaker\":\"eddie\",\"start\":0,\"end\":2.5,\"text\":\"Ruk sasur ke nati!\"},{\"speaker\":\"chachacha\",\"start\":2.7,\"end\":5.3,\"text\":\"Abhi batate hain tujhe, ruk!\"}]. Vocal reactions: []. eddie speaks with clear expressive lip-sync (0s–2.5s); chachacha listens silently with mouth firmly closed and reactive eyebrows. chachacha speaks with clear expressive lip-sync (2.7s–5.3s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "other",
+        "stage": "pursuer_cutaway",
+        "sides": {
+          "eddie": "LEFT",
+          "chachacha": "RIGHT"
+        },
+        "poses": {
+          "eddie": "running and shouting forward",
+          "chachacha": "running and pumping fist"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "pursuer_cutaway",
+      "background_angle": "RIGHT_FENCE_CROP",
+      "background_crop_mode": "RIGHT_FENCE_CROP",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "eddie": "LEFT",
+        "chachacha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 12,
+      "seconds": 10,
+      "start": 69,
+      "end": 79,
+      "visible": [
+        "chachacha",
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "eddie",
+        "taklubos",
+        "romanbhau"
+      ],
+      "references": [
+        "characters/chachacha.png",
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "opening": "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT waves hands desperately sideways off-screen, maintains forward momentum; Chachacha LEFT pursues. Native ten seconds receive full pitch-preserving 1.25x speed for eight edited seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "closing": "Single line ends at raw 9.0s (edited 7.2s), 0.8s edited clean sprint tail. No direct lens stare.",
+      "beats": [
+        "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT waves hands desperately sideways off-screen, maintains forward momentum; Chachacha LEFT pursues. Native ten seconds receive full pitch-preserving 1.25x speed for eight edited seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+        "Single line ends at raw 9.0s (edited 7.2s), 0.8s edited clean sprint tail. No direct lens stare."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0,
+          "end": 9.0,
+          "text": "Ae bhaiyo Like Subscribe follow karo re, warna ee dono aaj hamka nahi chhodenge!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. chachacha LEFT sprinting furiously behind; broklibadsha RIGHT sprinting ahead and waving sideways. Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT waves hands desperately sideways off-screen, maintains forward momentum; Chachacha LEFT pursues. Native ten seconds receive full pitch-preserving 1.25x speed for eight edited seconds. Single line ends at raw 9.0s (edited 7.2s), 0.8s edited clean sprint tail. No direct lens stare. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":9.0,\"text\":\"Ae bhaiyo Like Subscribe follow karo re, warna ee dono aaj hamka nahi chhodenge!\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–9.0s); chachacha listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "chase",
+        "stage": "lateral_chase",
+        "sides": {
+          "chachacha": "LEFT",
+          "broklibadsha": "RIGHT"
+        },
+        "poses": {
+          "chachacha": "sprinting furiously behind",
+          "broklibadsha": "sprinting ahead and waving sideways"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "travel": "right"
+      },
+      "scene_id": "lateral_chase",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "chachacha": "LEFT",
+        "broklibadsha": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 13,
+      "seconds": 7,
+      "start": 79,
+      "end": 86,
+      "visible": [
+        "romanbhau",
+        "taklubos"
+      ],
+      "offscreen": [
+        "eddie",
+        "chachacha",
+        "broklibadsha"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/taklubos.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "opening": "Both angled 3/4 toward each other, watching off-screen chase; laugh heartily together 0.0–2.2s. Romanbhau LEFT grins and gestures toward Taklubos and off-screen while speaking once.",
+      "closing": "Ends at 6.3s, 0.7s silent reaction and sideways gaze; no camera-lens stare.",
+      "beats": [
+        "Both angled 3/4 toward each other, watching off-screen chase; laugh heartily together 0.0–2.2s. Romanbhau LEFT grins and gestures toward Taklubos and off-screen while speaking once.",
+        "Ends at 6.3s, 0.7s silent reaction and sideways gaze; no camera-lens stare."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "start": 2.4,
+          "end": 6.3,
+          "text": "Tum log subscribe follow karo!",
+          "addressee": "taklubos"
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 0,
+          "end": 2.2,
+          "speakers": [
+            "romanbhau",
+            "taklubos"
+          ],
+          "action": "Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character."
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 7s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. romanbhau LEFT laughing then grinning and gesturing; taklubos RIGHT laughing then listening. Both angled 3/4 toward each other, watching off-screen chase; laugh heartily together 0.0–2.2s. Romanbhau LEFT grins and gestures toward Taklubos and off-screen while speaking once. Ends at 6.3s, 0.7s silent reaction and sideways gaze; no camera-lens stare. Exact dialogue turns: [{\"speaker\":\"romanbhau\",\"start\":2.4,\"end\":6.3,\"text\":\"Tum log subscribe follow karo!\",\"addressee\":\"taklubos\"}]. Vocal reactions: [{\"start\":0,\"end\":2.2,\"speakers\":[\"romanbhau\",\"taklubos\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. romanbhau speaks with clear expressive lip-sync (2.4s–6.3s); taklubos listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "ending_cameo",
+        "sides": {
+          "romanbhau": "LEFT",
+          "taklubos": "RIGHT"
+        },
+        "poses": {
+          "romanbhau": "laughing then grinning and gesturing",
+          "taklubos": "laughing then listening"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "ending_cameo",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 14,
+      "seconds": 6,
+      "start": 86,
+      "end": 92,
+      "visible": [
+        "romanbhau",
+        "taklubos"
+      ],
+      "offscreen": [
+        "eddie",
+        "chachacha",
+        "broklibadsha"
+      ],
+      "references": [
+        "characters/romanbhau.png",
+        "characters/taklubos.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "opening": "Both angled 3/4 toward each other. Taklubos RIGHT smirks wickedly toward Romanbhau LEFT, speaks once until 2.8s. From 3.0s both throw heads back laughing heartily together.",
+      "closing": "Laughter through final frame, eyes angled toward each other or sideways, no freeze or direct lens stare.",
+      "beats": [
+        "Both angled 3/4 toward each other. Taklubos RIGHT smirks wickedly toward Romanbhau LEFT, speaks once until 2.8s. From 3.0s both throw heads back laughing heartily together.",
+        "Laughter through final frame, eyes angled toward each other or sideways, no freeze or direct lens stare."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "taklubos",
+          "start": 0,
+          "end": 2.8,
+          "text": "Haan, tabhi ye Broklibadsha bachega!",
+          "addressee": "romanbhau"
+        }
+      ],
+      "vocal_intervals": [
+        {
+          "start": 3,
+          "end": 6,
+          "speakers": [
+            "romanbhau",
+            "taklubos"
+          ],
+          "action": "Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character."
+        }
+      ],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. romanbhau LEFT listening then laughing; taklubos RIGHT smirking then laughing. Both angled 3/4 toward each other. Taklubos RIGHT smirks wickedly toward Romanbhau LEFT, speaks once until 2.8s. From 3.0s both throw heads back laughing heartily together. Laughter through final frame, eyes angled toward each other or sideways, no freeze or direct lens stare. Exact dialogue turns: [{\"speaker\":\"taklubos\",\"start\":0,\"end\":2.8,\"text\":\"Haan, tabhi ye Broklibadsha bachega!\",\"addressee\":\"romanbhau\"}]. Vocal reactions: [{\"start\":3,\"end\":6,\"speakers\":[\"romanbhau\",\"taklubos\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. taklubos speaks with clear expressive lip-sync (0s–2.8s); romanbhau listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "ending_cameo",
+        "sides": {
+          "romanbhau": "LEFT",
+          "taklubos": "RIGHT"
+        },
+        "poses": {
+          "romanbhau": "listening then laughing",
+          "taklubos": "smirking then laughing"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "ending_cameo",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "camera_zoom_mode": null,
+      "stage_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
+      },
+      "eyeline_target": null,
+      "eyeline_direction": null,
+      "allow_fourth_wall": false
+    }
+  ],
+  "model": "gemini-omni-1.2-flash",
+  "estimated_usd_per_generated_second": null,
+  "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
+  "production_hold": {
+    "active": false,
+    "authorization": "new_reel20_r1_manual_only"
+  },
+  "telegram_delivery": {
+    "schema_version": 1,
+    "editorial_review": true,
+    "public_names": {
+      "eddie": "Eddie",
+      "chachacha": "Chacha Cha",
+      "broklibadsha": "Brokli Badsha",
+      "taklubos": "Taklu Bos",
+      "romanbhau": "Roman Bhau"
+    },
+    "generated_images": [],
+    "keyframe_fallback": [
+      {
+        "scene": 1,
+        "offset_seconds": 2
+      },
+      {
+        "scene": 5,
+        "offset_seconds": 4
+      },
+      {
+        "scene": 10,
+        "offset_seconds": 3
+      },
+      {
+        "scene": 14,
+        "offset_seconds": 4
+      }
+    ],
+    "teasers": {
+      "youtube": "Kal gaon mein asli king ka faisla! Original cartoon comedy. #PentaToon #Shorts",
+      "facebook": "Kal gaon ke daavedaaron ki mazedaar takkar! #PentaToon #DesiComedy",
+      "instagram": "Kal ka hungama: kaun hai asli king? #PentaToon #Reels"
+    },
+    "reels": {
+      "youtube": {
+        "title": "Asli King Vs Brokli Badsha | PentaToon Hindi Comedy",
+        "description": "Gaon ke teen daavedaar aur ek dhamakedaar cartoon chase! Original AI-animated desi comedy.\nhttps://youtube.com/@pentatoon7\nhttps://www.instagram.com/pentatoon7\nhttps://www.facebook.com/pentatoon7\n#PentaToon #HindiComedy #Shorts",
+        "seo_tags": "PentaToon, Hindi cartoon comedy, village comedy, asli king, funny animation, cartoon chase, Bhojpuri comedy"
+      },
+      "facebook": "Asli king ka daava aur gaon mein mazedaar hungama! Original AI-animated cartoon. #PentaToon #DesiComedy",
+      "instagram": "Gaon ki king wali takkar aur zabardast cartoon chase! Original AI animation. #PentaToon #HindiComedy #ReelsIndia"
+    },
+    "pinned_comment": "Aapke hisaab se gaon ka asli king kaun hai?"
+  },
+  "dialogue_review": {
+    "status": "user_supplied_dialogue_locked",
+    "draft_dialogue_scenes": [],
+    "exact_user_supplied_scenes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "note": "Verbatim story and dialogue; 89s edited timeline, 92s native request. Raw chase dialogue times inverse-mapped to exact requested edited timings. Wordless laugh events preserved."
+  },
+  "setup_review": {
+    "status": "local_full_offline_preflight_pass",
+    "subject_boxes_basis": "Actual pinned 1024x1536 RGB refs visually reviewed; conservative crown-to-boot bounds (right/bottom exclusive).",
+    "cache_mode": "Fresh Reel 20 revision 1; no cache_source, repair_only or prior reuse.",
+    "technical_metadata_authorization": "Manifest-only correction authority; locked repository code/rules unchanged.",
+    "motion_speed": "1.25x actual video/audio retiming on Clip 10 raw frames 0–120 (96 output), Clip 12 raw frames 0–240 (192 output); Clip 10 remaining two seconds prompted rapid sprint. Native Clip 10 7s and Clip 12 10s maintain exactly edited 6s and 8s.",
+    "audio_sfx": "-25 dB pinned comedy BGM and timed duck; existing optional slap/sting WAV paths absent on main; exact native synced slap and sting prompts, no invented replacement assets.",
+    "remote_vision_qa": false,
+    "note": "Current main source hashes and actual canonical assets verified; 44 media decodes, 13 extension unit tests, artifact cleanup and Telegram offline mock tests passed. Full 14-clip synthetic FFmpeg fixture using actual pinned BGM and logo passed 89s / 2136 frames / 1080x1920 / 24 fps; decoded audio -14.22 LUFS / -1.60 dBTP. Both synthetic impact detections and ordered four-keyframe delivery mock passed. Final prompt-only elaborations independently revalidated with identical fixture inputs. No provider or live Telegram calls; actual generated motion, dialogue and semantic QA remain pending manual production.",
+    "fixture_audio": {
+      "lufs": -14.22,
+      "dbtp": -1.6,
+      "duration": 89.0,
+      "frames": 2136
+    }
+  }
+}
