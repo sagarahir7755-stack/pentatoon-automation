@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "reel": 20,
-  "revision": 1,
+  "revision": 2,
   "status": "approved_story_pending_paid_confirmation",
   "title": "Asli King Vs Broklibadsha",
-  "story_summary": "Two village rivals mock an overconfident third contender, who delivers two comic slaps and flees; two friends laugh at the outcome.",
+  "story_summary": "A village debate about the real king turns into a comic boast, two playful stage-slap illusions and a race down the lane. Two friends share the last laugh.",
   "native_total_seconds": 92,
   "total_seconds": 89,
   "frames": 2136,
@@ -480,24 +480,24 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "group_medium",
-      "opening": "Broklibadsha RIGHT points screen-LEFT at both listeners. Eddie LEFT and Chachacha CENTER keep lips shut and react only with eyebrows. Same scale, no impacts or fighting.",
-      "closing": "Ends once at 9.2s; all three hold their positions and react silently for 0.8s.",
+      "opening": "Broklibadsha turns screen-LEFT toward both friends. Playful cartoon comedy swagger and theatrical comic boasting: he mimes adjusting an imaginary crown, gives an elaborate little salute, then presents himself with a grin. Eddie and Chachacha follow his gesture with their eyes. The joke is his oversized sense of ceremony.",
+      "closing": "He ends his introduction at 9.2s. Give the other two a silent 0.8s eyebrow exchange while he holds his pose.",
       "beats": [
-        "Broklibadsha RIGHT points screen-LEFT at both listeners. Eddie LEFT and Chachacha CENTER keep lips shut and react only with eyebrows. Same scale, no impacts or fighting.",
-        "Ends once at 9.2s; all three hold their positions and react silently for 0.8s."
+        "Broklibadsha turns screen-LEFT toward both friends. Playful cartoon comedy swagger and theatrical comic boasting: he mimes adjusting an imaginary crown, gives an elaborate little salute, then presents himself with a grin. Eddie and Chachacha follow his gesture with their eyes. The joke is his oversized sense of ceremony.",
+        "He ends his introduction at 9.2s. Give the other two a silent 0.8s eyebrow exchange while he holds his pose."
       ],
       "dialogue_turns": [
         {
           "speaker": "broklibadsha",
           "start": 0,
           "end": 9.2,
-          "text": "Oye suno do langoors! Jab ham samne se guzarte hain to hamka salaam thokne ka kya... samjhe sasur ke natiyo! Hamra naam hai Broklibadsha!",
+          "text": "Oye suno do namuno! Jab ham samne se guzarte hain to hamka salaam karne ka kya... samjhe sasur ke natiyo! Hamra naam hai Broklibadsha!",
           "addressee": "eddie"
         }
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie far-left standing silently on left; chachacha mid-right standing silently in center; broklibadsha far-right puffing chest and pointing arrogantly. Staggered 9:16 group, no overlap, max-1 active speaker; equal adult standing height on one flat dirt baseline. All three full crown-to-boot standing silhouettes; center adult not smaller. Broklibadsha RIGHT points screen-LEFT at both listeners. Eddie LEFT and Chachacha CENTER keep lips shut and react only with eyebrows. Same scale, no impacts or fighting. Ends once at 9.2s; all three hold their positions and react silently for 0.8s. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":9.2,\"text\":\"Oye suno do langoors! Jab ham samne se guzarte hain to hamka salaam thokne ka kya... samjhe sasur ke natiyo! Hamra naam hai Broklibadsha!\",\"addressee\":\"eddie\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–9.2s); eddie listens silently with mouth firmly closed and reactive eyebrows; chachacha listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "prompt": "Exactly 10s, vertical 9:16, 720p, original stylized 3D family comedy with a light hand-drawn flourish. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. eddie far-left standing silently with one eyebrow raised. chachacha mid-right standing silently with a curious head tilt. broklibadsha far-right standing tall with an open-palmed flourish. Staggered 9:16 group, no overlap, max-1 active speaker. Eddie LEFT, Chachacha CENTER, Broklibadsha RIGHT. All three on the same flat dirt baseline at 1:1 standing height, full crown-to-boot silhouettes with clear space between them. Broklibadsha turns screen-LEFT toward both friends. Playful cartoon comedy swagger and theatrical comic boasting: he mimes adjusting an imaginary crown, gives an elaborate little salute, then presents himself with a grin. Eddie and Chachacha follow his gesture with their eyes. The joke is his oversized sense of ceremony. He ends his introduction at 9.2s. Give the other two a silent 0.8s eyebrow exchange while he holds his pose. 0s–9.2s only broklibadsha speaks with clear expressive lip-sync. Say once exactly: \"Oye suno do namuno! Jab ham samne se guzarte hain to hamka salaam karne ka kya... samjhe sasur ke natiyo! Hamra naam hai Broklibadsha!\" During this turn eddie listens silently with mouth firmly closed and reactive eyebrows. During this turn chachacha listens silently with mouth firmly closed and reactive eyebrows. Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "group_medium",
         "kind": "dialogue",
@@ -508,9 +508,9 @@
           "broklibadsha": "far-right"
         },
         "poses": {
-          "eddie": "standing silently on left",
-          "chachacha": "standing silently in center",
-          "broklibadsha": "puffing chest and pointing arrogantly"
+          "eddie": "standing silently with one eyebrow raised",
+          "chachacha": "standing silently with a curious head tilt",
+          "broklibadsha": "standing tall with an open-palmed flourish"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -572,11 +572,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "group_medium",
-      "opening": "Eddie LEFT and Chachacha CENTER point screen-RIGHT at Broklibadsha and double over laughing together; Broklibadsha RIGHT turns cartoon-red with shaking fists. All three remain equal standing-scale; no impact or fighting.",
-      "closing": "Laughter stops at 4.4s; all three keep original positions and silent reaction.",
+      "opening": "Eddie and Chachacha glance screen-RIGHT, point out the imaginary crown and double over together. Broklibadsha looks screen-LEFT, blushes and tries to keep his grand pose. His eyebrows wobble in mock indignation.",
+      "closing": "The laugh ends at 4.4s. Hold a silent half-beat with all three in their established places through 5.0s.",
       "beats": [
-        "Eddie LEFT and Chachacha CENTER point screen-RIGHT at Broklibadsha and double over laughing together; Broklibadsha RIGHT turns cartoon-red with shaking fists. All three remain equal standing-scale; no impact or fighting.",
-        "Laughter stops at 4.4s; all three keep original positions and silent reaction."
+        "Eddie and Chachacha glance screen-RIGHT, point out the imaginary crown and double over together. Broklibadsha looks screen-LEFT, blushes and tries to keep his grand pose. His eyebrows wobble in mock indignation.",
+        "The laugh ends at 4.4s. Hold a silent half-beat with all three in their established places through 5.0s."
       ],
       "dialogue_turns": [],
       "vocal_intervals": [
@@ -591,7 +591,7 @@
         }
       ],
       "impact_intervals": [],
-      "prompt": "Exactly 5s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie far-left doubling over laughing and pointing; chachacha mid-right doubling over laughing and pointing; broklibadsha far-right standing furiously with shaking fists. Staggered 9:16 group, no overlap, max-1 active speaker; equal adult standing height on one flat dirt baseline. All three full crown-to-boot standing silhouettes; center adult not smaller. Eddie LEFT and Chachacha CENTER point screen-RIGHT at Broklibadsha and double over laughing together; Broklibadsha RIGHT turns cartoon-red with shaking fists. All three remain equal standing-scale; no impact or fighting. Laughter stops at 4.4s; all three keep original positions and silent reaction. Exact dialogue turns: []. Vocal reactions: [{\"start\":0,\"end\":4.4,\"speakers\":[\"eddie\",\"chachacha\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "prompt": "Exactly 5s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. eddie far-left bending forward with laughter. chachacha mid-right bending forward with laughter. broklibadsha far-right standing with puffed cheeks and hands on hips. Staggered 9:16 group, no overlap, max-1 active speaker. Eddie LEFT, Chachacha CENTER, Broklibadsha RIGHT. All three on the same flat dirt baseline at 1:1 standing height, full crown-to-boot silhouettes with clear space between them. Eddie and Chachacha glance screen-RIGHT, point out the imaginary crown and double over together. Broklibadsha looks screen-LEFT, blushes and tries to keep his grand pose. His eyebrows wobble in mock indignation. The laugh ends at 4.4s. Hold a silent half-beat with all three in their established places through 5.0s. 0s–4.4s only eddie and chachacha laugh together once: Ha ha ha ha! No spoken words. Keep mouths firmly closed except for explicitly timed laughter. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "group_medium",
         "kind": "reaction",
@@ -602,9 +602,9 @@
           "broklibadsha": "far-right"
         },
         "poses": {
-          "eddie": "doubling over laughing and pointing",
-          "chachacha": "doubling over laughing and pointing",
-          "broklibadsha": "standing furiously with shaking fists"
+          "eddie": "bending forward with laughter",
+          "chachacha": "bending forward with laughter",
+          "broklibadsha": "standing with puffed cheeks and hands on hips"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -665,11 +665,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "full_body_action",
-      "opening": "Broklibadsha RIGHT faces screen-LEFT, shouts once until 2.6s; between 2.7 and 4.4s swings exactly one fast loud comic slap across Eddie’s cheek, contact near 3.35s. Crisp native slap hit synchronized to contact, Eddie’s head snaps back in cartoon shock.",
-      "closing": "After the hit both recoil and hold their sides; clean silent tail. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "opening": "Broklibadsha faces screen-LEFT and delivers his line with a teasing sing-song lift. From 2.7s to 4.4s perform one non-contact stage-slap illusion. At 3.35s he claps his own palms together on his side of the frame. A crisp native handclap and small hand-drawn starburst coincide with Eddie doing his own springy double take. Keep a clearly visible gap between the performers.",
+      "closing": "Eddie cups his own cheek in theatrical surprise. Broklibadsha freezes his hands apart in a showman pose. Keep the last 0.6s quiet with subtle eye movement.",
       "beats": [
-        "Broklibadsha RIGHT faces screen-LEFT, shouts once until 2.6s; between 2.7 and 4.4s swings exactly one fast loud comic slap across Eddie’s cheek, contact near 3.35s. Crisp native slap hit synchronized to contact, Eddie’s head snaps back in cartoon shock.",
-        "After the hit both recoil and hold their sides; clean silent tail. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic."
+        "Broklibadsha faces screen-LEFT and delivers his line with a teasing sing-song lift. From 2.7s to 4.4s perform one non-contact stage-slap illusion. At 3.35s he claps his own palms together on his side of the frame. A crisp native handclap and small hand-drawn starburst coincide with Eddie doing his own springy double take. Keep a clearly visible gap between the performers.",
+        "Eddie cups his own cheek in theatrical surprise. Broklibadsha freezes his hands apart in a showman pose. Keep the last 0.6s quiet with subtle eye movement."
       ],
       "dialogue_turns": [
         {
@@ -687,7 +687,7 @@
           "end": 4.4
         }
       ],
-      "prompt": "Exactly 5s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT standing then staggering in shock; broklibadsha RIGHT standing then delivering one comic slap. Broklibadsha RIGHT faces screen-LEFT, shouts once until 2.6s; between 2.7 and 4.4s swings exactly one fast loud comic slap across Eddie’s cheek, contact near 3.35s. Crisp native slap hit synchronized to contact, Eddie’s head snaps back in cartoon shock. After the hit both recoil and hold their sides; clean silent tail. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":2.6,\"text\":\"Bahut hasi aa rahi hai sasur ke natiyo!\",\"addressee\":\"eddie\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–2.6s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "prompt": "Exactly 5s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. eddie LEFT standing ready for a comic double take. broklibadsha RIGHT standing with a raised eyebrow then clapping his own hands. Broklibadsha faces screen-LEFT and delivers his line with a teasing sing-song lift. From 2.7s to 4.4s perform one non-contact stage-slap illusion. At 3.35s he claps his own palms together on his side of the frame. A crisp native handclap and small hand-drawn starburst coincide with Eddie doing his own springy double take. Keep a clearly visible gap between the performers. Eddie cups his own cheek in theatrical surprise. Broklibadsha freezes his hands apart in a showman pose. Keep the last 0.6s quiet with subtle eye movement. 0s–2.6s only broklibadsha speaks with clear expressive lip-sync. Say once exactly: \"Bahut hasi aa rahi hai sasur ke natiyo!\" During this turn eddie listens silently with mouth firmly closed and reactive eyebrows. Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "full_body_action",
         "kind": "action",
@@ -697,8 +697,8 @@
           "broklibadsha": "RIGHT"
         },
         "poses": {
-          "eddie": "standing then staggering in shock",
-          "broklibadsha": "standing then delivering one comic slap"
+          "eddie": "standing ready for a comic double take",
+          "broklibadsha": "standing with a raised eyebrow then clapping his own hands"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -736,11 +736,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "full_body_action",
-      "opening": "Broklibadsha RIGHT immediately swings exactly one fast loud comic slap across Chachacha’s cheek, contact near 0.85s. Crisp native slap SFX at contact; Chachacha LEFT reels back wide-eyed.",
-      "closing": "Hold shock and side positions silently; no repeat hit. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "opening": "Start immediately with the matching non-contact stage-slap illusion. Broklibadsha looks screen-LEFT and claps his own palms together once at 0.85s. Sync one crisp native handclap with a small drawn starburst. Chachacha springs sideways a few inches under his own power, eyes wide. The two performers remain visibly apart.",
+      "closing": "Chachacha holds his own cheek in comic disbelief, blinking twice. Stay on the original sides through the silent finish.",
       "beats": [
-        "Broklibadsha RIGHT immediately swings exactly one fast loud comic slap across Chachacha’s cheek, contact near 0.85s. Crisp native slap SFX at contact; Chachacha LEFT reels back wide-eyed.",
-        "Hold shock and side positions silently; no repeat hit. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic."
+        "Start immediately with the matching non-contact stage-slap illusion. Broklibadsha looks screen-LEFT and claps his own palms together once at 0.85s. Sync one crisp native handclap with a small drawn starburst. Chachacha springs sideways a few inches under his own power, eyes wide. The two performers remain visibly apart.",
+        "Chachacha holds his own cheek in comic disbelief, blinking twice. Stay on the original sides through the silent finish."
       ],
       "dialogue_turns": [],
       "vocal_intervals": [],
@@ -750,7 +750,7 @@
           "end": 1.8
         }
       ],
-      "prompt": "Exactly 3s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. chachacha LEFT standing then reeling back wide-eyed; broklibadsha RIGHT delivering one immediate comic slap. Broklibadsha RIGHT immediately swings exactly one fast loud comic slap across Chachacha’s cheek, contact near 0.85s. Crisp native slap SFX at contact; Chachacha LEFT reels back wide-eyed. Hold shock and side positions silently; no repeat hit. Exact dialogue turns: []. Vocal reactions: []. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. Brief visible open-palm contact at the planned beat with coherent cartoon follow-through, then shocked grimace and cheek rubbing; no smiling or additional speech. Keep the action non-graphic.",
+      "prompt": "Exactly 3s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. chachacha LEFT standing then doing a wide-eyed double take. broklibadsha RIGHT standing and clapping his own hands once. Start immediately with the matching non-contact stage-slap illusion. Broklibadsha looks screen-LEFT and claps his own palms together once at 0.85s. Sync one crisp native handclap with a small drawn starburst. Chachacha springs sideways a few inches under his own power, eyes wide. The two performers remain visibly apart. Chachacha holds his own cheek in comic disbelief, blinking twice. Stay on the original sides through the silent finish. No spoken words. Keep mouths firmly closed except for explicitly timed laughter. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "full_body_action",
         "kind": "action",
@@ -760,8 +760,8 @@
           "broklibadsha": "RIGHT"
         },
         "poses": {
-          "chachacha": "standing then reeling back wide-eyed",
-          "broklibadsha": "delivering one immediate comic slap"
+          "chachacha": "standing then doing a wide-eyed double take",
+          "broklibadsha": "standing and clapping his own hands once"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -799,33 +799,33 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "reaction_medium",
-      "opening": "Both rub slapped cheeks, steaming cartoon rage. One sharp native angry comic sting; glare strictly off-screen screen-RIGHT at Broklibadsha; raise fists and lunge, NOT a chase.",
-      "closing": "Glare off-screen screen-RIGHT through very last frame; no lens glance.",
+      "opening": "A silent double take. Eddie and Chachacha rub their own cheeks, then lift their eyebrows together to one bright comic sting. Tiny 2D steam curls pop over their heads in mock indignation. Both keep their eyes off-screen screen-RIGHT.",
+      "closing": "Lean forward like two runners on the starting line without taking off yet. Keep their gaze off-screen RIGHT through the last frame.",
       "beats": [
-        "Both rub slapped cheeks, steaming cartoon rage. One sharp native angry comic sting; glare strictly off-screen screen-RIGHT at Broklibadsha; raise fists and lunge, NOT a chase.",
-        "Glare off-screen screen-RIGHT through very last frame; no lens glance."
+        "A silent double take. Eddie and Chachacha rub their own cheeks, then lift their eyebrows together to one bright comic sting. Tiny 2D steam curls pop over their heads in mock indignation. Both keep their eyes off-screen screen-RIGHT.",
+        "Lean forward like two runners on the starting line without taking off yet. Keep their gaze off-screen RIGHT through the last frame."
       ],
       "dialogue_turns": [],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 3s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT rubbing cheek then raising fists; chachacha RIGHT rubbing cheek then raising fists. Both rub slapped cheeks, steaming cartoon rage. One sharp native angry comic sting; glare strictly off-screen screen-RIGHT at Broklibadsha; raise fists and lunge, NOT a chase. Glare off-screen screen-RIGHT through very last frame; no lens glance. Exact dialogue turns: []. Vocal reactions: []. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "prompt": "Exactly 3s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. eddie LEFT cupping his cheek then leaning forward. chachacha RIGHT cupping his cheek then leaning forward. A silent double take. Eddie and Chachacha rub their own cheeks, then lift their eyebrows together to one bright comic sting. Tiny 2D steam curls pop over their heads in mock indignation. Both keep their eyes off-screen screen-RIGHT. Lean forward like two runners on the starting line without taking off yet. Keep their gaze off-screen RIGHT through the last frame. No spoken words. Keep mouths firmly closed except for explicitly timed laughter. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "reaction_medium",
         "kind": "reaction",
-        "stage": "furious_pair",
+        "stage": "comic_double_take",
         "sides": {
           "eddie": "LEFT",
           "chachacha": "RIGHT"
         },
         "poses": {
-          "eddie": "rubbing cheek then raising fists",
-          "chachacha": "rubbing cheek then raising fists"
+          "eddie": "cupping his cheek then leaning forward",
+          "chachacha": "cupping his cheek then leaning forward"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
         "transition_direction": "right"
       },
-      "scene_id": "furious_pair",
+      "scene_id": "comic_double_take",
       "background_angle": "CENTER_WIDE",
       "background_crop_mode": "CENTER_WIDE",
       "camera_zoom_mode": "REACTION_ZOOM_IN",
@@ -858,11 +858,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "side_lateral_tracking",
-      "opening": "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT panicked glances back over shoulder at Eddie LEFT. First 5 raw seconds will be retimed 1.25x locally; sustain the same rapid sprint through remaining two raw seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
-      "closing": "Exact line ends at raw 6.2s (edited 5.2s); 0.8s clean silent sprint tail.",
+      "opening": "Pure 90-degree side-profile two-shot, LEFT to RIGHT on one ground line. Both already at full comic sprint in mid-stride on frame one. Maintain the gap and screen order through the cut. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Eddie follows Broklibadsha in a playful village race. Broklibadsha looks back over his shoulder screen-LEFT at Eddie with an exaggerated sheepish grin, calling out a comic apology.",
+      "closing": "Finish the line by 6.2s of this source shot. Keep running at full pace for the remaining 0.8s, eyes back on the lane.",
       "beats": [
-        "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT panicked glances back over shoulder at Eddie LEFT. First 5 raw seconds will be retimed 1.25x locally; sustain the same rapid sprint through remaining two raw seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
-        "Exact line ends at raw 6.2s (edited 5.2s); 0.8s clean silent sprint tail."
+        "Pure 90-degree side-profile two-shot, LEFT to RIGHT on one ground line. Both already at full comic sprint in mid-stride on frame one. Maintain the gap and screen order through the cut. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Eddie follows Broklibadsha in a playful village race. Broklibadsha looks back over his shoulder screen-LEFT at Eddie with an exaggerated sheepish grin, calling out a comic apology.",
+        "Finish the line by 6.2s of this source shot. Keep running at full pace for the remaining 0.8s, eyes back on the lane."
       ],
       "dialogue_turns": [
         {
@@ -875,7 +875,7 @@
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 7s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT sprinting furiously behind; broklibadsha RIGHT sprinting ahead and glancing backward. Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT panicked glances back over shoulder at Eddie LEFT. First 5 raw seconds will be retimed 1.25x locally; sustain the same rapid sprint through remaining two raw seconds. Exact line ends at raw 6.2s (edited 5.2s); 0.8s clean silent sprint tail. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":6.2,\"text\":\"Ae maaf kardo re bhaiyo, galti ho gayi re!\",\"addressee\":\"eddie\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–6.2s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "prompt": "Exactly 7s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. eddie LEFT sprinting behind with springy strides. broklibadsha RIGHT sprinting ahead and glancing back. Pure 90-degree side-profile two-shot, LEFT to RIGHT on one ground line. Both already at full comic sprint in mid-stride on frame one. Maintain the gap and screen order through the cut. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Eddie follows Broklibadsha in a playful village race. Broklibadsha looks back over his shoulder screen-LEFT at Eddie with an exaggerated sheepish grin, calling out a comic apology. Finish the line by 6.2s of this source shot. Keep running at full pace for the remaining 0.8s, eyes back on the lane. 0s–6.2s only broklibadsha speaks with clear expressive lip-sync. Say once exactly: \"Ae maaf kardo re bhaiyo, galti ho gayi re!\" During this turn eddie listens silently with mouth firmly closed and reactive eyebrows. Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "side_lateral_tracking",
         "kind": "chase",
@@ -885,8 +885,8 @@
           "broklibadsha": "RIGHT"
         },
         "poses": {
-          "eddie": "sprinting furiously behind",
-          "broklibadsha": "sprinting ahead and glancing backward"
+          "eddie": "sprinting behind with springy strides",
+          "broklibadsha": "sprinting ahead and glancing back"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -925,11 +925,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "waist_up_medium_close_up",
-      "opening": "Tight dynamic tracking MCU cutaway, strong scrolling background parallax from 0.0s, both already advancing rightward at high speed; Eddie shouts furiously forward-RIGHT then Chachacha pumps fist and shouts forward-RIGHT toward off-screen Broklibadsha. No treadmill. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
-      "closing": "Chachacha finishes at 5.3s; keep moving through 0.7s quiet tail.",
+      "opening": "Tight waist-up tracking cutaway. Eddie LEFT and Chachacha RIGHT stay side by side at full speed, looking forward screen-RIGHT. Eddie calls out first with comic determination, then Chachacha waves ahead and calls out in a playful challenge. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up.",
+      "closing": "Chachacha finishes at 5.3s. Keep their faces and shoulders bouncing naturally in stride through the last 0.7s of quiet travel.",
       "beats": [
-        "Tight dynamic tracking MCU cutaway, strong scrolling background parallax from 0.0s, both already advancing rightward at high speed; Eddie shouts furiously forward-RIGHT then Chachacha pumps fist and shouts forward-RIGHT toward off-screen Broklibadsha. No treadmill. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
-        "Chachacha finishes at 5.3s; keep moving through 0.7s quiet tail."
+        "Tight waist-up tracking cutaway. Eddie LEFT and Chachacha RIGHT stay side by side at full speed, looking forward screen-RIGHT. Eddie calls out first with comic determination, then Chachacha waves ahead and calls out in a playful challenge. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up.",
+        "Chachacha finishes at 5.3s. Keep their faces and shoulders bouncing naturally in stride through the last 0.7s of quiet travel."
       ],
       "dialogue_turns": [
         {
@@ -947,7 +947,7 @@
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. eddie LEFT running and shouting forward; chachacha RIGHT running and pumping fist. Tight dynamic tracking MCU cutaway, strong scrolling background parallax from 0.0s, both already advancing rightward at high speed; Eddie shouts furiously forward-RIGHT then Chachacha pumps fist and shouts forward-RIGHT toward off-screen Broklibadsha. No treadmill. Chachacha finishes at 5.3s; keep moving through 0.7s quiet tail. Exact dialogue turns: [{\"speaker\":\"eddie\",\"start\":0,\"end\":2.5,\"text\":\"Ruk sasur ke nati!\"},{\"speaker\":\"chachacha\",\"start\":2.7,\"end\":5.3,\"text\":\"Abhi batate hain tujhe, ruk!\"}]. Vocal reactions: []. eddie speaks with clear expressive lip-sync (0s–2.5s); chachacha listens silently with mouth firmly closed and reactive eyebrows. chachacha speaks with clear expressive lip-sync (2.7s–5.3s); eddie listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "prompt": "Exactly 6s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. eddie LEFT running and calling ahead. chachacha RIGHT running and waving one open hand. Tight waist-up tracking cutaway. Eddie LEFT and Chachacha RIGHT stay side by side at full speed, looking forward screen-RIGHT. Eddie calls out first with comic determination, then Chachacha waves ahead and calls out in a playful challenge. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Chachacha finishes at 5.3s. Keep their faces and shoulders bouncing naturally in stride through the last 0.7s of quiet travel. 0s–2.5s only eddie speaks with clear expressive lip-sync. Say once exactly: \"Ruk sasur ke nati!\" During this turn chachacha listens silently with mouth firmly closed and reactive eyebrows. 2.7s–5.3s only chachacha speaks with clear expressive lip-sync. Say once exactly: \"Abhi batate hain tujhe, ruk!\" During this turn eddie listens silently with mouth firmly closed and reactive eyebrows. Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "waist_up_medium_close_up",
         "kind": "other",
@@ -957,8 +957,8 @@
           "chachacha": "RIGHT"
         },
         "poses": {
-          "eddie": "running and shouting forward",
-          "chachacha": "running and pumping fist"
+          "eddie": "running and calling ahead",
+          "chachacha": "running and waving one open hand"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -996,11 +996,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "side_lateral_tracking",
-      "opening": "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT waves hands desperately sideways off-screen, maintains forward momentum; Chachacha LEFT pursues. Native ten seconds receive full pitch-preserving 1.25x speed for eight edited seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
-      "closing": "Single line ends at raw 9.0s (edited 7.2s), 0.8s edited clean sprint tail. No direct lens stare.",
+      "opening": "Pure 90-degree side-profile two-shot, LEFT to RIGHT on one ground line. Both already at full comic sprint in mid-stride on frame one. Maintain the gap and screen order through the cut. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Chachacha bounds along on the LEFT. Broklibadsha on the RIGHT makes a comically dramatic appeal, waving sideways toward the off-screen roadside. His eyes stay on the lane or the roadside, even during the call to follow.",
+      "closing": "Finish by 9.0s of this source shot. Maintain the sprint and moving background through the final second with no further words.",
       "beats": [
-        "Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT waves hands desperately sideways off-screen, maintains forward momentum; Chachacha LEFT pursues. Native ten seconds receive full pitch-preserving 1.25x speed for eight edited seconds. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
-        "Single line ends at raw 9.0s (edited 7.2s), 0.8s edited clean sprint tail. No direct lens stare."
+        "Pure 90-degree side-profile two-shot, LEFT to RIGHT on one ground line. Both already at full comic sprint in mid-stride on frame one. Maintain the gap and screen order through the cut. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Chachacha bounds along on the LEFT. Broklibadsha on the RIGHT makes a comically dramatic appeal, waving sideways toward the off-screen roadside. His eyes stay on the lane or the roadside, even during the call to follow.",
+        "Finish by 9.0s of this source shot. Maintain the sprint and moving background through the final second with no further words."
       ],
       "dialogue_turns": [
         {
@@ -1012,7 +1012,7 @@
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 10s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. chachacha LEFT sprinting furiously behind; broklibadsha RIGHT sprinting ahead and waving sideways. Pure 90-degree side-profile lateral tracking, LEFT to RIGHT, already in full high-speed mid-stride at frame 0.0s. Immediate horizontal background motion blur and rapidly scrolling trees, fences and dirt road, genuine fast forward displacement with planted footfalls; exaggerated rapid cartoon-fast sprint strides, no warm-up or treadmill, no frontal running, no camera-lens glance. Broklibadsha RIGHT waves hands desperately sideways off-screen, maintains forward momentum; Chachacha LEFT pursues. Native ten seconds receive full pitch-preserving 1.25x speed for eight edited seconds. Single line ends at raw 9.0s (edited 7.2s), 0.8s edited clean sprint tail. No direct lens stare. Exact dialogue turns: [{\"speaker\":\"broklibadsha\",\"start\":0,\"end\":9.0,\"text\":\"Ae bhaiyo Like Subscribe follow karo re, warna ee dono aaj hamka nahi chhodenge!\"}]. Vocal reactions: []. broklibadsha speaks with clear expressive lip-sync (0s–9.0s); chachacha listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood. High-speed lateral tracking/dolly camera moving rapidly alongside the sprinter — background trees, wooden fences, haystacks, and village huts MUST visibly sweep/rush past from right to left across the frame with strong background motion blur. Strictly NO static/locked background camera, strictly NO running in place / treadmill effect. Explosive long running strides covering real ground distance, leaning forward aggressively, heavy dust clouds kicking up behind boots.",
+      "prompt": "Exactly 10s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. chachacha LEFT sprinting behind with an eager grin. broklibadsha RIGHT sprinting ahead and waving sideways. Pure 90-degree side-profile two-shot, LEFT to RIGHT on one ground line. Both already at full comic sprint in mid-stride on frame one. Maintain the gap and screen order through the cut. From frame 0.0s, high-speed lateral tracking alongside the runners. Trees, wooden fences, haystacks and village huts sweep right to left with immediate horizontal background motion blur. Near dirt and fence posts scroll faster than distant treetops. Keep faces sharp, long springy strides covering real ground, alternating planted boots and quick dust puffs. No treadmill motion, stationary background or warm-up. Chachacha bounds along on the LEFT. Broklibadsha on the RIGHT makes a comically dramatic appeal, waving sideways toward the off-screen roadside. His eyes stay on the lane or the roadside, even during the call to follow. Finish by 9.0s of this source shot. Maintain the sprint and moving background through the final second with no further words. 0s–9.0s only broklibadsha speaks with clear expressive lip-sync. Say once exactly: \"Ae bhaiyo Like Subscribe follow karo re, warna ee dono aaj hamka nahi chhodenge!\" During this turn chachacha listens silently with mouth firmly closed and reactive eyebrows. Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "side_lateral_tracking",
         "kind": "chase",
@@ -1022,7 +1022,7 @@
           "broklibadsha": "RIGHT"
         },
         "poses": {
-          "chachacha": "sprinting furiously behind",
+          "chachacha": "sprinting behind with an eager grin",
           "broklibadsha": "sprinting ahead and waving sideways"
         },
         "headroom_percent": 15,
@@ -1062,11 +1062,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "knee_up_two_shot",
-      "opening": "Both angled 3/4 toward each other, watching off-screen chase; laugh heartily together 0.0–2.2s. Romanbhau LEFT grins and gestures toward Taklubos and off-screen while speaking once.",
-      "closing": "Ends at 6.3s, 0.7s silent reaction and sideways gaze; no camera-lens stare.",
+      "opening": "Knee-up two-shot. Both friends stand angled 3/4 toward each other. They watch the race pass off-screen and share a hearty laugh. Romanbhau then turns to Taklubos with a grin and gestures toward the lane as he speaks. Taklubos returns his gaze.",
+      "closing": "End the line at 6.3s and hold a quiet sideways glance for 0.7s.",
       "beats": [
-        "Both angled 3/4 toward each other, watching off-screen chase; laugh heartily together 0.0–2.2s. Romanbhau LEFT grins and gestures toward Taklubos and off-screen while speaking once.",
-        "Ends at 6.3s, 0.7s silent reaction and sideways gaze; no camera-lens stare."
+        "Knee-up two-shot. Both friends stand angled 3/4 toward each other. They watch the race pass off-screen and share a hearty laugh. Romanbhau then turns to Taklubos with a grin and gestures toward the lane as he speaks. Taklubos returns his gaze.",
+        "End the line at 6.3s and hold a quiet sideways glance for 0.7s."
       ],
       "dialogue_turns": [
         {
@@ -1089,7 +1089,7 @@
         }
       ],
       "impact_intervals": [],
-      "prompt": "Exactly 7s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. romanbhau LEFT laughing then grinning and gesturing; taklubos RIGHT laughing then listening. Both angled 3/4 toward each other, watching off-screen chase; laugh heartily together 0.0–2.2s. Romanbhau LEFT grins and gestures toward Taklubos and off-screen while speaking once. Ends at 6.3s, 0.7s silent reaction and sideways gaze; no camera-lens stare. Exact dialogue turns: [{\"speaker\":\"romanbhau\",\"start\":2.4,\"end\":6.3,\"text\":\"Tum log subscribe follow karo!\",\"addressee\":\"taklubos\"}]. Vocal reactions: [{\"start\":0,\"end\":2.2,\"speakers\":[\"romanbhau\",\"taklubos\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. romanbhau speaks with clear expressive lip-sync (2.4s–6.3s); taklubos listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "prompt": "Exactly 7s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. romanbhau LEFT laughing then grinning and gesturing. taklubos RIGHT laughing then listening. Knee-up two-shot. Both friends stand angled 3/4 toward each other. They watch the race pass off-screen and share a hearty laugh. Romanbhau then turns to Taklubos with a grin and gestures toward the lane as he speaks. Taklubos returns his gaze. End the line at 6.3s and hold a quiet sideways glance for 0.7s. 0s–2.2s only romanbhau and taklubos laugh together once: Ha ha ha ha! 2.4s–6.3s only romanbhau speaks with clear expressive lip-sync. Say once exactly: \"Tum log subscribe follow karo!\" During this turn taklubos listens silently with mouth firmly closed and reactive eyebrows. Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "knee_up_two_shot",
         "kind": "dialogue",
@@ -1138,11 +1138,11 @@
         "backgrounds/village_bg.png"
       ],
       "camera": "waist_up_medium_close_up",
-      "opening": "Both angled 3/4 toward each other. Taklubos RIGHT smirks wickedly toward Romanbhau LEFT, speaks once until 2.8s. From 3.0s both throw heads back laughing heartily together.",
-      "closing": "Laughter through final frame, eyes angled toward each other or sideways, no freeze or direct lens stare.",
+      "opening": "Waist-up two-shot. Both stay angled 3/4 toward one another. Taklubos on the RIGHT looks screen-LEFT at Romanbhau, lifts one eyebrow and delivers the punchline with a mischievous smile. Romanbhau looks back screen-RIGHT.",
+      "closing": "After a short pause they tip their heads back together in warm laughter from 3.0s through the last frame, eyes turned toward each other or gently closed. Keep the ending in motion.",
       "beats": [
-        "Both angled 3/4 toward each other. Taklubos RIGHT smirks wickedly toward Romanbhau LEFT, speaks once until 2.8s. From 3.0s both throw heads back laughing heartily together.",
-        "Laughter through final frame, eyes angled toward each other or sideways, no freeze or direct lens stare."
+        "Waist-up two-shot. Both stay angled 3/4 toward one another. Taklubos on the RIGHT looks screen-LEFT at Romanbhau, lifts one eyebrow and delivers the punchline with a mischievous smile. Romanbhau looks back screen-RIGHT.",
+        "After a short pause they tip their heads back together in warm laughter from 3.0s through the last frame, eyes turned toward each other or gently closed. Keep the ending in motion."
       ],
       "dialogue_turns": [
         {
@@ -1165,7 +1165,7 @@
         }
       ],
       "impact_intervals": [],
-      "prompt": "Exactly 6s 9:16 original fictional stylized 3D cartoon, 720p. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Preserve pinned original cartoon identities, outfits, body proportions, distinct natural Hindi/Bhojpuri voices, no extra limbs, no camera stare, 15% headroom and upper-third eye-line, realistic contact shadows, soft rim light, secondary motion, subtle dust motes, 35–50mm lens, micro movement, no AI impact shake or punch zoom. romanbhau LEFT listening then laughing; taklubos RIGHT smirking then laughing. Both angled 3/4 toward each other. Taklubos RIGHT smirks wickedly toward Romanbhau LEFT, speaks once until 2.8s. From 3.0s both throw heads back laughing heartily together. Laughter through final frame, eyes angled toward each other or sideways, no freeze or direct lens stare. Exact dialogue turns: [{\"speaker\":\"taklubos\",\"start\":0,\"end\":2.8,\"text\":\"Haan, tabhi ye Broklibadsha bachega!\",\"addressee\":\"romanbhau\"}]. Vocal reactions: [{\"start\":3,\"end\":6,\"speakers\":[\"romanbhau\",\"taklubos\"],\"action\":\"Ha ha ha ha! Exactly one hearty wordless comic laugh per specified character.\"}]. taklubos speaks with clear expressive lip-sync (0s–2.8s); romanbhau listens silently with mouth firmly closed and reactive eyebrows. Mouths firmly closed except their exact assigned utterance or explicitly timed wordless laugh. Finish spoken words at least 0.35s before end and keep at least 0.6s clean spoken-word tail; hold silently except explicitly timed wordless vocal reactions or impacts. No ad-lib, no overlapping dialogue, no role swap, no side flip within same stage, no face or costume blend, no teleport. Non-graphic slapstick only, no injury or blood.",
+      "prompt": "Exactly 6s, vertical 9:16, 720p, original family-friendly 2D cartoon slapstick with clean outlines, expressive cel shading and playful squash-and-stretch. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Match the reference faces, outfits, adult proportions, village daylight and screen axis. Distinct natural Hindi/Bhojpuri voices. Keep 15% headroom, upper-third eye-line, soft rim light and grounded shadows. No camera stare, no AI impact shake or punch zoom. romanbhau LEFT listening then laughing. taklubos RIGHT smiling mischievously then laughing. Waist-up two-shot. Both stay angled 3/4 toward one another. Taklubos on the RIGHT looks screen-LEFT at Romanbhau, lifts one eyebrow and delivers the punchline with a mischievous smile. Romanbhau looks back screen-RIGHT. After a short pause they tip their heads back together in warm laughter from 3.0s through the last frame, eyes turned toward each other or gently closed. Keep the ending in motion. 0s–2.8s only taklubos speaks with clear expressive lip-sync. Say once exactly: \"Haan, tabhi ye Broklibadsha bachega!\" During this turn romanbhau listens silently with mouth firmly closed and reactive eyebrows. 3s–6s only romanbhau and taklubos laugh together once: Ha ha ha ha! Finish all spoken words at least 0.6s before the end, exceeding the 0.35s minimum. Keep the rest free of words, with only the scheduled reactions and sound cues. Keep every gaze within the scene, including the last frame. Preserve screen positions, roles and identities. No extra speech, repeated lines, text overlays or music.",
       "continuity": {
         "shot": "waist_up_medium_close_up",
         "kind": "dialogue",
@@ -1176,7 +1176,7 @@
         },
         "poses": {
           "romanbhau": "listening then laughing",
-          "taklubos": "smirking then laughing"
+          "taklubos": "smiling mischievously then laughing"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -1200,7 +1200,7 @@
   "rate_source": "Previously recorded Google 720p rate; actual billing unknown",
   "production_hold": {
     "active": false,
-    "authorization": "new_reel20_r1_manual_only"
+    "authorization": "new_reel20_r2_manual_only"
   },
   "telegram_delivery": {
     "schema_version": 1,
@@ -1264,22 +1264,34 @@
       13,
       14
     ],
-    "note": "Verbatim story and dialogue; 89s edited timeline, 92s native request. Raw chase dialogue times inverse-mapped to exact requested edited timings. Wordless laugh events preserved."
+    "note": "Revised Scene 5 line supplied by the user. All other spoken lines, owners, laughter and timing preserved. Reuse the original first four clips. New material covers 62 native seconds for an 89-second edit."
   },
   "setup_review": {
-    "status": "local_full_offline_preflight_pass",
+    "status": "r2_manual_cache_preflight_required",
     "subject_boxes_basis": "Actual pinned 1024x1536 RGB refs visually reviewed; conservative crown-to-boot bounds (right/bottom exclusive).",
-    "cache_mode": "Fresh Reel 20 revision 1; no cache_source, repair_only or prior reuse.",
+    "cache_mode": "Pinned Reel 20 R1 raw backup. Reuse exactly 1–4 and allow only 5–14 for generation on fresh manual approval. Stop before paid requests if verification fails.",
     "technical_metadata_authorization": "Manifest-only correction authority; locked repository code/rules unchanged.",
     "motion_speed": "1.25x actual video/audio retiming on Clip 10 raw frames 0–120 (96 output), Clip 12 raw frames 0–240 (192 output); Clip 10 remaining two seconds prompted rapid sprint. Native Clip 10 7s and Clip 12 10s maintain exactly edited 6s and 8s.",
-    "audio_sfx": "-25 dB pinned comedy BGM and timed duck; existing optional slap/sting WAV paths absent on main; exact native synced slap and sting prompts, no invented replacement assets.",
+    "audio_sfx": "Pinned comedy BGM at -25 dB. Two timed stage-clap cues and a comic sting in native audio. Local WAV layers are optional.",
     "remote_vision_qa": false,
-    "note": "Current main source hashes and actual canonical assets verified; 44 media decodes, 13 extension unit tests, artifact cleanup and Telegram offline mock tests passed. Full 14-clip synthetic FFmpeg fixture using actual pinned BGM and logo passed 89s / 2136 frames / 1080x1920 / 24 fps; decoded audio -14.22 LUFS / -1.60 dBTP. Both synthetic impact detections and ordered four-keyframe delivery mock passed. Final prompt-only elaborations independently revalidated with identical fixture inputs. No provider or live Telegram calls; actual generated motion, dialogue and semantic QA remain pending manual production.",
-    "fixture_audio": {
-      "lufs": -14.22,
-      "dbtp": -1.6,
-      "duration": 89.0,
-      "frames": 2136
-    }
-  }
+    "note": "R1 ended on the Scene 5 safety response. No confirmed provider trigger or billing determination. R2 keeps the original first four clips and changes the remaining prompts. Manual approval is required for new generation. No automatic retry."
+  },
+  "cache_source": {
+    "run_id": 50625118477,
+    "artifact_id": 17366265617,
+    "head_sha": "845eac7f625e4b095a0e41b66c011da55dcb9cc7",
+    "zip_sha256": "270f028d8daf191717233822c06697de0ab8437986273443f7a1a7510ee12aba"
+  },
+  "repair_only": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
 }
