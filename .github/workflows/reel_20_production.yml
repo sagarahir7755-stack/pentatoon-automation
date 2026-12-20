@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: Approve R2 scenes 5-14 only (62 new native seconds), reusing scenes 1-4 from run 50625118477
+        description: Approve all 15 new clips (90 native seconds, 88 edited seconds, zero reuse)
         type: boolean
         required: true
         default: false
@@ -18,56 +18,42 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      RUN_ROOT: reel_20_asli_king_vs_broklibadsha_clean_v3_${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: ${{ env.RUN_ROOT }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install dependencies
+        working-directory: ${{ env.RUN_ROOT }}
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           python -m pip install -r requirements.txt pillow==13.0.0
       - name: Credential-free story preflight
+        working-directory: ${{ env.RUN_ROOT }}
         run: |
+          test ! -e output_production_v2
+          jq -e '
+            .reel == 20 and .revision == 1 and
+            .build_id == "reel_20_asli_king_vs_broklibadsha_clean_v3" and
+            (has("cache_source") or has("repair_only") or has("reuse") | not) and
+            (.scenes | length) == 15 and .native_total_seconds == 90 and .total_seconds == 88
+          ' reels/reel_20_asli_king_vs_broklibadsha.json >/dev/null
           test "$(git hash-object PRODUCTION_RULES.md)" = "8fedba575c2bad2260d6739156756ed4a847a39c"
           python asset_integrity.py --check
           python telegram_delivery.py --self-test
           python -m unittest test_pentatoon_v2_extensions -v
           python artifact_cleanup.py --self-test
           python generate_reel_pro.py --validate-only --manifest reels/reel_20_asli_king_vs_broklibadsha.json
-      - name: Verify pinned Reel 20 backup and four reusable clips before paid generation
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python - <<'PY'
-          import generate_reel_pro as pro
-          import prompt_hash_cache as cache
-
-          story, plans = pro.plan('reels/reel_20_asli_king_vs_broklibadsha.json')
-          require = pro.cin.require
-          require(story['reel'] == 20 and story['revision'] == 2, 'Expected Reel 20 R2')
-          require(story['cache_source']['run_id'] == 50625118477 and
-                  story['cache_source']['artifact_id'] == 17366265617, 'Unexpected R1 backup')
-          require(story['repair_only'] == list(range(5, 15)) and len(plans) == 14,
-                  'Only scenes 5-14 may be submitted')
-          require(sum(p['seconds'] for p in plans[4:]) == 62, 'Unexpected generation duration')
-          for p in plans:
-              p['prompt_hash'] = cache.prompt_hash(p, pro.cin.MODEL)
-          reused = cache.prepare(story, plans, pro.cin.OUT)
-          require(set(reused) == {'1', '2', '3', '4'}, 'Exact R1 cache required. No paid fallback.')
-          for p in plans[:4]:
-              key = str(p['number'])
-              raw = pro.cin.OUT / f'scene_{key}_raw.mp4'
-              qa = pro.cin.quality(raw, p['seconds'], p['has_dialogue'])
-              require(not qa['hard_fail'] and qa['sha256'] == reused[key]['sha256'],
-                      'Cached scene failed media verification: ' + key)
-          print('REEL_20_R2_CACHE_OK: 4 clips verified, 30s reused, only scenes 5-14 eligible')
-          PY
       - name: Approved production
+        working-directory: ${{ env.RUN_ROOT }}
         if: ${{ inputs.approve_paid }}
         env:
           REEL_PRO_APPROVED: 'true'
-          GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -76,7 +62,7 @@ jobs:
         if: ${{ always() && inputs.approve_paid }}
         with:
           name: final-reel-mp4
-          path: output_production_v2/pentatoon_reel_20_r2.mp4
+          path: ${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_20_r1.mp4
           compression-level: 0
           retention-days: 3
           if-no-files-found: warn
@@ -85,7 +71,7 @@ jobs:
         with:
           name: raw-clips-and-logs-backup
           path: |
-            output_production_v2/
-            !output_production_v2/pentatoon_reel_20_r2.mp4
+            ${{ env.RUN_ROOT }}/output_production_v2/
+            !${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_20_r1.mp4
           retention-days: 3
           if-no-files-found: warn
