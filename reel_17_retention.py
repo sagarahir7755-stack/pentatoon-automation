@@ -102,6 +102,11 @@ def trim_bounds(scene,samples,moves,parts,map_time,keyframes,first,last):
     if frames-head-tail<4: return 0,0
     return head,tail
 
+def required_tail(event):
+    singing=event.get('singing') is True or event.get('type') in ('humming','singing')
+    return 1.5 if singing else .6
+
+
 def trimmed_story(rendered,trims):
     out=copy.deepcopy(rendered); cursor=0
     for s in out['scenes']:
@@ -109,13 +114,21 @@ def trimmed_story(rendered,trims):
         for e in s['dialogue_turns']+s.get('vocal_intervals',[])+s.get('impact_intervals',[]):
             e['start']-=shift; e['end']-=shift
             require(e['start']>=-1e-8 and e['end']<=frames/FPS+1e-8,'Trim crosses event')
+        if out['reel']>=21:
+            for e in s['dialogue_turns']+s.get('vocal_intervals',[]):
+                require(frames/FPS-e['end']>=required_tail(e)-1e-7,'Retimed reaction tail too short')
         s['start']=cursor/FPS; s['seconds']=frames/FPS; cursor+=frames; s['end']=cursor/FPS
-    for k in out['telegram_delivery']['keyframe_fallback']:
+    for k in ([] if out['reel']>=21 else out['telegram_delivery']['keyframe_fallback']):
         k['offset_seconds']-=trims[k['scene']][0]/FPS
         require(0<=k['offset_seconds']<out['scenes'][k['scene']-1]['seconds']-.1,'Trim crosses teaser')
     for w in out['postprocess']['impact_windows']:
         shift=trims[w['scene']][0]/FPS
         w['planned']-=shift; w['search']=[v-shift for v in w['search']]
+    if out['reel']>=21:
+        events=out['postprocess'].get('sfx_events',[])
+        for e in events:
+            e['at']-=trims[e['scene']][0]/FPS
+        out['postprocess']['sfx_events']=[e for e in events if 0<=e['at']<out['scenes'][e['scene']-1]['seconds']]
     out['frames']=cursor; out['total_seconds']=cursor/FPS
     return out
 
