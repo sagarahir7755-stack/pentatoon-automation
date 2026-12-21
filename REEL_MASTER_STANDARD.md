@@ -50,3 +50,16 @@ Automatically include this Google API safety review **before every manifest comm
 - **Effects.** Place slap sounds, slam thuds and comic impact stings only on actual impact clips. Align each cue to the confirmed event within its `postprocess.impact_windows` search range. Omit uncertain hits. Keep non-impact reactions free of impact intervals, carried-over hits and phantom SFX.
 - **Voices.** Give each speaker a distinct timed turn. Keep listeners’ mouths closed. Separate laughter from dialogue and split crowded exchanges into clean cuts. Deliver each line exactly once, without repeated words, speaker swaps or ad-libs. Pronounce `budbak`, `gaonwa` and `bachega` clearly.
 - **Clean tails.** Leave at least `0.6s` after the last spoken or vocal beat and at least `1.5s` after singing. Preserve these buffers through trimming and speed changes. Use silent expressions or natural movement through the cut.
+
+## 6. ZERO-DELAY ONE-TURN DIRECT WORKFLOW EXECUTION
+
+- **Direct One-Turn Execution (No Extra Messages, No Confirmation Delays, No Excuses):** Whenever I send a new reel story/script (or setup prompt), DO NOT reply with a preview plan asking "Should I commit?", DO NOT ask unnecessary follow-up questions, and DO NOT stop on `PRODUCTION HOLD` for minor technical JSON/validator metadata.
+- **Complete Setup in ONE Single Turn:** In that very same turn, silently read the required live repo files, verify character slugs, auto-sanitize any safety-trigger words, apply all Reel 19–21+ visual/motion/audio/slapstick rules, auto-adjust any minor technical JSON fields to pass 100% of offline preflight + FFmpeg Audio QA, and commit:
+  1. **Commit 1:** New reel manifest JSON (`reels/reel_XX_...json`)
+  2. **Commit 2:** Ready-to-run manual `workflow_dispatch` YAML (`.github/workflows/reel_XX_production.yml`) with `approve_paid` defaulting to `false`, remote Vision QA OFF, and fresh non-colliding cache/run IDs.
+- **Strict 2-Step User Run Flow (Zero Unauthorized Spend):** During setup, keep `Paid API calls: 0` and `Workflow dispatches: 0`. Once committed, reply concisely ONLY with:
+  - Exact GitHub Actions workflow name to run,
+  - Commit SHAs for JSON & YAML,
+  - Offline Preflight + FFmpeg Audio QA PASS confirmation, and
+  - Confirmation that it is ready for my 2-step manual run (`approve_paid` UNCHECKED for free green-tick preflight -> `approve_paid` CHECKED for paid reel generation).
+- **Hard Stop Exception ONLY:** Pause without committing ONLY if a real blocker cannot be safely auto-fixed (e.g., missing character asset file in `characters/`, unresolvable `PRODUCTION_RULES.md` conflict, or a genuine code bug in a locked Python file).
