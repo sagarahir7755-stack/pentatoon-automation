@@ -1,16 +1,16 @@
-name: Pentatoon Reel 21 Cobralee Ki Double Chugli - Pro Production
+name: Pentatoon Reel 21 Cobralee Ki Double Chugli - R2 Resume 13-24
 on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Leave unchecked for free preflight. Check only to approve 24 clips (114 native seconds) and four Telegram texts.'
+        description: 'Unchecked verifies the saved clips for free. Check only to reuse 1-12 and generate 13-24 (59 native seconds).'
         type: boolean
         required: true
         default: false
 
 permissions:
   contents: read
-  actions: write  # Used only by the approved new-reel artifact cleanup.
+  actions: read  # Pinned R1 backup only. No cleanup on a same-reel resume.
 concurrency:
   group: pentatoon-reel21-cobralee-ki-double-chugli
   cancel-in-progress: false
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      RUN_ROOT: reel_21_cobralee_ki_double_chugli_r1_${{ github.run_id }}
+      RUN_ROOT: reel_21_cobralee_ki_double_chugli_r2_${{ github.run_id }}
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -44,10 +44,10 @@ jobs:
           set -euo pipefail
           test ! -e output_production_v2
           test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
-          test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "a2d77d8643cb94d9ce43f982cff7816ab7d186c5"
+          test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "85cf187b7a795156c18678afd3012394c0667438"
           python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py \
             reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py \
-            cinematic_continuity.py pentatoon_v2_extensions.py artifact_cleanup.py
+            cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
           python asset_integrity.py --check
           python telegram_delivery.py --self-test
           python telegram_delivery_v21.py --self-test
@@ -75,10 +75,23 @@ jobs:
 
           require = pro.cin.require
           path = Path('reels/reel_21_cobralee_ki_double_chugli.json')
-          require(sys.argv[1:] in (['--validate-only'], ['--approve-paid']), 'Unsupported mode')
-          require(pro.cin.git_blob(path) == 'a2d77d8643cb94d9ce43f982cff7816ab7d186c5', 'Reel 21 manifest changed')
+          require(sys.argv[1:] in (['--validate-only'], ['--verify-cache'], ['--approve-paid']), 'Unsupported mode')
+          require(pro.cin.git_blob(path) == '85cf187b7a795156c18678afd3012394c0667438', 'Reel 21 manifest changed')
           require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == '0792567cd34d908e2198ba2f3f21341dffbdbc2b', 'Rules changed')
           story = json.loads(path.read_text(encoding='utf-8'))
+          source = {
+              'run_id': 50821053842,
+              'artifact_id': 17448015140,
+              'head_sha': '6f338ef3455d46a4100d6694c004f8dcc02e52df',
+              'zip_sha256': '9a1952b341939fb37d5e3ce7431c3103061e90fc609f2f5a516ae79fb2a0ea66',
+          }
+          require(story['reel'] == 21 and story['revision'] == 2
+                  and story['build_id'] == 'reel_21_cobralee_ki_double_chugli_r2'
+                  and story['cache_source'] == source and 'reuse' not in story
+                  and story['repair_only'] == list(range(13, 25))
+                  and len(story['scenes']) == 24
+                  and sum(s['seconds'] for s in story['scenes'][12:]) == 59,
+                  'Wrong revision, recovery source or approved scene range')
           slug, role = 'gandurollins', 'Rollin'
           names = story['telegram_delivery']['public_names']
           require(names[slug] == role and len(set(x.casefold() for x in names.values())) == len(story['cast']), 'Ambiguous public role')
@@ -143,6 +156,27 @@ jobs:
               return mix(with_snap, track, work, confirmed_hits=confirmed_hits, story=story)
           pro.polish.mix_audio = mix_with_snap
 
+          # On the free run, exercise the production cache reader with only a
+          # read-only GitHub token. On a checked run the engine does this itself
+          # and enforces the exact reuse set and media QA before provider access.
+          if sys.argv[1:] == ['--verify-cache']:
+              manifest, plans = pro.plan(path)
+              cache = pro.cin.cache
+              out = pro.cin.OUT
+              for p in plans:
+                  p['prompt_hash'] = cache.prompt_hash(p, pro.cin.MODEL)
+              saved = cache.prepare(manifest, plans, out)
+              require(set(saved) == {str(i) for i in range(1, 13)},
+                      'Missing or changed R1 clips. Stop without regeneration.')
+              for p in plans[:12]:
+                  key = str(p['number'])
+                  raw = out / f'scene_{key}_raw.mp4'
+                  qa = pro.cin.quality(raw, p['seconds'], p['has_dialogue'])
+                  require(not qa['hard_fail'] and qa['sha256'] == saved[key]['sha256'],
+                          'R1 media check failed for scene ' + key)
+              print('REEL_21_R2_CACHE_OK: scenes 1-12 verified, 55s protected, only 13-24 eligible')
+              sys.exit(0)
+
           sys.argv.extend(['--manifest', str(path)])
           try:
               pro.main()
@@ -162,9 +196,10 @@ jobs:
           report = json.loads((out / 'reel17_full_fixture_report.json').read_text())
           scenes = story['scenes']
           chase = [4, 9, 14, 20, 22, 24]
-          require(story['reel'] == 21 and story['revision'] == 1 and len(scenes) == 24
+          require(story['reel'] == 21 and story['revision'] == 2 and len(scenes) == 24
                   and story['native_total_seconds'] == 114 and story['frames'] == 2512
-                  and not any(k in story for k in ('cache_source', 'repair_only', 'reuse')), 'Fresh R1 required')
+                  and story['repair_only'] == list(range(13, 25)) and 'reuse' not in story
+                  and story['cache_source']['run_id'] == 50821053842, 'Pinned R2 required')
           require([s['number'] for s in scenes if s['pacing_kind'] == 'chase'] == chase, 'Chase selection')
           for s in scenes:
               n = s['number']
@@ -184,17 +219,19 @@ jobs:
           print('REEL_21_PREFLIGHT_OK', report['frames'], report['lufs'], report['dbtp'])
           PY
 
-      - name: Clean eligible older generated artifacts before approved Reel 21
-        if: ${{ success() && inputs.approve_paid }}
+      - name: Verify R1 scenes 1-12 from run 50821053842 without paid credentials
+        if: ${{ success() && inputs.approve_paid == false }}
         working-directory: ${{ env.RUN_ROOT }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python artifact_cleanup.py --before-new-reel 21
-      - name: Produce only the approved story with remote Vision QA off
+        run: python "$RUNNER_TEMP/reel21_director.py" --verify-cache
+
+      - name: Recheck R1, reuse 1-12 and generate only 13-24 with remote Vision QA off
         if: ${{ success() && inputs.approve_paid }}
         working-directory: ${{ env.RUN_ROOT }}
         env:
           REEL_PRO_APPROVED: 'true'
+          GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -206,7 +243,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: final-reel-mp4
-          path: ${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_21_r1.mp4
+          path: ${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_21_r2.mp4
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
@@ -226,6 +263,6 @@ jobs:
           name: raw-clips-and-logs-backup
           path: |
             ${{ env.RUN_ROOT }}/output_production_v2/
-            !${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_21_r1.mp4
+            !${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_21_r2.mp4
           retention-days: 3
           if-no-files-found: warn
