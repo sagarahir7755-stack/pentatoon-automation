@@ -54,12 +54,10 @@ Automatically include this Google API safety review **before every manifest comm
 ## 6. ZERO-DELAY ONE-TURN DIRECT WORKFLOW EXECUTION
 
 - **Direct One-Turn Execution (No Extra Messages, No Confirmation Delays, No Excuses):** Whenever I send a new reel story/script (or setup prompt), DO NOT reply with a preview plan asking "Should I commit?", DO NOT ask unnecessary follow-up questions, and DO NOT stop on `PRODUCTION HOLD` for minor technical JSON/validator metadata.
-- **Complete Setup in ONE Single Turn:** In that very same turn, silently read the required live repo files, verify character slugs, auto-sanitize any safety-trigger words, apply all Reel 19–21+ visual/motion/audio/slapstick rules, auto-adjust any minor technical JSON fields to pass 100% of offline preflight + FFmpeg Audio QA, and commit:
+- **Complete Setup in ONE Single Turn:** In that very same turn, silently read the required live repo files, verify character slugs, auto-sanitize safety-trigger words, apply all Reel 19-21+ visual/motion/audio/slapstick rules, auto-adjust any minor technical JSON fields to pass 100% of offline preflight + FFmpeg Audio QA, and commit in separate single-file commits:
   1. **Commit 1:** New reel manifest JSON (`reels/reel_XX_...json`)
-  2. **Commit 2:** Ready-to-run manual `workflow_dispatch` YAML (`.github/workflows/reel_XX_production.yml`) with `approve_paid` defaulting to `false`, remote Vision QA OFF, and fresh non-colliding cache/run IDs.
-- **Strict 2-Step User Run Flow (Zero Unauthorized Spend):** During setup, keep `Paid API calls: 0` and `Workflow dispatches: 0`. Once committed, reply concisely ONLY with:
-  - Exact GitHub Actions workflow name to run,
-  - Commit SHAs for JSON & YAML,
-  - Offline Preflight + FFmpeg Audio QA PASS confirmation, and
-  - Confirmation that it is ready for my 2-step manual run (`approve_paid` UNCHECKED for free green-tick preflight -> `approve_paid` CHECKED for paid reel generation).
-- **Hard Stop Exception ONLY:** Pause without committing ONLY if a real blocker cannot be safely auto-fixed (e.g., missing character asset file in `characters/`, unresolvable `PRODUCTION_RULES.md` conflict, or a genuine code bug in a locked Python file).
+  2. **Commit 2:** Story-specific manual `workflow_dispatch` YAML (`.github/workflows/reel_XX_production.yml`) with the approved manifest fixed, `approve_paid` defaulting to `false`, remote Vision QA OFF, and fresh non-colliding cache/run IDs.
+- **Read-Only-Safe Direct Green-Button URL (MANDATORY):** Never rely only on masked clickable links or connector buttons (which freeze if a chat turns read-only). At the very end of every setup reply, ALWAYS put ONLY the exact direct workflow page URL inside a clean 1-line plain text code block so 1-tap Copy opens directly to that reel's green "Run workflow" button page with zero searching:
+  `https://github.com/sagarahir7755-stack/pentatoon-automation/actions/workflows/<exact_yaml_filename>`
+- **Concise Reply + Strict 2-Step User Run Flow:** Keep `Paid API calls: 0` and `Workflow dispatches: 0` during setup. Reply concisely ONLY with: exact workflow name, JSON & YAML Commit SHAs, Offline Preflight + FFmpeg Audio QA PASS confirmation, confirmation that it is ready for my 2-step manual run (`approve_paid` UNCHECKED -> `approve_paid` CHECKED), and the 1-line plain code block containing the exact direct workflow URL.
+- **Hard Stop Exception ONLY:** Pause without committing ONLY for a genuine unfixable blocker (missing character file in `characters/`, unresolvable `PRODUCTION_RULES.md` conflict, or a code bug in a locked Python file).
