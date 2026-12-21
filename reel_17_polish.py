@@ -29,8 +29,12 @@ def assemble(cin,story,paths,durations,final,logo):
         samples=speed.retime_audio(cin,raw,parts,work,i)
         moves=pro.motion(path) if i in (1,len(paths)) or any(w['scene']==i for w in story['postprocess']['impact_windows']) else []
         scene=rendered['scenes'][i-1]
-        keyframes=[k['offset_seconds'] for k in rendered['telegram_delivery']['keyframe_fallback'] if k['scene']==i]
+        keyframes=[] if story['reel']>=21 else [k['offset_seconds'] for k in rendered['telegram_delivery']['keyframe_fallback'] if k['scene']==i]
         protected=dict(scene,impact_intervals=scene.get('impact_intervals',[])+[{'start':w['search'][0],'end':w['search'][1]} for w in rendered['postprocess']['impact_windows'] if w['scene']==i])
+        if story['reel']>=21:
+            protected['impact_intervals'] += [
+                {'start':e['start'],'end':e['end']+pro.required_tail(e)}
+                for e in scene['dialogue_turns']+scene.get('vocal_intervals',[])]
         h,t=pro.trim_bounds(protected,samples,moves,parts,speed.map_time,keyframes,i==1,i==len(paths))
         trims[i]=(h,t)
         audios.append(samples[h*(RATE//FPS)*2:(frames-t)*(RATE//FPS)*2])
@@ -77,7 +81,7 @@ def assemble(cin,story,paths,durations,final,logo):
     cin.core.validate(final,rendered['frames']/FPS)
     report=check_final(final,rendered)
     report.update({'raw_seconds':story['native_total_seconds'],'action_speed_segments':report_segments,'impact_decisions':decisions,'confirmed_hit_seconds':hits,'cuts':cuts,'visual_transitions':joins,'bgm':story['bgm']['path'],'music_loops':loops,'base_gain_db':story['bgm']['base_gain_db'],'final_visual_hold_seconds':0.0,'retention_trim_frames':trims,'sfx':sfx_report,'final_dimensions':[1080,1920],'visual_filter':story['postprocess']['visual_filter'],'running_pan':story['postprocess']['running_pan'],'semantic_review':'Actual generated action, expressions, continuity, intelligibility, and impact timing require visual/audio review. Impact fallbacks require semantic review; uncertain impacts omitted; no paid retry.'})
-    (work/'rendered_timeline.json').write_text(json.dumps({'scenes':[{'number':s['number'],'start':s['start'],'end':s['end'],'seconds':s['seconds']} for s in rendered['scenes']],'keyframes':rendered['telegram_delivery']['keyframe_fallback']},indent=2))
+    (work/'rendered_timeline.json').write_text(json.dumps({'scenes':[{'number':s['number'],'start':s['start'],'end':s['end'],'seconds':s['seconds']} for s in rendered['scenes']],'keyframes':[] if story['reel']>=21 else rendered['telegram_delivery']['keyframe_fallback']},indent=2))
     (work/'continuity_report.json').write_text(json.dumps(report,indent=2))
     cin.log('REEL_17_PLUS_FINAL_QA: '+json.dumps(report))
     return rendered
@@ -100,7 +104,10 @@ def fixture_check(cin, story, durations, delivery):
             cin.ff('-f','lavfi','-i','testsrc2=size=180x320:rate=24','-f','lavfi','-i',audio,'-vf',vf,'-t',str(d),'-c:v','libx264','-threads','2','-pix_fmt','yuv420p','-c:a','aac',f)
             paths.append(f)
         rendered=assemble(cin,story,paths,durations,work/'fixture_final.mp4',cin.WATERMARK)
-        delivery.keyframe_mock_check(rendered,work/'fixture_final.mp4',work)
+        if story['reel']>=21:
+            delivery.minimal_mock_check(rendered,work/'fixture_final.mp4',work)
+        else:
+            delivery.keyframe_mock_check(rendered,work/'fixture_final.mp4',work)
         report=json.loads((work/'continuity_report.json').read_text())
         cin.require(all(report['impact_decisions'][w['id']]['detected'] is not None for w in windows),'Synthetic impact detector did not exercise every effect branch')
         (cin.OUT/'reel17_full_fixture_report.json').write_text(json.dumps(report,indent=2))
