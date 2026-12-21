@@ -9,7 +9,7 @@ import generate_reel_pro_engine as cin
 import reel_17_retention as retention
 import reel_17_polish as polish
 import reel_16_speed as speed
-import telegram_delivery as delivery
+import telegram_delivery_v21 as delivery
 import pentatoon_v2_extensions as ext
 PACKED={}
 
@@ -71,7 +71,12 @@ def plan(path):
         ids.add(w['id'])
     retention.validate(m)
     rendered,_=speed.render_story(m)
-    cin.require(m['telegram_delivery']['generated_images']==[] and len(delivery.keyframe_plan(m))==4,'Four native keyframes only')
+    if m['reel']<21:
+        cin.require(m['telegram_delivery']['generated_images']==[] and len(delivery.keyframe_plan(m))==4,'Four native keyframes only')
+    else:
+        for scene in rendered['scenes']:
+            for event in scene['dialogue_turns']+scene.get('vocal_intervals',[]):
+                cin.require(scene['seconds']-event['end']>=retention.required_tail(event)-1e-7,'Retimed reaction tail too short')
     delivery.messages(m); delivery.messages(rendered)
     print('REEL_PRO_PLAN_OK: no provider requests',flush=True)
     return m,plans
