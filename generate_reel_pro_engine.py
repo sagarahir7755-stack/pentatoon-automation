@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import requests
 import generate_test_reel as core
 import generate_reel_v2 as v2
-import telegram_delivery as delivery
+import telegram_delivery_v21 as delivery
 from asset_catalog import ROOT, CHARACTERS, BACKGROUNDS, WATERMARK, ROSTER, validate_catalog
 from generate_test_reel import BASE, MODEL, log, checked, video_output, validate
 from generate_reel_v2 import require, canonical, digest, sha, git_blob, quality, download_reuse, verify_telegram_before_generation
@@ -196,13 +196,61 @@ def local_assembly_check(durations):
         assemble(paths,durations,work/"fixture_final.mp4")
     log("CINEMATIC_LOCAL_ASSEMBLY_OK: synthetic media only")
 
+def deliver_uploaded_artifact(manifest_path,artifact_url,session=None):
+    """Reel 21+ only: same approved run, after final artifact upload succeeded."""
+    require(os.getenv('REEL_PRO_APPROVED')=='true' and os.getenv('GITHUB_EVENT_NAME')=='workflow_dispatch'
+            and os.getenv('GITHUB_RUN_ATTEMPT')=='1' and os.getenv('GITHUB_REF')=='refs/heads/main',
+            'Fresh manual approval and current main run required')
+    path=Path(manifest_path).resolve()
+    require(path.is_relative_to(ROOT/'reels') and path.is_file(),'Committed story manifest required')
+    manifest=json.loads(path.read_text(encoding='utf-8'))
+    require(manifest['reel']>=21,'Artifact-only text delivery is Reel 21+')
+    ledger_path=OUT/'production_ledger.json'
+    ledger=json.loads(ledger_path.read_text(encoding='utf-8'))
+    rendered=json.loads((OUT/'rendered_manifest.json').read_text(encoding='utf-8'))
+    run=os.getenv('GITHUB_RUN_ID'); commit=os.getenv('GITHUB_SHA')
+    delivery.artifact_download_url(artifact_url,os.getenv('GITHUB_REPOSITORY'),run)
+    require(bool(commit) and ledger['run_id']==run and ledger['commit']==commit
+            and ledger['manifest_sha256']==sha(path)
+            and ledger['stage']=='awaiting_final_artifact_upload' and ledger['delivery']=='pending_artifact_upload'
+            and ledger['status']=='final_qa_passed_artifact_pending'
+            and not ledger['final_qa']['hard_fail']
+            and (manifest['reel'],manifest['revision'])==(ledger['reel'],ledger['revision'])==(rendered['reel'],rendered['revision'])
+            and ledger['rendered_frames']==rendered['frames']
+            and ledger['rendered_seconds']==rendered['total_seconds']
+            and delivery.minimal_titles(manifest)==delivery.minimal_titles(rendered),
+            'Final QA/delivery ledger or manifest mismatch; no resend')
+    final=OUT/f"pentatoon_reel_{manifest['reel']}_r{manifest['revision']}.mp4"
+    require(final.is_file() and not final.is_symlink() and sha(final)==ledger['final_media_sha256'],
+            'Final artifact media changed')
+    require(not (OUT/'telegram_delivery.json').exists(),'Delivery already attempted; no automatic resend')
+    from reel_17_audio import check_final
+    check_final(final,rendered)
+    token,chat=(core.secret(x) for x in ('TELEGRAM_TOKEN','TELEGRAM_CHAT_ID'))
+    ledger.update(stage='telegram_minimal_delivery',delivery='attempted_not_confirmed',artifact_url=artifact_url)
+    v2.write_json(ledger_path,ledger)
+    try:
+        ledger['telegram_messages']=delivery.deliver(rendered,final,OUT,token,chat,session,artifact_url=artifact_url)
+        ledger.update(delivery='confirmed_minimal_package',stage='complete',status='complete_manual_visual_review_required')
+    except Exception as e:
+        ledger.update(status='stopped_no_automatic_retry',error_type=type(e).__name__)
+        raise
+    finally:
+        v2.write_json(ledger_path,ledger)
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--manifest",type=Path,required=True)
     ap.add_argument("--validate-only",action="store_true")
     ap.add_argument("--approve-paid",action="store_true")
     ap.add_argument("--enable-vision-qa",action="store_true",help="Local advisory frame report only; no remote API")
+    ap.add_argument("--deliver-artifact",action="store_true",help="Reel 21+ same approved run, after successful final artifact upload")
     args=ap.parse_args()
+    if args.deliver_artifact:
+        require(args.approve_paid and not args.validate_only and not args.enable_vision_qa,'Explicit approved delivery-only step required')
+        deliver_uploaded_artifact(args.manifest,os.getenv('FINAL_ARTIFACT_URL'))
+        return
     if not args.validate_only:
         require(args.approve_paid and os.getenv("GITHUB_EVENT_NAME")=="workflow_dispatch" and os.getenv("GITHUB_RUN_ATTEMPT")=="1" and os.getenv("GITHUB_REF")=="refs/heads/main","Fresh approved manual main run required")
     m,plans=plan(args.manifest)
@@ -278,6 +326,13 @@ def main():
             except Exception as exc:
                 ledger["vision_qa"]={"mode":"advisory_only","status":"report_failed_manual_review_required","error_type":type(exc).__name__}
             save()
+        if m['reel']>=21:
+            # The Actions artifact does not exist until the upload step finishes.
+            # A later same-run, explicitly approved delivery-only step sends its URL.
+            ledger.update(stage='awaiting_final_artifact_upload',delivery='pending_artifact_upload',
+                          status='final_qa_passed_artifact_pending',final_media_sha256=sha(final))
+            save()
+            return
         ledger["stage"]="telegram_ordered_delivery";ledger["delivery"]="attempted_not_confirmed";save()
         ledger["telegram_messages"]=delivery.deliver(rendered,final,OUT,token,chat)
         ledger["delivery"]="confirmed_ordered_package";ledger["stage"]="complete";ledger["status"]="complete_manual_visual_review_required";save()
