@@ -33,18 +33,50 @@ def map_time(t, parts):
     raise ValueError('Timestamp outside raw scene')
 
 
+def pacing_kind(scene):
+    """Structured classification; never infer a chase from negated prompt prose."""
+    c=scene['continuity']
+    chase=c['kind']=='chase' or c.get('shot') in ('side_lateral_tracking','front_3_4_chase')
+    inferred='chase' if chase else 'normal'
+    flag=scene.get('pacing_kind',inferred)
+    if flag not in ('normal','chase') or flag!=inferred or (chase and c['kind']!='chase'):
+        raise ValueError('Pacing flag must agree with the validated continuity chase/running kind')
+    return flag
+
+
+def uniform_parts(scene):
+    """Reel 21+: nearest whole output frame, identical effective A/V ratio."""
+    frames=scene['seconds']*FPS
+    a,b=ext.reaction_window(scene) or (0,frames)
+    numer,denom=(6,5) if pacing_kind(scene)=='chase' else (21,20)
+    count=((b-a)*denom*2+numer)//(2*numer)
+    if count<4: raise ValueError('Paced shot too short')
+    return [(a,b,count)]
+
+
 def render_story(story):
     result=copy.deepcopy(story); cursor=0; maps={}
-    spec=story['postprocess']['action_speed_segments']
+    uniform=story['reel']>=21
+    spec=story['postprocess'].get('action_speed_segments',{}) if uniform else story['postprocess']['action_speed_segments']
+    if uniform and spec!={}:
+        raise ValueError('Reel 21+ uniform pacing replaces legacy action speed segments; do not double-retime')
     for s in result['scenes']:
-        n=s['number']; parts=segments(round(s['seconds']*FPS),spec.get(str(n),[])); parts=ext.parts(s,parts); maps[n]=parts
+        n=s['number']
+        if uniform:
+            parts=uniform_parts(s)
+        else:
+            parts=ext.parts(s,segments(round(s['seconds']*FPS),spec.get(str(n),[])))
+        maps[n]=parts
         frames=sum(c for a,b,c in parts)
         s['start']=cursor/FPS; s['seconds']=frames/FPS; cursor+=frames; s['end']=cursor/FPS
         for e in s['dialogue_turns']+s.get('vocal_intervals',[])+s.get('impact_intervals',[]):
             e['start']=map_time(e['start'],parts); e['end']=map_time(e['end'],parts)
     for w in result['postprocess']['impact_windows']:
         parts=maps[w['scene']]; w['planned']=map_time(w['planned'],parts); w['search']=[map_time(t,parts) for t in w['search']]
-    for k in result['telegram_delivery']['keyframe_fallback']:
+    if uniform:
+        for e in result['postprocess'].get('sfx_events',[]):
+            e['at']=map_time(e['at'],maps[e['scene']])
+    for k in ([] if uniform else result['telegram_delivery']['keyframe_fallback']):
         k['offset_seconds']=map_time(k['offset_seconds'],maps[k['scene']])
     if cursor!=story['frames'] or cursor/FPS!=story['total_seconds']:
         raise ValueError('Rendered duration mismatch')
