@@ -14,14 +14,17 @@ jobs:
           python-version: '3.12'
       - name: Install local dependencies
         run: |
-          python -m pip install pillow
+          python -m pip install pillow "requests>=2.32.4,<3"
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Locked rules integrity
-        run: test "$(git hash-object PRODUCTION_RULES.md)" = "8fedba575c2bad2260d6739156756ed4a847a39c"
+        run: test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
       - name: Python syntax
-        run: python -m py_compile pentatoon_v2_extensions.py test_pentatoon_v2_extensions.py generate_reel_pro.py generate_reel_pro_engine.py cinematic_continuity.py reel_16_speed.py reel_17_polish.py reel_17_audio.py pentatoon_vision_qa.py
+        run: python -m py_compile pentatoon_v2_extensions.py test_pentatoon_v2_extensions.py generate_reel_pro.py generate_reel_pro_engine.py cinematic_continuity.py reel_16_speed.py reel_17_polish.py reel_17_audio.py pentatoon_vision_qa.py telegram_delivery_v21.py reel_17_retention.py
       - name: Offline unit tests
-        run: python -m unittest test_pentatoon_v2_extensions -v
+        run: |
+          python -m unittest test_pentatoon_v2_extensions -v
+          python telegram_delivery.py --self-test
+          python telegram_delivery_v21.py --self-test
       - name: FFmpeg zoom smoke test
         run: |
           python - <<'PY'
@@ -33,4 +36,4 @@ jobs:
               print(mode, 'PASS')
           PY
       - name: Final locked rules integrity
-        run: test "$(git hash-object PRODUCTION_RULES.md)" = "8fedba575c2bad2260d6739156756ed4a847a39c"
+        run: test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
