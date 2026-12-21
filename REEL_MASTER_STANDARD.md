@@ -1,0 +1,52 @@
+# Reel 21+ Studio-Cinematic Master Standard
+
+Apply this standard to every new PentaToon reel from Reel 21 onward. It carries forward the active lessons from Reels 1–20 alongside [the production rules](PRODUCTION_RULES.md), [the quality addendum](PRODUCTION_RULES_ADDENDUM_V2.md) and [the recovery record](Auto_Recovery.md). Leave historical reels intact.
+
+## Repository & Execution Locks
+
+- **Protect the repository.** On `sagarahir7755-stack/pentatoon-automation` → `main`, keep `PRODUCTION_RULES.md` strictly **READ-ONLY** at Git blob `8fedba575c2bad2260d6739156756ed4a847a39c`. Never delete files. Leave existing Python and validator files unchanged unless the user explicitly requests an edit.
+- **Resolve technical tags autonomously.** Aim for 100% of validators passing on Attempt #1. Adjust `kind`, `camera`, `shot`, `scene_id`, `background_crop_mode`, reviewed `subject_boxes` and small timing buffers locally. Never pause on `PRODUCTION HOLD` for technical JSON tags. Preserve the approved story, cast, speakers and lines when fixing technical tags. Keep every validator enabled.
+- **Verify before committing.** Check character slugs, asset pins, effective prompts and the three-image limit including the background. Verify the 9:16 format, 720p source, 1080 × 1920 final frame and 24 fps timeline. Run the full credential-free preflight, including asset decoding, unit tests, the complete FFmpeg assembly fixture, audio QA and mock delivery. Resolve local failures and rerun checks before publishing.
+- **Make single-file commits only.** Commit the manifest JSON first. Commit the manual-only `workflow_dispatch` YAML second. Set `approve_paid` to boolean `false` by default and keep remote Vision QA **OFF**. Verify each commit on `main`.
+- **Isolate every new reel.** Use fresh, non-colliding reel, run and cache identifiers. For an approved repair, pin the source run, artifact, commit and ZIP digest. Verify the ledger, prompt hashes and raw media before reusing clips. Stop if required clips cannot be verified. Never silently regenerate them.
+- **Keep paid generation manual.** No paid test runs, automatic dispatches, retries or provider fallbacks. On a refusal, preserve the evidence and completed clips. Require fresh manual approval before another submission.
+
+## Gold-Standard Blueprint (`reels/reel_19_championship_ka_number.json`)
+
+Use [Reel 19 — Championship Ka Number](reels/reel_19_championship_ka_number.json) as the permanent camera, continuity and two-shot slapstick blueprint.
+
+| Sequence | Direction |
+| --- | --- |
+| Dialogue, Clips 1–3 | Alternate a knee-up two-shot, a three-quarter over-the-shoulder medium close-up and a waist-up 50 mm close-up. Preserve the 180-degree axis, screen sides, eyelines, headroom and apparent scale. |
+| Group, Clips 4–6 | Use `group_medium` for dialogue or reaction only. A valid `kind: "other"` may describe a non-action beat. Keep listeners silent and their mouths closed during each line. |
+| Slapstick, Clips 7–12 | Frame exactly two characters in `full_body_action`. Show one readable comic action, its recoil and the resulting pose. Match that pose at the next cut. Keep other characters off-screen. |
+
+**Group scale lock.** For `GROUP_3_4`, use `impact_intervals: []`. No fights, slams or chases. Include “staggered 9:16, no overlap, max-1 active speaker” in the prompt. Stagger the screen slots while keeping everyone at the same depth.
+
+Inspect each original PNG and review tight crown-to-boot `subject_boxes` in source pixels, with right and bottom edges exclusive. Match alpha bounds where available. For consecutive three-character shots, reuse the same ordered boxes, cast sheet and `equal_adult_baseline` layout. Keep all adults at 1:1 standing height on one flat boot baseline. Change the background crop without shrinking, dwarfing or pushing anyone farther back.
+
+## Automatic Safety-Word Audit & Proven Slapstick Balance
+
+Automatically include this Google API safety review **before every manifest commit**. Read every dialogue, vocal cue, visual direction and final expanded prompt, including added identity tags. The current Python checks cover only part of this review. Treat the examples below as editing guidance. A `content_blocked` response may leave the exact cause unspecified, and a local pass cannot guarantee acceptance.
+
+- Remove slurs, vulgar slang and harsh literal descriptions while preserving the Bhojpuri rhythm, meaning and punchline. For example, change “do langoors” to “do namuno” and “salaam thokne ka” to “salaam karne ka”.
+- Avoid literal directions such as “direct cheek contact” or “head snaps sharply”. Avoid “no-contact” or “non-violent” staging that leaves the performer clapping or swinging at empty air. Name both characters, the comic action, its timing and the visible reaction.
+- **Slaps, Reel 19 Clips 7–10.** Use “delivers one fast comic slap” and “Crisp native slap sound and cartoon recoil, no extra slap.” Keep the cheek and both characters visible. Adapt the timestamp to the beat.
+- **Body slams, Reel 19 Clips 11–12.** Use the same two-shot rhythm. Show a clear lift, one comic landing on dirt, a light dust puff, a native thud and a wordless reaction.
+- Exclude `fonchheena` and `sandyviper` unless explicitly requested. Use original stylized cartoon identities and respect provider moderation.
+
+## Living 3D Studio-Cinematic Environment, Walk & Chase Rules
+
+- Use one background throughout, `backgrounds/village_bg.png`. Match `background_angle` to `background_crop_mode`. Alternate `CENTER_WIDE`, `LEFT_TREE_CROP`, `RIGHT_FENCE_CROP` and `SOFT_BOKEH_MCU` with zero consecutive duplicates.
+- Let a subtle breeze sway leaves and foliage. Keep boots and feet grounded on the flat dirt road with contact shadows, planted boots and natural push-off. Add small dust puffs at footfalls and landings during walks, sprints and slams.
+- **Walks.** Start moving at `0.0s`. Cross the frame, advance in depth or track alongside the walker. Show real displacement as near dirt moves faster than fences and distant trees. No treadmill walking against a frozen background.
+- **Chases.** Start at `0.0s` already at full speed in mid-stride. Use pure 90-degree side-profile lateral tracking and heavy horizontal background blur. Keep faces sharp, pursuers scowling and the runner genuinely panicked. No smiling, warm-up frames or consecutive chase clips. Separate sprints with a distinct reaction or cutaway.
+- **Pace.** Direct `1.15x–1.25x` cartoon sprint energy. Use `1.25x` for actual FFmpeg chase retiming through `postprocess.action_speed_segments`. At 24 fps, 120 source frames become 96 output frames. Preserve pitch with `atempo` and verify remapped speech, effects, keyframes and total duration.
+- Set `allow_fourth_wall: false` on every clip, including calls to action. Keep gaze on a partner or off-screen target, never the lens. Apply `CHARACTER_CONTRAST_LOCKS` to every visible character. Prevent face morphing, outfit swaps, floating feet, stickers, sparks, smoke, icons and text popups.
+
+## Audio, SFX & Dialogue Sync
+
+- **Mix.** Duck the approved comedy BGM under voices at a `-25 dB` base gain. Target `-14 LUFS`. Measure decoded AAC against the `-1.5 dBTP` ceiling and recheck the final MP4 against the existing FFmpeg QA limits of `-16.5` to `-12 LUFS` and at most `-1.0 dBTP`. Verify audio duration and video frame count together.
+- **Effects.** Place slap sounds, slam thuds and comic impact stings only on actual impact clips. Align each cue to the confirmed event within its `postprocess.impact_windows` search range. Omit uncertain hits. Keep non-impact reactions free of impact intervals, carried-over hits and phantom SFX.
+- **Voices.** Give each speaker a distinct timed turn. Keep listeners’ mouths closed. Separate laughter from dialogue and split crowded exchanges into clean cuts. Deliver each line exactly once, without repeated words, speaker swaps or ad-libs. Pronounce `budbak`, `gaonwa` and `bachega` clearly.
+- **Clean tails.** Leave at least `0.6s` after the last spoken or vocal beat and at least `1.5s` after singing. Preserve these buffers through trimming and speed changes. Use silent expressions or natural movement through the cut.
