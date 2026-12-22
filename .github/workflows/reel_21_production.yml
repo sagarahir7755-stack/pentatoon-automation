@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       approve_paid:
-        description: 'Unchecked verifies the saved clips for free. Check only to reuse 1-12 and generate 13-24 (59 native seconds).'
+        description: 'Unchecked verifies the saved clips for free. Check only to reuse 1-12 and generate 13-24 (57 native seconds).'
         type: boolean
         required: true
         default: false
@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
           test ! -e output_production_v2
           test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
-          test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "85cf187b7a795156c18678afd3012394c0667438"
+          test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "5bd14a0956f2fee3de16f16de42d11873a42e559"
           python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py \
             reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py \
             cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
@@ -76,7 +76,7 @@ jobs:
           require = pro.cin.require
           path = Path('reels/reel_21_cobralee_ki_double_chugli.json')
           require(sys.argv[1:] in (['--validate-only'], ['--verify-cache'], ['--approve-paid']), 'Unsupported mode')
-          require(pro.cin.git_blob(path) == '85cf187b7a795156c18678afd3012394c0667438', 'Reel 21 manifest changed')
+          require(pro.cin.git_blob(path) == '5bd14a0956f2fee3de16f16de42d11873a42e559', 'Reel 21 manifest changed')
           require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == '0792567cd34d908e2198ba2f3f21341dffbdbc2b', 'Rules changed')
           story = json.loads(path.read_text(encoding='utf-8'))
           source = {
@@ -90,7 +90,7 @@ jobs:
                   and story['cache_source'] == source and 'reuse' not in story
                   and story['repair_only'] == list(range(13, 25))
                   and len(story['scenes']) == 24
-                  and sum(s['seconds'] for s in story['scenes'][12:]) == 59,
+                  and sum(s['seconds'] for s in story['scenes'][12:]) == 57,
                   'Wrong revision, recovery source or approved scene range')
           slug, role = 'gandurollins', 'Rollin'
           names = story['telegram_delivery']['public_names']
@@ -197,7 +197,7 @@ jobs:
           scenes = story['scenes']
           chase = [4, 9, 14, 20, 22, 24]
           require(story['reel'] == 21 and story['revision'] == 2 and len(scenes) == 24
-                  and story['native_total_seconds'] == 114 and story['frames'] == 2512
+                  and story['native_total_seconds'] == 112 and story['frames'] == 2466
                   and story['repair_only'] == list(range(13, 25)) and 'reuse' not in story
                   and story['cache_source']['run_id'] == 50821053842, 'Pinned R2 required')
           require([s['number'] for s in scenes if s['pacing_kind'] == 'chase'] == chase, 'Chase selection')
@@ -210,8 +210,8 @@ jobs:
               rate = 1.20 if n in chase else 1.05
               require(len(segments) == 1 and segments[0]['rendered_frames'] == round(24*s['seconds']/rate),
                       'Wrong paced duration')
-          require(set(report['impact_decisions']) == {'kodi_landing','swing_bop','taklubos_landing'}
-                  and len(report['confirmed_hit_seconds']) == 3
+          require(set(report['impact_decisions']) == {'kodi_landing','taklubos_landing'}
+                  and len(report['confirmed_hit_seconds']) == 2
                   and report['base_gain_db'] == -25 and -16.5 <= report['lufs'] <= -12
                   and report['dbtp'] <= -1.5, 'Impact or decoded audio QA failed')
           require(pro.delivery.__name__ == 'telegram_delivery_v21' and not pro.delivery.keyframe_plan(story)
