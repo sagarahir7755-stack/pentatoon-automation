@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/reel21_r3_director.py" <<'PY'
-          import json, os, re, sys
+          import json, math, os, random, re, struct, sys, wave
           from pathlib import Path
           sys.path.insert(0, str(Path.cwd()))
           import generate_reel_pro as pro
@@ -91,6 +91,49 @@ jobs:
                   return role if x == slug else x
               return validate(view(manifest))
           pro.retention.validate = validate_public_roles
+
+          mix = pro.polish.mix_audio
+          def mix_with_snap(native, track, work, confirmed_hits=(), story=None):
+              cue = story['postprocess']['finger_snap']
+              require((cue['scene'], cue['count'], cue['source_frame'], cue['source_fps']) == (10, 1, 24, 24), 'Snap lock')
+              original = pro.STORY['scenes'][9]
+              scene = story['scenes'][9]
+              parts = pro.speed.uniform_parts(original)
+              frame = round(pro.speed.map_time(cue['source_frame'] / 24, parts) * 24)
+              require(frame == 23 and round(scene['seconds'] * 24) == 69, 'Snap remap')
+              offset = round(scene['start'] * 24) + frame
+              tmp = Path(work) / 'reel21_foley'
+              (tmp / 'sfx').mkdir(parents=True, exist_ok=True)
+              pro.retention.SFX['finger_snap'] = 'finger_snap.wav'
+              rng = random.Random(21)
+              with wave.open(str(tmp / 'sfx' / 'finger_snap.wav'), 'wb') as wav:
+                  wav.setparams((1, 2, 48000, 0, 'NONE', ''))
+                  for i in range(4800):
+                      t = i / 48000
+                      crack = rng.uniform(-1, 1) * math.exp(-390*t)
+                      palm = math.sin(math.tau * 1220*t) * math.exp(-110*t)
+                      wav.writeframesraw(struct.pack('<h', round(14000*crack + 8200*palm)))
+              with_snap, report = pro.retention.mix_sfx(native, tmp, tmp, [('finger_snap', offset / 24)], story['frames'])
+              require(len(report) == 1 and report[0]['status'] == 'mixed', 'Finger snap alignment')
+              return mix(with_snap, track, work, confirmed_hits=confirmed_hits, story=story)
+          pro.polish.mix_audio = mix_with_snap
+
+          if sys.argv[1:] == ['--verify-cache']:
+              manifest, plans = pro.plan(path)
+              cache = pro.cin.cache
+              out = pro.cin.OUT
+              for p in plans:
+                  p['prompt_hash'] = cache.prompt_hash(p, pro.cin.MODEL)
+              saved = cache.prepare(manifest, plans, out)
+              require(set(saved) == {str(i) for i in range(1, 13)}, 'Scenes 1-12 reuse cache missing')
+              for p in plans[:12]:
+                  key = str(p['number'])
+                  raw = out / f'scene_{key}_raw.mp4'
+                  qa = pro.cin.quality(raw, p['seconds'], p['has_dialogue'])
+                  require(not qa['hard_fail'] and qa['sha256'] == saved[key]['sha256'], 'Scene 1-12 cache QA failed')
+              print('REEL_21_R3_CACHE_OK: scenes 1-12 reused; only scene 13 eligible')
+              sys.exit(0)
+
           mode = '--approve-paid' if '--approve-paid' in sys.argv else '--validate-only'
           sys.argv = ['generate_reel_pro.py', '--manifest', str(path), mode]
           pro.main()
