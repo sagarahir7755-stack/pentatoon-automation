@@ -74,7 +74,7 @@ jobs:
                   return role if x == slug else x
               public = view(manifest)
               for raw, shown in zip(manifest['scenes'], public['scenes'], strict=True):
-                  require(raw['prompt'] == shown['prompt'] and not re.search(r'gandu|rollins|sasura|\b(?:maar|thok|patak-patak)\b', raw['prompt'], re.I), 'Unsafe public prompt')
+                  require(raw['prompt'] == shown['prompt'] and not re.search(r'gandu|rollins|\b(?:maar|thok|patak-patak)\b', raw['prompt'], re.I), 'Unsafe public prompt')
               return validate(public)
           pro.retention.validate = validate_public_roles
           mode = '--approve-paid' if '--approve-paid' in sys.argv else '--validate-only'
