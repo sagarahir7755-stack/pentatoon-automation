@@ -1,5 +1,12 @@
 # PENTATOON V2 — single-click production integration
 
+## Active core alignment · 2026-12-22 IST
+
+For new production, the [owner amendment](PRODUCTION_RULES.md#active-production-core--owner-amendment--2026-12-22-ist) and [master standard](REEL_MASTER_STANDARD.md) supersede the provider-only part of §113 and legacy workflow examples. Use fal.ai ByteDance Seedance (`FAL_KEY`) and ElevenLabs (`ELEVENLABS_API_KEY`) for dialogue, SFX and music with pinned BGM fallback. Preserve all quality, roster, canonical media, safety, manual approval and no-retry gates.
+
+### Legacy Archive
+
+Google-only generation, native sound and former delivery examples below document historical jobs. No Google video or OpenAI credentials are required in the new core.
 Legacy V2 contract for Reel 6–7; for Reel 8 onward the cinematic variable-shot lock below supersedes fixed-duration and fixed-camera requirements. Historical runners and approved reels remain intact. No new generation is triggered by adding this module.
 
 ## One story-specific workflow per reel

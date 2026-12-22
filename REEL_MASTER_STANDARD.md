@@ -1,5 +1,18 @@
 # Reel 21+ Studio-Cinematic Master Standard
 
+## 8. Active Seedance + ElevenLabs core · 2026-12-22 IST
+
+**Current READ-ONLY production rules blob** `64251eedc30d50be7fb8892064c14cb8352affce`. Further changes require explicit owner authorization. This pin replaces every historical blob reference below. Apply the [active owner amendment](PRODUCTION_RULES.md#active-production-core--owner-amendment--2026-12-22-ist) first. All prior creative, safety, retirement, asset, cinematic, pacing, QA and delivery requirements remain in force. The additive engine migration changes the following production details for new reels.
+
+1. Run `core/generate_seedance_reel.py` with the schema in `reels/template_seedance_reel.json`. Use fal.ai ByteDance Seedance via `FAL_KEY` and `FAL_MODEL_ENDPOINT`, original pinned character references and one village reference. Use `asset_catalog.py` and `asset_integrity.py` with the current 33-character manifest, matching profiles, backgrounds, logo and BGM pins. Block retired characters. Preserve `CHARACTER_CONTRAST_LOCKS`, living 3D foliage, planted feet, subtle footfall dust, side continuity and exact faces. No floating graphics, stars, sparks or smoke. Alternate Crop A / Crop B and camera compositions. Keep `allow_fourth_wall: false` even on CTAs and use only Rollin or Rollinwa in public text.
+2. One speaker per shot. Keep `GROUP_3_4` dialogue/reaction only at 1:1 crown-to-boot scale. Cover larger groups with matched singles/pairs in this core. Use crisp two-shot slapstick. Keep real travel, zero treadmill walks, and nonconsecutive 0.0 s, 90° lateral chases with strong horizontal blur, angry pursuers, a panicked runner and zero smiles.
+3. Use only ElevenLabs audio via `ELEVENLABS_API_KEY`. Lock per-character voices in `config/voices.json` for Hinglish, Bhojpuri and Punjabi. Measure MP3s with `ffprobe` before video. Allow at least 0.6 s clean tail after speech or 1.5 s after singing through retiming. Send silent video and padded speech to `FAL_LIPSYNC_ENDPOINT` on spoken shots. Replace all provider audio. Use `/v1/sound-generation` from `sfx_prompt` for timed impacts or post-line punchlines, never phantom reactions. Generate/cache light cartoon instrumental music, falling back only to the pinned `bgm/` inventory.
+4. Deliver 720x1280 9:16 H.264/AAC at 24 fps. Retain the 1080p polish in the backup. Apply lockstep `setpts` / `atempo` at 1.05x normal or 1.20x chase and remap every cue. Mix dialogue at 100%, SFX at 80% and ducked BGM at −25 dB. Retain two-pass −14 LUFS, safe decoded dBTP and exact timeline QA.
+5. Use `pentatoon_seedance_core.yml` only via manual `workflow_dispatch` with `approve_paid` default false. Run the full free `--dry-run` before paid credentials. Never trigger paid jobs on push, retry automatically or commit MP4s. Always preserve raw media and logs on failure with `actions/upload-artifact@v4`. Keep §7 delivery via `telegram_delivery_v21.py` using this core's delivery-only command. Send three clean titles and the verified artifact link, nothing else.
+
+### Legacy Archive
+
+Google-only video, native generated sound, old delivery CLI and historical pins below belong to earlier implementations. New production uses no Google video key or OpenAI key. Retain their safety review and all applicable directing rules. The dated amendments govern conflicts.
 Apply this standard to every new PentaToon reel from Reel 21 onward. It carries forward the active lessons from Reels 1–20 alongside [the production rules](PRODUCTION_RULES.md), [the quality addendum](PRODUCTION_RULES_ADDENDUM_V2.md) and [the recovery record](Auto_Recovery.md). Leave historical reels intact.
 
 ## Repository & Execution Locks
