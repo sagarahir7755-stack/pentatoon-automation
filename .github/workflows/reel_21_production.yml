@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
           test ! -e output_production_v2
           test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
-          test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "5bd14a0956f2fee3de16f16de42d11873a42e559"
+          test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "cc165b70a1af964c1faf5d2d7d0b5b3601e11268"
           python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py \
             reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py \
             cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
@@ -76,7 +76,7 @@ jobs:
           require = pro.cin.require
           path = Path('reels/reel_21_cobralee_ki_double_chugli.json')
           require(sys.argv[1:] in (['--validate-only'], ['--verify-cache'], ['--approve-paid']), 'Unsupported mode')
-          require(pro.cin.git_blob(path) == '5bd14a0956f2fee3de16f16de42d11873a42e559', 'Reel 21 manifest changed')
+          require(pro.cin.git_blob(path) == 'cc165b70a1af964c1faf5d2d7d0b5b3601e11268', 'Reel 21 manifest changed')
           require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == '0792567cd34d908e2198ba2f3f21341dffbdbc2b', 'Rules changed')
           story = json.loads(path.read_text(encoding='utf-8'))
           source = {
