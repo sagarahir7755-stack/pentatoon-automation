@@ -93,8 +93,9 @@ jobs:
         working-directory: ${{ env.RUN_ROOT }}
         env:
           REEL_PRO_APPROVED: 'true'
+          GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python "$RUNNER_TEMP/reel21_part2_director.py" --approve-paid
       - name: Upload final reel
@@ -110,8 +111,12 @@ jobs:
         if: ${{ success() && inputs.approve_paid == true }}
         working-directory: ${{ env.RUN_ROOT }}
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          REEL_PRO_APPROVED: 'true'
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FINAL_ARTIFACT_URL: ${{ steps.final_artifact.outputs.artifact-url }}
         run: python generate_reel_pro.py --manifest reels/reel_21_part2_chugli_climax.json --approve-paid --deliver-artifact
       - name: Preserve all 12 raw clips and logs
         if: ${{ always() }}
