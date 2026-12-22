@@ -983,7 +983,8 @@
         "romanbhau": "CENTER"
       },
       "allow_fourth_wall": false,
-      "camera_zoom_mode": "DIALOGUE_BREATH"
+      "camera_zoom_mode": "DIALOGUE_BREATH",
+      "eyeline_target": null
     }
   ],
   "cache_source": {
