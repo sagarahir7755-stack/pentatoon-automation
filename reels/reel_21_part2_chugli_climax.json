@@ -30,7 +30,7 @@
   "bgm": {
     "path": "bgm/cartoon_comedy_2.mp3",
     "speed": 1,
-    "base_gain_db": -25,
+    "base_gain_db": -24,
     "sidechain": {
       "threshold": 0.015,
       "ratio": 8,
@@ -466,15 +466,7 @@
         "2.5–5s One elastic squash and bounce settles into the same sprawl, one knee bent, one hand rising toward his face. Rollin leans forward looking down at him. No second sound."
       ],
       "dialogue_turns": [],
-      "vocal_intervals": [
-        {
-          "character": "gandurollins",
-          "type": "effort",
-          "start": 2.1,
-          "end": 2.35,
-          "direction": "brief exertion grunt"
-        }
-      ],
+      "vocal_intervals": [],
       "impact_intervals": [
         {
           "start": 2.17,
