@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "model_id": "eleven_v3",
+  "bgm_prompt": "Original light instrumental cartoon village comedy loop, playful pizzicato strings and soft woodblocks, gentle bamboo flute answers, roomy pauses under dialogue, no voices or lyrics, no existing melodies.",
+  "fallback_bgm": "bgm/cartoon_comedy_1.mp3",
+  "voices": {
+    "bekli": {
+      "public_name": "Bekli",
+      "voice_id": "REPLACE_BEKLI",
+      "direction": "bright, nimble, lightly playful Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "broklibadsha": {
+      "public_name": "Broklibadsha",
+      "voice_id": "REPLACE_BROKLIBADSHA",
+      "direction": "resonant, energetic Hindi with Punjabi touches",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "bumbaga": {
+      "public_name": "Bumbaga",
+      "voice_id": "REPLACE_BUMBAGA",
+      "direction": "round low-register Hindi, expressive pauses",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "chachacha": {
+      "public_name": "Chachacha",
+      "voice_id": "REPLACE_CHACHACHA",
+      "direction": "firm, clipped medium-low Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "cobralee": {
+      "public_name": "Cobralee",
+      "voice_id": "REPLACE_COBRALEE",
+      "direction": "bright, precise Hindi with theatrical emphasis",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "eddie": {
+      "public_name": "Eddie",
+      "voice_id": "REPLACE_EDDIE",
+      "direction": "controlled, slightly gravelly Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "eleraat": {
+      "public_name": "Eleraat",
+      "voice_id": "REPLACE_ELERAAT",
+      "direction": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "feyrinix": {
+      "public_name": "Feyrinix",
+      "voice_id": "REPLACE_FEYRINIX",
+      "direction": "quick, clear mid-register Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "fonchheena": {
+      "public_name": "Fonchheena",
+      "voice_id": "REPLACE_FONCHHEENA",
+      "direction": "bright energetic Hindi, warm comic delivery",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "gandurollins": {
+      "public_name": "Rollin",
+      "voice_id": "REPLACE_ROLLIN",
+      "direction": "deeper, brisk Hindi with light Bhojpuri accent",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "gatar": {
+      "public_name": "Gatar",
+      "voice_id": "REPLACE_GATAR",
+      "direction": "dry, slightly raspy Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "jakofattu": {
+      "public_name": "Jakofattu",
+      "voice_id": "REPLACE_JAKOFATTU",
+      "direction": "quick, slightly tremulous Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "jogiuso": {
+      "public_name": "Jogiuso",
+      "voice_id": "REPLACE_JOGIUSO",
+      "direction": "brisk, animated Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "kejetayals": {
+      "public_name": "Kejetayals",
+      "voice_id": "REPLACE_KEJETAYALS",
+      "direction": "smooth, measured medium-register Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "kenowins": {
+      "public_name": "Kenowins",
+      "voice_id": "REPLACE_KENOWINS",
+      "direction": "steady, rounded Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "kodibhai": {
+      "public_name": "Kodibhai",
+      "voice_id": "REPLACE_KODIBHAI",
+      "direction": "animated, rising-and-falling Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "lofi": {
+      "public_name": "Lofi",
+      "voice_id": "REPLACE_LOFI",
+      "direction": "buoyant, rhythmic Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "lokandkeys": {
+      "public_name": "Lokandkeys",
+      "voice_id": "REPLACE_LOKANDKEYS",
+      "direction": "clear, understated Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "menghusen": {
+      "public_name": "Menghusen",
+      "voice_id": "REPLACE_MENGHUSEN",
+      "direction": "measured, warm Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "obadoba": {
+      "public_name": "Obadoba",
+      "voice_id": "REPLACE_OBADOBA",
+      "direction": "deep, expressive Hindi with light Bhojpuri",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "pankwa": {
+      "public_name": "Pankwa",
+      "voice_id": "REPLACE_PANKWA",
+      "direction": "slightly nasal, brisk Hindi with light Bhojpuri accent",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "pentabro": {
+      "public_name": "PentaBro",
+      "voice_id": "REPLACE_PENTABRO",
+      "direction": "warm, medium-low conversational Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "pentingpappu": {
+      "public_name": "Pentingpappu",
+      "voice_id": "REPLACE_PENTINGPAPPU",
+      "direction": "lively, quick Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "rogiuso": {
+      "public_name": "Rogiuso",
+      "voice_id": "REPLACE_ROGIUSO",
+      "direction": "bright, rhythmic Hindi, distinct from Jogiuso",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "romanbhau": {
+      "public_name": "Romanbhau",
+      "voice_id": "REPLACE_ROMANBHAU",
+      "direction": "steady, firm Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "rudolph": {
+      "public_name": "Rudolph",
+      "voice_id": "REPLACE_RUDOLPH",
+      "direction": "light, conversational Hindi with comic timing",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "safedsaand": {
+      "public_name": "Safedsaand",
+      "voice_id": "REPLACE_SAFEDSAAND",
+      "direction": "Clear natural Hindi, distinct fictional voice; story-specific register and accent pending",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "sandyviper": {
+      "public_name": "Sandyviper",
+      "voice_id": "REPLACE_SANDYVIPER",
+      "direction": "steady low-register Hindi, crisp comic timing",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "seminobren": {
+      "public_name": "Seminobren",
+      "voice_id": "REPLACE_SEMINOBREN",
+      "direction": "measured, deeper Hindi with dry delivery",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "solocholo": {
+      "public_name": "Solocholo",
+      "voice_id": "REPLACE_SOLOCHOLO",
+      "direction": "compact, deadpan Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "taklubos": {
+      "public_name": "Taklubos",
+      "voice_id": "REPLACE_TAKLUBOS",
+      "direction": "strong, resonant Hindi with controlled emphatic delivery",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "tinbambroz": {
+      "public_name": "Tinbambroz",
+      "voice_id": "REPLACE_TINBAMBROZ",
+      "direction": "casual, slightly raspy Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "zombista": {
+      "public_name": "Zombista",
+      "voice_id": "REPLACE_ZOMBISTA",
+      "direction": "deep, deliberate Hindi",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    }
+  }
+}
