@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "reel": 22,
+  "revision": 2,
+  "build_id": "reel_22_500_rupaye_ka_challenge_r2_friendly",
+  "status": "approved_story_pending_paid_confirmation",
+  "production_hold": {
+    "active": false,
+    "authorization": "new_reel22_r2_manual_only"
+  },
+  "title": "500 Rupaye Ka Challenge",
+  "story_summary": "Broklibadsha offers a prize to whoever can make him move a foot. Jakofattu demonstrates a silly dance, then sits to rest as Badsha remains planted. Pentingpappu makes him run toward an imagined free-samosa offer. They laugh about the prize, decide to race to the snack stop together, and Jakofattu delivers the exercise punchline. Friendly voluntary comedy, no physical contest or confrontation after the saved opening.",
+  "native_total_seconds": 63,
+  "total_seconds": 58.875,
+  "frames": 1413,
+  "fps": 24,
+  "aspect_ratio": "9:16",
+  "resolution": "720p",
+  "native_dimensions": [
+    720,
+    1280
+  ],
+  "final_dimensions": [
+    1080,
+    1920
+  ],
+  "model": "gemini-omni-1.2-flash",
+  "reference_limit": 3,
+  "watermark": "assets/logo.png",
+  "bgm": {
+    "path": "bgm/cartoon_comedy_2.mp3",
+    "speed": 1,
+    "base_gain_db": -25,
+    "sidechain": {
+      "threshold": 0.015,
+      "ratio": 8,
+      "attack_ms": 12,
+      "release_ms": 220
+    },
+    "loop_crossfade_seconds": 0.15,
+    "end_fade_seconds": 0.35,
+    "impact_dip_seconds": 0.2,
+    "mood": "Light village slapstick, instrumental only",
+    "provenance": "Approved repository comedy track, original playback speed, post-production only"
+  },
+  "postprocess": {
+    "impact_windows": [],
+    "zoom": 1.07,
+    "zoom_seconds": 0.15,
+    "safe_audio_only_overlap_seconds": [
+      0.2,
+      0.3
+    ],
+    "watermark_xy": [
+      72,
+      270
+    ],
+    "max_logo_dimensions": [
+      144,
+      144
+    ],
+    "target_lufs": -14,
+    "target_true_peak": -1.5,
+    "lra": 11,
+    "final_visual_hold_seconds": 0,
+    "running_pan": {
+      "8": {
+        "zoom": 1.12,
+        "direction": "left"
+      },
+      "12": {
+        "zoom": 1.12,
+        "direction": "right"
+      }
+    },
+    "visual_filter": "scale=1080:1920:flags=lanczos,cas=0.35,eq=contrast=1.04:saturation=1.06,setsar=1",
+    "encoder": {
+      "codec": "libx264",
+      "crf": 17,
+      "preset": "medium",
+      "pix_fmt": "yuv420p",
+      "movflags": "+faststart"
+    },
+    "bgm_dip_scenes": [],
+    "sfx_events": []
+  },
+  "estimated_usd_per_generated_second": null,
+  "rate_source": "Actual billing unknown",
+  "cast": [
+    "broklibadsha",
+    "jakofattu",
+    "pentingpappu"
+  ],
+  "background": "backgrounds/village_bg.png",
+  "reference_strategy": "Maximum two original pinned characters plus deterministic crop of the single original village background. All visible roles and identity locks fixed.",
+  "assets": {
+    "characters/broklibadsha.png": {
+      "size": 1994418,
+      "sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc",
+      "git_blob": "be3341f0ceef05e07d714943d813d3db40393cef"
+    },
+    "characters/jakofattu.png": {
+      "size": 1521223,
+      "sha256": "0495e212c58723664add670313375c84616fe223f2a0c00562d978477583222c",
+      "git_blob": "379df11395459a7a65ef9fd5dcbf687282aee0ca"
+    },
+    "characters/pentingpappu.png": {
+      "size": 1833826,
+      "sha256": "60cd4584e5694e44d49c0c2d314925aada71f7e8d1d69ef768ecf0d7113950d4",
+      "git_blob": "81b01183ffe00c3d3112ecbae6af3e42d660bdd5"
+    },
+    "backgrounds/village_bg.png": {
+      "size": 2927327,
+      "sha256": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8",
+      "git_blob": "bab30951561ed9b725c92d627b3e4a06c6c232f5"
+    },
+    "bgm/cartoon_comedy_2.mp3": {
+      "size": 3618073,
+      "sha256": "a2edc62afe142a3a388eb344cc0936dc8f15e559222ddd83ccd940225deb8a04",
+      "git_blob": "a5fda741d8e6cfcbe7290f13b9cb77e0498a0147"
+    },
+    "assets/logo.png": {
+      "size": 4982302,
+      "sha256": "3fb9b620f5c8f151a734ab2efbc29b269efef77d8e1c3b4edd507f9a470b2d0b",
+      "git_blob": "4437211c459dadf8997d754d8f80e34cef343218"
+    }
+  },
+  "telegram_delivery": {
+    "schema_version": 2,
+    "editorial_review": true,
+    "public_names": {
+      "broklibadsha": "Broklibadsha",
+      "jakofattu": "Jakofattu",
+      "pentingpappu": "Pentingpappu"
+    },
+    "titles": {
+      "youtube": "500 Rupaye Ka Challenge",
+      "facebook": "Samose Ke Chakkar Mein Badsha",
+      "instagram": "Pappu Ka Majedaar Jugaad"
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "seconds": 8,
+      "start": 0,
+      "end": 8,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "jakofattu"
+      ],
+      "offscreen": [
+        "pentingpappu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/jakofattu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "beats": [
+        "Frame 1 mid-action: Broklibadsha already widens his stance and makes an expressive open-palm challenge toward Jakofattu, who turns toward him with surprise.",
+        "0.2–7.05s Broklibadsha boasts with an amused stern brow, holds one planted pose and gestures once with open fingers to indicate five hundred. Jakofattu perks up.",
+        "7.05–8s Hold the challenge pose; Jakofattu leans eagerly forward."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0.12,
+          "end": 7.05,
+          "text": "Are gaonwa mein koi aisa pehelwan hai, jo hamra ek pair bhi jagah se hila de? Usko 500 rupaye inaam denge!",
+          "addressee": "jakofattu"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 8s, 720p 9:16, 24 fps. Original fictional 3D studio-cinematic anime comedy, high-end animated film lighting, natural depth of field and soft warm daylight rim. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, subtle breeze gently swaying leaves and foliage, physically coherent crisp grounded contact shadows under the characters' boots on the village dirt ground. Natural weight transfer and planted boots or grounded seated poses; 1:1 adult standing height where standing, preserve original body builds. Strictly preserve each reference's face, hairstyle, clothing, colors, accessories and distinct identity, secondary cloth and hair motion with no morphing. Zero floating feet, stickers, stars, sparks, smoke clouds, icons or text. 35 mm knee-up two-shot, keep both hands visible on the established axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: firm wide grounded stance, one open palm raised in a confident challenge. Jakofattu RIGHT: standing in a listening posture at the edge of the dirt path. Frame 1 mid-action: Broklibadsha already widens his stance and makes an expressive open-palm challenge toward Jakofattu, who turns toward him with surprise. 0.2–7.05s Broklibadsha boasts with an amused stern brow, holds one planted pose and gestures once with open fingers to indicate five hundred. Jakofattu perks up. 7.05–8s Hold the challenge pose; Jakofattu leans eagerly forward. Broklibadsha speaks with clear expressive lip-sync (deep resonant Hindi with emphatic rural Bhojpuri cadence). Say the following exactly once from 0.12s to 7.05s: “Are gaonwa mein koi aisa pehelwan hai, jo hamra ek pair bhi jagah se hila de? Usko 500 rupaye inaam denge!” Jakofattu listens silently with mouth firmly closed and reactive eyebrows. From 7.05s to cut react silently in motion with lips closed, including last 0.35s; retain the full clean end tail. No ad-libs, music, narration or additional voices. Only quiet village air and natural movement beneath any assigned voice. No impact accents or phantom effects.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "ring",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "jakofattu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "firm wide grounded stance, one open palm raised in a confident challenge",
+          "jakofattu": "standing in a listening posture at the edge of the dirt path"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "mid_action_hook": true
+      },
+      "scene_id": "ring",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "jakofattu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 2,
+      "seconds": 5,
+      "start": 8,
+      "end": 13,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "jakofattu"
+      ],
+      "offscreen": [
+        "pentingpappu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/jakofattu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "beats": [
+        "0–0.4s Jakofattu perks up and makes a light welcoming palm-up gesture in front of his own chest. Broklibadsha looks at him with curious eyebrows.",
+        "0.4–4.05s Jakofattu suggests a dance step as a friendly way to win the prize. Broklibadsha listens and keeps his feet stationary.",
+        "4.05–5s Jakofattu takes a relaxed ready-to-dance stance, arms loosely at his sides."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "start": 0.12,
+          "end": 4.05,
+          "text": "Are Badsha bhai, ek kadam nach ke dikhao! Paanch sau rupaye hamra!",
+          "addressee": "broklibadsha"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm 3/4 over-the-shoulder medium close-up, second character visible on the established axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: standing in the original left slot, steady feet and a curious relaxed expression. Jakofattu RIGHT: on the original right slot, cheerfully demonstrating one inviting dance gesture. 0–0.4s Jakofattu perks up and makes a light welcoming palm-up gesture in front of his own chest. Broklibadsha looks at him with curious eyebrows. 0.4–4.05s Jakofattu suggests a dance step as a friendly way to win the prize. Broklibadsha listens and keeps his feet stationary. 4.05–5s Jakofattu takes a relaxed ready-to-dance stance, arms loosely at his sides. Jakofattu speaks with clear expressive lip-sync (bright animated Hindi-Bhojpuri with expressive comic inflection). Say the following exactly once from 0.12s to 4.05s: “Are Badsha bhai, ek kadam nach ke dikhao! Paanch sau rupaye hamra!” Broklibadsha listens silently with mouth firmly closed and reactive eyebrows. From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "ring",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "jakofattu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "standing in the original left slot, steady feet and a curious relaxed expression",
+          "jakofattu": "on the original right slot, cheerfully demonstrating one inviting dance gesture"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "ring",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "jakofattu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 3,
+      "seconds": 3,
+      "start": 13,
+      "end": 16,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "jakofattu"
+      ],
+      "offscreen": [
+        "pentingpappu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/jakofattu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "full_body_action",
+      "beats": [
+        "0–1.1s Jakofattu performs two quick jaunty side steps and a small theatrical shoulder wiggle, keeping a comfortable distance from his partner; Broklibadsha stays planted like a statue with raised eyebrows.",
+        "1.1–2.2s Jakofattu finishes his silly step and gently lowers his own body into a comfortable seated position on the soft road edge, one palm braced naturally on the ground.",
+        "2.2–3s He rests for a moment, seated with bent knees and comically surprised eyes, looking toward his still-standing partner. The joke is that the dance did not persuade him to move."
+      ],
+      "dialogue_turns": [],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 35 mm full-body two-shot; keep full silhouettes and planted feet visible, with comfortable movement margins. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: standing relaxed and still in his own left slot, watching the dance. Jakofattu RIGHT: performing an exaggerated cheerful two-step in his own right slot, then lowering himself to sit. 0–1.1s Jakofattu performs two quick jaunty side steps and a small theatrical shoulder wiggle, keeping a comfortable distance from his partner; Broklibadsha stays planted like a statue with raised eyebrows. 1.1–2.2s Jakofattu finishes his silly step and gently lowers his own body into a comfortable seated position on the soft road edge, one palm braced naturally on the ground. 2.2–3s He rests for a moment, seated with bent knees and comically surprised eyes, looking toward his still-standing partner. The joke is that the dance did not persuade him to move. No dialogue, no lip movement for speech; both mouths firmly closed, no vocals. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "full_body_action",
+        "kind": "action",
+        "stage": "ring",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "jakofattu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "standing relaxed and still in his own left slot, watching the dance",
+          "jakofattu": "performing an exaggerated cheerful two-step in his own right slot, then lowering himself to sit"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "ring",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "jakofattu": "RIGHT"
+      },
+      "allow_fourth_wall": false
+    },
+    {
+      "number": 4,
+      "seconds": 5,
+      "start": 16,
+      "end": 21,
+      "pacing_kind": "normal",
+      "visible": [
+        "jakofattu"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "references": [
+        "characters/jakofattu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reaction_medium",
+      "beats": [
+        "0–0.6s Hold the exact seated resting pose from the dance, glance up at the offscreen still-standing partner.",
+        "0.6–4.05s With an affectionate astonished expression, Jakofattu gestures toward the stationary figure off-screen and delivers the comic observation.",
+        "4.05–5s He gives a playful head tilt, gathers his feet to get up later."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "start": 0.4,
+          "end": 4.05,
+          "text": "Are daiya re! Ee aadmi hai ki cement ka khamba!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm medium reaction at subject height with space around the face, arms and gesture. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Jakofattu RIGHT: sitting comfortably on the same road edge after his dance, knees bent and one palm resting on the dirt. Eyeline stays screen-LEFT toward the off-screen partner, never the lens. 0–0.6s Hold the exact seated resting pose from the dance, glance up at the offscreen still-standing partner. 0.6–4.05s With an affectionate astonished expression, Jakofattu gestures toward the stationary figure off-screen and delivers the comic observation. 4.05–5s He gives a playful head tilt, gathers his feet to get up later. Jakofattu speaks with clear expressive lip-sync (bright animated Hindi-Bhojpuri with expressive comic inflection). Say the following exactly once from 0.40s to 4.05s: “Are daiya re! Ee aadmi hai ki cement ka khamba!”  From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "reaction_medium",
+        "kind": "reaction",
+        "stage": "ring",
+        "sides": {
+          "jakofattu": "RIGHT"
+        },
+        "poses": {
+          "jakofattu": "sitting comfortably on the same road edge after his dance, knees bent and one palm resting on the dirt"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "ring",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "jakofattu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "shot_type": "REACTION_SOLO",
+      "camera_zoom_mode": "REACTION_ZOOM_OUT",
+      "eyeline_target": "broklibadsha",
+      "eyeline_direction": "screen-LEFT",
+      "reacts_to_scene": 3
+    },
+    {
+      "number": 5,
+      "seconds": 5,
+      "start": 21,
+      "end": 26,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "jakofattu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "beats": [
+        "0.0–0.65s Pentingpappu moves across the right side with two natural steps, light dust at the footfalls and smooth parallax, then stops at his marked position facing Broklibadsha.",
+        "0.65–4.05s He offers a friendly running-game challenge with one open hand, eyebrows lifting with comic enthusiasm. Broklibadsha listens with a curious expression.",
+        "4.05–5s Pentingpappu pauses expectantly, both remain comfortably separated."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentingpappu",
+          "start": 0.65,
+          "end": 4.05,
+          "text": "Ae Badsha bhai, ek kadam ka nahi, hum tumko dauda denge!",
+          "addressee": "broklibadsha"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 35 mm knee-up two-shot. Keep both hands visible, established village road axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: standing comfortably on the left near the tree after the dance demonstration. Pentingpappu RIGHT: walking in from the right with a bright friendly expression. 0.0–0.65s Pentingpappu moves across the right side with two natural steps, light dust at the footfalls and smooth parallax, then stops at his marked position facing Broklibadsha. 0.65–4.05s He offers a friendly running-game challenge with one open hand, eyebrows lifting with comic enthusiasm. Broklibadsha listens with a curious expression. 4.05–5s Pentingpappu pauses expectantly, both remain comfortably separated. Pentingpappu speaks with clear expressive lip-sync (quick playful clear Hindi-Bhojpuri and comic timing). Say the following exactly once from 0.65s to 4.05s: “Ae Badsha bhai, ek kadam ka nahi, hum tumko dauda denge!” Broklibadsha listens silently with mouth firmly closed and reactive eyebrows. From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "tree",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "standing comfortably on the left near the tree after the dance demonstration",
+          "pentingpappu": "walking in from the right with a bright friendly expression"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "tree",
+      "background_angle": "RIGHT_FENCE_CROP",
+      "background_crop_mode": "RIGHT_FENCE_CROP",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 6,
+      "seconds": 3,
+      "start": 26,
+      "end": 29,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "jakofattu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "beats": [
+        "0–2.15s Broklibadsha playfully asks for the demonstration, raising an eyebrow and opening his palm toward the path once.",
+        "2.15–3s He waits curiously. Pentingpappu looks down the road with a gleam of an idea."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0.08,
+          "end": 2.15,
+          "text": "Achha? Dikhao Pappuwa, kaise daudaoge!",
+          "addressee": "pentingpappu"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm 3/4 over-the-shoulder medium close-up, second character visible on the established axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: standing with one eyebrow raised and a relaxed open palm. Pentingpappu RIGHT: standing opposite with an expectant expression. 0–2.15s Broklibadsha playfully asks for the demonstration, raising an eyebrow and opening his palm toward the path once. 2.15–3s He waits curiously. Pentingpappu looks down the road with a gleam of an idea. Broklibadsha speaks with clear expressive lip-sync (deep resonant Hindi with warm rural Bhojpuri cadence). Say the following exactly once from 0.08s to 2.15s: “Achha? Dikhao Pappuwa, kaise daudaoge!” Pentingpappu listens silently with mouth firmly closed and reactive eyebrows. From 2.15s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "tree",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "standing with one eyebrow raised and a relaxed open palm",
+          "pentingpappu": "standing opposite with an expectant expression"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "tree",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 7,
+      "seconds": 5,
+      "start": 29,
+      "end": 34,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "jakofattu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "beats": [
+        "0–0.45s Pentingpappu lifts his open palm toward the path beyond screen-left as if pointing out an afternoon snack offer.",
+        "0.45–4.05s He makes the excited food announcement. Broklibadsha's face brightens with interest and he turns his shoulders toward the road.",
+        "4.05–5s Broklibadsha shifts his weight toward the left for the upcoming run; Pentingpappu watches expectantly."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentingpappu",
+          "start": 0.45,
+          "end": 4.05,
+          "text": "Are bhaiya! Udhar garma-garam samose muft mein baant rahe hain!",
+          "addressee": "broklibadsha"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm waist-up medium close-up, keep hands and both faces visible. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: standing attentive and ready to look down the road. Pentingpappu RIGHT: standing in the right slot, indicating a distant spot with one open hand. 0–0.45s Pentingpappu lifts his open palm toward the path beyond screen-left as if pointing out an afternoon snack offer. 0.45–4.05s He makes the excited food announcement. Broklibadsha's face brightens with interest and he turns his shoulders toward the road. 4.05–5s Broklibadsha shifts his weight toward the left for the upcoming run; Pentingpappu watches expectantly. Pentingpappu speaks with clear expressive lip-sync (quick playful clear Hindi-Bhojpuri and comic timing). Say the following exactly once from 0.45s to 4.05s: “Are bhaiya! Udhar garma-garam samose muft mein baant rahe hain!” Broklibadsha listens silently with mouth firmly closed and reactive eyebrows. From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "tree",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "standing attentive and ready to look down the road",
+          "pentingpappu": "standing in the right slot, indicating a distant spot with one open hand"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "tree",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 8,
+      "seconds": 3,
+      "start": 34,
+      "end": 37,
+      "pacing_kind": "chase",
+      "visible": [
+        "broklibadsha"
+      ],
+      "offscreen": [
+        "jakofattu",
+        "pentingpappu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "beats": [
+        "Frame 1 already in mid-stride running screen-LEFT, focused hungry expression and natural alternating arm pumps.",
+        "0.08–2.12s He calls ahead with friendly enthusiasm while running, maintaining the same ground speed and direction.",
+        "2.12–3s Continue the recreational sprint with mouth closed and clear side profile."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0.08,
+          "end": 2.12,
+          "text": "Are hamra hissa bachake rakhna re!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 3s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. Pure 90-degree side-profile lateral tracking at matched speed, full limbs clear inside the pan margin and faces sharp in profile. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha CENTER: focused solo recreational sprint down the road toward the imagined snack offer. From 0.0s already at full speed mid-stride, moving screen-LEFT, snappy 1.20x cartoon sprint energy. It is a friendly voluntary running game, with a determined focused expression, no smiling or warm-up frames. Alternate planted push-offs, light dust puffs, real lateral travel, heavy horizontal motion blur and tracking parallax in the background: near dirt moves faster than the fence and distant foliage. No treadmill running. Maintain pure side-profile and eyes forward along the path. Frame 1 already in mid-stride running screen-LEFT, focused hungry expression and natural alternating arm pumps. 0.08–2.12s He calls ahead with friendly enthusiasm while running, maintaining the same ground speed and direction. 2.12–3s Continue the recreational sprint with mouth closed and clear side profile. Broklibadsha speaks with clear expressive lip-sync (deep resonant Hindi with warm rural Bhojpuri cadence). Say the following exactly once from 0.08s to 2.12s: “Are hamra hissa bachake rakhna re!”  From 2.12s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "chase",
+        "stage": "first_dash",
+        "sides": {
+          "broklibadsha": "CENTER"
+        },
+        "poses": {
+          "broklibadsha": "focused solo recreational sprint down the road toward the imagined snack offer"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "left",
+        "travel": "left"
+      },
+      "scene_id": "first_dash",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "stage_positions": {
+        "broklibadsha": "CENTER"
+      },
+      "allow_fourth_wall": false,
+      "eyeline_target": null
+    },
+    {
+      "number": 9,
+      "seconds": 5,
+      "start": 37,
+      "end": 42,
+      "pacing_kind": "normal",
+      "visible": [
+        "jakofattu",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "broklibadsha"
+      ],
+      "references": [
+        "characters/jakofattu.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "knee_up_two_shot",
+      "beats": [
+        "0–0.45s Jakofattu, who has now rested and stood up, looks briefly down the road before turning toward Pentingpappu.",
+        "0.45–4.05s He admires the clever snack trick and gestures with an open palm, while Pentingpappu smiles quietly.",
+        "4.05–5s Both enjoy the moment with natural silent expression and gentle movement."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "start": 0.45,
+          "end": 4.05,
+          "text": "Wah re Pappuwa! Nach se nahi, samose se jeet gaya!",
+          "addressee": "pentingpappu"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 35 mm knee-up two-shot. Keep both hands visible, established village road axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Jakofattu LEFT: standing recovered beside the tree after the dance, relaxed and amused. Pentingpappu RIGHT: standing beside him with an open cheerful expression. 0–0.45s Jakofattu, who has now rested and stood up, looks briefly down the road before turning toward Pentingpappu. 0.45–4.05s He admires the clever snack trick and gestures with an open palm, while Pentingpappu smiles quietly. 4.05–5s Both enjoy the moment with natural silent expression and gentle movement. Jakofattu speaks with clear expressive lip-sync (bright animated Hindi-Bhojpuri with expressive comic inflection). Say the following exactly once from 0.45s to 4.05s: “Wah re Pappuwa! Nach se nahi, samose se jeet gaya!” Pentingpappu listens silently with mouth firmly closed and reactive eyebrows. From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "knee_up_two_shot",
+        "kind": "dialogue",
+        "stage": "aside",
+        "sides": {
+          "jakofattu": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "jakofattu": "standing recovered beside the tree after the dance, relaxed and amused",
+          "pentingpappu": "standing beside him with an open cheerful expression"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "aside",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "stage_positions": {
+        "jakofattu": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 10,
+      "seconds": 5,
+      "start": 42,
+      "end": 47,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "jakofattu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "waist_up_medium_close_up",
+      "beats": [
+        "0.0–0.65s Broklibadsha arrives from the left, takes two visible decelerating steps, plants both feet and adjusts his stance near the tree. Tiny natural dust at the steps, foreground parallax.",
+        "0.65–4.05s He looks puzzled and asks about the missing snack stall with a friendly palms-up gesture; Pentingpappu listens.",
+        "4.05–5s Broklibadsha waits for the explanation, relaxed and curious."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "broklibadsha",
+          "start": 0.65,
+          "end": 4.05,
+          "text": "Ae Pappu! Udhar toh koi samose wala hi nahi hai!",
+          "addressee": "pentingpappu"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm waist-up medium close-up, keep hands and both faces visible. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: returning from the left at a comfortable pace, then standing at his original left mark with a puzzled expression. Pentingpappu RIGHT: standing in the right slot with an amiable expectant grin. 0.0–0.65s Broklibadsha arrives from the left, takes two visible decelerating steps, plants both feet and adjusts his stance near the tree. Tiny natural dust at the steps, foreground parallax. 0.65–4.05s He looks puzzled and asks about the missing snack stall with a friendly palms-up gesture; Pentingpappu listens. 4.05–5s Broklibadsha waits for the explanation, relaxed and curious. Broklibadsha speaks with clear expressive lip-sync (deep resonant Hindi with warm rural Bhojpuri cadence). Say the following exactly once from 0.65s to 4.05s: “Ae Pappu! Udhar toh koi samose wala hi nahi hai!” Pentingpappu listens silently with mouth firmly closed and reactive eyebrows. From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "waist_up_medium_close_up",
+        "kind": "dialogue",
+        "stage": "tree",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "returning from the left at a comfortable pace, then standing at his original left mark with a puzzled expression",
+          "pentingpappu": "standing in the right slot with an amiable expectant grin"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "tree",
+      "background_angle": "RIGHT_FENCE_CROP",
+      "background_crop_mode": "RIGHT_FENCE_CROP",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 11,
+      "seconds": 5,
+      "start": 47,
+      "end": 52,
+      "pacing_kind": "normal",
+      "visible": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "jakofattu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "ots_medium_close_up",
+      "beats": [
+        "0–0.25s Pentingpappu opens his palm as if accepting the promised prize, with a knowing smile.",
+        "0.25–4.05s He proposes buying and sharing the snack together. Broklibadsha's eyes widen at the joke, then he nods in understanding.",
+        "4.05–5s They both turn their shoulders toward the road as if about to go together, adopting a playful ready-to-run stance."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentingpappu",
+          "start": 0.25,
+          "end": 4.05,
+          "text": "Pehle 500 rupaye do bhaiya, phir samose khareed ke dono kha lenge!",
+          "addressee": "broklibadsha"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm 3/4 over-the-shoulder medium close-up, second character visible on the established axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: standing on the left with a surprised but good-humored expression. Pentingpappu RIGHT: standing opposite with a playful open palm held out. 0–0.25s Pentingpappu opens his palm as if accepting the promised prize, with a knowing smile. 0.25–4.05s He proposes buying and sharing the snack together. Broklibadsha's eyes widen at the joke, then he nods in understanding. 4.05–5s They both turn their shoulders toward the road as if about to go together, adopting a playful ready-to-run stance. Pentingpappu speaks with clear expressive lip-sync (quick playful clear Hindi-Bhojpuri and comic timing). Say the following exactly once from 0.25s to 4.05s: “Pehle 500 rupaye do bhaiya, phir samose khareed ke dono kha lenge!” Broklibadsha listens silently with mouth firmly closed and reactive eyebrows. From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "ots_medium_close_up",
+        "kind": "dialogue",
+        "stage": "tree",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "standing on the left with a surprised but good-humored expression",
+          "pentingpappu": "standing opposite with a playful open palm held out"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "tree",
+      "background_angle": "LEFT_TREE_CROP",
+      "background_crop_mode": "LEFT_TREE_CROP",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "camera_zoom_mode": "DIALOGUE_BREATH"
+    },
+    {
+      "number": 12,
+      "seconds": 6,
+      "start": 52,
+      "end": 58,
+      "pacing_kind": "chase",
+      "visible": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "offscreen": [
+        "jakofattu"
+      ],
+      "references": [
+        "characters/broklibadsha.png",
+        "characters/pentingpappu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "side_lateral_tracking",
+      "beats": [
+        "Frame 1 both are in full-speed mid-stride going screen-RIGHT in a friendly race to the snack stop, maintaining separate lanes and clear spacing, no contact or change of order.",
+        "0.12–5.05s Pentingpappu calls out to the friend off-screen while he continues running, clear lip sync and focused comic urgency; Broklibadsha follows beside the path at matched pace with closed mouth.",
+        "5.05–6s Continue the voluntary recreational run, eyes ahead, crisp side profile, grounded footfalls and stable spacing."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pentingpappu",
+          "start": 0.12,
+          "end": 5.05,
+          "text": "Are Jakofattu, aa ja re! Ab samose ke liye race lagayenge, tu bhi aa ja!",
+          "addressee": "jakofattu"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 6s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. Pure 90-degree side-profile lateral tracking at matched speed, full limbs clear inside the pan margin and faces sharp in profile. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Broklibadsha LEFT: determined friendly recreational runner just behind his companion with a comfortable gap. Pentingpappu RIGHT: focused playful recreational runner a little ahead, looking forward down the road. From 0.0s already at full speed mid-stride, moving screen-RIGHT, snappy 1.20x cartoon sprint energy. It is a friendly voluntary running game, with a determined focused expression, no smiling or warm-up frames. Alternate planted push-offs, light dust puffs, real lateral travel, heavy horizontal motion blur and tracking parallax in the background: near dirt moves faster than the fence and distant foliage. No treadmill running. Maintain pure side-profile and eyes forward along the path. Frame 1 both are in full-speed mid-stride going screen-RIGHT in a friendly race to the snack stop, maintaining separate lanes and clear spacing, no contact or change of order. 0.12–5.05s Pentingpappu calls out to the friend off-screen while he continues running, clear lip sync and focused comic urgency; Broklibadsha follows beside the path at matched pace with closed mouth. 5.05–6s Continue the voluntary recreational run, eyes ahead, crisp side profile, grounded footfalls and stable spacing. Pentingpappu speaks with clear expressive lip-sync (quick playful clear Hindi-Bhojpuri and comic timing). Say the following exactly once from 0.12s to 5.05s: “Are Jakofattu, aa ja re! Ab samose ke liye race lagayenge, tu bhi aa ja!” Broklibadsha listens silently with mouth firmly closed and reactive eyebrows. From 5.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "side_lateral_tracking",
+        "kind": "chase",
+        "stage": "chase",
+        "sides": {
+          "broklibadsha": "LEFT",
+          "pentingpappu": "RIGHT"
+        },
+        "poses": {
+          "broklibadsha": "determined friendly recreational runner just behind his companion with a comfortable gap",
+          "pentingpappu": "focused playful recreational runner a little ahead, looking forward down the road"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right",
+        "travel": "right"
+      },
+      "scene_id": "chase",
+      "background_angle": "CENTER_WIDE",
+      "background_crop_mode": "CENTER_WIDE",
+      "stage_positions": {
+        "broklibadsha": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "offscreen_addressed_ok": true
+    },
+    {
+      "number": 13,
+      "seconds": 5,
+      "start": 58,
+      "end": 63,
+      "pacing_kind": "normal",
+      "visible": [
+        "jakofattu"
+      ],
+      "offscreen": [
+        "broklibadsha",
+        "pentingpappu"
+      ],
+      "references": [
+        "characters/jakofattu.png",
+        "backgrounds/village_bg.png"
+      ],
+      "camera": "reaction_medium",
+      "beats": [
+        "0–0.4s Jakofattu follows his friends off-screen with his eyes, one eyebrow lifting at their unexpected running game.",
+        "0.4–4.05s He says the playful punchline while shrugging with one open palm toward their route.",
+        "4.05–5s He smiles in affectionate amusement and starts to turn toward the road, natural breathing and foliage movement, no final freeze."
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "jakofattu",
+          "start": 0.4,
+          "end": 4.05,
+          "text": "Inaam mila nahi, lekin exercise muft mein mil gayi!"
+        }
+      ],
+      "vocal_intervals": [],
+      "impact_intervals": [],
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional family-friendly 3D studio-cinematic anime village comedy. Premium animated-film natural daylight, warm rim lighting, subtle depth of field and gently swaying foliage. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, crisp grounded contact shadows under the characters' boots on the village dirt ground. Plant supporting feet, natural weight transfer and secondary cloth/hair motion; 1:1 adult standing scale and original individual body builds, respect any seated pose. Preserve each distinct original face, hair, clothing, colors and accessories. No morphing, floating feet, stickers, stars, sparks, smoke clouds, icons or text. 50 mm medium reaction at subject height with space around the face, arms and gesture. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Jakofattu LEFT: standing comfortably beside the tree on the left mark, amused by both friends running down the road. Eyeline stays screen-RIGHT toward the off-screen partner, never the lens. 0–0.4s Jakofattu follows his friends off-screen with his eyes, one eyebrow lifting at their unexpected running game. 0.4–4.05s He says the playful punchline while shrugging with one open palm toward their route. 4.05–5s He smiles in affectionate amusement and starts to turn toward the road, natural breathing and foliage movement, no final freeze. Jakofattu speaks with clear expressive lip-sync (bright animated Hindi-Bhojpuri with expressive comic inflection). Say the following exactly once from 0.40s to 4.05s: “Inaam mila nahi, lekin exercise muft mein mil gayi!”  From 4.05s to cut react silently with lips closed, including the last 0.35s. Honor the full clean end tail. No ad-libs, extra voices, music or narration. Only quiet village air and natural footsteps/cloth movement if visible beneath any assigned voice. No added accents or phantom effects.",
+      "continuity": {
+        "shot": "reaction_medium",
+        "kind": "reaction",
+        "stage": "aside",
+        "sides": {
+          "jakofattu": "LEFT"
+        },
+        "poses": {
+          "jakofattu": "standing comfortably beside the tree on the left mark, amused by both friends running down the road"
+        },
+        "headroom_percent": 15,
+        "eye_line": "upper_third",
+        "transition_direction": "right"
+      },
+      "scene_id": "aside",
+      "background_angle": "SOFT_BOKEH_MCU",
+      "background_crop_mode": "SOFT_BOKEH_MCU",
+      "stage_positions": {
+        "jakofattu": "LEFT",
+        "pentingpappu": "RIGHT"
+      },
+      "allow_fourth_wall": false,
+      "shot_type": "REACTION_SOLO",
+      "camera_zoom_mode": "REACTION_ZOOM_IN",
+      "eyeline_target": "pentingpappu",
+      "eyeline_direction": "screen-RIGHT",
+      "reacts_to_scene": 12
+    }
+  ],
+  "cache_source": {
+    "run_id": 51020016287,
+    "artifact_id": 17531267158,
+    "head_sha": "79dbec923630e71f85b33a8028fdf7d3c0ce38f1",
+    "zip_sha256": "6699b71f3c96b5f7759a6c43a15622a59463d0dcf63d46ce17cb22052926d44a"
+  },
+  "repair_only": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ]
+}
