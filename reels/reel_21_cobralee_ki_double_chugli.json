@@ -983,26 +983,25 @@
         "characters/romanbhau.png",
         "backgrounds/village_bg.png"
       ],
-      "camera": "waist_up_medium_close_up",
+      "camera": "knee_up_two_shot",
       "beats": [
-        "0–2s Cobralee meets Romanbhau’s eyes, then points off-screen right with an extended forefinger. Keep the gesture clear of both faces.",
-        "2–4.15s Cobralee looks back at Romanbhau as he finishes the line. Romanbhau listens with his chai cup held low, one eyebrow raised.",
-        "4.15–5s Cobralee lowers his hand. Romanbhau sets the cup on the ledge beside his stool and plants his boots, still seated."
+        "0.0–1.4s Cobralee crosses the left half in three steps from the edge, a tiny dust puff at push-off and real parallax past a fence, no treadmill. Romanbhau finishes a calm sip, red right glove around the cup.",
+        "1.4–5s Cobralee stops and gives a calm, urgent gesture off-screen right while speaking. Romanbhau looks across at him over the rim, cup held just below his mouth."
       ],
       "dialogue_turns": [
         {
           "speaker": "cobralee",
           "start": 0.15,
           "end": 4.15,
-          "text": "Udhar Rollin aur Kodibhai abhi Taklubos ko kushti mein uchhal-uchhal ke hara rahe hain!",
+          "text": "Udhar maidan mein woh dono\u2060 Taklubos ko mukable mein hara rahe hain jaldi chalo!",
           "addressee": "romanbhau"
         }
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional 3D studio-cinematic anime comedy. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, soft daylight rim and gently swaying foliage. Preserve faces, hair, costumes and 1:1 adult standing scale. Scale guidance never changes seated or grounded poses. Plant supporting boots with contact shadows. No morphing, floating feet, stickers, sparks, smoke clouds, icons or text. 50 mm waist-up medium close-up, enough space for the hands and any listener. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Cobralee LEFT: standing, arm rising toward the right-hand lane. Romanbhau RIGHT: seated with chai held low in the red glove. 0–2s Cobralee meets Romanbhau’s eyes, then points off-screen right with an extended forefinger. Keep the gesture clear of both faces. 2–4.15s Cobralee looks back at Romanbhau as he finishes the line. Romanbhau listens with his chai cup held low, one eyebrow raised. 4.15–5s Cobralee lowers his hand. Romanbhau sets the cup on the ledge beside his stool and plants his boots, still seated. Cobralee speaks with clear expressive lip-sync (bright, precise Hindi with theatrical emphasis). Say the following exactly once from 0.15s to 4.15s: “Udhar Rollin aur Kodibhai abhi Taklubos ko kushti mein uchhal-uchhal ke hara rahe hain!” Romanbhau listens silently with mouth firmly closed and reactive eyebrows. From 4.15s to cut react silently in motion with lips closed, including the last 0.35s. No ad-libs, music, narration or additional voices. Only quiet village air beneath any assigned voice. No extra effects or carried sounds.",
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional 3D studio-cinematic anime comedy. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, soft daylight rim and gently swaying foliage. Preserve faces, hair, costumes and 1:1 adult standing scale. Scale guidance never changes seated or grounded poses. Plant supporting boots with contact shadows. No morphing, floating feet, stickers, sparks, smoke clouds, icons or text. 35 mm knee-up two-shot on the established axis. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Cobralee LEFT: crossing the left foreground to a stop beside the stool, then giving a calm, urgent gesture off-screen right. Romanbhau RIGHT: seated calmly on a low stool with a small chai cup. 0.0–1.4s Cobralee crosses the left half in three steps from the edge, a tiny dust puff at push-off and real parallax past a fence, no treadmill. Romanbhau finishes a calm sip, red right glove around the cup. 1.4–5s Cobralee stops and gives a calm, urgent gesture off-screen right while speaking. Romanbhau looks across at him over the rim, cup held just below his mouth. Cobralee speaks with clear expressive lip-sync (bright, precise Hindi with theatrical emphasis). Say the following exactly once from 0.15s to 4.15s: “Udhar maidan mein woh dono\u2060 Taklubos ko mukable mein hara rahe hain jaldi chalo!” Romanbhau listens silently with mouth firmly closed and reactive eyebrows. From 4.15s to cut react silently in motion with lips closed, including the last 0.35s. No ad-libs, music, narration or additional voices. Only quiet village air beneath any assigned voice. No extra effects or carried sounds.",
       "continuity": {
-        "shot": "waist_up_medium_close_up",
+        "shot": "knee_up_two_shot",
         "kind": "dialogue",
         "stage": "chai_stop",
         "sides": {
@@ -1010,8 +1009,8 @@
           "romanbhau": "RIGHT"
         },
         "poses": {
-          "cobralee": "standing, arm rising toward the right-hand lane",
-          "romanbhau": "seated with chai held low in the red glove"
+          "cobralee": "crossing the left foreground to a stop beside the stool, then giving a calm, urgent gesture off-screen right",
+          "romanbhau": "seated calmly on a low stool with a small chai cup"
         },
         "headroom_percent": 15,
         "eye_line": "upper_third",
@@ -1439,13 +1438,13 @@
           "speaker": "romanbhau",
           "start": 0.12,
           "end": 4.05,
-          "text": "Ruko Rollin aur Kodi budbak! Aaj nahi chhodab!",
+          "text": "Ruko re dono budbak! Aaj nahi chhodab!",
           "addressee": "gandurollins"
         }
       ],
       "vocal_intervals": [],
       "impact_intervals": [],
-      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional 3D studio-cinematic anime comedy. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, soft daylight rim and gently swaying foliage. Preserve faces, hair, costumes and 1:1 adult standing scale. Scale guidance never changes seated or grounded poses. Plant supporting boots with contact shadows. No morphing, floating feet, stickers, sparks, smoke clouds, icons or text. Pure 90-degree side-profile lateral tracking at matched speed. Keep full limbs clear inside the pan margin. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Romanbhau CENTER: solo pursuit with an exaggerated scowl and quick alternating arm swings. Eyeline stays screen-LEFT past the frame, never the lens. From 0.0s already at full speed in mid-stride moving screen-LEFT, snappy 1.20x cartoon energy. Zero warm-up frames. No smiling, even if reference faces smile. Hard alternate push-offs, real lateral travel and tiny dust puffs at each planted boot. Heavy horizontal background motion blur and tracking parallax: dirt races past faster than fence then trees. No treadmill motion. Keep faces sharp in profile, eyes ahead along the road. 0–2s Romanbhau sprints along the returning stretch of the bend from the right, red glove swinging in rhythm, eyes on the two figures beyond frame. 2–5s Call down the lane with comic impatience, rush past the fence post and keep up the full sprint through the cut. Romanbhau speaks with clear expressive lip-sync (steady, firm Hindi). Say the following exactly once from 0.12s to 4.05s: “Ruko Rollin aur Kodi budbak! Aaj nahi chhodab!” From 4.05s to cut react silently in motion with lips closed, including the last 0.35s. No ad-libs, music, narration or additional voices. Only quiet village air beneath any assigned voice. No extra effects or carried sounds.",
+      "prompt": "Exactly 5s, 720p 9:16, 24 fps. Original fictional 3D studio-cinematic anime comedy. Empty village background — STRICTLY ZERO extra people, ZERO random villagers, ZERO kids or bystanders in frame. Same flat village dirt road, soft daylight rim and gently swaying foliage. Preserve faces, hair, costumes and 1:1 adult standing scale. Scale guidance never changes seated or grounded poses. Plant supporting boots with contact shadows. No morphing, floating feet, stickers, sparks, smoke clouds, icons or text. Pure 90-degree side-profile lateral tracking at matched speed. Keep full limbs clear inside the pan margin. Keep 15% headroom and upper-third eye-line, no camera stare, no AI impact shake or punch zoom. Respect the 180-degree axis, no side flip, no role swap or teleport. Romanbhau CENTER: solo pursuit with an exaggerated scowl and quick alternating arm swings. Eyeline stays screen-LEFT past the frame, never the lens. From 0.0s already at full speed in mid-stride moving screen-LEFT, snappy 1.20x cartoon energy. Zero warm-up frames. No smiling, even if reference faces smile. Hard alternate push-offs, real lateral travel and tiny dust puffs at each planted boot. Heavy horizontal background motion blur and tracking parallax: dirt races past faster than fence then trees. No treadmill motion. Keep faces sharp in profile, eyes ahead along the road. 0–2s Romanbhau sprints along the returning stretch of the bend from the right, red glove swinging in rhythm, eyes on the two figures beyond frame. 2–5s Call down the lane with comic impatience, rush past the fence post and keep up the full sprint through the cut. Romanbhau speaks with clear expressive lip-sync (steady, firm Hindi). Say the following exactly once from 0.12s to 4.05s: “Ruko re dono budbak! Aaj nahi chhodab!” From 4.05s to cut react silently in motion with lips closed, including the last 0.35s. No ad-libs, music, narration or additional voices. Only quiet village air beneath any assigned voice.",
       "continuity": {
         "shot": "side_lateral_tracking",
         "kind": "chase",
