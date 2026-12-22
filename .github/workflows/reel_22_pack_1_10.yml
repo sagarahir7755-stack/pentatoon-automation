@@ -1,0 +1,374 @@
+name: Pentatoon Reel 22 - Recover Saved Scenes 1-10 (Zero Paid APIs)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pentatoon-reel22-recover-1-10
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RUN_ROOT: reel22_recover_source_${{ github.run_id }}
+      PACK_DIR: ${{ github.workspace }}/reel22_recover_${{ github.run_id }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1095b775156b94571df71a7aeb7a74ab22efc7f2
+          path: ${{ env.RUN_ROOT }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local finishing tools and verify pinned source
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'requests>=2.32.4,<3'
+          test "$(git rev-parse HEAD)" = "1095b775156b94571df71a7aeb7a74ab22efc7f2"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
+          test "$(git hash-object reels/reel_22_500_rupaye_ka_challenge_r2.json)" = "3fb0845018ba2458752d1bf15b0148f74959ab3e"
+          test "$(git hash-object telegram_delivery_v21.py)" = "7be24498eccecf633d58c24b9ccc08e1c20fbc03"
+          python telegram_delivery.py --self-test
+          python telegram_delivery_v21.py --self-test
+
+      - name: Prepare standalone saved-clip packer and authenticate source artifact
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/reel22_recover.py" <<'PY'
+          """Only authenticated recovery, local FFmpeg and artifact-first delivery."""
+          import hashlib
+          import json
+          import math
+          import os
+          import subprocess
+          import sys
+          import zipfile
+          from pathlib import Path
+          from types import SimpleNamespace
+          from urllib.parse import urlparse
+
+          sys.path.insert(0, str(Path.cwd()))
+          import reel_16_speed as speed
+          import reel_17_polish as polish
+          import reel_17_retention as retention
+          import reel_17_audio as audio
+          import telegram_delivery_v21 as delivery
+
+          REPO = 'sagarahir7755-stack/pentatoon-automation'
+          SOURCE_RUN = 51023367170
+          ARTIFACT = 17533091799
+          SOURCE_COMMIT = '1095b775156b94571df71a7aeb7a74ab22efc7f2'
+          SOURCE_DIGEST = '09b381448a62ea0165c1549a925cbb7d0b0e3d3af19c23d9d74256e358260f38'
+          DURATIONS = [8, 5, 3, 5, 5, 3, 5, 3, 5, 5]
+          ROOT = Path.cwd()
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          def sha(path):
+              h = hashlib.sha256()
+              with Path(path).open('rb') as f:
+                  for block in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(block)
+              return h.hexdigest()
+
+          def story_for_pack():
+              story = json.loads((ROOT / 'reels/reel_22_500_rupaye_ka_challenge_r2.json').read_text(encoding='utf-8'))
+              require(story['reel'] == 22 and story['revision'] == 2 and len(story['scenes']) == 13,
+                      'Wrong historical source story')
+              # The saved reveal at Scene 10 is the ending of this recovery cut.
+              # Never generate or silently reconstruct rejected/ungenerated Scenes 11-13.
+              story['scenes'] = story['scenes'][:10]
+              require([s['number'] for s in story['scenes']] == list(range(1, 11)) and
+                      [s['seconds'] for s in story['scenes']] == DURATIONS and
+                      [s['number'] for s in story['scenes'] if speed.pacing_kind(s) == 'chase'] == [8],
+                      'Wrong historical scene sequence')
+              story['native_total_seconds'] = sum(DURATIONS)
+              story['frames'] = sum(c for s in story['scenes'] for _, _, c in speed.uniform_parts(s))
+              story['total_seconds'] = story['frames'] / 24
+              require(story['native_total_seconds'] == 47 and story['frames'] == 1065 and
+                      story['bgm']['base_gain_db'] == -25 and
+                      story['bgm']['path'] == 'bgm/cartoon_comedy_2.mp3', 'Pacing or BGM lock')
+              require(all(s['allow_fourth_wall'] is False and len(s['visible']) <= 2
+                          for s in story['scenes']), 'Original directing lock')
+              pp = story['postprocess']
+              require(pp['impact_windows'] == [] and pp['sfx_events'] == [] and
+                      pp['bgm_dip_scenes'] == [], 'No fabricated impact effects')
+              pp['running_pan'] = {key: val for key, val in pp['running_pan'].items() if key == '8'}
+              story.pop('repair_only', None)
+              story.pop('cache_source', None)
+              story['packed_from'] = {'run_id': SOURCE_RUN, 'artifact_id': ARTIFACT,
+                                      'head_sha': SOURCE_COMMIT, 'scenes': list(range(1, 11))}
+              story['title'] = '500 Rupaye Ka Challenge - Recovery Cut'
+              story['story_summary'] = 'Badsha offers a prize; Jakofattu demonstrates a dance. Pappu makes Badsha run for an imaginary free-samosa offer. Badsha returns to discover there is no samosa vendor.'
+              story['telegram_delivery']['titles'] = {
+                  'youtube': '500 Rupaye Ka Challenge',
+                  'facebook': 'Samose Wala Kahaan Gaya',
+                  'instagram': 'Pappu Ka Inaam Wala Jugaad',
+              }
+              require(len(set(delivery.minimal_titles(story))) == 3, 'Invalid titles')
+              retention.validate(story)
+              return story
+
+          def member(z, name, cap):
+              matches = [i for i in z.infolist() if i.filename in (name, 'output_production_v2/' + name)]
+              require(len(matches) == 1 and not matches[0].is_dir() and
+                      0 < matches[0].file_size <= cap, 'Missing or invalid archive member ' + name)
+              return z.read(matches[0])
+
+          def download(work):
+              import requests
+              require(os.environ.get('GITHUB_REPOSITORY') == REPO, 'Wrong repository')
+              work.mkdir(parents=True, exist_ok=False)
+              raw = work / 'raw'
+              raw.mkdir()
+              archive = work / 'source.zip'
+              base = f'https://api.github.com/repos/{REPO}/actions/artifacts/{ARTIFACT}'
+              headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                         'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+              try:
+                  with requests.Session() as client:
+                      client.mount('https://', requests.adapters.HTTPAdapter(max_retries=0))
+                      response = client.get(base, headers=headers, timeout=45, allow_redirects=False)
+                      require(response.status_code == 200, 'Artifact metadata unavailable')
+                      meta = response.json()
+                      owner = meta.get('workflow_run') or {}
+                      require(meta['id'] == ARTIFACT and meta['name'] == 'raw-clips-and-logs-backup'
+                              and not meta['expired'] and owner.get('id') == SOURCE_RUN
+                              and owner.get('head_sha') == SOURCE_COMMIT
+                              and meta.get('digest') == 'sha256:' + SOURCE_DIGEST,
+                              'Artifact provenance mismatch or source expired')
+                      response = client.get(base + '/zip', headers=headers, timeout=45, allow_redirects=False)
+                      url = response.headers.get('Location', '')
+                      require(response.status_code in (301, 302, 303, 307, 308)
+                              and urlparse(url).scheme == 'https', 'Artifact download unavailable')
+                  # No GitHub credentials are forwarded to the signed storage URL.
+                  with requests.get(url, stream=True, timeout=(30, 120), allow_redirects=False) as response:
+                      require(response.status_code == 200, 'Artifact download failed')
+                      size = 0
+                      with archive.open('xb') as f:
+                          for block in response.iter_content(1024 * 1024):
+                              size += len(block)
+                              require(size <= 750_000_000, 'Artifact too large')
+                              f.write(block)
+                  require(size == meta['size_in_bytes'] and sha(archive) == SOURCE_DIGEST, 'ZIP digest mismatch')
+              except requests.RequestException:
+                  raise RuntimeError('Authenticated artifact retrieval failed; no signed URL logged') from None
+              verified = {}
+              with zipfile.ZipFile(archive) as z:
+                  ledger = json.loads(member(z, 'production_ledger.json', 2_000_000))
+                  require(ledger['reel'] == 22 and ledger['revision'] == 2 and
+                          str(ledger['run_id']) == str(SOURCE_RUN) and ledger['commit'] == SOURCE_COMMIT and
+                          ledger['manifest_sha256'] == sha(ROOT / 'reels/reel_22_500_rupaye_ka_challenge_r2.json'),
+                          'Source ledger mismatch')
+                  for n in range(1, 11):
+                      entry = ledger['scenes'][str(n)]
+                      require(entry['status'] in ('generated', 'reused') and
+                              entry.get('qa', {}).get('hard_fail') == [] and entry['seconds'] == DURATIONS[n-1],
+                              f'Unvalidated source Scene {n}')
+                      name = f'scene_{n}_raw.mp4'
+                      data = member(z, name, 100_000_000)
+                      digest = hashlib.sha256(data).hexdigest()
+                      require(digest == entry['qa']['sha256'], f'Source Scene {n} SHA mismatch')
+                      (raw / name).write_bytes(data)
+                      verified[name] = digest
+              (work / 'source_checksums.json').write_text(json.dumps({
+                  'run_id': SOURCE_RUN, 'artifact_id': ARTIFACT, 'head_sha': SOURCE_COMMIT,
+                  'archive_sha256': SOURCE_DIGEST, 'clips': verified}, indent=2))
+              print('SOURCE_ARCHIVE_OK: 10 validated raw clip hashes match the pinned ledger')
+              # Pack before any render work so the verified clips can be saved even
+              # if actual media finishing fails its independent audio/visual QA.
+              raw_zip = work / 'reel_22_raw_scenes_1_10.zip'
+              with zipfile.ZipFile(raw_zip, 'x', compression=zipfile.ZIP_STORED, allowZip64=True) as z:
+                  for name, digest in verified.items():
+                      p = raw / name
+                      require(sha(p) == digest, 'Raw changed before packing')
+                      z.write(p, name)
+                  z.writestr('SHA256SUMS.txt', ''.join(f'{digest}  {name}\n' for name, digest in verified.items()))
+                  z.write(work / 'source_checksums.json', 'source_checksums.json')
+              with zipfile.ZipFile(raw_zip) as z:
+                  require(z.testzip() is None, 'Raw archive CRC error')
+                  for name, digest in verified.items():
+                      require(hashlib.sha256(z.read(name)).hexdigest() == digest, 'Raw ZIP clip digest mismatch')
+
+          def validate_media(path, duration, geometry=None):
+              info = audio.probe(path)
+              video = next(s for s in info['streams'] if s['codec_type'] == 'video')
+              sound = next(s for s in info['streams'] if s['codec_type'] == 'audio')
+              require(abs(video['width'] / video['height'] - 9 / 16) <= .015 and
+                      abs(float(info['format']['duration']) - duration) <= .25, 'Portrait duration QA failed')
+              if geometry:
+                  require((video['width'], video['height']) == geometry, 'Unexpected geometry')
+              for stream in (video, sound):
+                  require(float(stream.get('duration', info['format']['duration'])) >= duration - 1/24 - .005,
+                          'Materially short video/audio stream')
+              require(path.is_file() and not path.is_symlink() and path.stat().st_size > 0, 'Missing media')
+              return info
+
+          def assemble(work):
+              story = story_for_pack()
+              original = json.loads((work / 'source_checksums.json').read_text())
+              paths = [work / 'raw' / f'scene_{n}_raw.mp4' for n in range(1, 11)]
+              for path, duration in zip(paths, DURATIONS, strict=True):
+                  require(sha(path) == original['clips'][path.name], 'Raw SHA changed')
+                  validate_media(path, duration)
+                  subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(path),
+                                  '-map', '0:v:0', '-map', '0:a:0', '-f', 'null', '-'],
+                                 check=True, timeout=120)
+              print('RAW_MEDIA_QA_OK: 10/10 clips, valid video and audio')
+              for name in (story['bgm']['path'], story['watermark']):
+                  path = ROOT / name
+                  require(path.is_file() and not path.is_symlink() and
+                          sha(path) == story['assets'][name]['sha256'], 'Pinned media asset changed')
+              render_dir = work / 'render'
+              render_dir.mkdir()
+              # Pure local assembly; never invoke the provider runner or validate_quality18.
+              core = SimpleNamespace(validate=lambda path, duration: validate_media(Path(path), duration), inspect=audio.probe)
+              cin = SimpleNamespace(require=require, core=core, ff=audio.ff, ROOT=ROOT, log=print)
+              master = render_dir / 'reel_22_scenes_1_10_master_1080p.mp4'
+              rendered = polish.assemble(cin, story, paths, DURATIONS, master, ROOT / story['watermark'])
+              report = json.loads((render_dir / 'continuity_report.json').read_text())
+              require(report['base_gain_db'] == -25 and -16.5 <= report['lufs'] <= -12 and
+                      report['dbtp'] <= -1.5, 'Full HD decoded Audio QA failed')
+              require(report['impact_decisions'] == {} and report['confirmed_hit_seconds'] == [] and
+                      report['sfx'] == [], 'Unexpected impact or effect')
+              # The pinned assembler skips uncorroborated impacts or missing optional SFX;
+              # the original native landing sound is retained. Never fabricate another cue.
+              require(all(len(report['action_speed_segments'][str(s['number'])]) == 1 and
+                          report['action_speed_segments'][str(s['number'])][0]['rendered_frames'] ==
+                          speed.uniform_parts(s)[0][2] for s in story['scenes']), 'Speed map mismatch')
+              duration = rendered['frames'] / 24
+              info = validate_media(master, duration, (1080, 1920))
+              v = next(s for s in info['streams'] if s['codec_type'] == 'video')
+              a = next(s for s in info['streams'] if s['codec_type'] == 'audio')
+              stats = audio.measure(master)
+              lufs, peak = float(stats['input_i']), float(stats['input_tp'])
+              require(v['codec_name'] == 'h264' and v['r_frame_rate'] == '24/1' and
+                      int(v['nb_frames']) == rendered['frames'] and a['codec_name'] == 'aac' and
+                      abs(float(a['duration']) - duration) <= .05 and
+                      abs(float(info['format']['duration']) - duration) <= .05 and
+                      math.isfinite(lufs) and -16.5 <= lufs <= -12 and
+                      math.isfinite(peak) and peak <= -1.5 and
+                      0 <= story['frames'] - rendered['frames'] <= 18, 'Decoded master QA failed')
+              raw_zip = work / 'reel_22_raw_scenes_1_10.zip'
+              require(raw_zip.is_file(), 'Verified raw backup missing')
+              for p in paths:
+                  require(sha(p) == original['clips'][p.name], 'Raw changed during assembly')
+              delivery.minimal_titles(rendered)
+              (work / 'packed_manifest.json').write_text(json.dumps(rendered, ensure_ascii=False, indent=2))
+              (work / 'pack_qa.json').write_text(json.dumps({
+                  'source_run': SOURCE_RUN, 'clips': 10, 'frames': rendered['frames'], 'duration': duration,
+                  'lufs': lufs, 'dbtp': peak, 'master_sha256': sha(master),
+                  'raw_zip_sha256': sha(raw_zip)}, indent=2))
+              print(f'RECOVERY_AUDIO_QA_OK: {lufs} LUFS, {peak} dBTP, {rendered["frames"]} frames')
+              print('RECOVERY_OK: Full HD master, 10/10 original raw clips in ZIP')
+
+          def check_telegram_permissions(token, chat):
+              import requests
+              url = f'https://api.telegram.org/bot{token}'
+              try:
+                  with requests.Session() as client:
+                      client.mount('https://', requests.adapters.HTTPAdapter(max_retries=0))
+                      me = client.get(url + '/getMe', timeout=30, allow_redirects=False)
+                      body = me.json()
+                      require(me.status_code == 200 and body.get('ok') is True, 'Telegram bot verification failed')
+                      member = client.post(url + '/getChatMember', data={
+                          'chat_id': chat, 'user_id': body['result']['id']}, timeout=30, allow_redirects=False)
+                      body = member.json()
+                      role = body.get('result', {})
+                      require(member.status_code == 200 and body.get('ok') is True and
+                              role.get('status') in ('creator', 'administrator') and
+                              not (role.get('status') == 'administrator' and role.get('can_post_messages') is False),
+                              'Telegram bot cannot post to the configured chat')
+              except Exception:
+                  raise RuntimeError('Telegram permission preflight failed; no messages sent') from None
+              print('TELEGRAM_PERMISSION_PREFLIGHT_OK')
+
+          def send(work):
+              require(os.environ.get('GITHUB_REPOSITORY') == REPO, 'Wrong repository')
+              story = json.loads((work / 'packed_manifest.json').read_text())
+              qa = json.loads((work / 'pack_qa.json').read_text())
+              master = work / 'render' / 'reel_22_scenes_1_10_master_1080p.mp4'
+              require(qa['source_run'] == SOURCE_RUN and qa['clips'] == 10 and
+                      sha(master) == qa['master_sha256'] and
+                      sha(work / 'reel_22_raw_scenes_1_10.zip') == qa['raw_zip_sha256'],
+                      'Packed output provenance changed')
+              token = os.environ.get('TELEGRAM_TOKEN', '').strip()
+              chat = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
+              require(token and chat, 'Missing Telegram credentials')
+              # The locked module accepts only the current run's verified artifact URL.
+              link = delivery.artifact_download_url(os.environ['FINAL_ARTIFACT_URL'], REPO, os.environ['GITHUB_RUN_ID'])
+              check_telegram_permissions(token, chat)
+              entries = delivery.deliver(story, master, work, token, chat, artifact_url=link)
+              require(len(entries) == 4 and all(e['status'] == 'confirmed' for e in entries), 'Incomplete Telegram delivery')
+
+          if __name__ == '__main__':
+              work = Path(os.environ['PACK_DIR'])
+              modes = {'download': download, 'assemble': assemble, 'deliver': send}
+              require(len(sys.argv) == 2 and sys.argv[1] in modes, 'Unsupported mode')
+              modes[sys.argv[1]](work)
+          PY
+          python "$RUNNER_TEMP/reel22_recover.py" download
+
+      - name: Upload verified original raw clip ZIP before any finishing
+        id: raw_artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-22-recovery-raw-scenes-1-10
+          path: ${{ env.PACK_DIR }}/reel_22_raw_scenes_1_10.zip
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Verify raw media and stitch 10 saved clips without provider credentials
+        working-directory: ${{ env.RUN_ROOT }}
+        run: python "$RUNNER_TEMP/reel22_recover.py" assemble
+
+      - name: Upload original QA-passed Full HD master
+        id: final_artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-reel-mp4
+          path: ${{ env.PACK_DIR }}/render/reel_22_scenes_1_10_master_1080p.mp4
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Deliver three titles and the current-run master download link
+        if: ${{ success() && steps.final_artifact.outcome == 'success' && steps.raw_artifact.outcome == 'success' }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FINAL_ARTIFACT_URL: ${{ steps.final_artifact.outputs.artifact-url }}
+        run: python "$RUNNER_TEMP/reel22_recover.py" deliver
+
+      - name: Preserve verification and delivery journal
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-22-recovery-qa-journal
+          path: |
+            ${{ env.PACK_DIR }}/source_checksums.json
+            ${{ env.PACK_DIR }}/pack_qa.json
+            ${{ env.PACK_DIR }}/packed_manifest.json
+            ${{ env.PACK_DIR }}/render/continuity_report.json
+            ${{ env.PACK_DIR }}/render/rendered_timeline.json
+            ${{ env.PACK_DIR }}/telegram_delivery.json
+          retention-days: 3
+          if-no-files-found: warn
+
