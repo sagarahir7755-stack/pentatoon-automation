@@ -1,0 +1,155 @@
+name: Pentatoon Reel 22 - 500 Rupaye Ka Challenge
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Unchecked = free offline preflight. Check only to approve 13 new clips (63 native seconds) and final four-text delivery.'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  actions: write  # Only the approved pre-start artifact cleanup uses write access.
+
+concurrency:
+  group: pentatoon-reel22-500-rupaye-ka-challenge-r1
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_ROOT: reel_22_500_rupaye_ka_challenge_r1_${{ github.run_id }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.RUN_ROOT }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and pinned renderer
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt pillow==13.0.0
+
+      - name: Verify locked Reel 22 text setup and offline unit tests
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          test ! -e output_production_v2
+          test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
+          test "$(git hash-object reels/reel_22_500_rupaye_ka_challenge.json)" = "4b632667e77dd87d3bf19ff8693a618200a22f1c"
+          test "$(git hash-object generate_reel_pro.py)" = "ef0d0237b595c2f6ee23288ca688f98d5509a528"
+          test "$(git hash-object generate_reel_pro_engine.py)" = "4de89bf3a315ffa630ae48817b3d1de4c84265dd"
+          test "$(git hash-object pentatoon_v2_extensions.py)" = "b422d2aee191c8f64dcd4979fcfccb0b85a56772"
+          test "$(git hash-object reel_17_polish.py)" = "61b883383ae1f1d1a54da68eadc285ed74c2f21d"
+          test "$(git hash-object reel_17_audio.py)" = "6dff6bb1d16533948c49fe604fd5fff5b8e50673"
+          test "$(git hash-object reel_17_retention.py)" = "896049a4052d8bd1f16528d4e0d9c2de4adb0d6a"
+          test "$(git hash-object reel_16_speed.py)" = "43feb19aa1fbb63b3a7a47370da8afaeb11c843a"
+          test "$(git hash-object cinematic_continuity.py)" = "b388640b7ea42dd3608c29dd8482e5f763392f66"
+          test "$(git hash-object telegram_delivery_v21.py)" = "7be24498eccecf633d58c24b9ccc08e1c20fbc03"
+          python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
+          python asset_integrity.py --check
+          python telegram_delivery.py --self-test
+          python telegram_delivery_v21.py --self-test
+          python -m unittest test_pentatoon_v2_extensions -v
+          python artifact_cleanup.py --self-test
+
+      - name: Full 13-clip offline FFmpeg and audio QA fixture (remote Vision QA OFF)
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          python generate_reel_pro.py --manifest reels/reel_22_500_rupaye_ka_challenge.json --validate-only
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import reel_16_speed as speed
+          import telegram_delivery_v21 as delivery
+          out = Path('output_production_v2')
+          story = json.loads((out / 'manifest_snapshot.json').read_text())
+          report = json.loads((out / 'reel17_full_fixture_report.json').read_text())
+          assert (story['reel'], story['revision'], story['build_id'], len(story['scenes'])) == (22, 1, 'reel_22_500_rupaye_ka_challenge_r1', 13)
+          assert story['native_total_seconds'] == 63 and story['frames'] == 1413
+          assert all(s['allow_fourth_wall'] is False for s in story['scenes'])
+          assert all(len(s['visible']) <= 2 and len(s['dialogue_turns']) <= 1 for s in story['scenes'])
+          assert [s['number'] for s in story['scenes'] if speed.pacing_kind(s) == 'chase'] == [8, 12]
+          assert all(len(report['action_speed_segments'][str(s['number'])]) == 1 and report['action_speed_segments'][str(s['number'])][0]['rendered_frames'] == speed.uniform_parts(s)[0][2] for s in story['scenes'])
+          assert set(report['impact_decisions']) == {'jakofattu_comic_landing'}
+          assert len(report['confirmed_hit_seconds']) == 1
+          assert report['base_gain_db'] == -25 and -16.5 <= report['lufs'] <= -12 and report['dbtp'] <= -1.5
+          assert report['final_dimensions'] == [1080,1920] and 0 <= story['frames'] - report['frames'] <= 18
+          assert len(set(delivery.minimal_titles(story))) == 3 and delivery.keyframe_plan(story) == []
+          print('REEL_22_FULL_PREFLIGHT_OK: 13 clips, exact 1.05x/1.20x pacing, stereo audio QA and minimal Telegram.')
+          PY
+
+      - name: Approved new-reel cleanup (preserve saved Reel 21 artifacts)
+        if: ${{ success() && inputs.approve_paid == true }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python artifact_cleanup.py --before-new-reel 22 \
+            --protect-artifact-id 17513675147 \
+            --protect-artifact-id 17513465589 \
+            --protect-artifact-id 17512218606 \
+            --protect-artifact-id 17511529960 \
+            --protect-artifact-id 17510915453 \
+            --protect-artifact-id 17510066224 \
+            --protect-artifact-id 17509751957 \
+            --protect-artifact-id 17508364032 \
+            --protect-artifact-id 17506990616 \
+            --protect-artifact-id 17502786938 \
+            --protect-artifact-id 17449815362 \
+            --protect-artifact-id 17448015140
+
+      - name: Generate approved Reel 22 (no retries, remote Vision QA OFF)
+        if: ${{ success() && inputs.approve_paid == true }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          REEL_PRO_APPROVED: 'true'
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_pro.py --manifest reels/reel_22_500_rupaye_ka_challenge.json --approve-paid
+
+      - name: Publish original QA-passed Reel 22 Full HD MP4
+        if: ${{ success() && inputs.approve_paid == true }}
+        id: final_artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-reel-mp4
+          path: ${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_22_r1.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Deliver only three clean titles and the direct final artifact URL
+        if: ${{ success() && inputs.approve_paid == true && steps.final_artifact.outcome == 'success' }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          REEL_PRO_APPROVED: 'true'
+          FINAL_ARTIFACT_URL: ${{ steps.final_artifact.outputs.artifact-url }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_pro.py --approve-paid --deliver-artifact --manifest reels/reel_22_500_rupaye_ka_challenge.json
+
+      - name: Preserve raw clips, QA, ledger and delivery journal even on failure
+        if: ${{ always() && inputs.approve_paid == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-clips-and-logs-backup
+          path: |
+            ${{ env.RUN_ROOT }}/output_production_v2/
+            !${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_22_r1.mp4
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 3
