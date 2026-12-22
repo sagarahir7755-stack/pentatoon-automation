@@ -1,0 +1,169 @@
+name: Pentatoon Reel 22 - 500 Rupaye Ka Challenge R2 Friendly Comedy
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Unchecked verifies free preflight and the saved Scene 1. Check only to authorize twelve revised clips (55 native seconds), not Scene 1.'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pentatoon-reel22-500-rupaye-ka-challenge-r2
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_ROOT: reel_22_500_rupaye_ka_challenge_r2_${{ github.run_id }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.RUN_ROOT }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and pinned renderer
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt pillow==13.0.0
+
+      - name: Verify locked Reel 22 R2 text setup and offline unit tests
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          test ! -e output_production_v2
+          test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
+          test "$(git hash-object reels/reel_22_500_rupaye_ka_challenge.json)" = "4b632667e77dd87d3bf19ff8693a618200a22f1c"
+          test "$(git hash-object reels/reel_22_500_rupaye_ka_challenge_r2.json)" = "3fb0845018ba2458752d1bf15b0148f74959ab3e"
+          test "$(git hash-object generate_reel_pro.py)" = "ef0d0237b595c2f6ee23288ca688f98d5509a528"
+          test "$(git hash-object generate_reel_pro_engine.py)" = "4de89bf3a315ffa630ae48817b3d1de4c84265dd"
+          test "$(git hash-object pentatoon_v2_extensions.py)" = "b422d2aee191c8f64dcd4979fcfccb0b85a56772"
+          test "$(git hash-object reel_17_polish.py)" = "61b883383ae1f1d1a54da68eadc285ed74c2f21d"
+          test "$(git hash-object reel_17_audio.py)" = "6dff6bb1d16533948c49fe604fd5fff5b8e50673"
+          test "$(git hash-object reel_17_retention.py)" = "896049a4052d8bd1f16528d4e0d9c2de4adb0d6a"
+          test "$(git hash-object reel_16_speed.py)" = "43feb19aa1fbb63b3a7a47370da8afaeb11c843a"
+          test "$(git hash-object cinematic_continuity.py)" = "b388640b7ea42dd3608c29dd8482e5f763392f66"
+          test "$(git hash-object telegram_delivery_v21.py)" = "7be24498eccecf633d58c24b9ccc08e1c20fbc03"
+          test "$(git hash-object prompt_hash_cache.py)" = "af891d41b57cc0b5fbc84bbb741cf1c7188cb4b4"
+          python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
+          python asset_integrity.py --check
+          python telegram_delivery.py --self-test
+          python telegram_delivery_v21.py --self-test
+          python -m unittest test_pentatoon_v2_extensions -v
+          python artifact_cleanup.py --self-test
+
+      - name: Full 13-clip offline FFmpeg and Audio QA fixture (remote Vision QA OFF)
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          python generate_reel_pro.py --manifest reels/reel_22_500_rupaye_ka_challenge_r2.json --validate-only
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import reel_16_speed as speed
+          import telegram_delivery_v21 as delivery
+          out = Path('output_production_v2')
+          raw = json.loads(Path('reels/reel_22_500_rupaye_ka_challenge_r2.json').read_text())
+          prior = json.loads(Path('reels/reel_22_500_rupaye_ka_challenge.json').read_text())
+          assert raw['scenes'][0] == prior['scenes'][0]
+          story = json.loads((out / 'manifest_snapshot.json').read_text())
+          report = json.loads((out / 'reel17_full_fixture_report.json').read_text())
+          assert (story['reel'], story['revision'], story['build_id'], len(story['scenes'])) == (22, 2, 'reel_22_500_rupaye_ka_challenge_r2_friendly', 13)
+          assert story['repair_only'] == list(range(2, 14))
+          assert story['native_total_seconds'] == 63 and story['frames'] == 1413
+          assert all(s['allow_fourth_wall'] is False and len(s['visible']) <= 2 and len(s['dialogue_turns']) <= 1 for s in story['scenes'])
+          assert [s['number'] for s in story['scenes'] if speed.pacing_kind(s) == 'chase'] == [8, 12]
+          assert all(len(report['action_speed_segments'][str(s['number'])]) == 1 and report['action_speed_segments'][str(s['number'])][0]['rendered_frames'] == speed.uniform_parts(s)[0][2] for s in story['scenes'])
+          assert story['postprocess']['impact_windows'] == [] and report['impact_decisions'] == {} and report['confirmed_hit_seconds'] == []
+          assert story['postprocess']['sfx_events'] == [] and report['sfx'] == []
+          assert report['base_gain_db'] == -25 and -16.5 <= report['lufs'] <= -12 and report['dbtp'] <= -1.5
+          assert report['final_dimensions'] == [1080, 1920] and 0 <= story['frames'] - report['frames'] <= 18
+          assert len(set(delivery.minimal_titles(story))) == 3 and delivery.keyframe_plan(story) == []
+          print('REEL_22_R2_FULL_PREFLIGHT_OK: 13 clips, uniform pacing, audio QA, no added impact SFX, four-text delivery.')
+          PY
+
+      - name: Verify and seed only saved Scene 1 before any paid credentials
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import generate_reel_pro as pro
+          require = pro.cin.require
+          story, plans = pro.plan(Path('reels/reel_22_500_rupaye_ka_challenge_r2.json'))
+          cache = pro.cin.cache
+          require(story['cache_source'] == {
+              'run_id': 51020016287, 'artifact_id': 17531267158,
+              'head_sha': '79dbec923630e71f85b33a8028fdf7d3c0ce38f1',
+              'zip_sha256': '6699b71f3c96b5f7759a6c43a15622a59463d0dcf63d46ce17cb22052926d44a'},
+              'Pinned original source lock')
+          require(story['repair_only'] == list(range(2, 14)), 'Only revised clips 2-13 eligible')
+          for plan in plans:
+              plan['prompt_hash'] = cache.prompt_hash(plan, pro.cin.MODEL)
+          require(plans[0]['prompt_hash'] == '12c080a69e8ce846fb2cc1a00451e9ede11986cef5725f3b3ce944989c0ba4d9', 'Scene 1 effective prompt/reference lock')
+          saved = cache.prepare(story, plans, pro.cin.OUT)
+          require(set(saved) == {'1'}, 'Scene 1 unavailable: stop, never regenerate it')
+          raw = pro.cin.OUT / 'scene_1_raw.mp4'
+          qa = pro.cin.quality(raw, plans[0]['seconds'], plans[0]['has_dialogue'])
+          require(not qa['hard_fail'] and qa['sha256'] == saved['1']['sha256'], 'Saved Scene 1 media QA/hash failed')
+          print('REEL_22_SCENE1_REUSE_OK: 1/1 preserved; only 12 revised clips eligible')
+          PY
+
+      - name: Generate only twelve approved revised clips and stitch all thirteen
+        if: ${{ success() && inputs.approve_paid == true }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          REEL_PRO_APPROVED: 'true'
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_pro.py --manifest reels/reel_22_500_rupaye_ka_challenge_r2.json --approve-paid
+
+      - name: Publish original QA-passed Reel 22 R2 Full HD MP4
+        if: ${{ success() && inputs.approve_paid == true }}
+        id: final_artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-reel-mp4
+          path: ${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_22_r2.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Deliver only three clean titles and the direct final artifact URL
+        if: ${{ success() && inputs.approve_paid == true && steps.final_artifact.outcome == 'success' }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          REEL_PRO_APPROVED: 'true'
+          FINAL_ARTIFACT_URL: ${{ steps.final_artifact.outputs.artifact-url }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_pro.py --approve-paid --deliver-artifact --manifest reels/reel_22_500_rupaye_ka_challenge_r2.json
+
+      - name: Preserve raw clips, QA, ledger and delivery journal even on failure
+        if: ${{ always() && inputs.approve_paid == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-clips-and-logs-backup
+          path: |
+            ${{ env.RUN_ROOT }}/output_production_v2/
+            !${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_22_r2.mp4
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 3
