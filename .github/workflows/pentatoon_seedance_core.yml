@@ -1,0 +1,120 @@
+name: PentaToon Seedance + ElevenLabs Core
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Committed Seedance story JSON under reels/
+        required: true
+        type: string
+        default: reels/template_seedance_reel.json
+      approve_paid:
+        description: Approve ElevenLabs, Seedance, speaking-shot lip sync and Telegram delivery
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pentatoon-seedance-core
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUNBUFFERED: '1'
+      MANIFEST_PATH: ${{ inputs.manifest_path }}
+      FAL_MODEL_ENDPOINT: ${{ vars.FAL_MODEL_ENDPOINT }}
+      FAL_LIPSYNC_ENDPOINT: ${{ vars.FAL_LIPSYNC_ENDPOINT }}
+      RULES_BLOB: 64251eedc30d50be7fb8892064c14cb8352affce
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare offline checks
+        run: |
+          set -euo pipefail
+          mkdir -p build/seedance
+          printf '%s\n' 'Preparing offline checks' > build/seedance/preflight.log
+          test "$(git hash-object PRODUCTION_RULES.md)" = "$RULES_BLOB"
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --quiet requests Pillow numpy fal-client==1.1.1
+          python -m py_compile core/generate_seedance_reel.py
+      - name: Free preflight with canonical media decode, audio QA and mock delivery
+        run: |
+          set -euo pipefail
+          python core/generate_seedance_reel.py --dry-run --manifest "$MANIFEST_PATH" 2>&1 | tee -a build/seedance/preflight.log
+      - name: Check posting rights and voice assignments before billing
+        if: inputs.approve_paid
+        env:
+          REEL_PRO_APPROVED: 'true'
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          python core/generate_seedance_reel.py --check-delivery --manifest "$MANIFEST_PATH" 2>&1 | tee build/seedance/permissions.log
+      - name: Restore approved instrumental cache
+        if: inputs.approve_paid
+        uses: actions/cache/restore@v4
+        with:
+          path: .seedance-music
+          key: seedance-music-v1-${{ github.run_id }}
+          restore-keys: seedance-music-v1-
+      - name: Approved production and final QA
+        if: inputs.approve_paid
+        env:
+          REEL_PRO_APPROVED: 'true'
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -euo pipefail
+          python core/generate_seedance_reel.py --approve-paid --manifest "$MANIFEST_PATH" 2>&1 | tee build/seedance/production.log
+      - name: Upload verified original MP4
+        id: final_artifact
+        if: inputs.approve_paid
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-reel-mp4
+          path: build/seedance/final.mp4
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - name: Deliver three titles and authenticated artifact link
+        if: inputs.approve_paid && steps.final_artifact.outcome == 'success'
+        env:
+          REEL_PRO_APPROVED: 'true'
+          FINAL_ARTIFACT_URL: ${{ steps.final_artifact.outputs.artifact-url }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          python core/generate_seedance_reel.py --deliver-artifact --manifest "$MANIFEST_PATH" 2>&1 | tee build/seedance/delivery.log
+      - name: Preserve all raw shots, audio, logs, QA and delivery journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-clips-and-logs-backup
+          path: |
+            build/seedance/
+            ${{ steps.final_artifact.outcome == 'success' && '!build/seedance/final.mp4' || '' }}
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: warn
+      - name: Save verified music for later manual runs
+        if: always() && inputs.approve_paid && hashFiles('.seedance-music/*.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .seedance-music
+          key: seedance-music-v1-${{ github.run_id }}
