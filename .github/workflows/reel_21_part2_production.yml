@@ -1,0 +1,126 @@
+name: Pentatoon Reel 21 Part 2 - Chugli Climax
+
+on:
+  workflow_dispatch:
+    inputs:
+      approve_paid:
+        description: 'Unchecked runs free offline preflight; check only for paid reel generation.'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pentatoon-reel21-part2-chugli-climax
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      RUN_ROOT: reel_21_part2_chugli_climax_r1_${{ github.run_id }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.RUN_ROOT }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and pinned renderer
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r requirements.txt pillow==13.0.0
+      - name: Verify locked text setup and offline tests
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          test ! -e output_production_v2
+          test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
+          python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
+          python asset_integrity.py --check
+          python telegram_delivery_v21.py --self-test
+          python -m unittest test_pentatoon_v2_extensions -v
+          python artifact_cleanup.py --self-test
+      - name: Run Reel 21 Part 2 offline FFmpeg fixture (remote Vision QA OFF)
+        working-directory: ${{ env.RUN_ROOT }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/reel21_part2_director.py" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          import generate_reel_pro as pro
+          require = pro.cin.require
+          path = Path('reels/reel_21_part2_chugli_climax.json')
+          require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == '0792567cd34d908e2198ba2f3f21341dffbdbc2b', 'Rules changed')
+          story = json.loads(path.read_text(encoding='utf-8'))
+          require(story['reel'] == 21 and story['revision'] == 1 and story['build_id'] == 'reel_21_part2_chugli_climax_r1' and len(story['scenes']) == 12 and story['production_hold']['active'] is False, 'Part 2 manifest lock')
+          require([s['number'] for s in story['scenes'] if s['pacing_kind'] == 'chase'] == [2, 8, 10, 12], 'Chase selection')
+          slug, role = 'gandurollins', 'Rollin'
+          contrast = pro.ext.contrast_prompt
+          pro.ext.contrast_prompt = lambda scene: contrast(scene).replace(slug, role).replace('Rollins', role)
+          validate = pro.retention.validate
+          def validate_public_roles(manifest):
+              def view(x):
+                  if isinstance(x, list): return [view(i) for i in x]
+                  if isinstance(x, dict): return {view(k): view(v) for k, v in x.items()}
+                  return role if x == slug else x
+              public = view(manifest)
+              for raw, shown in zip(manifest['scenes'], public['scenes'], strict=True):
+                  require(raw['prompt'] == shown['prompt'] and not re.search(r'gandu|rollins|sasura|\b(?:maar|thok|patak-patak)\b', raw['prompt'], re.I), 'Unsafe public prompt')
+              return validate(public)
+          pro.retention.validate = validate_public_roles
+          mode = '--approve-paid' if '--approve-paid' in sys.argv else '--validate-only'
+          sys.argv = ['generate_reel_pro.py', '--manifest', str(path), mode]
+          pro.main()
+          out = pro.cin.OUT
+          snapshot = json.loads((out / 'manifest_snapshot.json').read_text())
+          require(len(snapshot['scenes']) == 12 and all(s['allow_fourth_wall'] is False for s in snapshot['scenes']), 'Scene safety lock')
+          require(snapshot['telegram_delivery']['schema_version'] == 2 and len(set(snapshot['telegram_delivery']['titles'].values())) == 3, 'Minimal Telegram delivery lock')
+          print('REEL_21_PART2_PREFLIGHT_OK: no provider requests, Vision QA OFF, 1.05x normal / 1.20x chase')
+          PY
+          python "$RUNNER_TEMP/reel21_part2_director.py"
+      - name: Generate paid Part 2 reel only when explicitly approved
+        if: ${{ success() && inputs.approve_paid == true }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          REEL_PRO_APPROVED: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python "$RUNNER_TEMP/reel21_part2_director.py" --approve-paid
+      - name: Upload final reel
+        if: ${{ success() && inputs.approve_paid == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-21-part2-final-${{ github.run_id }}
+          path: ${{ env.RUN_ROOT }}/output_production_v2/pentatoon_reel_21_r1.mp4
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - name: Deliver minimal Telegram messages
+        if: ${{ success() && inputs.approve_paid == true }}
+        working-directory: ${{ env.RUN_ROOT }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python generate_reel_pro.py --manifest reels/reel_21_part2_chugli_climax.json --approve-paid --deliver-artifact
+      - name: Preserve all 12 raw clips and logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-21-part2-raw-clips-and-logs-${{ github.run_id }}
+          path: |
+            ${{ env.RUN_ROOT }}/output_production_v2/scene_*_raw.mp4
+            ${{ env.RUN_ROOT }}/output_production_v2/*.json
+            ${{ env.RUN_ROOT }}/output_production_v2/*.log
+          if-no-files-found: warn
+          retention-days: 3
+          compression-level: 0
