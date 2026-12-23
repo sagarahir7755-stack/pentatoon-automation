@@ -1,0 +1,87 @@
+{
+  "reel_id": "legacy_samosa_reel",
+  "title": "Broklibadsha Ka VIP Samosa",
+  "style_lock": "unified semi-stylized 3D Pixar-inspired adult proportions, grounded boots on flat dirt plane, subtle breeze foliage, no face morphing, no pink cheek balloons, no random thumbs-up, allow_fourth_wall: false",
+  "prop_locks": {
+    "samosa_plate": "small steel plate holding EXACTLY ONE golden-brown crispy samosa, no extra samosas, no color morph"
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "characters": ["characters_legacy/broklibadsha_old.png", "characters_legacy/sinabhai.png"],
+      "background": "backgrounds/village_bg.png",
+      "background_crop_mode": "crop_a",
+      "video_tier": "standard",
+      "speed": 1.0,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "lipsync_mode": "v3",
+      "speaker": "broklibadsha_old",
+      "dialogue": "Sun be budbak, aaj ka yeh samosa sirf mera hai!",
+      "tts_text": "सुन बे बुड़बक, आज का ये समोसा सिर्फ मेरा है!",
+      "camera_fx": ["dramatic_zoom"],
+      "props": ["samosa_plate"]
+    },
+    {
+      "scene_id": 2,
+      "characters": ["characters_legacy/sinabhai.png", "characters_legacy/ortanwa.png"],
+      "background": "backgrounds/village_bg2.png",
+      "background_crop_mode": "crop_b",
+      "video_tier": "standard",
+      "speed": 1.0,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "lipsync_mode": "v3",
+      "speaker": "sinabhai",
+      "dialogue": "Haan boss, ek makkhi bhi aayi toh e ka haal hoga!",
+      "tts_text": "हाँ बॉस, एक मक्खी भी आई तो ई का हाल होगा!",
+      "props": ["samosa_plate"]
+    },
+    {
+      "scene_id": 3,
+      "characters": ["characters_legacy/ortanwa.png", "characters_legacy/broklibadsha_old.png"],
+      "background": "backgrounds/village_bg.png",
+      "background_crop_mode": "crop_a",
+      "video_tier": "fast",
+      "speed": 1.0,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "lipsync_mode": "v3",
+      "speaker": "ortanwa",
+      "dialogue": "Zyada mat phool babua, abhi dekhna!",
+      "tts_text": "ज़्यादा मत फूल बबुआ, अभी देखना!",
+      "props": ["samosa_plate"]
+    },
+    {
+      "scene_id": 4,
+      "characters": ["characters_legacy/tublestayar.png", "characters_legacy/broklibadsha_old.png"],
+      "background": "backgrounds/village_bg3.png",
+      "background_crop_mode": "crop_b",
+      "video_tier": "fast",
+      "speed": 1.15,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.25,
+      "lipsync_mode": "off",
+      "speaker": null,
+      "bgm_freeze_drop": true,
+      "camera_fx": ["impact_shake"],
+      "sfx_prompt": "cartoon rubber bounce boing followed by quick whoosh",
+      "props": ["samosa_plate"]
+    },
+    {
+      "scene_id": 5,
+      "characters": ["characters_legacy/ortanwa.png", "characters_legacy/broklibadsha_old.png"],
+      "background": "backgrounds/village_bg2.png",
+      "background_crop_mode": "crop_a",
+      "video_tier": "standard",
+      "speed": 1.0,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "lipsync_mode": "v3",
+      "speaker": "broklibadsha_old",
+      "dialogue": "Arre hamra samosa! Yeh ka ho gaya?!",
+      "tts_text": "अरे हमरा समोसा! ये का हो गया?!",
+      "props": ["samosa_plate"]
+    }
+  ]
+}
