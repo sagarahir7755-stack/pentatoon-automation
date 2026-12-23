@@ -1184,8 +1184,12 @@ def concat(folder, paths, name):
     return ["-f", "concat", "-safe", "1", "-i", listing]
 
 
+LOUDNORM = "loudnorm=I=-14.0:TP=-2.0:LRA=7"
+AAC_PEAK_MAX = -1.5
+
+
 def loudness(path):
-    data = ff("-i", path, "-vn", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+    data = ff("-i", path, "-vn", "-af", LOUDNORM + ":print_format=json",
               "-f", "null", "-", report=True).stderr.decode()
     result = json.loads(data[data.rindex("{"):data.rindex("}")+1])
     require(all(math.isfinite(float(result[k])) for k in
@@ -1194,7 +1198,7 @@ def loudness(path):
     return result
 
 
-def audio_qa(path, frames):
+def decoded_aac(path, frames):
     stream = next(s for s in probe(path)["streams"] if s["codec_type"] == "audio")
     require(stream["codec_name"] == "aac" and stream["channels"] == 2
             and int(stream["sample_rate"]) == HZ and abs(float(stream["duration"]) - frames/FPS) <= .002,
@@ -1202,8 +1206,49 @@ def audio_qa(path, frames):
     measure = loudness(path)
     integrated, peak = float(measure["input_i"]), float(measure["input_tp"])
     print(f"Decoded AAC {integrated:.2f} LUFS, {peak:.2f} dBTP, {frames} frames", flush=True)
-    require(-16.5 <= integrated <= -12 and peak <= -1.5, "Decoded AAC outside loudness/peak gate")
     return {"LUFS": integrated, "dBTP": peak, "frames": frames, "samples": frames*SPF}
+
+
+def enforce_aac(qa):
+    require(-16.5 <= qa["LUFS"] <= -12 and qa["dBTP"] <= AAC_PEAK_MAX,
+            "Decoded AAC outside loudness/peak gate")
+    return qa
+
+
+def audio_qa(path, frames):
+    return enforce_aac(decoded_aac(path, frames))
+
+
+def encode_master(mixed, encoded, frames, first):
+    """Always encode from the lossless mix, including the one optional correction."""
+    norm = (LOUDNORM + ":linear=true:measured_I={input_i}:measured_TP={input_tp}:"
+            "measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}").format(**first)
+    attempts = []
+    gain_db, limit = 0.0, 0.794
+    for attempt in range(2):
+        # Linear loudnorm can retain the input rate. Limit at 4x before returning to
+        # 48 kHz and compensate lookahead so the original sample timeline survives.
+        filters = [norm, "aresample=192000"]
+        if gain_db:
+            filters.append(f"volume={gain_db:.6f}dB:precision=double")
+        filters.extend([f"alimiter=limit={limit:.9f}:level=false:latency=true",
+                        audio_filter(frames * SPF)])
+        ff("-i", mixed, "-af", ",".join(filters),
+           "-c:a", "aac", "-b:a", "192k", "-ar", HZ, "-ac", 2, encoded)
+        qa = decoded_aac(encoded, frames)
+        attempts.append(dict(qa, gain_db=gain_db, limiter=limit))
+        error = -14.0 - qa["LUFS"]
+        if attempt or (abs(error) <= .25 and qa["dBTP"] <= AAC_PEAK_MAX):
+            break
+        # Correct the measured loudness error before limiting. Lower the ceiling
+        # for measured codec overshoot, leaving an extra 0.3 dB on a peak miss.
+        gain_db = error
+        peak_excess = qa["dBTP"] - AAC_PEAK_MAX
+        if peak_excess > 0 or peak_excess + gain_db > 0:
+            headroom_db = max(0.0, peak_excess) + 0.3
+            limit = max(0.0625, limit * 10 ** (-headroom_db / 20))
+        encoded.rename(encoded.with_name("master_initial.m4a"))
+    return qa, attempts
 
 
 def freeze_filter(drops):
@@ -1254,16 +1299,13 @@ def master_audio(folder, tracks, music, frames, beats, drops=(), speech=()):
     ff(*inputs, "-filter_complex", ";".join(graph), "-map", "[mix]", "-c:a", "pcm_f32le", mixed)
     require(int(probe(mixed)["streams"][0]["duration_ts"]) == samples, "Mix length mismatch")
     first = loudness(mixed)
-    norm = ("loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:"
-            "measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
-            "measured_thresh={input_thresh}:offset={target_offset}").format(**first)
     encoded = folder / "master.m4a"
-    ff("-i", mixed, "-af", norm + "," + audio_filter(samples),
-       "-c:a", "aac", "-b:a", "192k", "-ar", HZ, "-ac", 2, encoded)
-    qa = audio_qa(encoded, frames)
-    save(folder / "audio_qa.json", dict(qa, first_pass=first, bgm_sha256=digest(music),
-                                        speech_windows=speech, duck_db=-26, swell_db=-17,
-                                        dialogue=1.0, sfx=0.8, dip_times=beats, freeze_drops=drops))
+    qa, attempts = encode_master(mixed, encoded, frames, first)
+    save(folder / "audio_qa.json", dict(qa, first_pass=first, aac_attempts=attempts,
+                                        bgm_sha256=digest(music), speech_windows=speech,
+                                        duck_db=-26, swell_db=-17, dialogue=1.0, sfx=0.8,
+                                        dip_times=beats, freeze_drops=drops))
+    enforce_aac(qa)
     return encoded
 
 
