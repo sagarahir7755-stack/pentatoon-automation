@@ -33,12 +33,13 @@ import asset_integrity as integrity
 BUILD = ROOT / "build" / "seedance"
 PREVIEW = BUILD / "audio-preview.mp3"
 LEGACY = ROOT / "characters_legacy_manifest.json"
-EXTRAS = {"sfx_events", "bgm_freeze_drop", "voice_override", "offscreen_voice",
+EXTRAS = {"chain_from_prev_last_frame", "camera_fx", "video_tier", "offscreen_only",
+          "sfx_events", "bgm_freeze_drop", "voice_override", "offscreen_voice",
           "j_cut_sec", "l_cut_sec", "actor", "runner", "singing"}
 FINAL = BUILD / "final.mp4"
 REGISTRY = ROOT / "config/voices.json"
 TEMPLATE = "reels/template_seedance_reel.json"
-RULES_BLOB = "fed3ae8ef0ff5a6ff44828e95711e41ea8c11dba"
+RULES_BLOB = "2fcd2bf228927b222185614fcfb04f74bfab14e2"
 MODELS = ("bytedance/seedance-2.0/reference-to-video",
           "bytedance/seedance-2.0/fast/reference-to-video")
 SYNCS = ("fal-ai/sync-lipsync/v3", "fal-ai/sync-lipsync/v2/pro")
@@ -278,7 +279,13 @@ def schedule(scene, speech, effect=0.0, cue_end=0.):
     tail = 1.5 if scene.get("singing") else 0.6
     when = scene["sfx_timing"]
     at = speech + 0.08 if when == "post_dialogue" else when
-    for duration in range(scene["fallback_duration"], 16):
+    requested = scene["fallback_duration"]
+    if requested < 4:
+        # Provider floor is four seconds. Keep the original pace and trim the spare source.
+        require(speech == 0 or (requested - speech / pace) >= tail + 1/FPS,
+                "Short reaction would clip a voice. Increase its duration.")
+        return Timing(4, requested * FPS, pace, speech, at, effect)
+    for duration in range(requested, 16):
         if cue_end + 0.08 > duration:
             continue
         frames = round(duration * FPS / pace)
@@ -295,12 +302,60 @@ def number(value, low, high):
     return type(value) in (int, float) and low <= value <= high
 
 
+def visible_speech(scene):
+    return bool(scene["speaker"] and scene["dialogue"] and not scene.get("offscreen_only"))
+
+
+def endpoint(scene):
+    return MODELS[1] if scene.get("video_tier", "standard") == "fast" else MODEL
+
+
+def validate_camera(scene):
+    cues = scene.get("camera_fx", [])
+    if isinstance(cues, dict):
+        cues = [cues]
+    require(isinstance(cues, list), "Camera cues must be an object or array")
+    for cue in cues:
+        require(isinstance(cue, dict) and {"type", "at_sec", "duration_sec"} <= cue.keys()
+                and number(cue["at_sec"], 0, 15), "Invalid camera cue")
+        extras = cue.keys() - {"type", "at_sec", "duration_sec"}
+        kind, length = cue["type"], cue["duration_sec"]
+        if kind == "impact_shake":
+            require(scene["kind"] == "impact" and extras == {"intensity"}
+                    and number(length, .25, .45) and number(cue["intensity"], 8, 18),
+                    "Invalid impact shake")
+        elif kind == "dramatic_zoom":
+            require(extras == {"target_scale"} and number(length, 1/FPS, 15)
+                    and number(cue["target_scale"], 1.12, 1.25), "Invalid dramatic zoom")
+        else:
+            require(kind == "freeze_frame_beat" and not extras and number(length, .35, .65),
+                    "Invalid freeze beat")
+    scene["camera_fx"] = sorted(cues, key=lambda c: c["at_sec"])
+
+
+def fx_windows(scene, t):
+    windows = []
+    for cue in scene.get("camera_fx", []):
+        start = round(cue["at_sec"] * FPS / t.speed)
+        count = max(1, round(cue["duration_sec"] * FPS))
+        require(max(0, scene["cut_in"]) <= start and start + count <= t.frames + min(0, scene["cut_out"]),
+                "Camera effect crosses a cut")
+        if cue["type"] == "impact_shake":
+            require(abs(start - round(t.at * FPS / t.speed)) <= 1, "Align shake to the scored impact")
+        if cue["type"] == "freeze_frame_beat":
+            require(not visible_speech(scene) or start >= math.ceil(t.speech * FPS / t.speed),
+                    "Freeze would hide visible speech")
+        windows.append((start, count, cue))
+    return windows
+
+
 def validate_audio(s, i, scenes, used, approved):
     kind = s["kind"]
     off = s.get("offscreen_voice")
     if "offscreen_voice" in s:
         require(kind in ("chase", "reaction", "walk") and not s["speaker"] and isinstance(off, dict)
-                and set(off) == {"speaker", "dialogue", "at_sec", "volume"}
+                and set(off) - {"distance"} == {"speaker", "dialogue", "at_sec", "volume"}
+                and off.get("distance", "normal") in ("normal", "far", "muffled")
                 and number(off["at_sec"], 0, 14) and number(off["volume"], 0.001, 1),
                 "Use one off-screen voice on a wordless chase or cutaway")
         key = slug(off["speaker"])
@@ -367,6 +422,13 @@ def validate(m, registry, entries):
         require(REQUIRED <= s.keys() and set(s) <= REQUIRED | EXTRAS
                 and type(s["scene_id"]) is int and s["scene_id"] == i,
                 f"Invalid fields or scene sequence at scene {i}")
+        require(type(s.get("chain_from_prev_last_frame", False)) is bool
+                and (i > 1 or not s.get("chain_from_prev_last_frame"))
+                and type(s.get("offscreen_only", False)) is bool
+                and s.get("video_tier", "standard") in ("standard", "fast"), "Invalid shot routing")
+        if s["speaker"] == "":
+            s["speaker"] = None
+        validate_camera(s)
         require(s["allow_fourth_wall"] is False and s["background_crop_mode"] == ("A" if i%2 else "B"),
                 "Fourth wall prohibited. Alternate A/B from the first shot.")
         require(isinstance(s["characters"], list) and 1 <= len(s["characters"]) <= 2,
@@ -387,7 +449,7 @@ def validate(m, registry, entries):
                 and s["speed_mode"] == ("chase" if kind == "chase" else "normal")
                 and not (kind == previous == "chase"), "Invalid staging or consecutive chase")
         previous = kind
-        require(type(s["fallback_duration"]) is int and 4 <= s["fallback_duration"] <= 15
+        require(type(s["fallback_duration"]) is int and (2 if kind == "reaction" else 4) <= s["fallback_duration"] <= 15
                 and type(s.get("singing", False)) is bool, "Invalid duration or singing flag")
         prompt = public(s["visual_prompt"])
         require(kind == "chase" or not re.search(r"(?i)\b(?:chase[sd]?|chasing|sprint(?:s|ing)?|running)\b", prompt),
@@ -454,19 +516,24 @@ def direction(s, t):
         "separating them cleanly from the background",
     ]
     if s["scene_id"] == 1:
-        parts.append("Frame one already mid-action. Immediate hook, no idle opening.")
+        parts.append("Frame one already mid-action. Land the hook within two seconds, no idle opening.")
     for j, (key, name, side) in enumerate(zip(s["cast"], s["names"], s["sides"]), 1):
         lock = CHARACTER_CONTRAST_LOCKS.get(key, "retain distinct facial structure and reference costume")
         parts.append(f"@Image{j} only = {name} on {side}. Identity lock: {lock}.")
     framing = "A, wider centered road" if s["background_crop_mode"] == "A" else "B, tighter tree-side composition"
     parts.append(f"@Image{len(s['refs'])} is the same village environment, Crop {framing}. No axis reversal.")
+    if s.get("chain_from_prev_last_frame"):
+        parts.append("Use @Image3 for opening prop positions, pose, eyelines and sunlight. "
+                     "Only the assigned cast may appear. Continue the action immediately.")
+    if s["fallback_duration"] < 4:
+        parts.append(f"Complete the reaction and return to the loop pose within {t.frames/FPS*t.speed:.2f}s.")
     parts.append(s["visual_prompt"])
     if s["kind"] in ("dialogue", "reaction", "impact") and len(s["cast"]) == 2:
         parts.append("Characters look directly at each other while talking and reacting; strictly NO "
                      "looking at the camera, NO breaking the fourth wall.")
     elif len(s["cast"]) == 1:
         parts.append("Hold the off-screen partner eyeline three-quarters away from the camera.")
-    if s["speaker"]:
+    if visible_speech(s):
         shots = ("Knee-up two-shot on established marks.", "Three-quarter medium close-up "
                  "over the listener's shoulder. Keep the speaker's face clear.",
                  "Waist-up medium close-up.")
@@ -536,9 +603,59 @@ def request(method, url, *, headers=None, payload=None, target=None, music=False
             return True
 
 
+def repair_scope(text, binding, scenes):
+    if not text:
+        return []
+    require(binding["resume"] and binding["mode"] in ("full_paid", "dry_run")
+            and re.fullmatch(r"[1-9][0-9]*(?: *, *[1-9][0-9]*)*", text),
+            "Use regenerate_scenes with a resume run ID and comma-separated IDs for full repair")
+    ids = [int(x) for x in text.split(",")]
+    require(len(set(ids)) == len(ids) and max(ids) <= len(scenes), "Duplicate or unknown repair scene")
+    linked = set(ids)
+    for i, scene in enumerate(scenes, 1):
+        if scene.get("chain_from_prev_last_frame") and i-1 in linked:
+            linked.add(i)
+    missing = sorted(linked - set(ids))
+    require(not missing, f"Linked successors need explicit repair approval. Include scene IDs {missing}")
+    print("Repair scope confirmed. Only these scene IDs can incur generation costs:", sorted(ids))
+    return sorted(ids)
+
+
+def check_repair_manifest(archive, prior, current, ids, files):
+    raw = archive.read("manifest.json")
+    require(hashlib.sha256(raw).hexdigest() == prior["manifest"], "Source story digest mismatch")
+    old = json.loads(raw)
+    require({k: v for k, v in old.items() if k != "scenes"} ==
+            {k: v for k, v in current.items() if k != "scenes"}
+            and len(old["scenes"]) == len(current["scenes"]), "Global repair settings changed")
+    for i, (a, b) in enumerate(zip(old["scenes"], current["scenes"]), 1):
+        require(a["kind"] == b["kind"] and a["characters"] == b["characters"],
+                "Repair must preserve cast and shot type for continuity")
+        if i in ids:
+            continue
+        require(a == b, f"Unselected scene {i} changed")
+        if a.get("chain_from_prev_last_frame") and i > 1:
+            require(old["scenes"][i-2].get("l_cut_sec") == current["scenes"][i-2].get("l_cut_sec"),
+                    "Unselected bridge timing changed")
+        required = ["seedance.mp4"]
+        if a["speaker"] or a.get("offscreen_voice"):
+            required.append("speech.mp3")
+        if visible_speech(a):
+            required.append("synced.mp4")
+        total = len(a.get("sfx_events", [])) + bool(a["sfx_prompt"]) + bool(a.get("bgm_freeze_drop"))
+        required.extend("effect.mp3" if not j else f"effect_{j}.mp3" for j in range(total))
+        require(all(files.get(f"scene_{i:03d}/{name}", {}).get("status") == "done" for name in required),
+                f"Unselected scene {i} is incomplete. Resume or explicitly select it.")
+    if current["bgm_config"]["source"] == "elevenlabs":
+        require(files.get("music.mp3", {}).get("status") in ("done", "fallback"),
+                "Repair requires a verified music bed")
+
+
 class Progress:
     """Bind each chargeable output to stable inputs. Never restore gates or executable files."""
-    def __init__(self, binding):
+    def __init__(self, binding, manifest):
+        self.repair = set(binding["repair"])
+        self.manifest = manifest
         self.path = BUILD / "progress.json"
         self.data = {"binding": binding, "files": {}}
         if binding["resume"]:
@@ -555,16 +672,26 @@ class Progress:
             require(len(archive.namelist()) == len(set(archive.namelist())), "Duplicate recovery entries")
             old = json.loads(archive.read("progress.json"))
             prior = old["binding"]
+            ignored = {"run", "commit", "resume", "mode", "repair"}
+            if self.repair:
+                require(prior["mode"] == "full_paid", "Repair needs a full source run")
+                check_repair_manifest(archive, prior, self.manifest, self.repair, old["files"])
+                ignored.add("manifest")
             require(prior["run"] == binding["resume"] and prior["commit"] == receipt["commit"]
                     and prior["mode"] in ("audio_preview", "full_paid")
                     and all(prior[k] == v for k, v in binding.items()
-                            if k not in ("run", "commit", "resume", "mode")),
+                            if k not in ignored),
                     "Resume requires matching manifest, voices, engine, pins and endpoints")
-            require(prior["mode"] != binding["mode"] or "telegram_delivery.json" not in archive.namelist(),
+            require(self.repair or prior["mode"] != binding["mode"]
+                    or "telegram_delivery.json" not in archive.namelist(),
                     "Delivery already attempted for this mode. Check the original run.")
             for name, row in old["files"].items():
                 require(re.fullmatch(r"music\.mp3|scene_[0-9]{3,}/(?:speech\.mp3|effect(?:_[0-9]+)?\.mp3|"
                                      r"seedance\.mp4|synced\.mp4)", name), "Unknown resume file")
+                if name.startswith("scene_") and int(name[6:].split("/")[0]) in self.repair:
+                    require(row["status"] in ("done", "failed"),
+                            "Resolve ambiguous or outstanding charges before replacing a scene")
+                    continue
                 if row["status"] == "done":
                     path = BUILD / name
                     path.parent.mkdir(exist_ok=True)
@@ -572,7 +699,9 @@ class Progress:
                     with archive.open(name) as src, path.open("xb") as dst:
                         shutil.copyfileobj(src, dst)
                     require(digest(path) == row["sha256"], "Resume hash mismatch")
-                    if name.endswith(".mp3"):
+                    if path.name == "speech.mp3":
+                        ff("-i", path, "-map", "0:a:0", "-f", "null", "-")
+                    elif name.endswith(".mp3"):
                         seconds(path)
                     else:
                         verify_shot(path, row["duration"])
@@ -584,7 +713,10 @@ class Progress:
             event("verified resume", files=len(old["files"]), run=binding["resume"])
 
     def lookup(self, path, key):
-        row = self.data["files"].get(path.relative_to(BUILD).as_posix())
+        name = path.relative_to(BUILD).as_posix()
+        row = self.data["files"].get(name)
+        if self.repair and (name == "music.mp3" or int(name[6:].split("/")[0]) not in self.repair):
+            require(row and row["status"] in ("done", "fallback"), "Unapproved repair charge blocked")
         require(not row or row["key"] == key, "Saved stage input changed. Refusing duplicate submission.")
         return row or {}
 
@@ -610,7 +742,10 @@ def eleven(route, body, path, *, music=False):
         progress.mark(path, key, "failed")
         raise
     if ok:
-        seconds(path)
+        if path.name == "speech.mp3":
+            ff("-i", path, "-map", "0:a:0", "-f", "null", "-")
+        else:
+            seconds(path)
     progress.mark(path, key, "done" if ok else "fallback")
     return ok
 
@@ -676,6 +811,23 @@ def fal_job(endpoint, body_factory, dest, key, duration):
     raise Invalid("Queue timed out. Inspect saved request ID before any further spending.")
 
 
+def trim_speech(source, dest):
+    # Reverse for the second edge so pauses within a line are never removed.
+    edge = ("silenceremove=start_periods=1:start_duration=0.012:start_threshold=-52dB:"
+            "start_silence=0.040:detection=rms:window=0.010")
+    ff("-i", source, "-vn", "-af", f"aresample={HZ},{edge},areverse,{edge},areverse,asetpts=N/SR/TB",
+       "-ar", HZ, "-ac", 1, "-c:a", "pcm_s16le", dest)
+    require(dest.stat().st_size > HZ * .08, "No usable voice after edge trim")
+    return seconds(dest)
+
+
+DISTANCE = {
+    "normal": "",
+    "far": "highpass=f=220,lowpass=f=4500,aecho=0.86:0.85:68:0.13,volume=-3dB,",
+    "muffled": "highpass=f=280,lowpass=f=1850,aecho=0.85:0.80:42:0.09,volume=-5dB,",
+}
+
+
 def audio_plan(scene, registry, folder, *, fixture):
     voice = None
     off = scene.get("offscreen_voice", {})
@@ -691,7 +843,11 @@ def audio_plan(scene, registry, folder, *, fixture):
             eleven("text-to-speech/" + row["voice_id"], {
                 "model_id": registry["model_id"], "text": line,
                 "voice_settings": {**row["voice_settings"], **scene.get("voice_override", {})}}, voice)
-        speech = off.get("at_sec", 0) + seconds(voice)
+        clean = folder / "speech_clean.wav"
+        speech = off.get("at_sec", 0) + trim_speech(voice, clean)
+        voice = clean
+        if off.get("distance", "normal") != "normal":
+            speech += .09  # keep the echo inside the protected vocal window
         schedule(scene, speech)
 
     cues = list(scene.get("sfx_events", []))
@@ -720,12 +876,14 @@ def audio_plan(scene, registry, folder, *, fixture):
         hit = round(timing.at * FPS / timing.speed)
         require(max(0, scene["cut_in"]) + 2 <= hit < timing.frames + min(0, scene["cut_out"]) - 2,
                 "Split cut hides impact")
+    fx_windows(scene, timing)
     prompt = direction(scene, timing)
     script = dict(prompt=prompt, duration=str(timing.duration), aspect_ratio="9:16",
                   resolution="720p", generate_audio=False, codec="H264", bitrate_mode="high")
     pins = scene["pins"]
     save(folder / "plan.json", dict(timing=vars(timing), shot=script, pins=pins,
-                                    prompt_hash=fingerprint([script, pins, MODEL, SYNC]),
+                                    endpoint=endpoint(scene), lip_sync=visible_speech(scene),
+                                    prompt_hash=fingerprint([script, pins, endpoint(scene), SYNC]),
                                     voice_sha256=digest(voice) if voice else None,
                                     effects=[dict(sha256=digest(p), at_sec=a, freeze=d) for p, a, d in effects]))
     return timing, script, voice, effects
@@ -747,6 +905,11 @@ def music_bed(m, registry, frames):
     cached = cache / (key + ".mp3")
     meta = cache / (key + ".json")
     music = BUILD / "music.mp3"
+    if progress.repair or progress.data["files"].get("music.mp3", {}).get("status") in ("done", "fallback"):
+        # The existing loop can be shorter or longer after a selected line changes.
+        # Reuse it with the regular seam crossfade, never buy a replacement.
+        row = progress.data["files"]["music.mp3"]
+        return music if row["status"] == "done" else fallback
     stage_key = fingerprint(["music", body])
     old = progress.lookup(music, stage_key)
     if old.get("status") in ("done", "fallback"):
@@ -775,7 +938,33 @@ def verify_shot(path, seconds_needed):
     ff("-i", path, "-map", "0:v", "-f", "null", "-")
 
 
-def generate(scene, plan, folder, uploaded):
+def continuity_frame(source, previous, timing, dest):
+    # Select the clean pre-logo, pre-camera source, respecting short edits and L-cuts.
+    last = timing.frames + min(0, previous["cut_out"])
+    end = min(timing.duration * FPS, round(last * timing.speed))
+    ff("-i", source, "-an", "-vf", f"fps={FPS},trim=end_frame={end},select='gte(n,{end-3})'",
+       "-fps_mode", "passthrough", "-c:v", "png", "-threads", 1, "-update", 1, dest)
+    data = dest.read_bytes()
+    require(len(data) <= 30_000_000 and integrity.png_end(data, dest.name) == len(data),
+            "Invalid bridge frame")
+    return dest
+
+
+def shot_refs(scene, folder, previous):
+    refs = scene["refs"]
+    if scene.get("chain_from_prev_last_frame"):
+        require(previous is not None, "Missing previous shot for continuity")
+        guide = continuity_frame(*previous, folder / "continuity.png")
+        # In a pair the guide also carries the same previously pinned village.
+        refs = (*refs[:2], guide)
+        save(folder / "bridge.json", {"from_scene": previous[1]["scene_id"],
+                                      "frame_sha256": digest(guide),
+                                      "reference_sha256": [digest(p) for p in refs]})
+    require(len(refs) <= 3, "Reference budget exceeded")
+    return refs
+
+
+def generate(scene, plan, folder, uploaded, refs):
     import fal_client
 
     def upload(path):
@@ -785,10 +974,11 @@ def generate(scene, plan, folder, uploaded):
 
     t, body, voice, _ = plan
     raw = folder / "seedance.mp4"
-    key = fingerprint([MODEL, body, scene["pins"]])
-    url = fal_job(MODEL, lambda: dict(body, image_urls=[upload(p) for p in scene["refs"]]),
+    model = endpoint(scene)
+    key = fingerprint([model, body, scene["pins"], [digest(p) for p in refs]])
+    url = fal_job(model, lambda: dict(body, image_urls=[upload(p) for p in refs]),
                   raw, key, t.duration)
-    if not scene["speaker"]:
+    if not visible_speech(scene):
         return raw
     padded = folder / "sync.wav"
     ff("-i", voice, "-af", f"aresample={HZ},apad=whole_len={t.duration*HZ},atrim=end_sample={t.duration*HZ}",
@@ -829,7 +1019,8 @@ def foreground(folder, plan, confirmed, scene):
     for j, (path, at, volume) in enumerate(stems, 1):
         base += ["-i", path]
         delay = round(at / t.speed * HZ)
-        filters.append(f"[{j}:a]aresample={HZ},aformat=channel_layouts=stereo,"
+        distance = DISTANCE[off.get("distance", "normal")] if path == voice else ""
+        filters.append(f"[{j}:a]aresample={HZ},aformat=channel_layouts=stereo,{distance}"
                        f"apad=pad_dur=0.08,atempo={t.speed:.12f},volume={volume},"
                        f"adelay={delay}S:all=1,{audio_filter(t.samples)}[s{j}]")
         labels += f"[s{j}]"
@@ -879,7 +1070,16 @@ def freeze_filter(drops):
     return ",aeval='val(ch)*" + "*".join(gains) + "':c=stereo"
 
 
-def master_audio(folder, tracks, music, frames, beats, drops=()):
+def swell_filter(speech):
+    # Only measured voice windows duck the bed. Foley keeps its own impact dips.
+    # 90 ms lookahead and 320 ms release, with no double attenuation on adjacent lines.
+    gain = "1"
+    for start, stop in speech:
+        gain = f"min({gain},clip(max(({start:.7f}-t)/0.09,(t-{stop:.7f})/0.32),0,1))"
+    return f"asetnsamples=n=480:p=0,volume='pow(10,(-26+9*({gain}))/20)':eval=frame"
+
+
+def master_audio(folder, tracks, music, frames, beats, drops=(), speech=()):
     samples = frames * SPF
     length = frames/FPS
     source = seconds(music)
@@ -887,7 +1087,7 @@ def master_audio(folder, tracks, music, frames, beats, drops=()):
     repeats = max(1, math.ceil(length / (source - .15)))
     # Seam crossfades affect music alone. Dialogue and picture never overlap or change length.
     inputs = concat(folder, tracks, "stems") + ["-i", music]
-    graph = [f"[0:a]{audio_filter(samples)},asplit=2[fg][key]"]
+    graph = [f"[0:a]{audio_filter(samples)},anull[fg]"]
     bed = "[1:a]"
     if repeats > 1:
         require(repeats <= 32, "Music loop too short")
@@ -899,10 +1099,9 @@ def master_audio(folder, tracks, music, frames, beats, drops=()):
     dips = "".join(f",volume='if(between(t,{max(0,b-.2):.6f},{b+.25:.6f}),"
                    f"0.35+0.65*min(1,abs(t-{b:.6f})/0.2),1)':eval=frame" for b in beats)
     graph += [
-        f"{bed}{audio_filter(samples)},volume=-25dB{dips}{freeze_filter(drops)},"
+        f"{bed}{audio_filter(samples)},{swell_filter(speech)}{dips}{freeze_filter(drops)},"
         f"afade=t=in:d=0.08,afade=t=out:st={length-.22:.6f}:d=0.22[music]",
-        "[music][key]sidechaincompress=threshold=0.022:ratio=6:attack=12:release=240[duck]",
-        "[fg][duck]amix=inputs=2:normalize=0:duration=first,"
+        "[fg][music]amix=inputs=2:normalize=0:duration=first,"
         f"alimiter=limit=0.95:level=false:latency=true,{audio_filter(samples)}[mix]"]
     mixed = folder / "mix.wav"
     ff(*inputs, "-filter_complex", ";".join(graph), "-map", "[mix]", "-c:a", "pcm_f32le", mixed)
@@ -916,7 +1115,8 @@ def master_audio(folder, tracks, music, frames, beats, drops=()):
        "-c:a", "aac", "-b:a", "192k", "-ar", HZ, "-ac", 2, encoded)
     qa = audio_qa(encoded, frames)
     save(folder / "audio_qa.json", dict(qa, first_pass=first, bgm_sha256=digest(music),
-                                        gain_db=-25, dialogue=1.0, sfx=0.8, dip_times=beats, freeze_drops=drops))
+                                        speech_windows=speech, duck_db=-26, swell_db=-17,
+                                        dialogue=1.0, sfx=0.8, dip_times=beats, freeze_drops=drops))
     return encoded
 
 
@@ -933,10 +1133,40 @@ def motion_evidence(path, t):
     return {"confirmed": peak > max(3., baseline * 1.6), "motion": peak, "baseline": baseline}
 
 
+def camera_filters(scene, t, hit):
+    filters = []
+    for start, count, cue in fx_windows(scene, t):
+        kind = cue["type"]
+        last = start + count - 1
+        if kind == "freeze_frame_beat":
+            # Repeat frame F, discard exactly the covered originals, then resume at F+count.
+            filters += [f"loop=loop={count-1}:size=1:start={start}",
+                        f"select='not(between(n,{start+count},{last+count-1}))'",
+                        "settb=1/24", "setpts=N"]
+            continue
+        gate = f"between(on,{start},{last})"
+        phase = f"((on-{start})/{max(1,count-1)})"
+        dx = dy = "0"
+        if kind == "impact_shake":
+            if not hit:
+                continue
+            amp = cue["intensity"]
+            zoom = f"1+{(amp+2)/320:.7f}*{gate}"
+            dx = f"{amp}*{gate}*(1-{phase})*cos(2.7*(on-{start}))"
+            dy = f"{amp}*0.6*{gate}*(1-{phase})*sin(1.9*(on-{start}))"
+        else:
+            # Fast ease-in and a short settle, with the subject centered.
+            ramp = "1" if count < 3 else f"max(0,min(1,min(4*{phase},4*(1-{phase}))))"
+            zoom = f"1+{cue['target_scale']-1:.7f}*{gate}*{ramp}"
+        filters.append(f"zoompan=z='{zoom}':x='(iw-iw/zoom)/2+{dx}':y='(ih-ih/zoom)/2+{dy}':"
+                       f"d=1:s=720x1280:fps={FPS}")
+    return filters
+
+
 def picture(source, scene, t, folder, hit):
     n = t.frames
     filters = ["fps=24", "scale=720:1280:flags=lanczos", "setsar=1", "settb=AVTB",
-               f"setpts=(PTS-STARTPTS)*{n}/{t.duration*FPS}", "fps=24",
+               f"setpts=(PTS-STARTPTS)/{t.speed:.12f}", "fps=24",
                "tpad=stop_mode=clone:stop=3", f"trim=end_frame={n}", "settb=1/24", "setpts=N"]
     if scene["kind"] == "chase":
         sweep = f"n/{n-1}" if scene["runner"] == scene["cast"][1] else f"1-n/{n-1}"
@@ -945,7 +1175,8 @@ def picture(source, scene, t, folder, hit):
         if hit:
             f = round(t.at * FPS / t.speed)
             z = f"1+0.07*max(0,1-abs(on-{f})/2.5)"
-            shake = f"+if(between(on,{f-1},{f+2}),3*cos(on*3),0)"
+            custom = any(c["type"] == "impact_shake" for c in scene.get("camera_fx", []))
+            shake = "" if custom else f"+if(between(on,{f-1},{f+2}),3*cos(on*3),0)"
         else:
             phase = f"on/{n-1}" if scene["shot"] % 2 else f"1-on/{n-1}"
             z, shake = f"1+0.045*({phase})", ""
@@ -953,6 +1184,7 @@ def picture(source, scene, t, folder, hit):
                        "d=1:s=720x1280:fps=24")
         if hit:
             filters.append(f"drawbox=c=white@0.3:t=fill:enable='eq(n,{f})'")
+    filters += camera_filters(scene, t, hit)
     # J: reveal the incoming picture late. L: leave the outgoing picture early.
     # Trim the hidden frames and extend only the adjacent silent handle. No
     # ripple edit: retained talking frames keep their absolute sample positions.
@@ -1010,26 +1242,32 @@ def assemble(m, registry, root, *, fixture=False, audio_only=False, test_logo=No
         if music.parent != root:
             music = Path(shutil.copyfile(music, root / music.name))
     clips, tracks, beats, uploaded = [], [], [], {}
-    frame, drops, cuts = 0, [], []
+    frame, drops, cuts, speech = 0, [], [], []
+    previous = None
     for scene, folder, plan in plans:
         t = plan[0]
         impact = scene["kind"] == "impact"
         confirmed = bool(plan[3])
         if not audio_only:
+            refs = shot_refs(scene, folder, previous)
             if fixture:
                 source = folder / "bars.mp4"
                 ff("-f", "lavfi", "-i", f"smptebars=s=720x1280:r=24:d={t.duration}",
                    "-an", "-c:v", "libx264", "-threads", 2, "-preset", "ultrafast", source)
             else:
                 event("starting shot", scene=scene["scene_id"], duration=t.duration)
-                source = generate(scene, plan, folder, uploaded)
+                source = generate(scene, plan, folder, uploaded, refs)
                 if impact:
                     evidence = motion_evidence(source, t)
                     save(folder / "motion.json", evidence)
                     confirmed = evidence["confirmed"]
                     if not confirmed:
                         event("uncertain impact omitted, review required", scene=scene["scene_id"])
+            previous = (source, scene, t)
             clips.append(picture(source, scene, t, folder, impact and confirmed))
+        if plan[2]:
+            voice_at = scene.get("offscreen_voice", {}).get("at_sec", 0)
+            speech.append((frame/FPS + voice_at/t.speed, frame/FPS + t.speech/t.speed))
         tracks.append(foreground(folder, plan, confirmed, scene))
         if confirmed:
             for _, at, drop in plan[3]:
@@ -1042,7 +1280,7 @@ def assemble(m, registry, root, *, fixture=False, audio_only=False, test_logo=No
         if scene["cut_out"]:
             cuts.append(dict(audio_frame=frame, picture_frame=frame+scene["cut_out"]))
     save(root / "cuts.json", cuts)
-    audio = master_audio(root, tracks, music, total, beats, drops)
+    audio = master_audio(root, tracks, music, total, beats, drops, speech)
     if audio_only:
         preview = root / "audio-preview.mp3"
         ff("-i", audio, "-c:a", "libmp3lame", "-b:a", "192k", preview)
@@ -1110,6 +1348,20 @@ def manual_job(binding):
             "A fresh approved manual job on main is required")
 
 
+def shot_plan(scenes, binding):
+    rows = ["### Offline shot plan", "", "Synthetic timings only. Actual speech is measured before video.",
+            "", "|Scene|Tier|Lip sync|Bridge|Camera|Scope|", "|---|---|---|---|---|---|"]
+    for s in scenes:
+        i = s["scene_id"]
+        tier = "fast" if endpoint(s) == MODELS[1] else "standard"
+        fx = ", ".join(c["type"] for c in s["camera_fx"]) or "none"
+        scope = "repair" if i in binding["repair"] else "reuse" if binding["repair"] else "normal"
+        bridge = i-1 if s.get("chain_from_prev_last_frame") else "none"
+        sync = "yes" if visible_speech(s) else "skip"
+        rows.append(f"|{i}|{tier}|{sync}|{bridge}|{fx}|{scope}|")
+    (BUILD / "shot_plan.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
 def preflight(m, registry, table, binding, pins_only):
     count = sum(row["voice_id"].startswith("REPLACE_") for row in table.values())
     print(f"Voice coverage {len(table)}, placeholders {count}. Paid speakers require assigned IDs.")
@@ -1129,6 +1381,7 @@ def preflight(m, registry, table, binding, pins_only):
             import telegram_delivery_v21 as telegram
             telegram.minimal_mock_check(delivery_manifest(m, table), folder / "final.mp4", folder)
             BUILD.mkdir(parents=True, exist_ok=True)
+            shot_plan(m["scenes"], binding)
             save(BUILD / "preflight.json", binding)
             shutil.copyfile(folder / "audio_qa.json", BUILD / "fixture_audio_qa.json")
             shutil.copyfile(folder / "cuts.json", BUILD / "fixture_cuts.json")
@@ -1140,6 +1393,8 @@ def run():
     global progress
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--manifest", "--manifest-path", default=TEMPLATE)
+    parser.add_argument("--regenerate-scenes", "--regenerate_scenes",
+                        default=os.getenv("REGENERATE_SCENES", ""))
     parser.add_argument("--git-pins-only", action="store_true", help="Restricted dry audit only. Cannot approve spend.")
     mode = parser.add_mutually_exclusive_group(required=True)
     for option in ("--dry-run", "--check-delivery", "--approve-paid", "--deliver-artifact"):
@@ -1159,6 +1414,7 @@ def run():
     require(binding["mode"] in ("dry_run", "audio_preview", "full_paid")
             and (not binding["resume"] or re.fullmatch(r"[1-9][0-9]{0,19}", binding["resume"])),
             "Invalid run mode or source run")
+    binding["repair"] = repair_scope(args.regenerate_scenes.strip(), binding, m["scenes"])
     preview = binding["mode"] == "audio_preview"
     output = PREVIEW if preview else FINAL
     if not args.dry_run:
@@ -1208,7 +1464,7 @@ def run():
     if not preview:
         import fal_client
         require(callable(fal_client.upload_file), "fal client upload missing")
-    progress = Progress(binding)
+    progress = Progress(binding, read(path))
     (BUILD / "submitted.lock").touch(exist_ok=False)
     shutil.copyfile(path, BUILD / "manifest.json")
     frames = assemble(m, registry, BUILD, audio_only=preview)
