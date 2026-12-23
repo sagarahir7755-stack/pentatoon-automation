@@ -237,10 +237,137 @@ def inventory(pins_only):
     return entries
 
 
+def valid_voice_id(value):
+    return (isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9]{20}", value)
+            and not value.upper().startswith(("REPLACE", "PLACEHOLDER", "MISSING")))
+
+
+# Match account labels and provider descriptions without relying on list order.
+VOICE_HINTS = {
+    "deep": "baritone commanding deep resonant dominant low authority firm",
+    "boss": "commanding powerful firm decisive confident strong",
+    "heavy": "deep low strong gravelly bass resonant",
+    "bass": "bass baritone deep low resonant booming",
+    "loud": "loud energetic emphatic powerful fierce excited",
+    "sly": "sarcastic husky trickster mischievous witty sly",
+    "fast": "brisk fast quick lively expressive",
+    "comic": "comic comedy playful exaggerated fun cheerful animated quirky",
+    "hero": "confident charismatic energetic warm friendly bright clear",
+    "energetic": "energetic upbeat excited enthusiastic lively",
+    "fierce": "strong bold mature intense commanding confident fierce",
+    "dry": "dry flat deadpan calm measured serious",
+    "skeptic": "dry sarcastic skeptic skeptical measured",
+    "theatrical": "expressive dramatic actor storytelling theatrical",
+    "wise": "warm mature old sage measured",
+    "nervous": "nervous anxious fast breathy",
+    "gruff": "gruff rough raspy gravelly",
+    "gravelly": "gravelly rough husky raspy",
+}
+
+
+def account_gender(v):
+    labels = v.get("labels") or {}
+    return str(labels.get("gender") or v.get("gender") or "").lower()
+
+
+def rank_voice(v, archetype):
+    labels = v.get("labels") or {}
+    words = " ".join(str(x) for x in [v.get("name"), v.get("description"), *labels.values()])
+    terms = set(re.findall("[a-z]+", words.casefold()))
+    traits = set(archetype.split("_")) - {"female", "male"}
+    hints = {word for trait in traits for word in VOICE_HINTS.get(trait, trait).split()}
+    hindi = any(lang.get("language") == "hi" for lang in v.get("verified_languages") or [])
+    score = 3 * len(traits & terms) + len(hints & terms) + 2 * int(hindi or "hindi" in terms)
+    return (-score, v["voice_id"])
+
+
+def resolve_speakers(m, registry, live, state):
+    table = registry["voices"]
+    speaking = {}
+    for scene in m["scenes"]:
+        k = scene["speaker"] or scene.get("offscreen_voice", {}).get("speaker")
+        if k:
+            speaking.setdefault(k, []).append(f"scene_{scene['scene_id']:03d}/speech.mp3")
+    available = {v["voice_id"]: v for v in live if valid_voice_id(v.get("voice_id"))
+                 and not v.get("is_legacy") and ((v.get("fine_tuning") or {}).get("state") or {}).get(
+                     registry["model_id"]) != "failed"}
+    prior = state.get("assignments", {})
+    chosen, used = {}, set()
+
+    def reserve(k, vid, name, reason):
+        row = table[k]
+        require(valid_voice_id(vid) and vid not in used,
+                f"Invalid or duplicate assignment for {row['public_name']}")
+        used.add(vid)
+        # Only bounded plain names and public voice IDs enter logs and artifacts.
+        name = re.sub(r"[^\w .,'()–-]", " ", str(name or "")).strip()[:80] or "Account voice"
+        chosen[k] = dict(character=row["public_name"], voice_name=name, voice_id=vid,
+                         voice_lock=row["voice_lock"], configured_id=row["voice_id"], reason=reason)
+
+    for k in sorted(speaking):
+        row = table[k]
+        if row["voice_lock"] == "manual":
+            vid = row["voice_id"]
+            require(vid in available, f"Manual voice missing on account for {row['public_name']} ({vid})")
+            reserve(k, vid, available[vid].get("name") or row["voice_name"], "manual")
+
+    # Never charge for a replacement of a previously completed speech stem.
+    for k, paths in speaking.items():
+        if k in chosen or k not in prior:
+            continue
+        saved = prior[k]
+        vid = saved["voice_id"]
+        count = sum(state["files"].get(p, {}).get("status") == "done" for p in paths)
+        if count:
+            require(count == len(paths) or vid in available,
+                    f"Restored voice unavailable for new lines by {table[k]['public_name']}")
+            reserve(k, vid, saved["voice_name"], "restored")
+    for k in sorted(speaking):
+        if k in chosen:
+            continue
+        row = table[k]
+        vid = row["voice_id"]
+        if vid in available and vid not in used:
+            reserve(k, vid, available[vid].get("name") or row["voice_name"], "configured")
+
+    # Prioritize the best personality match across all remaining speaker/voice pairs.
+    pending = speaking.keys() - chosen.keys()
+    while pending:
+        pairs = [(rank_voice(v, table[k]["archetype"]), k, vid)
+                 for k in pending for vid, v in available.items()
+                 if vid not in used and account_gender(v) == table[k]["gender"]]
+        require(pairs, "No distinct live voice of the requested gender for " +
+                ", ".join(table[k]["public_name"] for k in sorted(pending)))
+        _, k, vid = min(pairs)
+        reserve(k, vid, available[vid].get("name"), "auto_remap")
+        pending.remove(k)
+    return chosen
+
+
+def voice_guard(m, registry, progress):
+    # Only invoked once in the approved provider step. No automatic voice adds or retries.
+    require(progress.data["binding"]["mode"] in ("audio_preview", "full_paid"),
+            "Voice lookup requires an approved production mode")
+    try:
+        result = request("GET", "https://api.elevenlabs.io/v1/voices",
+                         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]})
+    except Exception:
+        raise Invalid("ElevenLabs voice lookup failed. Check voices_read permission before spending.") from None
+    require(isinstance(result, dict) and isinstance(result.get("voices"), list),
+            "Invalid ElevenLabs voice catalog")
+    assignments = resolve_speakers(m, registry, result["voices"], progress.data)
+    progress.data["assignments"] = assignments
+    save(progress.path, progress.data)
+    save(BUILD / "voice_assignments_used.json", {"model_id": registry["model_id"], "speakers": assignments})
+    for k, row in sorted(assignments.items()):
+        registry["voices"][k]["voice_id"] = row["voice_id"]  # memory only
+        print(f"{row['character']} -> {row['voice_name']} ({row['voice_id']}) [{row['voice_lock']}]", flush=True)
+
+
 def voices(registry):
     table = registry["voices"]
     legacy = legacy_rows()
-    require(registry["schema_version"] == 1 and registry["model_id"] == "eleven_v3"
+    require(registry["schema_version"] == 1 and registry["model_id"] == "eleven_multilingual_v2"
             and set(table) == set(catalog.CHARACTERS) | set(legacy), "Incomplete voice registry")
     public(registry["bgm_prompt"])
     assigned = set()
@@ -249,13 +376,18 @@ def voices(registry):
         require(k not in legacy or name == legacy[k]["display_name"], "Legacy name mismatch")
         require(k != BAD_SLUG or name in ("Rollin", "Rollinwa"), "Only Rollin or Rollinwa")
         vid, settings = row["voice_id"], row["voice_settings"]
-        require(vid == "REPLACE_" + name.upper() or re.fullmatch(r"[A-Za-z0-9]{20}", vid),
-                "Invalid voice_id or placeholder")
+        require(valid_voice_id(vid) and row.get("voice_lock") in ("auto", "manual")
+                and row.get("gender") in ("male", "female")
+                and isinstance(row.get("voice_name"), str) and row["voice_name"].strip()
+                and re.fullmatch("[a-z][a-z_]*", row.get("archetype", "")),
+                f"Missing or invalid voice assignment for {name}")
         require(vid not in assigned, "Separate character voice IDs required")
         assigned.add(vid)
-        require(set(settings) == {"stability", "similarity_boost", "style"}
-                and all(type(v) in (int, float) and 0 <= v <= 1 for v in settings.values())
-                and settings["stability"] in (0, 0.5, 1), "Invalid Eleven v3 voice settings")
+        controls = {"stability", "similarity_boost", "style"}
+        require(set(settings) == controls | {"use_speaker_boost"}
+                and type(settings["use_speaker_boost"]) is bool
+                and all(number(settings[key], 0, 1) for key in controls),
+                "Invalid multilingual v2 voice settings")
     return table
 
 
@@ -317,11 +449,15 @@ def validate_camera(scene):
     require(isinstance(cues, list), "Camera cues must be an object or array")
     for cue in cues:
         require(isinstance(cue, dict) and {"type", "at_sec", "duration_sec"} <= cue.keys()
-                and number(cue["at_sec"], 0, 15), "Invalid camera cue")
+                and (number(cue["at_sec"], 0, 15) or
+                     scene["kind"] == "dialogue" and cue["at_sec"] == "post_dialogue"
+                     and (scene.get("bgm_freeze_drop") or {}).get("at_sec") == "post_dialogue"),
+                "Invalid camera cue")
         extras = cue.keys() - {"type", "at_sec", "duration_sec"}
         kind, length = cue["type"], cue["duration_sec"]
         if kind == "impact_shake":
-            require(scene["kind"] == "impact" and extras == {"intensity"}
+            require((scene["kind"] == "impact" or cue["at_sec"] == "post_dialogue")
+                    and extras == {"intensity"}
                     and number(length, .25, .45) and number(cue["intensity"], 8, 18),
                     "Invalid impact shake")
         elif kind == "dramatic_zoom":
@@ -330,7 +466,7 @@ def validate_camera(scene):
         else:
             require(kind == "freeze_frame_beat" and not extras and number(length, .35, .65),
                     "Invalid freeze beat")
-    scene["camera_fx"] = sorted(cues, key=lambda c: c["at_sec"])
+    scene["camera_fx"] = sorted(cues, key=lambda c: 16 if c["at_sec"] == "post_dialogue" else c["at_sec"])
 
 
 def fx_windows(scene, t):
@@ -340,7 +476,7 @@ def fx_windows(scene, t):
         count = max(1, round(cue["duration_sec"] * FPS))
         require(max(0, scene["cut_in"]) <= start and start + count <= t.frames + min(0, scene["cut_out"]),
                 "Camera effect crosses a cut")
-        if cue["type"] == "impact_shake":
+        if cue["type"] == "impact_shake" and scene["kind"] == "impact":
             require(abs(start - round(t.at * FPS / t.speed)) <= 1, "Align shake to the scored impact")
         if cue["type"] == "freeze_frame_beat":
             require(not visible_speech(scene) or start >= math.ceil(t.speech * FPS / t.speed),
@@ -367,8 +503,7 @@ def validate_audio(s, i, scenes, used, approved):
         v = s["voice_override"]
         require((s["speaker"] or off) and isinstance(v, dict) and v
                 and v.keys() <= {"stability", "similarity_boost", "style"}
-                and all(number(x, 0, 1) for x in v.values())
-                and v.get("stability", 0.5) in (0, 0.5, 1), "Invalid Eleven v3 emotion settings")
+                and all(number(x, 0, 1) for x in v.values()), "Invalid multilingual v2 emotion settings")
     events = s.get("sfx_events", [])
     require(isinstance(events, list), "SFX array required")
     for cue in events:
@@ -378,7 +513,9 @@ def validate_audio(s, i, scenes, used, approved):
     if "bgm_freeze_drop" in s:
         drop = s["bgm_freeze_drop"]
         require(isinstance(drop, dict) and set(drop) == {"at_sec", "duration_sec", "sfx_prompt"}
-                and number(drop["at_sec"], 0, 14) and number(drop["duration_sec"], .4, .6),
+                and (number(drop["at_sec"], 0, 14) or
+                     kind == "dialogue" and drop["at_sec"] == "post_dialogue")
+                and number(drop["duration_sec"], .4, .6),
                 "Invalid freeze-drop")
         public(drop["sfx_prompt"], 450)
     require(kind != "reaction" or not (s["sfx_prompt"] or events or s.get("bgm_freeze_drop")),
@@ -546,6 +683,8 @@ def direction(s, t):
                              "Settle into silent reaction for the remaining time, no ad-libs.")
             else:
                 parts.append(f"{name} listens silently with mouth firmly closed and reactive eyebrows.")
+        if any(c["type"] == "impact_shake" for c in s["camera_fx"]):
+            parts.append(f"At {s['bgm_freeze_drop']['at_sec']:.3f}s land the scored surprise with a silent expression.")
     else:
         parts.append("Wordless beat. No dialogue or lip movement.")
     if len(s["cast"]) == 1 or s["kind"] == "reaction" or (s["speaker"] and s["shot"] % 3 != 1):
@@ -709,6 +848,7 @@ class Progress:
                     require(row["status"] in ("queued", "failed", "fallback"),
                             "Unconfirmed charge in source run. Review before resubmitting.")
                 self.data["files"][name] = row
+            self.data["assignments"] = old.get("assignments", {})
             self.data["source"] = receipt
             event("verified resume", files=len(old["files"]), run=binding["resume"])
 
@@ -850,6 +990,13 @@ def audio_plan(scene, registry, folder, *, fixture):
             speech += .09  # keep the echo inside the protected vocal window
         schedule(scene, speech)
 
+    # Anchor the punchline to the measured line, preserving the complete mouth movement.
+    drop = scene.get("bgm_freeze_drop")
+    if drop and drop["at_sec"] == "post_dialogue":
+        drop["at_sec"] = speech + .08
+        for cue in scene["camera_fx"]:
+            if cue["at_sec"] == "post_dialogue":
+                cue["at_sec"] = drop["at_sec"]
     cues = list(scene.get("sfx_events", []))
     if scene["sfx_prompt"]:
         when = scene["sfx_timing"]
@@ -1148,7 +1295,7 @@ def camera_filters(scene, t, hit):
         phase = f"((on-{start})/{max(1,count-1)})"
         dx = dy = "0"
         if kind == "impact_shake":
-            if not hit:
+            if not hit and scene["kind"] != "dialogue":
                 continue
             amp = cue["intensity"]
             zoom = f"1+{(amp+2)/320:.7f}*{gate}"
@@ -1363,8 +1510,7 @@ def shot_plan(scenes, binding):
 
 
 def preflight(m, registry, table, binding, pins_only):
-    count = sum(row["voice_id"].startswith("REPLACE_") for row in table.values())
-    print(f"Voice coverage {len(table)}, placeholders {count}. Paid speakers require assigned IDs.")
+    print(f"Voice coverage {len(table)} distinct configured IDs. Account access checked only in approved runs.")
     workflow = (ROOT / ".github/workflows/pentatoon_seedance_core.yml").read_text(encoding="utf-8")
     expected = set(PROVIDER_KEYS + DELIVERY_KEYS)
     require(set(re.findall(r"secrets\.(\w+)", workflow)) == expected
@@ -1453,7 +1599,7 @@ def run():
         return
     for scene in m["scenes"]:
         speaker = scene["speaker"] or scene.get("offscreen_voice", {}).get("speaker")
-        require(not speaker or not table[speaker]["voice_id"].startswith("REPLACE_"),
+        require(not speaker or valid_voice_id(table[speaker]["voice_id"]),
                 "Assign all speaking character voice IDs in config/voices.json before spending")
     if args.check_delivery:
         telegram_rights()
@@ -1467,6 +1613,7 @@ def run():
     progress = Progress(binding, read(path))
     (BUILD / "submitted.lock").touch(exist_ok=False)
     shutil.copyfile(path, BUILD / "manifest.json")
+    voice_guard(m, registry, progress)
     frames = assemble(m, registry, BUILD, audio_only=preview)
     save(BUILD / "verified.json", dict(binding, final=digest(output)))
     event("Master and audio QA passed", frames=frames)
