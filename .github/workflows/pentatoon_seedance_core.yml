@@ -19,6 +19,11 @@ on:
         type: string
         required: false
         default: ''
+      regenerate_scenes:
+        description: "Full repair only. Enter scene IDs e.g. 2,3 including linked successors and a resume run ID above."
+        type: string
+        required: false
+        default: ''
       approve_paid:
         description: Approve costs and Telegram delivery for the selected paid mode
         required: true
@@ -44,11 +49,12 @@ jobs:
     env:
       PYTHONUNBUFFERED: '1'
       RUN_MODE: ${{ inputs.run_mode }}
+      REGENERATE_SCENES: ${{ inputs.regenerate_scenes }}
       RESUME_RUN_ID: ${{ inputs.resume_run_id }}
       MANIFEST_PATH: ${{ inputs.manifest_path }}
       FAL_MODEL_ENDPOINT: ${{ vars.FAL_MODEL_ENDPOINT }}
       FAL_LIPSYNC_ENDPOINT: ${{ vars.FAL_LIPSYNC_ENDPOINT }}
-      RULES_BLOB: fed3ae8ef0ff5a6ff44828e95711e41ea8c11dba
+      RULES_BLOB: 2fcd2bf228927b222185614fcfb04f74bfab14e2
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +76,8 @@ jobs:
         run: |
           set -euo pipefail
           python core/generate_seedance_reel.py --dry-run --manifest "$MANIFEST_PATH" 2>&1 | tee -a build/seedance/preflight.log
+      - name: Show shot routing and selected repair scope
+        run: cat build/seedance/shot_plan.md >> "$GITHUB_STEP_SUMMARY"
       - name: Require explicit approval for either paid mode
         if: inputs.run_mode != 'dry_run' && !inputs.approve_paid
         run: |
