@@ -1,5 +1,18 @@
 # Reel 21+ Studio-Cinematic Master Standard
 
+## 9. Studio Pro · owner amendment · 2026-12-23 IST
+
+This section takes precedence for new Seedance runs only. All other creative, staging, pacing, audio QA, wallet, delivery and recovery rules continue unchanged. The production rulebook is READ-ONLY again. Further edits require explicit owner authorization.
+
+- Cast by slug or PNG filename. The 33 active pins and profiles stay fixed. The only exception to retirement is an explicit cast from `characters_legacy_manifest.json` under `characters_legacy/`. Pin the selected path and SHA-256 in the reel. Verify both inventories, use only safe display names and assign approved distinct IDs in `config/voices.json` before paid speech. Placeholders permit offline checks only.
+- Run the manual workflow on main. Default `dry_run` is free. Both paid modes require a fresh dispatch with `approve_paid` and offline preflight. `audio_preview` creates an ElevenLabs MP3 mix and sends only its artifact link. `full_paid` adds Seedance, visible-speaker lip sync, 720×1280 master, 1080×1920 backup and the existing four Telegram messages.
+- Supply `resume_run_id` from a completed matching core run, including a failed run or preview. Check provenance, archive digest, input fingerprints, hashes and decodes. Retain per-stage progress, raw media and logs on failure. Reuse completed work, poll accepted jobs and stop on ambiguous billing. No automatic paid retries.
+- Use native scene seconds for cues. `bgm_freeze_drop` fires its own ElevenLabs sting at `at_sec`, mutes music for 0.40–0.60 rendered seconds and fades it back. Preserve ducking and master QA.
+- Set incoming `j_cut_sec` or outgoing `l_cut_sec` once per boundary, clamped to 0.20–0.45 seconds at 24 fps. Move the picture cut across continuous audio. Keep visible dialogue aligned and protect impact frames.
+- Layer `sfx_events` with timed `at_sec` and `sfx_prompt` alongside the original single cue. Keep reactions free of effects. Tune only stability, similarity_boost and style via `voice_override`. A chase or cutaway can use one `offscreen_voice` with speaker, dialogue, at_sec and volume instead of visible speech. Keep mouths closed and measure the whole vocal tail.
+
+**Current READ-ONLY production rules blob** `fed3ae8ef0ff5a6ff44828e95711e41ea8c11dba`. This pin supersedes all earlier pins below.
+
 ## 8. Active Seedance + ElevenLabs core · 2026-12-22 IST
 
 **Current READ-ONLY production rules blob** `64251eedc30d50be7fb8892064c14cb8352affce`. Further changes require explicit owner authorization. This pin replaces every historical blob reference below. Apply the [active owner amendment](PRODUCTION_RULES.md#active-production-core--owner-amendment--2026-12-22-ist) first. All prior creative, safety, retirement, asset, cinematic, pacing, QA and delivery requirements remain in force. The additive engine migration changes the following production details for new reels.

@@ -31,10 +31,14 @@ import asset_catalog as catalog
 import asset_integrity as integrity
 
 BUILD = ROOT / "build" / "seedance"
+PREVIEW = BUILD / "audio-preview.mp3"
+LEGACY = ROOT / "characters_legacy_manifest.json"
+EXTRAS = {"sfx_events", "bgm_freeze_drop", "voice_override", "offscreen_voice",
+          "j_cut_sec", "l_cut_sec", "actor", "runner", "singing"}
 FINAL = BUILD / "final.mp4"
 REGISTRY = ROOT / "config/voices.json"
 TEMPLATE = "reels/template_seedance_reel.json"
-RULES_BLOB = "64251eedc30d50be7fb8892064c14cb8352affce"
+RULES_BLOB = "fed3ae8ef0ff5a6ff44828e95711e41ea8c11dba"
 MODELS = ("bytedance/seedance-2.0/reference-to-video",
           "bytedance/seedance-2.0/fast/reference-to-video")
 SYNCS = ("fal-ai/sync-lipsync/v3", "fal-ai/sync-lipsync/v2/pro")
@@ -60,6 +64,10 @@ REQUIRED = set("scene_id kind characters background background_crop_mode speed_m
 
 class Invalid(Exception):
     """Only constant, non-sensitive validation messages are printable."""
+
+
+class Rejected(Invalid):
+    """Definitive refusal. No automatic resubmission."""
 
 
 def require(condition, reason):
@@ -148,10 +156,24 @@ def clean_title(text):
     return text
 
 
+def legacy_rows():
+    manifest = read(LEGACY)
+    rows = manifest["characters"]
+    require(manifest["schema_version"] == 1 and len(rows) == manifest["character_count"] == 27,
+            "Unexpected legacy roster")
+    return {row["slug"]: row for row in rows}
+
+
+def character_path(key):
+    if key in catalog.CHARACTERS:
+        return catalog.character_path(key)
+    return ROOT / legacy_rows()[key]["path"]
+
+
 def slug(value):
     require(isinstance(value, str), "Unknown character")
     key = value.removesuffix(".png")
-    require(key in catalog.CHARACTERS and key not in RETIRED, "Retired or unknown character")
+    require(key in catalog.CHARACTERS or key in legacy_rows(), "Unknown character")
     return key
 
 
@@ -172,6 +194,15 @@ def inventory(pins_only):
     entries = {row["path"]: row for row in roster + bgs + tracks}
     require(len(entries) == 43 and len(bgs) == 7 and len(tracks) == 3,
             "Asset inventory size mismatch")
+    legacy = legacy_rows()
+    require(len(legacy) == 27 and not legacy.keys() & profiles.keys(), "Legacy slug collision")
+    hashes = {r["sha256"] for r in roster}
+    for k, row in legacy.items():
+        require(re.fullmatch(r"[a-z][a-z0-9_]*", k) and row["path"] == f"characters_legacy/{k}.png"
+                and re.fullmatch("[0-9a-f]{40}", row["source_commit"]) and row["sha256"] not in hashes,
+                "Unsafe or duplicate legacy reference")
+        hashes.add(row["sha256"])
+        entries[row["path"]] = row
     for row in entries.values():
         require(re.fullmatch("[0-9a-f]{64}", row["sha256"]) and row["size_bytes"] > 0
                 and re.fullmatch("[0-9a-f]{40}", row["git_blob"]), "Invalid asset pin")
@@ -179,7 +210,7 @@ def inventory(pins_only):
             require(row["size_bytes"] <= 30_000_000, "Image exceeds Seedance input limit")
     if pins_only:
         # Explicitly limited to a sparse, read-restricted audit. Cannot arm production.
-        lines = command("git", "ls-tree", "-r", "HEAD", "--", "characters", "backgrounds",
+        lines = command("git", "ls-tree", "-r", "HEAD", "--", "characters", "characters_legacy", "backgrounds",
                         "bgm", "assets/logo.png").stdout.decode().splitlines()
         actual = {}
         for line in lines:
@@ -191,20 +222,30 @@ def inventory(pins_only):
         expected = {name: row["git_blob"] for name, row in entries.items()}
         expected["assets/logo.png"] = "4437211c459dadf8997d754d8f80e34cef343218"
         require(actual == expected, "HEAD does not match the pinned media")
-        print("44 Git media pins match. Sparse audit only, no binary decode or paid gate.")
+        print("71 Git media pins match. Sparse audit only, no binary decode or paid gate.")
     else:
         integrity.check()  # includes catalog, SHA-256, blob, PNG CRC/IEND and full decode
+        directory = ROOT / "characters_legacy"
+        require(not directory.is_symlink() and {p.name for p in directory.iterdir()} ==
+                {k + ".png" for k in legacy}, "Unexpected legacy directory contents")
+        for row in legacy.values():
+            path = integrity.verify_pin(row)
+            data = path.read_bytes()
+            require(integrity.png_end(data, row["slug"]) == len(data), "Legacy PNG trailing data")
+            integrity.decode(path, True)
     return entries
 
 
 def voices(registry):
     table = registry["voices"]
+    legacy = legacy_rows()
     require(registry["schema_version"] == 1 and registry["model_id"] == "eleven_v3"
-            and set(table) == set(catalog.CHARACTERS), "Voice registry must cover active roster")
+            and set(table) == set(catalog.CHARACTERS) | set(legacy), "Incomplete voice registry")
     public(registry["bgm_prompt"])
     assigned = set()
     for k, row in table.items():
         name = clean_title(row["public_name"])
+        require(k not in legacy or name == legacy[k]["display_name"], "Legacy name mismatch")
         require(k != BAD_SLUG or name in ("Rollin", "Rollinwa"), "Only Rollin or Rollinwa")
         vid, settings = row["voice_id"], row["voice_settings"]
         require(vid == "REPLACE_" + name.upper() or re.fullmatch(r"[A-Za-z0-9]{20}", vid),
@@ -231,13 +272,15 @@ class Timing:
         return self.frames * SPF
 
 
-def schedule(scene, speech, effect=0.0):
+def schedule(scene, speech, effect=0.0, cue_end=0.):
     """Times in the manifest are in native seconds. Round only at frame/sample boundaries."""
     pace = RATES[scene["speed_mode"]]
     tail = 1.5 if scene.get("singing") else 0.6
     when = scene["sfx_timing"]
     at = speech + 0.08 if when == "post_dialogue" else when
     for duration in range(scene["fallback_duration"], 16):
+        if cue_end + 0.08 > duration:
+            continue
         frames = round(duration * FPS / pace)
         ratio = duration * FPS / frames
         if speech and (duration - speech) / ratio < tail + 1 / FPS:
@@ -246,6 +289,57 @@ def schedule(scene, speech, effect=0.0):
             continue
         return Timing(duration, frames, ratio, speech, at, effect)
     raise Invalid("Speech, tail or SFX exceed 15 seconds. Split this beat before video.")
+
+
+def number(value, low, high):
+    return type(value) in (int, float) and low <= value <= high
+
+
+def validate_audio(s, i, scenes, used, approved):
+    kind = s["kind"]
+    off = s.get("offscreen_voice")
+    if "offscreen_voice" in s:
+        require(kind in ("chase", "reaction", "walk") and not s["speaker"] and isinstance(off, dict)
+                and set(off) == {"speaker", "dialogue", "at_sec", "volume"}
+                and number(off["at_sec"], 0, 14) and number(off["volume"], 0.001, 1),
+                "Use one off-screen voice on a wordless chase or cutaway")
+        key = slug(off["speaker"])
+        require(key == off["speaker"] and key not in s["cast"] and (key not in SPECIAL or key in approved),
+                "Off-screen speaker must be distinct, approved and outside the frame")
+        used.add(character_path(key).relative_to(ROOT).as_posix())
+        public(off["dialogue"], 450)
+    if "voice_override" in s:
+        v = s["voice_override"]
+        require((s["speaker"] or off) and isinstance(v, dict) and v
+                and v.keys() <= {"stability", "similarity_boost", "style"}
+                and all(number(x, 0, 1) for x in v.values())
+                and v.get("stability", 0.5) in (0, 0.5, 1), "Invalid Eleven v3 emotion settings")
+    events = s.get("sfx_events", [])
+    require(isinstance(events, list), "SFX array required")
+    for cue in events:
+        require(isinstance(cue, dict) and set(cue) == {"at_sec", "sfx_prompt"}
+                and number(cue["at_sec"], 0, 14.3), "Invalid Foley cue")
+        public(cue["sfx_prompt"], 450)
+    if "bgm_freeze_drop" in s:
+        drop = s["bgm_freeze_drop"]
+        require(isinstance(drop, dict) and set(drop) == {"at_sec", "duration_sec", "sfx_prompt"}
+                and number(drop["at_sec"], 0, 14) and number(drop["duration_sec"], .4, .6),
+                "Invalid freeze-drop")
+        public(drop["sfx_prompt"], 450)
+    require(kind != "reaction" or not (s["sfx_prompt"] or events or s.get("bgm_freeze_drop")),
+            "No reaction effects")
+    if kind == "impact" and not s["sfx_prompt"]:
+        require(events and .4 <= events[0]["at_sec"] <= s["fallback_duration"] - .6,
+                "First impact cue must identify the contact")
+        s["sfx_timing"] = events[0]["at_sec"]
+    for key in ("j_cut_sec", "l_cut_sec"):
+        if key in s:
+            v = s[key]
+            require(type(v) in (int, float) and math.isfinite(v) and v >= 0, "Invalid split cut")
+            s[key] = min(.45, max(.20, v)) if v else 0.
+    require(not s.get("j_cut_sec") or i > 1 and not scenes[i-2].get("l_cut_sec"),
+            "J-cut needs an incoming boundary without an L-cut")
+    require(not s.get("l_cut_sec") or i < len(scenes), "Last shot has no outgoing cut")
 
 
 def validate(m, registry, entries):
@@ -270,7 +364,7 @@ def validate(m, registry, entries):
     approved = set(m.get("explicitly_requested_characters", []))
     require(approved <= SPECIAL, "Invalid opt-in roster")
     for i, s in enumerate(scenes, 1):
-        require(REQUIRED <= s.keys() and set(s) <= REQUIRED | {"actor", "runner", "singing"}
+        require(REQUIRED <= s.keys() and set(s) <= REQUIRED | EXTRAS
                 and type(s["scene_id"]) is int and s["scene_id"] == i,
                 f"Invalid fields or scene sequence at scene {i}")
         require(s["allow_fourth_wall"] is False and s["background_crop_mode"] == ("A" if i%2 else "B"),
@@ -283,8 +377,7 @@ def validate(m, registry, entries):
         bg = catalog.choose_background(filename=s["background"])
         background = background or bg
         require(bg == background, "Village changed")
-        refs = (catalog.reference_set(*cast, bg) if len(cast) == 2
-                else (catalog.character_path(cast[0]), bg))
+        refs = tuple(character_path(k) for k in cast) + (bg,)
         used.update(p.relative_to(ROOT).as_posix() for p in refs)
         if len(cast) == 2:
             for j, k in enumerate(cast):
@@ -323,13 +416,22 @@ def validate(m, registry, entries):
                     or (kind == "dialogue" and when == "post_dialogue"),
                     "Only timed impacts and post-dialogue stings allowed")
         else:
-            require(when is None and kind != "impact", "Missing matching SFX and timing")
+            require(when is None, "Missing matching SFX and timing")
         s["cast"] = cast
+        validate_audio(s, i, scenes, used, approved)
         s["shot"] = dialogue_number
         s["refs"] = refs
         s["pins"] = [entries[p.relative_to(ROOT).as_posix()]["sha256"] for p in refs]
         s["names"] = [table[k]["public_name"] for k in cast]
-    for s in scenes:
+    # Positive boundary offset is a J-cut. Negative is an L-cut.
+    # Quantize once, to a representable 5–10 frames at 24 fps.
+    offsets = [0]
+    for left, right in zip(scenes, scenes[1:]):
+        shift = right.get("j_cut_sec", 0) - left.get("l_cut_sec", 0)
+        offsets.append(max(-10, min(10, round(shift * FPS))))
+    offsets.append(0)
+    for i, s in enumerate(scenes):
+        s["cut_in"], s["cut_out"] = offsets[i:i+2]
         s["sides"] = [("LEFT", "RIGHT")[axis[k]] if k in axis else "CENTER" for k in s["cast"]]
     require(m["asset_pins"] == {p: entries[p]["sha256"] for p in used}, "Scene pin mismatch")
     return table
@@ -419,6 +521,8 @@ def request(method, url, *, headers=None, payload=None, target=None, music=False
             if music and response.status_code in (402, 403):
                 event("music unavailable, using approved local track", status=response.status_code)
                 return False
+            if response.status_code in (400, 401, 402, 403, 404, 422, 429):
+                raise Rejected(f"Provider refused HTTP {response.status_code}")
             require(200 <= response.status_code < 300, f"Provider returned HTTP {response.status_code}")
             if target is None:
                 return response.json()
@@ -432,11 +536,83 @@ def request(method, url, *, headers=None, payload=None, target=None, music=False
             return True
 
 
+class Progress:
+    """Bind each chargeable output to stable inputs. Never restore gates or executable files."""
+    def __init__(self, binding):
+        self.path = BUILD / "progress.json"
+        self.data = {"binding": binding, "files": {}}
+        if binding["resume"]:
+            self.restore(binding)
+        save(self.path, self.data)
+
+    def restore(self, binding):
+        import zipfile
+        source = ROOT / "build/resume.zip"
+        receipt = read(ROOT / "build/resume.json")
+        require(receipt["run"] == binding["resume"] and receipt["sha256"] == digest(source),
+                "Wrong source run or archive")
+        with zipfile.ZipFile(source) as archive:
+            require(len(archive.namelist()) == len(set(archive.namelist())), "Duplicate recovery entries")
+            old = json.loads(archive.read("progress.json"))
+            prior = old["binding"]
+            require(prior["run"] == binding["resume"] and prior["commit"] == receipt["commit"]
+                    and prior["mode"] in ("audio_preview", "full_paid")
+                    and all(prior[k] == v for k, v in binding.items()
+                            if k not in ("run", "commit", "resume", "mode")),
+                    "Resume requires matching manifest, voices, engine, pins and endpoints")
+            require(prior["mode"] != binding["mode"] or "telegram_delivery.json" not in archive.namelist(),
+                    "Delivery already attempted for this mode. Check the original run.")
+            for name, row in old["files"].items():
+                require(re.fullmatch(r"music\.mp3|scene_[0-9]{3,}/(?:speech\.mp3|effect(?:_[0-9]+)?\.mp3|"
+                                     r"seedance\.mp4|synced\.mp4)", name), "Unknown resume file")
+                if row["status"] == "done":
+                    path = BUILD / name
+                    path.parent.mkdir(exist_ok=True)
+                    require(0 < archive.getinfo(name).file_size < 300_000_000, "Invalid resume size")
+                    with archive.open(name) as src, path.open("xb") as dst:
+                        shutil.copyfileobj(src, dst)
+                    require(digest(path) == row["sha256"], "Resume hash mismatch")
+                    if name.endswith(".mp3"):
+                        seconds(path)
+                    else:
+                        verify_shot(path, row["duration"])
+                else:
+                    require(row["status"] in ("queued", "failed", "fallback"),
+                            "Unconfirmed charge in source run. Review before resubmitting.")
+                self.data["files"][name] = row
+            self.data["source"] = receipt
+            event("verified resume", files=len(old["files"]), run=binding["resume"])
+
+    def lookup(self, path, key):
+        row = self.data["files"].get(path.relative_to(BUILD).as_posix())
+        require(not row or row["key"] == key, "Saved stage input changed. Refusing duplicate submission.")
+        return row or {}
+
+    def mark(self, path, key, status, **details):
+        if status == "done":
+            details["sha256"] = digest(path)
+        self.data["files"][path.relative_to(BUILD).as_posix()] = dict(key=key, status=status, **details)
+        save(self.path, self.data)
+
+
 def eleven(route, body, path, *, music=False):
-    event("ElevenLabs submission", file=path.name, body_hash=fingerprint(body))
-    return request("POST", "https://api.elevenlabs.io/v1/" + route + "?output_format=mp3_44100_128",
-                   headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Accept": "audio/mpeg"},
-                   payload=body, target=path, music=music)
+    key = fingerprint([route, body])
+    old = progress.lookup(path, key)
+    if old.get("status") in ("done", "fallback"):
+        return old["status"] == "done"
+    progress.mark(path, key, "submitting")
+    event("ElevenLabs submission", file=path.name, body_hash=key)
+    try:
+        ok = request("POST", "https://api.elevenlabs.io/v1/" + route + "?output_format=mp3_44100_128",
+                     headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Accept": "audio/mpeg"},
+                     payload=body, target=path, music=music)
+    except Rejected:
+        progress.mark(path, key, "failed")
+        raise
+    if ok:
+        seconds(path)
+    progress.mark(path, key, "done" if ok else "fallback")
+    return ok
 
 
 def queue_url(url):
@@ -454,25 +630,45 @@ def media_url(url):
     return url
 
 
-def fal_job(endpoint, body, dest):
-    # Use the SDK for uploads, explicit queue transport for single-shot billing.
+def fal_job(endpoint, body_factory, dest, key, duration):
+    old = progress.lookup(dest, key)
+    if old.get("status") == "done":
+        require(old["duration"] == duration, "Wrong restored shot duration")
+        return
     auth = {"Authorization": "Key " + os.environ["FAL_KEY"]}
-    event("fal submission", file=dest.name, endpoint=endpoint)
-    job = request("POST", "https://queue.fal.run/" + endpoint,
-                  headers={**auth, "X-Fal-No-Retry": "1", "x-app-fal-disable-fallback": "true"},
-                  payload=body)
+    if old.get("status") == "queued":
+        job = old["job"]
+    else:
+        body = body_factory()
+        event("fal submission", file=dest.name, endpoint=endpoint)
+        progress.mark(dest, key, "submitting")
+        try:
+            result = request("POST", "https://queue.fal.run/" + endpoint,
+                             headers={**auth, "X-Fal-No-Retry": "1", "x-app-fal-disable-fallback": "true"},
+                             payload=body)
+        except Rejected:
+            progress.mark(dest, key, "failed")
+            raise
+        job = {k: result[k] for k in ("status_url", "response_url", "request_id")}
     rid = job["request_id"]
     require(re.fullmatch(r"[\w-]{1,100}", rid), "Invalid queue response")
-    event("fal accepted", request_id=rid, file=dest.name)
     status_url, result_url = queue_url(job["status_url"]), queue_url(job["response_url"])
+    require(all(rid in urlparse(u).path and not urlparse(u).query for u in (status_url, result_url)),
+            "Unexpected queue links")
+    progress.mark(dest, key, "queued", job=job)
+    event("fal accepted", request_id=rid, file=dest.name)
     deadline = time.monotonic() + 1200
     while time.monotonic() < deadline:
         state = request("GET", status_url, headers=auth)
-        require(not state.get("error") and not state.get("error_type"), "Provider stopped generation")
+        if state.get("error") or state.get("error_type") or state["status"] == "FAILED":
+            progress.mark(dest, key, "failed")
+            raise Invalid("Provider stopped generation")
         if state["status"] == "COMPLETED":
             result = request("GET", result_url, headers=auth)
             url = media_url(result["video"]["url"])
             request("GET", url, target=dest)
+            verify_shot(dest, duration)
+            progress.mark(dest, key, "done", duration=duration)
             event("fal media saved", file=dest.name, sha256=digest(dest))
             return url
         require(state["status"] in ("IN_QUEUE", "IN_PROGRESS"), "Unexpected queue state")
@@ -481,29 +677,49 @@ def fal_job(endpoint, body, dest):
 
 
 def audio_plan(scene, registry, folder, *, fixture):
-    voice = effect = None
-    speech = length = 0.
-    if scene["speaker"]:
+    voice = None
+    off = scene.get("offscreen_voice", {})
+    speaker = scene["speaker"] or off.get("speaker")
+    speech = 0.
+    if speaker:
         voice = folder / "speech.mp3"
+        line = off.get("dialogue", scene["dialogue"])
         if fixture:
-            tone(voice, min(5.0, max(1.0, len(scene["dialogue"].split()) / 3.5)), 510)
+            tone(voice, min(5.0, max(1.0, len(line.split()) / 3.5)), 510)
         else:
-            row = registry["voices"][scene["speaker"]]
+            row = registry["voices"][speaker]
             eleven("text-to-speech/" + row["voice_id"], {
-                "model_id": registry["model_id"], "text": scene["dialogue"],
-                "voice_settings": row["voice_settings"]}, voice)
-        speech = seconds(voice)
+                "model_id": registry["model_id"], "text": line,
+                "voice_settings": {**row["voice_settings"], **scene.get("voice_override", {})}}, voice)
+        speech = off.get("at_sec", 0) + seconds(voice)
         schedule(scene, speech)
+
+    cues = list(scene.get("sfx_events", []))
     if scene["sfx_prompt"]:
-        effect = folder / "effect.mp3"
+        when = scene["sfx_timing"]
+        cues.insert(0, dict(at_sec=speech+.08 if when == "post_dialogue" else when,
+                            sfx_prompt=scene["sfx_prompt"]))
+    if scene.get("bgm_freeze_drop"):
+        cues.append(scene["bgm_freeze_drop"])
+    effects, end = [], 0.
+    for j, cue in enumerate(cues):
+        effect = folder / (f"effect_{j}.mp3" if j else "effect.mp3")
         if fixture:
-            tone(effect, 0.5, 1030)
+            tone(effect, .5, 1030 + j * 130)
         else:
-            eleven("sound-generation", {"text": scene["sfx_prompt"], "duration_seconds": 0.5,
+            eleven("sound-generation", {"text": cue["sfx_prompt"], "duration_seconds": 0.5,
                                         "model_id": "eleven_text_to_sound_v2"}, effect)
         length = seconds(effect)
-        require(length <= 0.65, "Unexpected SFX duration")
-    timing = schedule(scene, speech, length)
+        require(length <= .65, "Unexpected SFX duration")
+        drop = cue.get("duration_sec", 0)
+        at = cue["at_sec"]
+        end = max(end, at + max(length, (drop + .12) * 1.22 if drop else 0))
+        effects.append((effect, at, drop))
+    timing = schedule(scene, speech, cue_end=end)
+    if scene["kind"] == "impact":
+        hit = round(timing.at * FPS / timing.speed)
+        require(max(0, scene["cut_in"]) + 2 <= hit < timing.frames + min(0, scene["cut_out"]) - 2,
+                "Split cut hides impact")
     prompt = direction(scene, timing)
     script = dict(prompt=prompt, duration=str(timing.duration), aspect_ratio="9:16",
                   resolution="720p", generate_audio=False, codec="H264", bitrate_mode="high")
@@ -511,8 +727,8 @@ def audio_plan(scene, registry, folder, *, fixture):
     save(folder / "plan.json", dict(timing=vars(timing), shot=script, pins=pins,
                                     prompt_hash=fingerprint([script, pins, MODEL, SYNC]),
                                     voice_sha256=digest(voice) if voice else None,
-                                    effect_sha256=digest(effect) if effect else None))
-    return timing, script, voice, effect
+                                    effects=[dict(sha256=digest(p), at_sec=a, freeze=d) for p, a, d in effects]))
+    return timing, script, voice, effects
 
 
 def music_bed(m, registry, frames):
@@ -531,11 +747,16 @@ def music_bed(m, registry, frames):
     cached = cache / (key + ".mp3")
     meta = cache / (key + ".json")
     music = BUILD / "music.mp3"
+    stage_key = fingerprint(["music", body])
+    old = progress.lookup(music, stage_key)
+    if old.get("status") in ("done", "fallback"):
+        return music if old["status"] == "done" else fallback
     if cached.exists() or meta.exists():
         require(not cached.is_symlink() and read(meta) == {"key": key, "sha256": digest(cached)},
                 "Music cache failed integrity checks")
         shutil.copyfile(cached, music)
         seconds(music)
+        progress.mark(music, stage_key, "done")
         event("ElevenLabs music cache hit", sha256=digest(music))
     elif eleven("music", body, music, music=True):
         seconds(music)
@@ -563,22 +784,24 @@ def generate(scene, plan, folder, uploaded):
         return uploaded[path]
 
     t, body, voice, _ = plan
-    refs = [upload(p) for p in scene["refs"]]
     raw = folder / "seedance.mp4"
-    url = fal_job(MODEL, dict(body, image_urls=refs), raw)
-    verify_shot(raw, t.duration)
-    if voice is None:
+    key = fingerprint([MODEL, body, scene["pins"]])
+    url = fal_job(MODEL, lambda: dict(body, image_urls=[upload(p) for p in scene["refs"]]),
+                  raw, key, t.duration)
+    if not scene["speaker"]:
         return raw
     padded = folder / "sync.wav"
     ff("-i", voice, "-af", f"aresample={HZ},apad=whole_len={t.duration*HZ},atrim=end_sample={t.duration*HZ}",
        "-ac", 1, "-c:a", "pcm_s16le", padded)
-    lip = {"video_url": url, "audio_url": upload(padded), "sync_mode": "silence",
-           "enable_safety_checker": True}
-    if SYNC == SYNCS[0] and len(scene["cast"]) == 2:
-        lip["options"] = {"active_speaker_detection": {"auto_detect": True, "v3": True}}
+    def lip_body():
+        lip = {"video_url": url or upload(raw), "audio_url": upload(padded), "sync_mode": "silence",
+               "enable_safety_checker": True}
+        if SYNC == SYNCS[0] and len(scene["cast"]) == 2:
+            lip["options"] = {"active_speaker_detection": {"auto_detect": True, "v3": True}}
+        return lip
+
     synced = folder / "synced.mp4"
-    fal_job(SYNC, lip, synced)
-    verify_shot(synced, t.duration)
+    fal_job(SYNC, lip_body, synced, fingerprint([SYNC, digest(raw), digest(voice), key]), t.duration)
     return synced
 
 
@@ -593,24 +816,26 @@ def audio_filter(samples):
             f"apad=whole_len={samples},atrim=end_sample={samples},asetpts=N/SR/TB")
 
 
-def foreground(folder, plan, confirmed):
-    """Only the independent ElevenLabs stems are inputs. Native clip sound is never mapped."""
-    t, _, voice, effect = plan
-    base = ["-i", voice] if voice else ["-f", "lavfi", "-i", f"anullsrc=r={HZ}:cl=stereo:d={t.duration}"]
-    voice_filter = (f"[0:a]{audio_filter(t.duration*HZ)},atempo={t.speed:.12f},"
-                    f"{audio_filter(t.samples)},volume=1.0[voice]")
-    output = "[voice]"
-    filters = [voice_filter]
-    if confirmed and effect:
-        base += ["-i", effect]
-        delay = round(t.at / t.speed * HZ)
-        filters.append(f"[1:a]aresample={HZ},aformat=channel_layouts=stereo,"
-                       f"apad=pad_dur=0.05,atempo={t.speed:.12f},volume=0.8,"
-                       f"adelay={delay}S:all=1,{audio_filter(t.samples)}[fx]")
-        filters.append("[voice][fx]amix=inputs=2:normalize=0:duration=first[out]")
-        output = "[out]"
+def foreground(folder, plan, confirmed, scene):
+    """Retain the exact paced timeline. Only independent ElevenLabs stems enter this mix."""
+    t, _, voice, effects = plan
+    off = scene.get("offscreen_voice", {})
+    stems = [(voice, off.get("at_sec", 0), off.get("volume", 1.0))] if voice else []
+    if confirmed:
+        stems.extend((path, at, .8) for path, at, _ in effects)
+    base = ["-f", "lavfi", "-i", f"anullsrc=r={HZ}:cl=stereo:d={t.duration}"]
+    filters = [f"[0:a]{audio_filter(t.samples)}[bed]"]
+    labels = "[bed]"
+    for j, (path, at, volume) in enumerate(stems, 1):
+        base += ["-i", path]
+        delay = round(at / t.speed * HZ)
+        filters.append(f"[{j}:a]aresample={HZ},aformat=channel_layouts=stereo,"
+                       f"apad=pad_dur=0.08,atempo={t.speed:.12f},volume={volume},"
+                       f"adelay={delay}S:all=1,{audio_filter(t.samples)}[s{j}]")
+        labels += f"[s{j}]"
+    filters.append(f"{labels}amix=inputs={len(stems)+1}:normalize=0:duration=first[out]")
     path = folder / "foreground.wav"
-    ff(*base, "-filter_complex", ";".join(filters), "-map", output, "-c:a", "pcm_f32le", path)
+    ff(*base, "-filter_complex", ";".join(filters), "-map", "[out]", "-c:a", "pcm_f32le", path)
     require(int(probe(path)["streams"][0]["duration_ts"]) == t.samples, "Scene sample drift")
     return path
 
@@ -643,7 +868,18 @@ def audio_qa(path, frames):
     return {"LUFS": integrated, "dBTP": peak, "frames": frames, "samples": frames*SPF}
 
 
-def master_audio(folder, tracks, music, frames, beats):
+def freeze_filter(drops):
+    # FFmpeg evaluates aeval per sample. Smooth both edges of the silent interval.
+    if not drops:
+        return ""
+    gains = []
+    for start, duration in drops:
+        a, b = round(start * HZ), round((start + duration) * HZ)
+        gains.append(f"clip(max(({a}-n)/960,(n-{b})/4800),0,1)")
+    return ",aeval='val(ch)*" + "*".join(gains) + "':c=stereo"
+
+
+def master_audio(folder, tracks, music, frames, beats, drops=()):
     samples = frames * SPF
     length = frames/FPS
     source = seconds(music)
@@ -663,7 +899,7 @@ def master_audio(folder, tracks, music, frames, beats):
     dips = "".join(f",volume='if(between(t,{max(0,b-.2):.6f},{b+.25:.6f}),"
                    f"0.35+0.65*min(1,abs(t-{b:.6f})/0.2),1)':eval=frame" for b in beats)
     graph += [
-        f"{bed}{audio_filter(samples)},volume=-25dB{dips},"
+        f"{bed}{audio_filter(samples)},volume=-25dB{dips}{freeze_filter(drops)},"
         f"afade=t=in:d=0.08,afade=t=out:st={length-.22:.6f}:d=0.22[music]",
         "[music][key]sidechaincompress=threshold=0.022:ratio=6:attack=12:release=240[duck]",
         "[fg][duck]amix=inputs=2:normalize=0:duration=first,"
@@ -680,7 +916,7 @@ def master_audio(folder, tracks, music, frames, beats):
        "-c:a", "aac", "-b:a", "192k", "-ar", HZ, "-ac", 2, encoded)
     qa = audio_qa(encoded, frames)
     save(folder / "audio_qa.json", dict(qa, first_pass=first, bgm_sha256=digest(music),
-                                        gain_db=-25, dialogue=1.0, sfx=0.8, dip_times=beats))
+                                        gain_db=-25, dialogue=1.0, sfx=0.8, dip_times=beats, freeze_drops=drops))
     return encoded
 
 
@@ -701,7 +937,7 @@ def picture(source, scene, t, folder, hit):
     n = t.frames
     filters = ["fps=24", "scale=720:1280:flags=lanczos", "setsar=1", "settb=AVTB",
                f"setpts=(PTS-STARTPTS)*{n}/{t.duration*FPS}", "fps=24",
-               "tpad=stop_mode=clone:stop=1", f"trim=end_frame={n}"]
+               "tpad=stop_mode=clone:stop=3", f"trim=end_frame={n}", "settb=1/24", "setpts=N"]
     if scene["kind"] == "chase":
         sweep = f"n/{n-1}" if scene["runner"] == scene["cast"][1] else f"1-n/{n-1}"
         filters += ["scale=806:1434:flags=lanczos", f"crop=720:1280:'86*({sweep})':77"]
@@ -717,11 +953,25 @@ def picture(source, scene, t, folder, hit):
                        "d=1:s=720x1280:fps=24")
         if hit:
             filters.append(f"drawbox=c=white@0.3:t=fill:enable='eq(n,{f})'")
+    # J: reveal the incoming picture late. L: leave the outgoing picture early.
+    # Trim the hidden frames and extend only the adjacent silent handle. No
+    # ripple edit: retained talking frames keep their absolute sample positions.
+    start, end = scene["cut_in"], scene["cut_out"]
+    if start or end:
+        filters += [f"trim=start_frame={max(0,start)}:end_frame={n+min(0,end)}", "setpts=PTS-STARTPTS",
+                    f"tpad=start_mode=clone:start={max(0,-start)}:stop_mode=clone:stop={max(0,end)}"]
+    n += end - start
+    # tpad can inherit the original EOF timestamp after trim. Rebuild PTS
+    # from frame indices and forbid muxer-driven frame duplication.
+    filters += ["tpad=stop_mode=clone:stop=2", "settb=1/24", "setpts=N", "fps=24"]
     dest = folder / "paced.mp4"
     ff("-i", source, "-map", "0:v:0", "-an", "-vf", ",".join(filters), "-c:v", "libx264",
        "-threads", 4, "-crf", 15, "-preset", "veryfast", "-pix_fmt", "yuv420p",
-       "-video_track_timescale", 24000, dest)
-    require(int(probe(dest)["streams"][0]["nb_frames"]) == n, "Paced video frame count drift")
+       "-frames:v", n, "-r", FPS, "-bf", 0, "-video_track_timescale", 24000, dest)
+    stream = probe(dest)["streams"][0]
+    actual = int(stream["nb_frames"])
+    require(stream["avg_frame_rate"] == "24/1", "Paced timestamps drifted")
+    require(actual == n, f"Paced video frame count drift ({actual} vs {n})")
     return dest
 
 
@@ -749,7 +999,7 @@ def assemble(m, registry, root, *, fixture=False, audio_only=False, test_logo=No
     plans = []
     for scene in m["scenes"]:
         folder = root / f"scene_{scene['scene_id']:03d}"
-        folder.mkdir()
+        folder.mkdir(exist_ok=True)
         plans.append((scene, folder, audio_plan(scene, registry, folder, fixture=fixture)))
     total = sum(plan[0].frames for _, _, plan in plans)
     if fixture:
@@ -760,11 +1010,11 @@ def assemble(m, registry, root, *, fixture=False, audio_only=False, test_logo=No
         if music.parent != root:
             music = Path(shutil.copyfile(music, root / music.name))
     clips, tracks, beats, uploaded = [], [], [], {}
-    frame = 0
+    frame, drops, cuts = 0, [], []
     for scene, folder, plan in plans:
         t = plan[0]
         impact = scene["kind"] == "impact"
-        confirmed = t.at is not None
+        confirmed = bool(plan[3])
         if not audio_only:
             if fixture:
                 source = folder / "bars.mp4"
@@ -780,12 +1030,27 @@ def assemble(m, registry, root, *, fixture=False, audio_only=False, test_logo=No
                     if not confirmed:
                         event("uncertain impact omitted, review required", scene=scene["scene_id"])
             clips.append(picture(source, scene, t, folder, impact and confirmed))
-        tracks.append(foreground(folder, plan, confirmed))
+        tracks.append(foreground(folder, plan, confirmed, scene))
         if confirmed:
-            beats.append(frame/FPS + t.at/t.speed)
+            for _, at, drop in plan[3]:
+                stamp = frame / FPS + round(at / t.speed * HZ) / HZ
+                if drop:
+                    drops.append((stamp, drop))
+                else:
+                    beats.append(stamp)
         frame += t.frames
-    audio = master_audio(root, tracks, music, total, beats)
-    if not audio_only:
+        if scene["cut_out"]:
+            cuts.append(dict(audio_frame=frame, picture_frame=frame+scene["cut_out"]))
+    save(root / "cuts.json", cuts)
+    audio = master_audio(root, tracks, music, total, beats, drops)
+    if audio_only:
+        preview = root / "audio-preview.mp3"
+        ff("-i", audio, "-c:a", "libmp3lame", "-b:a", "192k", preview)
+        require(abs(seconds(preview) - total/FPS) < .1, "Preview duration drift")
+        measure = loudness(preview)
+        require(-16.5 <= float(measure["input_i"]) <= -12 and float(measure["input_tp"]) <= -1,
+                "Preview outside loudness/peak gate")
+    else:
         master_video(root, clips, audio, total, test_logo or catalog.WATERMARK, fixture)
     return total
 
@@ -793,10 +1058,12 @@ def assemble(m, registry, root, *, fixture=False, audio_only=False, test_logo=No
 
 def delivery_manifest(m, table):
     import telegram_delivery_v21 as telegram
-    cast = sorted({n for scene in m["scenes"] for n in scene["cast"]})
-    # v21 dispatches on an integer version floor. Identity is bound to reel_id in the receipt.
+    cast = sorted({n for scene in m["scenes"] for n in scene["cast"]} |
+                  {s["offscreen_voice"]["speaker"] for s in m["scenes"] if s.get("offscreen_voice")})
+    # v21 validates the Full HD finish. The separately verified 720p master
+    # is the original downloadable artifact. Both versions must pass QA.
     payload = {"reel": 21, "reel_id": m["reel_id"], "cast": cast,
-               "final_dimensions": [720, 1280],
+               "final_dimensions": [1080, 1920], "master_dimensions": [720, 1280],
                "telegram_delivery": {"schema_version": 2, "editorial_review": True,
                                      "public_names": {k: table[k]["public_name"] for k in cast},
                                      "titles": dict(zip(telegram.PLATFORMS, m["telegram_titles"]))}}
@@ -827,13 +1094,15 @@ def telegram_rights():
 
 
 def identity(path):
-    return {"repo": os.getenv("GITHUB_REPOSITORY"), "run": os.getenv("GITHUB_RUN_ID"),
+    return {"mode": os.getenv("RUN_MODE", "dry_run"), "resume": os.getenv("RESUME_RUN_ID", ""),
+            "legacy": digest(LEGACY), "repo": os.getenv("GITHUB_REPOSITORY"), "run": os.getenv("GITHUB_RUN_ID"),
             "commit": os.getenv("GITHUB_SHA"), "manifest": digest(path), "registry": digest(REGISTRY),
             "engine": digest(Path(__file__)), "rules": RULES_BLOB, "model": MODEL, "lip_sync": SYNC}
 
 
 def manual_job(binding):
-    require(binding["repo"] == "sagarahir7755-stack/pentatoon-automation"
+    require(binding["mode"] in ("audio_preview", "full_paid")
+            and binding["repo"] == "sagarahir7755-stack/pentatoon-automation"
             and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
             and os.getenv("GITHUB_REF") == "refs/heads/main"
             and os.getenv("GITHUB_RUN_ATTEMPT") == "1" and os.getenv("REEL_PRO_APPROVED") == "true"
@@ -852,7 +1121,7 @@ def preflight(m, registry, table, binding, pins_only):
     if os.environ.get("GITHUB_ACTIONS") == "true":
         require(not any(os.getenv(k) for k in PROVIDER_KEYS + DELIVERY_KEYS),
                 "Preflight must run without provider or Telegram credentials")
-    print("Secret contract: " + ", ".join(PROVIDER_KEYS + DELIVERY_KEYS) + " (presence checked at gated steps)")
+    print("Provider and delivery secret bindings verified offline")
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         frames = assemble(m, registry, folder, fixture=True, audio_only=pins_only)
@@ -862,11 +1131,13 @@ def preflight(m, registry, table, binding, pins_only):
             BUILD.mkdir(parents=True, exist_ok=True)
             save(BUILD / "preflight.json", binding)
             shutil.copyfile(folder / "audio_qa.json", BUILD / "fixture_audio_qa.json")
+            shutil.copyfile(folder / "cuts.json", BUILD / "fixture_cuts.json")
     print(f"OFFLINE {'GIT-PINS + AUDIO' if pins_only else 'FULL'} PREFLIGHT PASS, {frames} fixture frames. "
           "No API requests or delivery.")
 
 
 def run():
+    global progress
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--manifest", "--manifest-path", default=TEMPLATE)
     parser.add_argument("--git-pins-only", action="store_true", help="Restricted dry audit only. Cannot approve spend.")
@@ -885,6 +1156,11 @@ def run():
     path = ROOT / args.manifest
     m, registry = read(path), read(REGISTRY)
     binding = identity(path)
+    require(binding["mode"] in ("dry_run", "audio_preview", "full_paid")
+            and (not binding["resume"] or re.fullmatch(r"[1-9][0-9]{0,19}", binding["resume"])),
+            "Invalid run mode or source run")
+    preview = binding["mode"] == "audio_preview"
+    output = PREVIEW if preview else FINAL
     if not args.dry_run:
         manual_job(binding)
         require(read(BUILD / "preflight.json") == binding, "Missing or stale full offline gate")
@@ -899,13 +1175,28 @@ def run():
     if args.deliver_artifact:
         import telegram_delivery_v21 as telegram
         check_secrets(DELIVERY_KEYS)
-        require(FINAL.is_file() and read(BUILD / "verified.json") == dict(binding, final=digest(FINAL)),
+        require(output.is_file() and not output.is_symlink()
+                and read(BUILD / "verified.json") == dict(binding, final=digest(output)),
                 "Unverified or changed final artifact")
-        telegram.deliver(payload, FINAL, BUILD, os.environ["TELEGRAM_TOKEN"],
-                         os.environ["TELEGRAM_CHAT_ID"], artifact_url=os.getenv("FINAL_ARTIFACT_URL"))
+        url = telegram.artifact_download_url(os.getenv("FINAL_ARTIFACT_URL"), binding["repo"], binding["run"])
+        if preview:
+            journal = BUILD / "telegram_delivery.json"
+            require(not journal.exists(), "Preview delivery already attempted")
+            save(journal, {"status": "attempted_not_confirmed"})
+            result = request("POST", "https://api.telegram.org/bot" + os.environ["TELEGRAM_TOKEN"]
+                             + "/sendMessage", payload={"chat_id": os.environ["TELEGRAM_CHAT_ID"],
+                                                        "text": url, "link_preview_options": {"is_disabled": True}})
+            require(result.get("ok") and result["result"]["message_id"], "Preview delivery failed")
+            save(journal, {"status": "confirmed", "message_id": result["result"]["message_id"]})
+        else:
+            polish = BUILD / "polish_1080.mp4"
+            require(read(polish.with_suffix(".qa.json"))["sha256"] == digest(polish),
+                    "Changed Full HD finish")
+            telegram.deliver(payload, FINAL, BUILD, os.environ["TELEGRAM_TOKEN"],
+                             os.environ["TELEGRAM_CHAT_ID"], artifact_url=url)
         return
     for scene in m["scenes"]:
-        speaker = scene["speaker"]
+        speaker = scene["speaker"] or scene.get("offscreen_voice", {}).get("speaker")
         require(not speaker or not table[speaker]["voice_id"].startswith("REPLACE_"),
                 "Assign all speaking character voice IDs in config/voices.json before spending")
     if args.check_delivery:
@@ -913,14 +1204,16 @@ def run():
         save(BUILD / "permissions.json", binding)
         return
     require(read(BUILD / "permissions.json") == binding, "Delivery preflight missing")
-    check_secrets(PROVIDER_KEYS)
-    import fal_client
-    require(callable(fal_client.upload_file), "fal client upload missing")
+    check_secrets(("ELEVENLABS_API_KEY",) if preview else PROVIDER_KEYS)
+    if not preview:
+        import fal_client
+        require(callable(fal_client.upload_file), "fal client upload missing")
+    progress = Progress(binding)
     (BUILD / "submitted.lock").touch(exist_ok=False)
     shutil.copyfile(path, BUILD / "manifest.json")
-    frames = assemble(m, registry, BUILD)
-    save(BUILD / "verified.json", dict(binding, final=digest(FINAL)))
-    event("Final MP4 and audio QA passed", frames=frames)
+    frames = assemble(m, registry, BUILD, audio_only=preview)
+    save(BUILD / "verified.json", dict(binding, final=digest(output)))
+    event("Master and audio QA passed", frames=frames)
 
 
 if __name__ == "__main__":
