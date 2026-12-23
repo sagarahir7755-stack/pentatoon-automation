@@ -73,7 +73,7 @@ REQUIRED = set("scene_id kind characters background background_crop_mode speed_m
 
 
 class Invalid(Exception):
-    """Only constant, non-sensitive validation messages are printable."""
+    """Only non-sensitive validation messages or sanitized fal details are printable."""
 
 
 class Rejected(Invalid):
@@ -840,6 +840,50 @@ def direction(s, t):
     return prompt
 
 
+def fal_error_detail(response):
+    """Extract only short, single-line fal validation messages. Never dump the response."""
+    def messages(value, depth=0):
+        if depth > 4:
+            return
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, list):
+            for item in value[:4]:
+                yield from messages(item, depth + 1)
+        elif isinstance(value, dict):
+            for key in ("detail", "message", "msg"):
+                if key in value:
+                    yield from messages(value[key], depth + 1)
+
+    try:
+        data = bytearray()
+        for chunk in response.iter_content(8192):
+            if len(data) + len(chunk) > 65536:
+                return ""
+            data.extend(chunk)
+        body = json.loads(data)
+        if not isinstance(body, dict):
+            return ""
+        reasons = []
+        for line in messages({"detail": body.get("detail"), "message": body.get("message")}):
+            line = " ".join("".join(c if c.isprintable() else " " for c in line).split())
+            for key in PROVIDER_KEYS + DELIVERY_KEYS:
+                secret = os.getenv(key)
+                if secret:
+                    line = line.replace(secret, "[redacted]")
+            line = re.sub(r"(?i)(?:https?://|data:|www\.)\S+", "[redacted]", line)
+            # Cut off echoed credentials, header dumps and signed query parameters.
+            line = re.split(r"(?i)\b(?:headers?|authorization|bearer|cookie|key|api[_ -]?key|fal[_ -]?key|"
+                            r"[\w-]*token|password|secret|signature)\b|\b[\w-]+-[\w-]+\s*:|::|[{}?&]", line, 1)[0]
+            line = re.sub(r"[\w+/=-]{32,}", "[redacted]", line).strip()
+            if line and line not in reasons:
+                reasons.append(line)
+        return " | ".join(reasons)[:400]
+    except Exception:
+        # A malformed or unreadable error must not mask the HTTP status.
+        return ""
+
+
 def request(method, url, *, headers=None, payload=None, target=None, music=False):
     """One HTTP operation. No redirect, automatic POST retry, URL or response-body logging."""
     import requests
@@ -850,8 +894,16 @@ def request(method, url, *, headers=None, payload=None, target=None, music=False
             if music and response.status_code in (402, 403):
                 event("music unavailable, using approved local track", status=response.status_code)
                 return False
-            if response.status_code in (400, 401, 402, 403, 404, 422, 429):
-                raise Rejected(f"Provider refused HTTP {response.status_code}")
+            if 400 <= response.status_code < 500:
+                reason = f"Provider refused HTTP {response.status_code}"
+                host = urlparse(url).hostname or ""
+                if host in ("queue.fal.run", "fal.media") or host.endswith(".fal.media"):
+                    detail = fal_error_detail(response)
+                    if detail:
+                        reason += f" — {detail}"
+                if response.status_code in (400, 401, 402, 403, 404, 422, 429):
+                    raise Rejected(reason)
+                raise Invalid(reason)
             require(200 <= response.status_code < 300, f"Provider returned HTTP {response.status_code}")
             if target is None:
                 return response.json()
