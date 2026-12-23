@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_multilingual_v2",
+  "defaults": {"stability": 0.36, "similarity_boost": 0.78, "style": 0.74, "use_speaker_boost": true},
+  "presets": {
+    "normal": {},
+    "angry": {"stability": 0.30, "style": 0.82},
+    "shocked": {"stability": 0.28, "style": 0.85},
+    "smug": {"stability": 0.42, "style": 0.76},
+    "panicked": {"stability": 0.26, "style": 0.84},
+    "sarcastic": {"stability": 0.44, "style": 0.72},
+    "whisper": {"stability": 0.52, "style": 0.32, "use_speaker_boost": false},
+    "celebrating": {"stability": 0.29, "style": 0.88}
+  }
+}

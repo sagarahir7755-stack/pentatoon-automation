@@ -1,4 +1,4 @@
-name: PentaToon Seedance + ElevenLabs Core
+name: PentaToon Studio Engine v2.0
 
 on:
   workflow_dispatch:
@@ -9,9 +9,9 @@ on:
         type: string
         default: reels/template_seedance_reel.json
       run_mode:
-        description: Offline check, ElevenLabs preview or complete reel
+        description: Offline check, free voice list, paid audio storyboard or complete reel
         type: choice
-        options: [dry_run, audio_preview, full_paid]
+        options: [dry_run, list_voices, audio_preview, full_paid]
         required: true
         default: dry_run
       resume_run_id:
@@ -20,10 +20,15 @@ on:
         required: false
         default: ''
       regenerate_scenes:
-        description: "Full repair only. Enter scene IDs e.g. 2,3 including linked successors and a resume run ID above."
+        description: "Optional explicit scene repair e.g. 2,3. Include linked successors and resume run ID."
         type: string
         required: false
         default: ''
+      allow_auto_voices:
+        description: Explicitly allow unapproved automatic voices for this run
+        required: true
+        type: boolean
+        default: false
       approve_paid:
         description: Approve costs and Telegram delivery for the selected paid mode
         required: true
@@ -49,12 +54,13 @@ jobs:
     env:
       PYTHONUNBUFFERED: '1'
       RUN_MODE: ${{ inputs.run_mode }}
+      ALLOW_AUTO_VOICES: ${{ inputs.allow_auto_voices }}
       REGENERATE_SCENES: ${{ inputs.regenerate_scenes }}
       RESUME_RUN_ID: ${{ inputs.resume_run_id }}
       MANIFEST_PATH: ${{ inputs.manifest_path }}
       FAL_MODEL_ENDPOINT: ${{ vars.FAL_MODEL_ENDPOINT }}
       FAL_LIPSYNC_ENDPOINT: ${{ vars.FAL_LIPSYNC_ENDPOINT }}
-      RULES_BLOB: 4828fb6fd1b1b80621183eb674711c554130b7a6
+      RULES_BLOB: 6a44b113aa8dd980abd1c00df3455e74ebdc3760
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,22 +75,41 @@ jobs:
           printf '%s\n' 'Preparing offline checks' > build/seedance/preflight.log
           test "$(git hash-object PRODUCTION_RULES.md)" = "$RULES_BLOB"
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-          python -m pip install --quiet requests Pillow numpy fal-client==1.1.1
-          python -m py_compile core/generate_seedance_reel.py
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --quiet requests Pillow numpy PyYAML fal-client==1.1.1
+          python -m compileall -q .
+          python -m unittest discover -s tests -p test_studio_v2.py
+          python -m unittest test_pentatoon_v2_extensions
+          python telegram_delivery_v21.py --self-test
+          python telegram_delivery.py --self-test
       - name: Free preflight with canonical media decode, audio QA and mock delivery
+        if: inputs.run_mode != 'list_voices'
         run: |
           set -euo pipefail
           python core/generate_seedance_reel.py --dry-run --manifest "$MANIFEST_PATH" 2>&1 | tee -a build/seedance/preflight.log
       - name: Show shot routing and selected repair scope
+        if: inputs.run_mode != 'list_voices'
         run: cat build/seedance/shot_plan.md >> "$GITHUB_STEP_SUMMARY"
+      - name: List account voices without TTS or video generation
+        if: inputs.run_mode == 'list_voices'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python core/generate_seedance_reel.py --list-voices
+      - name: Save available voice catalog
+        if: inputs.run_mode == 'list_voices'
+        uses: actions/upload-artifact@v4
+        with:
+          name: available-voices
+          path: build/seedance/available_voices.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Require explicit approval for either paid mode
-        if: inputs.run_mode != 'dry_run' && !inputs.approve_paid
+        if: (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid') && !inputs.approve_paid
         run: |
           echo "Select approve_paid for preview or full production."
           exit 1
       - name: Verify source workflow and download only the requested recovery archive
-        if: inputs.approve_paid && inputs.run_mode != 'dry_run' && inputs.resume_run_id != ''
+        if: inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid') && inputs.resume_run_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -107,7 +132,7 @@ jobs:
           jq -n --arg run "$RESUME_RUN_ID" --arg commit "$commit" --arg id "$id" --arg sha256 "$sha" \
             '{run:$run,commit:$commit,id:$id,sha256:$sha256}' > build/resume.json
       - name: Check posting rights and voice assignments before billing
-        if: inputs.approve_paid && inputs.run_mode != 'dry_run'
+        if: inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid')
         env:
           REEL_PRO_APPROVED: 'true'
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -116,7 +141,7 @@ jobs:
           set -euo pipefail
           python core/generate_seedance_reel.py --check-delivery --manifest "$MANIFEST_PATH" 2>&1 | tee build/seedance/permissions.log
       - name: Restore approved instrumental cache
-        if: inputs.approve_paid && inputs.run_mode != 'dry_run'
+        if: inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid')
         uses: actions/cache/restore@v4
         with:
           path: .seedance-music
@@ -141,16 +166,20 @@ jobs:
           python core/generate_seedance_reel.py --approve-paid --manifest "$MANIFEST_PATH" 2>&1 | tee build/seedance/production.log
       - name: Upload verified preview or original master
         id: final_artifact
-        if: inputs.approve_paid && inputs.run_mode != 'dry_run'
+        if: inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid')
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.run_mode == 'audio_preview' && 'audio-preview-mp3' || 'final-reel-mp4' }}
-          path: ${{ inputs.run_mode == 'audio_preview' && 'build/seedance/audio-preview.mp3' || 'build/seedance/final.mp4' }}
+          name: ${{ inputs.run_mode == 'audio_preview' && 'audio-preview-storyboard' || 'final-reel-mp4' }}
+          path: |
+            ${{ inputs.run_mode == 'audio_preview' && 'build/seedance/audio-preview.*' || 'build/seedance/final.mp4' }}
+            build/seedance/final_720.mp4
+            build/seedance/qa_report.json
+            build/seedance/qa_contact_sheet.jpg
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
       - name: Deliver authenticated link with titles for full reels only
-        if: inputs.approve_paid && inputs.run_mode != 'dry_run' && steps.final_artifact.outcome == 'success'
+        if: inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid') && steps.final_artifact.outcome == 'success'
         env:
           REEL_PRO_APPROVED: 'true'
           FINAL_ARTIFACT_URL: ${{ steps.final_artifact.outputs.artifact-url }}
@@ -171,7 +200,7 @@ jobs:
           retention-days: 3
           if-no-files-found: warn
       - name: Save verified music for later manual runs
-        if: always() && inputs.approve_paid && inputs.run_mode != 'dry_run' && hashFiles('.seedance-music/*.json') != ''
+        if: always() && inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid') && hashFiles('.seedance-music/*.json') != ''
         uses: actions/cache/save@v4
         with:
           path: .seedance-music

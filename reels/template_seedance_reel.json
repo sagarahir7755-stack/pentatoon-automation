@@ -1,163 +1,259 @@
 {
-  "reel_id": "seedance_jalebi_template",
+  "schema_version": 2,
+  "reel_id": "studio_v2_samosa_sample",
   "mid_action_hook": true,
+  "target_duration_sec": 25.5,
+  "watermark": true,
   "bgm_config": {
-    "source": "elevenlabs",
+    "source": "repository",
     "fallback": "bgm/cartoon_comedy_1.mp3"
   },
   "telegram_titles": [
-    "Jalebi Ka Chowkidar",
-    "Mithai Gayi Kahaan",
-    "Eddie Ki Meethi Duty"
+    "Samosa Nikla Namoona",
+    "Khushboo Bhi Udhaar Ki",
+    "Plate To Ghar Le Chalo"
   ],
+  "prop_locks": {
+    "samosa": "EXACTLY ONE golden triangular samosa-shaped display sample on the same plate. It is a clay sample from the beginning; the twist reveals its material, never changes its shape, count or color.",
+    "steel_plate": "EXACTLY ONE circular steel plate firmly held by Taklubos on the RIGHT throughout; never change owner or spawn a stand."
+  },
   "asset_pins": {
-    "characters/eddie.png": "e12f093b409f31a5e270ab974d33988babe19890d269bc7eb6dbe254ea46f425",
-    "characters/pentabro.png": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee",
+    "characters/romanbhau.png": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
+    "characters/taklubos.png": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43",
     "backgrounds/village_bg.png": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8",
-    "bgm/cartoon_comedy_1.mp3": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8",
-    "characters/gatar.png": "62bc1ee3a1ce511465a075df68070fc2bb85f948a2018de1ef90da597847d8ad"
+    "bgm/cartoon_comedy_1.mp3": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8"
   },
   "scenes": [
     {
       "scene_id": 1,
-      "kind": "dialogue",
+      "archetype": "hook",
+      "action_type": "dialogue",
       "characters": [
-        "pentabro.png",
-        "eddie.png"
+        "romanbhau.png",
+        "taklubos.png"
       ],
       "background": "village_bg.png",
-      "background_crop_mode": "A",
-      "speed_mode": "normal",
-      "speaker": "pentabro",
-      "dialogue": "अरे एडी, हमरी जलेबी कहाँ गई रे?",
-      "singing": false,
-      "fallback_duration": 4,
-      "visual_prompt": "Already mid-turn on the left, masked PentaBro tips his empty steel plate toward Eddie on the right. PentaBro talks through lively shoulder and wrist gestures, mask unchanged. Eddie hides sticky fingertips behind his back and raises one eyebrow, lips sealed.",
-      "sfx_prompt": "",
-      "sfx_timing": null,
-      "allow_fourth_wall": false,
-      "voice_override": {
-        "stability": 0.5,
-        "similarity_boost": 0.82,
-        "style": 0.22
+      "location_id": "village_road",
+      "background_crop_mode": "crop_a",
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
       },
-      "video_tier": "standard",
-      "chain_from_prev_last_frame": false,
-      "offscreen_only": false,
-      "lipsync_mode": "off",
+      "speaker": "romanbhau",
+      "dialogue": "Babua, ek samose ke liye itna bada jashn kyon?",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "normal",
+      "target_duration_sec": 4.5,
+      "lipsync_mode": "v3",
+      "continuity_from_prev": false,
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "visual_prompt": "Already mid-turn on the left, Romanbhau lifts an eyebrow and gestures toward the single triangular golden samosa on Taklubos steel plate at the right. Taklubos raises the plate proudly while keeping his listening mouth closed and both boots grounded.",
       "j_cut_sec": 0.0,
-      "l_cut_sec": 0.0
+      "l_cut_sec": 0.0,
+      "tts_text": "बबुआ, एक समोसे के लिए इतना बड़ा जश्न क्यों?",
+      "mid_action_hook": true,
+      "hook_at_sec": 0.15
     },
     {
       "scene_id": 2,
-      "kind": "dialogue",
+      "archetype": "dialogue",
+      "action_type": "dialogue",
       "characters": [
-        "pentabro.png",
-        "eddie.png"
+        "romanbhau.png",
+        "taklubos.png"
       ],
       "background": "village_bg.png",
-      "background_crop_mode": "B",
-      "speed_mode": "normal",
-      "speaker": "eddie",
-      "dialogue": "पेट में रख दी भइया, बाहर चींटी लग जाती!",
-      "singing": false,
-      "fallback_duration": 4,
-      "visual_prompt": "Medium close-up of Eddie on the right over PentaBro's left-side shoulder. Only Eddie's face is visible. He glances at the same empty steel plate, meets PentaBro's gaze and pats his belly during the line. His brow lifts and his hand follows through as he finishes.",
-      "sfx_prompt": "",
-      "sfx_timing": null,
+      "location_id": "village_road",
+      "background_crop_mode": "crop_b",
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
+      },
+      "speaker": "taklubos",
+      "dialogue": "Hamra samosa khaas hai, iski khushboo se pet bhar jaata hai!",
       "allow_fourth_wall": false,
+      "shot_type": "low_angle_hero",
+      "emotion": "smug",
+      "target_duration_sec": 4.5,
+      "lipsync_mode": "v3",
+      "continuity_from_prev": true,
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "visual_prompt": "Taklubos stands proudly on the right with the same steel plate held securely at chest height. He presents the single crisp triangular samosa with a small theatrical wrist gesture. Romanbhau stays left, silently studying the pastry with curious raised eyebrows.",
       "j_cut_sec": 0.0,
       "l_cut_sec": 0.0,
-      "video_tier": "standard",
-      "chain_from_prev_last_frame": true,
-      "offscreen_only": false,
-      "lipsync_mode": "v3"
+      "tts_text": "हमरा समोसा खास है, इसकी खुशबू से पेट भर जाता है!",
+      "story_beat": "escalation"
     },
     {
       "scene_id": 3,
-      "kind": "impact",
+      "archetype": "dialogue",
+      "action_type": "walk",
       "characters": [
-        "pentabro.png",
-        "eddie.png"
+        "romanbhau.png",
+        "taklubos.png"
       ],
       "background": "village_bg.png",
-      "background_crop_mode": "A",
-      "speed_mode": "normal",
-      "speaker": null,
-      "dialogue": "",
-      "singing": false,
-      "fallback_duration": 4,
-      "visual_prompt": "PentaBro keeps the empty steel plate low in his left hand. His open right palm makes one light staged slap against Eddie's cheek and pulls away. Eddie turns with the motion, blinks hard and steps back into balance. Normal cheeks throughout, unchanged skin color and proportions. Both hands relax naturally.",
-      "sfx_prompt": "One brief dry soft palm slap on contact, no squeak, bell or voices.",
-      "sfx_timing": 1.3,
-      "allow_fourth_wall": false,
-      "actor": "pentabro",
-      "video_tier": "standard",
-      "chain_from_prev_last_frame": true,
-      "offscreen_only": false,
-      "camera_fx": {
-        "type": "impact_shake",
-        "at_sec": 1.3,
-        "duration_sec": 0.32,
-        "intensity": 12
+      "location_id": "village_road",
+      "background_crop_mode": "crop_a",
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
       },
-      "visual_beat": {
-        "kind": "impact",
-        "at_sec": 1.3,
-        "action": "PentaBro's right palm briefly meets Eddie's cheek. Eddie turns immediately with the contact."
-      }
+      "speaker": "romanbhau",
+      "dialogue": "Kahe babua, phir daam bhi sirf khushboo ke hi loge na?",
+      "allow_fourth_wall": false,
+      "shot_type": "over_the_shoulder",
+      "emotion": "sarcastic",
+      "target_duration_sec": 4.5,
+      "lipsync_mode": "v3",
+      "continuity_from_prev": false,
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "visual_prompt": "Romanbhau takes two small grounded steps from left toward center without passing Taklubos on the right, then points playfully at his own empty pocket. His arms swing naturally as nearby dirt shifts with parallax. Taklubos keeps the same plate steady and listens silently.",
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "tts_text": "काहे बबुआ, फिर दाम भी सिर्फ खुशबू के ही लोगे ना?",
+      "story_beat": "escalation",
+      "travel_direction": "left_to_right"
     },
     {
       "scene_id": 4,
-      "kind": "chase",
+      "archetype": "slapstick",
+      "action_type": "slapstick",
       "characters": [
-        "pentabro.png",
-        "eddie.png"
+        "romanbhau.png",
+        "taklubos.png"
       ],
       "background": "village_bg.png",
-      "background_crop_mode": "B",
-      "speed_mode": "chase",
+      "location_id": "village_road",
+      "background_crop_mode": "crop_b",
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
+      },
       "speaker": null,
       "dialogue": "",
-      "singing": false,
-      "fallback_duration": 5,
-      "visual_prompt": "PentaBro clutches the empty plate low in his left hand as he pursues Eddie toward the right. Eddie races ahead looking frightened. Both head toward the village fence.",
-      "sfx_prompt": "",
-      "sfx_timing": null,
       "allow_fourth_wall": false,
-      "runner": "eddie",
-      "offscreen_voice": {
-        "speaker": "gatar",
-        "dialogue": "अरे भइया, सँभाल के!",
-        "at_sec": 0.25,
-        "volume": 0.78,
-        "distance": "far"
+      "shot_type": "medium_two_shot",
+      "emotion": "shocked",
+      "target_duration_sec": 3.0,
+      "lipsync_mode": "off",
+      "continuity_from_prev": false,
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "visual_prompt": "Romanbhau reaches with his own open hand toward the plate while Taklubos shifts it gently closer to his own chest. Their elbows meet in one playful staged bump and both recoil with exaggerated eyebrows, then regain balance. The triangular pastry remains securely centered on the plate.",
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "story_beat": "escalation",
+      "actor": "romanbhau",
+      "visual_beat": {
+        "at_sec": 1.2,
+        "action": "One playful elbow bump and simultaneous recoil"
       },
-      "video_tier": "fast",
-      "chain_from_prev_last_frame": false,
-      "offscreen_only": true
+      "sfx_events": [
+        {
+          "at_sec": 1.2,
+          "sfx_prompt": "One brief soft wooden comic knock, no voices.",
+          "duration_sec": 0.5
+        }
+      ],
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "at_sec": 1.2
+        }
+      ]
     },
     {
       "scene_id": 5,
-      "kind": "reaction",
+      "archetype": "twist",
+      "action_type": "dialogue",
       "characters": [
-        "pentabro.png",
-        "eddie.png"
+        "romanbhau.png",
+        "taklubos.png"
       ],
       "background": "village_bg.png",
-      "background_crop_mode": "A",
-      "speed_mode": "normal",
-      "speaker": null,
-      "dialogue": "",
-      "singing": false,
-      "fallback_duration": 2,
-      "visual_prompt": "At the fence they skid to a stop on the same marks. Eddie wipes sticky fingers on his own palm, sheepish. PentaBro looks down at the same empty plate in disbelief, lifting it toward Eddie for the opening pose.",
-      "sfx_prompt": "",
-      "sfx_timing": null,
+      "location_id": "village_road",
+      "background_crop_mode": "crop_a",
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
+      },
+      "speaker": "taklubos",
+      "dialogue": "Are babua, yeh to mitti ka namoona nikla, samosa hi nahi!",
       "allow_fourth_wall": false,
-      "video_tier": "fast",
-      "chain_from_prev_last_frame": false,
-      "offscreen_only": false
+      "shot_type": "tight_closeup_reaction",
+      "emotion": "shocked",
+      "target_duration_sec": 4.5,
+      "lipsync_mode": "v3",
+      "continuity_from_prev": true,
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "visual_prompt": "Taklubos tilts the plate just enough to reveal the tiny demonstration tag under the same triangular golden pastry-shaped clay display. Its crisp triangular geometry and golden color remain unchanged. His eyes widen in comic discovery while Romanbhau watches silently from the left edge.",
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "tts_text": "अरे बबुआ, यह तो मिट्टी का नमूना निकला, समोसा ही नहीं!",
+      "bgm_freeze_drop": {
+        "at_sec": 1.0,
+        "sfx_prompt": "Short soft vinyl record scratch then silence, no voice."
+      },
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.2
+        }
+      ]
+    },
+    {
+      "scene_id": 6,
+      "archetype": "punchline",
+      "action_type": "dialogue",
+      "characters": [
+        "romanbhau.png",
+        "taklubos.png"
+      ],
+      "background": "village_bg.png",
+      "location_id": "village_road",
+      "background_crop_mode": "crop_b",
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "taklubos": "RIGHT"
+      },
+      "speaker": "romanbhau",
+      "dialogue": "Budbak, khushboo bhi udhaar ki thi, ab plate to ghar le chalo!",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "sarcastic",
+      "target_duration_sec": 4.5,
+      "lipsync_mode": "v3",
+      "continuity_from_prev": true,
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "visual_prompt": "Romanbhau smiles toward Taklubos rather than the lens and gestures back toward the same plate. Taklubos looks sheepishly at the triangular display sample, with natural breathing and a small head tilt. Both settle into the same positions and plate angle that begin the opening hook.",
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "tts_text": "बुड़बक, खुशबू भी उधार की थी, अब प्लेट तो घर ले चलो!",
+      "loop_to_scene": 1,
+      "camera_fx": [
+        {
+          "type": "punch_in"
+        }
+      ]
     }
   ]
 }

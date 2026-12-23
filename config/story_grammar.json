@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "scene_count": [4, 8],
+  "target_seconds": [18, 35],
+  "recommended_words": [6, 14],
+  "maximum_words": 18,
+  "regional_words": ["budbak", "babua", "sasur", "hamra", "kahe", "ba", "बुड़बक", "बबुआ", "ससुर", "हमरा", "काहे", "बा"],
+  "banned_terms": ["bodyguard", "bodyguards", "police", "cop", "cops", "blood", "kill", "killing", "murder", "gun", "guns", "weapon", "weapons", "John Cena", "Roman Reigns", "Seth Rollins", "Randy Orton", "Dwayne Johnson", "Brock Lesnar", "The Rock", "Undertaker", "Shah Rukh Khan", "Salman Khan"],
+  "archetypes": {
+    "hook": {"target_duration_sec": 4.0, "shot_type": "medium_two_shot", "energy": "instant mid-action reveal"},
+    "dialogue": {"target_duration_sec": 4.0, "shot_type": "over_the_shoulder", "energy": "expressive conversational gestures"},
+    "reaction": {"target_duration_sec": 2.5, "shot_type": "tight_closeup_reaction", "energy": "fast readable eyebrow response"},
+    "slapstick": {"target_duration_sec": 3.0, "shot_type": "medium_two_shot", "energy": "one crisp playful contact and recovery"},
+    "chase": {"target_duration_sec": 3.0, "shot_type": "side_profile_track", "energy": "instant full-speed lateral motion"},
+    "twist": {"target_duration_sec": 4.0, "shot_type": "tight_closeup_reaction", "energy": "surprise prop reveal"},
+    "punchline": {"target_duration_sec": 4.0, "shot_type": "medium_two_shot", "energy": "sharp payoff with loopable gesture"}
+  }
+}

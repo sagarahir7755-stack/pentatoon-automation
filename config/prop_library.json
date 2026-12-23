@@ -1,0 +1,6 @@
+{
+  "samosa": {"aliases": ["samosa", "समोसा", "समोसे"], "geometry": "flat crispy triangular pyramid fried pastry with three crisp edges; NEVER round momo, dumpling or potli; retain its triangular silhouette after a scripted bite"},
+  "laddoo": {"aliases": ["laddoo", "laddu", "लड्डू"], "geometry": "round bright orange-red sweet ball with grainy besan texture; never pastry, fruit or dumpling"},
+  "steel_plate": {"aliases": ["steel plate", "steel_plate", "थाली"], "geometry": "shallow circular stainless-steel plate resting firmly in its owner's grip or solidly on dirt ground; NEVER floating or levitating; NEVER on unrequested picnic tables or stands"},
+  "jalebi": {"aliases": ["jalebi", "जलेबी"], "geometry": "flat golden-orange fried spiral with visible open loops; preserve spiral shape, never fruit or a round sweet ball"}
+}

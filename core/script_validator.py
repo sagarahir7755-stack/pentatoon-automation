@@ -1,0 +1,153 @@
+"""Strict v2 story, language, cue, prop and spatial preflight. No network."""
+from __future__ import annotations
+from copy import deepcopy
+import re
+from core.studio_common import ROOT, require, number, read_json
+from core.camera_director import validate_camera
+from core.motion_rules import validate_motion
+
+GRAMMAR = read_json(ROOT / 'config/story_grammar.json')
+PROPS = read_json(ROOT / 'config/prop_library.json')
+PRONUNCIATION = read_json(ROOT / 'config/pronunciation_map.json')['replacements']
+
+
+def phonetic_text(text):
+    for source, target in sorted(PRONUNCIATION.items(), key=lambda x: -len(x[0])):
+        text = re.sub(r'(?<!\w)' + re.escape(source) + r'(?!\w)', target, text, flags=re.I)
+    return text
+
+
+def lint_prompt(scene, prop_locks):
+    prompt = scene.get('visual_prompt', '')
+    require(isinstance(prompt, str) and 25 <= len(prompt.split()) <= 250, 'visual_prompt requires 25–250 words')
+    # Lint author input, not the compiler's trusted negative exclusion clauses.
+    text = ' '.join([prompt, scene.get('dialogue', ''), scene.get('tts_text', ''),
+                     scene.get('visual_beat', {}).get('action', '')])
+    for term in GRAMMAR['banned_terms']:
+        require(not re.search(r'(?i)(?<!\w)' + re.escape(term) + r'(?!\w)', text), 'Prohibited scene term: ' + term)
+    require(not re.search(r'(?i)gandu|@(?:Image|Video|Audio)\d|https?://|real.person|celebrity|wrestler', text), 'Unsafe identity or reference override')
+    require(not re.search(r'(?i)(?:look|stare|wink|speak)\w* (?:directly )?(?:at|into|to) (?:the )?(?:camera|lens|viewer)', prompt), 'Fourth-wall direction prohibited')
+    selected = set(scene.get('props', []))
+    locks = {**prop_locks, **scene.get('prop_locks', {})}
+    require(selected <= locks.keys(), 'Unknown scene prop lock')
+    for key, rule in PROPS.items():
+        if any(re.search(r'(?i)(?<!\w)' + re.escape(alias) + r'(?!\w)', text) for alias in rule['aliases']):
+            require(key in locks, 'Unlocked recurring food/prop: ' + key)
+            selected.add(key)
+    for key in selected:
+        require(key in PROPS, 'Add a reviewed geometry definition to config/prop_library.json: ' + key)
+        require(isinstance(locks[key], str) and 8 <= len(locks[key]) <= 600, 'Prop needs count/state/ownership lock')
+        require(not re.search(r'(?i)gandu|@image|https?://', locks[key]), 'Unsafe prop lock')
+    scene['resolved_props'] = {key: {'geometry': PROPS[key]['geometry'], 'state': locks[key]} for key in sorted(selected)}
+
+
+def validate_script(manifest, names):
+    m = deepcopy(manifest)
+    require(m.get('schema_version') == 2, 'Studio requires schema_version: 2')
+    require(re.fullmatch(r'[A-Za-z0-9_-]{1,80}', m.get('reel_id', '')), 'Invalid reel_id')
+    scenes = m.get('scenes')
+    require(isinstance(scenes, list) and 4 <= len(scenes) <= 8, 'Reel needs 4–8 scenes')
+    require(number(m.get('target_duration_sec'), 18, 35), 'Reel target must be 18–35 seconds')
+    require(m.get('mid_action_hook') is True, 'Scene 1 requires mid_action_hook')
+    require(isinstance(m.get('prop_locks', {}), dict), 'prop_locks must be an object')
+    require(type(m.get('watermark', True)) is bool, 'watermark must be boolean')
+    warnings, axis, previous = [], {}, None
+    seen_ids = set()
+    for i, s in enumerate(scenes):
+        sid = s.get('scene_id')
+        require(type(sid) is int and sid == i+1 and sid not in seen_ids, 'Sequential scene_id required')
+        seen_ids.add(sid)
+        kind = s.get('archetype', s.get('kind'))
+        require(kind in GRAMMAR['archetypes'], 'Unknown scene archetype')
+        s['archetype'] = kind
+        default = GRAMMAR['archetypes'][kind]
+        s.setdefault('target_duration_sec', default['target_duration_sec'])
+        s.setdefault('shot_type', default['shot_type'])
+        s.setdefault('action_type', kind if kind in ('reaction','chase','slapstick') else 'dialogue')
+        s.setdefault('emotion', 'normal')
+        s.setdefault('lipsync_mode', 'v3' if s.get('speaker') else 'off')
+        s.setdefault('continuity_from_prev', s.get('chain_from_prev_last_frame', False))
+        require(isinstance(s.get('characters'),list) and all(isinstance(x,str) for x in s['characters']),'characters must be a filename/slug list')
+        s['cast'] = [x.removesuffix('.png') for x in s['characters']]
+        require(1 <= len(s['cast']) <= 4 and len(s['cast']) == len(set(s['cast'])), 'Use 1–4 distinct characters')
+        require(set(s['cast']) <= names.keys(), 'Unknown character')
+        s['public_names'] = {key: names[key] for key in s['cast']}
+        require(s.get('allow_fourth_wall') is False, 'allow_fourth_wall must be false')
+        crop = s.get('background_crop_mode')
+        s['background_crop_mode'] = {'A':'crop_a','B':'crop_b'}.get(crop, crop)
+        require(s['background_crop_mode'] == ('crop_a' if i % 2 == 0 else 'crop_b'), 'Strict crop_a / crop_b alternation required')
+        require(isinstance(s.get('screen_positions'), dict), 'Explicit screen_positions required')
+        require(s.get('speaker') is None or isinstance(s['speaker'], str) and s['speaker'] in s['cast'], 'Exactly one visible speaker or null')
+        require(not s.get('offscreen_voice'), 'Use a separate single-speaker v2 cut for offscreen narration; v1 narration remains supported by legacy CLI')
+        require(s['lipsync_mode'] in ('v3','v2_pro','off'), 'Unknown lipsync_mode')
+        if not s.get('speaker'):
+            require(not s.get('dialogue') and not s.get('tts_text') and s['lipsync_mode'] == 'off', 'Silent scene cannot contain speech or lip-sync')
+            require(number(s['target_duration_sec'], 2.2, 4.0), 'Silent scene target must be 2.2–4.0 seconds')
+        else:
+            require(isinstance(s.get('dialogue'), str) and s['dialogue'].strip(), 'Speaking scene needs dialogue')
+            line = s.get('tts_text', '')
+            require(isinstance(line, str) and bool(re.search(r'[\u0900-\u097f]', line)), 'Mandatory Devanagari tts_text missing')
+            s['tts_text'] = phonetic_text(line)
+            require(not re.search(r'[A-Za-z]', s['tts_text']), 'Unmapped Latin words in Devanagari tts_text')
+            count = len(s['tts_text'].split())
+            require(count <= GRAMMAR['maximum_words'], 'Bloated monologue: split above 18 words')
+            if not 6 <= count <= 14:
+                warnings.append(f'Scene {sid}: recommended 6–14 words, found {count}')
+            regional = sum(len(re.findall(r'(?<!\w)' + re.escape(x) + r'(?!\w)', s['tts_text'], re.I)) for x in GRAMMAR['regional_words'])
+            require(regional <= 2, 'Use at most two regional flavor words per line')
+            if not regional:
+                warnings.append(f'Scene {sid}: review Hindi-base line for 1–2 regional flavor words')
+            require(number(s['target_duration_sec'], 2.2, 8), 'Speaking estimate out of range')
+        if 'end_tail_sec' in s:
+            require(number(s['end_tail_sec'], .1, 2), 'Invalid end_tail_sec')
+        require(type(s['continuity_from_prev']) is bool and (i > 0 or not s['continuity_from_prev']), 'Invalid continuity bridge')
+        if s['continuity_from_prev']:
+            require(s.get('location_id', s.get('background')) == previous.get('location_id', previous.get('background')), 'Continuity bridge needs same location')
+            require(s['cast'] == previous['cast'], 'Reset continuity when visible cast changes')
+        for field in ('j_cut_sec', 'l_cut_sec'):
+            require(number(s.get(field, 0), 0, .45), 'J/L cut must be 0–0.45 seconds')
+        if s.get('speaker'):
+            require(s.get('j_cut_sec',0) == s.get('l_cut_sec',0) == 0, 'Lip-sync/speaking picture boundaries cannot shift')
+        fx = s.get('camera_fx', [])
+        if isinstance(fx, dict): fx = [fx]
+        require(isinstance(fx, list), 'camera_fx must be object/list')
+        for cue in fx:
+            require(isinstance(cue, dict) and cue.get('type') in ('dramatic_zoom','punch_in','impact_shake','whip_cut'), 'Unknown camera FX')
+            require(number(cue.get('at_sec',0), 0, 15), 'Invalid FX time')
+            if cue['type'] == 'impact_shake':
+                require(s['action_type'] == 'slapstick' and s.get('visual_beat',{}).get('at_sec') == cue.get('at_sec'), 'Shake must match the declared contact')
+        s['camera_fx'] = fx
+        events = list(s.get('sfx_events', []))
+        if s.get('sfx_prompt'):
+            events.insert(0, {'at_sec':s.get('sfx_timing','post_dialogue'), 'sfx_prompt':s['sfx_prompt'], 'duration_sec':.5})
+        drop = s.get('bgm_freeze_drop')
+        if drop:
+            require(kind == 'twist' and isinstance(drop,dict) and drop.get('sfx_prompt'), 'Freeze-drop needs twist plus explicit scratch/whoosh')
+            require(number(drop.get('at_sec'),0,15), 'Freeze-drop requires a numeric timestamp')
+            events.append({'at_sec':drop['at_sec'],'sfx_prompt':drop['sfx_prompt'],'duration_sec':.5,'freeze_drop':True})
+        require(kind != 'reaction' or not events, 'No phantom SFX on quiet reaction shots')
+        for cue in events:
+            require(isinstance(cue,dict) and isinstance(cue.get('sfx_prompt'),str) and 5 <= len(cue['sfx_prompt']) <= 450, 'Invalid SFX prompt')
+            require(cue.get('at_sec') == 'post_dialogue' and s.get('speaker') or number(cue.get('at_sec'),0,15), 'Invalid SFX timestamp')
+            require(number(cue.get('duration_sec',.5),.5,3), 'SFX length must be 0.5–3 seconds')
+        s['resolved_sfx'] = events
+        validate_camera(s, previous, axis)
+        validate_motion(s, previous)
+        if s['action_type']=='slapstick':
+            require(number(s.get('visual_beat',{}).get('at_sec'),.1,s['target_duration_sec']-.2),'Slapstick needs declared in-range contact timestamp')
+        lint_prompt(s, m.get('prop_locks', {}))
+        previous = s
+    require(scenes[0]['archetype'] == 'hook' and scenes[0].get('mid_action_hook') is True and scenes[0].get('speaker'), 'First scene needs visual+verbal mid-action hook')
+    require(number(scenes[0].get('hook_at_sec',0),0,2), 'Hook must land in 0–2 seconds')
+    require(any(s.get('story_beat') == 'escalation' for s in scenes[1:-1]), 'Missing escalation beat')
+    require(any(s['archetype'] == 'twist' for s in scenes[1:-1]), 'Missing comedic twist')
+    require(scenes[-1]['archetype'] == 'punchline' and scenes[-1].get('loop_to_scene') == 1, 'End with sharp payoff and loop_to_scene: 1')
+    require(18 <= sum(s['target_duration_sec'] for s in scenes) <= 35, 'Scene target totals must be 18–35 seconds')
+    for left, right in zip(scenes,scenes[1:]):
+        require(not (left.get('l_cut_sec',0) and right.get('j_cut_sec',0)), 'One split-cut instruction per boundary')
+        if left.get('speaker') or right.get('speaker'):
+            require(not left.get('l_cut_sec',0) and not right.get('j_cut_sec',0), 'J/L cut cannot cross visible speech')
+        if left.get('l_cut_sec',0) or right.get('j_cut_sec',0):
+            require(left['action_type'] in ('reaction','slapstick') and right['action_type'] in ('reaction','slapstick'), 'Split cuts only on silent reaction/slapstick boundaries')
+    require(not scenes[0].get('j_cut_sec',0) and not scenes[-1].get('l_cut_sec',0), 'No split cut outside reel')
+    return m, warnings

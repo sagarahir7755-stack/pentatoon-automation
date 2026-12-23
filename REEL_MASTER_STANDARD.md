@@ -124,3 +124,14 @@ Owner-authorized additive amendment for all new Seedance productions. This secti
 This authorization closes on commit. `PRODUCTION_RULES.md` returns to READ-ONLY at the new Git blob pinned by the engine, master standard and existing manual workflow. Only that workflow's rules-pin value changes; paid gates, dispatch defaults and delivery remain intact.
 
 **Current READ-ONLY production rules blob:** `4828fb6fd1b1b80621183eb674711c554130b7a6`. This latest Section 12 pin supersedes every earlier pin above.
+
+
+## 14. Studio Engine v2.0 — current source of truth · 2026-12-23 IST
+
+The owner authorized the complete additive modular architecture in [Production Rules §13](PRODUCTION_RULES.md#13-pentatoon-studio-engine-v20--owner-authorized-architecture--2026-12-23-ist). This section supersedes earlier conflicting v2 frame-rate, timing, audio gain, reference budget, workflow-mode and cache defaults only. Historical text and v1 commands remain intact.
+
+Use [REEL_DIRECTOR_BLUEPRINT.md](REEL_DIRECTOR_BLUEPRINT.md) and [the v2 template](reels/template_seedance_reel.json). The stable CLI dispatches v2 to modular story/prompt/camera/motion/provider/audio/lipsync/master/cache/QA modules. Use 4–8 scenes, 18–35s, Hindi-base Devanagari speech, fixed identities/sides, alternating crops and geometry-locked props. Follow measured .15s opening + speech + short declared tail, smallest4–15s source duration, then common1.05x/1.20x pacing at30fps. Studio master1080×1920 plus720×1280 copy; real audio storyboard preview first if approved.
+
+Full paid runs reject unapproved auto voices by default. list_voices is one nonbillable account GET. All paid modes require fresh manual approval and free full preflight. Cache generation inputs per scene/stage, preserve accepted jobs and raw media, never retry ambiguous charges. Always retain technical QA/contact sheet and the unchanged four-message Telegram delivery. Synthetic tests prove technical execution; real generated identities, props, pronunciation, lip-sync and comedy still require review. No protected asset or delivery module changes.
+
+**Current locked READ-ONLY PRODUCTION_RULES.md blob: `6a44b113aa8dd980abd1c00df3455e74ebdc3760`.** This supersedes all historical pins above. The same blob is pinned in config/studio_rules_lock.json, the compatibility engine and the manual workflow. Further edits require explicit owner authorization.
