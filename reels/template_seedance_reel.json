@@ -31,7 +31,7 @@
       "speaker": "pentabro",
       "dialogue": "अरे एडी, हमरी जलेबी कहाँ गई रे?",
       "singing": false,
-      "fallback_duration": 5,
+      "fallback_duration": 4,
       "visual_prompt": "Already mid-turn, PentaBro tips his empty steel plate toward Eddie on the right. Eddie hides sticky fingertips behind his back and raises one eyebrow.",
       "sfx_prompt": "",
       "sfx_timing": null,
@@ -40,7 +40,10 @@
         "stability": 0.5,
         "similarity_boost": 0.82,
         "style": 0.22
-      }
+      },
+      "video_tier": "standard",
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false
     },
     {
       "scene_id": 2,
@@ -72,7 +75,16 @@
           "at_sec": 5.3,
           "sfx_prompt": "Soft plate wobble trailing into the cut, no speech."
         }
-      ]
+      ],
+      "video_tier": "standard",
+      "chain_from_prev_last_frame": true,
+      "offscreen_only": false,
+      "camera_fx": {
+        "type": "dramatic_zoom",
+        "at_sec": 3.4,
+        "duration_sec": 0.55,
+        "target_scale": 1.18
+      }
     },
     {
       "scene_id": 3,
@@ -102,6 +114,22 @@
           "at_sec": 2.1,
           "sfx_prompt": "A tiny metallic plate rattle settling."
         }
+      ],
+      "video_tier": "standard",
+      "chain_from_prev_last_frame": true,
+      "offscreen_only": false,
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "at_sec": 1.3,
+          "duration_sec": 0.32,
+          "intensity": 12
+        },
+        {
+          "type": "freeze_frame_beat",
+          "at_sec": 2.1,
+          "duration_sec": 0.42
+        }
       ]
     },
     {
@@ -127,8 +155,12 @@
         "speaker": "gatar",
         "dialogue": "अरे भइया, सँभाल के!",
         "at_sec": 0.25,
-        "volume": 0.78
-      }
+        "volume": 0.78,
+        "distance": "far"
+      },
+      "video_tier": "fast",
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": true
     },
     {
       "scene_id": 5,
@@ -143,11 +175,14 @@
       "speaker": null,
       "dialogue": "",
       "singing": false,
-      "fallback_duration": 4,
+      "fallback_duration": 2,
       "visual_prompt": "At the fence they skid to a stop on the same marks. Eddie wipes sticky fingers on his own palm, sheepish. PentaBro looks down at the same empty plate in disbelief, lifting it toward Eddie for the opening pose.",
       "sfx_prompt": "",
       "sfx_timing": null,
-      "allow_fourth_wall": false
+      "allow_fourth_wall": false,
+      "video_tier": "fast",
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false
     }
   ]
 }
