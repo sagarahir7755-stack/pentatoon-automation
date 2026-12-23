@@ -1,0 +1,90 @@
+{
+  "reel_id": "pilot_01_seedance_check",
+  "mid_action_hook": true,
+  "bgm_config": {
+    "source": "repository",
+    "fallback": "bgm/cartoon_comedy_1.mp3"
+  },
+  "telegram_titles": [
+    "Mirchi Wala Laddoo",
+    "Taklubos Ka Lohe Ka Pet",
+    "Ek Laddoo Aur Bolti Band"
+  ],
+  "asset_pins": {
+    "backgrounds/village_bg.png": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8",
+    "bgm/cartoon_comedy_1.mp3": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8",
+    "characters/romanbhau.png": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
+    "characters/taklubos.png": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43",
+    "characters_legacy/roktaklu.png": "0c46714ce995d1126aaecd951775c72d7cf6fa222dc214efa0aa5ef2fa7530d8"
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "kind": "dialogue",
+      "characters": [
+        "romanbhau.png",
+        "taklubos.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "A",
+      "speed_mode": "normal",
+      "speaker": "romanbhau",
+      "dialogue": "Arre Taklubos, e mirchi wala laddoo mat chhuna, munh se dhuaan nikal jaayi!",
+      "singing": false,
+      "fallback_duration": 4,
+      "visual_prompt": "Already mid-warning, Romanbhau on the left steadies a small wooden plate with a single spicy red-orange laddoo on a low stall counter. He sternly points at it with his free hand. Taklubos on the right eyes the sweet greedily, then meets his gaze and reaches toward it as the warning ends. Keep the plate centered on the counter and the sunlight warm. No literal vapor or fire.",
+      "sfx_prompt": "",
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "video_tier": "standard",
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "camera_fx": {
+        "type": "dramatic_zoom",
+        "at_sec": 1.15,
+        "duration_sec": 0.5,
+        "target_scale": 1.12
+      }
+    },
+    {
+      "scene_id": 2,
+      "kind": "dialogue",
+      "characters": [
+        "roktaklu.png",
+        "taklubos.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "B",
+      "speed_mode": "normal",
+      "speaker": "taklubos",
+      "dialogue": "Arre humra pet lohaa ke ba... aaah, e ka ho gayil!",
+      "singing": false,
+      "fallback_duration": 4,
+      "visual_prompt": "Cut along the same sunlit counter. RajuTakla is now the silent witness at left. Taklubos stays on the right with the same spicy red-orange laddoo lifted from the small wooden plate. He boasts to RajuTakla, takes one proud little bite in the pause, lowers his hand clear of his lips and gasps the rest of his line. On the final syllable he goes rigid with wide eyes. RajuTakla stares at him in stunned silent disbelief, jaw dropping only after the last word. Finish with the bitten sweet above the plate. No visible vapor or flames.",
+      "sfx_prompt": "",
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "video_tier": "standard",
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "bgm_freeze_drop": {
+        "at_sec": "post_dialogue",
+        "duration_sec": 0.5,
+        "sfx_prompt": "One short comic hot-spice sizzle rising into a tiny squeaky whistle, crisp and playful, no voice or music."
+      },
+      "camera_fx": [
+        {
+          "type": "freeze_frame_beat",
+          "at_sec": "post_dialogue",
+          "duration_sec": 0.5
+        },
+        {
+          "type": "impact_shake",
+          "at_sec": "post_dialogue",
+          "duration_sec": 0.29,
+          "intensity": 9
+        }
+      ]
+    }
+  ]
+}
