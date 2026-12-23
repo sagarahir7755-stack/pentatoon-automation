@@ -7,6 +7,21 @@ from core.motion_rules import speed_for
 SYNCS = {'v3':'fal-ai/sync-lipsync/v3','v2_pro':'fal-ai/sync-lipsync/v2/pro'}
 OPENING_LEAD = .15
 
+
+def face_hygiene(scene):
+    """Shared prompt and request gate: never send a profile-only talking face."""
+    if not scene.get('speaker') or scene.get('lipsync_mode', 'v3') == 'off':
+        return ''
+    require(scene.get('shot_type') != 'side_profile_track', 'Lip-sync speaker cannot use pure 90-degree side profile')
+    require(scene['speaker'] in scene['cast'], 'Lip-sync speaker must be visible')
+    name = scene.get('public_names', {}).get(scene['speaker'], 'Designated speaker')
+    return (f'PRE-LIPSYNC FACE HYGIENE: {name} face clearly visible at a clean 3/4 front angle, '
+            'NEVER pure 90-degree side profile; mouth NEVER blocked by hands, props, hair or another face. '
+            'Natural relaxed expressive posture, subtle brow/eye/chest breathing motion, neutral relaxed lips '
+            'ready for later lip-sync; no exaggerated open-cavern mouth or generated talking articulation. '
+            'ALL non-speaking characters keep mouths firmly closed and faces angled away, reacting with eyes, brows and body only. '
+            'Keep hand gestures below the chin and isolate the designated face for the lip-sync pass.')
+
 @dataclass(frozen=True)
 class ClipTiming:
     active_speech_sec: float
@@ -50,7 +65,8 @@ def clip_timing(scene, active_speech_sec=0.):
     else:
         speech_end, tail = 0., 0.
         trim = float(scene.get('target_duration_sec',3.0))
-        require(2.2 <= trim <= 4., 'Silent scene target outside 2.2–4.0 seconds')
+        minimum = 2.0 if scene['action_type'] in ('chase','run') else 2.2
+        require(minimum <= trim <= 4., 'Silent scene target outside allowed action duration')
         needed = trim
     provider = max(4, math.ceil(needed - 1e-9))
     require(provider <= 15, 'Split speech before Seedance: exceeds 15 seconds')
@@ -63,6 +79,7 @@ def lipsync_payload(scene, video_url, audio_url):
     require(mode in (*SYNCS,'off'), 'Unsupported lip-sync mode')
     if mode == 'off' or not scene.get('speaker'):
         return None
+    face_hygiene(scene)
     body = {'video_url':video_url,'audio_url':audio_url,'sync_mode':'silence','enable_safety_checker':True}
     if mode == 'v3' and len(scene['cast']) > 1:
         # Script requires one isolated speaking face; v2 Pro has no options field.

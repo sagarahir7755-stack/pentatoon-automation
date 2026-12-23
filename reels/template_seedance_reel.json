@@ -56,7 +56,12 @@
       "l_cut_sec": 0.0,
       "tts_text": "बबुआ, एक समोसे के लिए इतना बड़ा जश्न क्यों?",
       "mid_action_hook": true,
-      "hook_at_sec": 0.15
+      "hook_at_sec": 0.15,
+      "camera_fx": [
+        {
+          "type": "punch_in"
+        }
+      ]
     },
     {
       "scene_id": 2,
@@ -89,7 +94,13 @@
       "j_cut_sec": 0.0,
       "l_cut_sec": 0.0,
       "tts_text": "हमरा समोसा खास है, इसकी खुशबू से पेट भर जाता है!",
-      "story_beat": "escalation"
+      "story_beat": "escalation",
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.15
+        }
+      ]
     },
     {
       "scene_id": 3,
@@ -202,7 +213,7 @@
         "samosa",
         "steel_plate"
       ],
-      "visual_prompt": "Taklubos tilts the plate just enough to reveal the tiny demonstration tag under the same triangular golden pastry-shaped clay display. Its crisp triangular geometry and golden color remain unchanged. His eyes widen in comic discovery while Romanbhau watches silently from the left edge.",
+      "visual_prompt": "Taklubos tilts the plate just enough to reveal the tiny unlettered clay texture patch under the same triangular golden pastry-shaped clay display. Its crisp triangular geometry and golden color remain unchanged. His eyes widen in comic discovery while Romanbhau watches silently from the left edge.",
       "j_cut_sec": 0.0,
       "l_cut_sec": 0.0,
       "tts_text": "अरे बबुआ, यह तो मिट्टी का नमूना निकला, समोसा ही नहीं!",
@@ -255,5 +266,11 @@
         }
       ]
     }
-  ]
+  ],
+  "lighting_lock": "warm vibrant late-afternoon Indian village golden sunlight, consistent soft directional shadows, cohesive Pixar-grade color temperature across all shots",
+  "cinema_finish": true,
+  "hook_stinger_sfx": {
+    "sfx_prompt": "One short playful wooden comic pop, no speech or music.",
+    "duration_sec": 0.5
+  }
 }

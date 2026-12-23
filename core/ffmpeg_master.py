@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from core.studio_common import FPS,HZ,require,ff,probe,duration,save_json
+from core.studio_common import ROOT,FPS,HZ,require,ff,probe,duration,save_json
 
 LOUDNORM='loudnorm=I=-14:TP=-1.0:LRA=7'
 
@@ -19,20 +19,53 @@ def freeze_gain(at_sec):
 
 def bgm_gain(scene,timing):
     if scene.get('speaker'):
-        gain=f'if(between(t,0.15,{timing.speech_end_sec:.9f}),-24,-25)'
+        # The sidechain reduces this bed by about 10 dB during matched speech.
+        gain='-14'
     else:
         gain='-14' if scene['action_type'] in ('slapstick','run','chase') else '-25'
     return f"aeval='val(ch)*pow(10,({gain})/20)':c=stereo"
 
 
-def build_audio_graph(scene,timing,has_voice,effects,has_music):
+def ambience_bed(folder):
+    """Deterministic 128 KB, two-second periodic pink breeze; zero provider calls."""
+    configured=ROOT/'assets/ambience/village_outdoor_bed.wav'
+    if configured.is_file():return configured
+    path=Path(folder)/'village_outdoor_bed.wav'
+    if path.exists():return path
+    path.parent.mkdir(parents=True,exist_ok=True)
+    graph=('highpass=f=85,lowpass=f=2200,asplit=3[m][t][h];'
+           '[m]atrim=start=0.25:end=2,asetpts=PTS-STARTPTS[mid];'
+           '[t]atrim=start=2:end=2.25,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=0.25[tail];'
+           '[h]atrim=end=0.25,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.25[head];'
+           '[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];'
+           '[mid][seam]concat=n=2:v=0:a=1[out]')
+    ff('-f','lavfi','-i','anoisesrc=color=pink:amplitude=0.8:sample_rate=32000:duration=2.25:seed=21021',
+       '-filter_complex',graph,'-map','[out]','-ar',32000,'-ac',1,'-c:a','pcm_s16le',path)
+    require(path.stat().st_size<150_000,'Ambience loop too large')
+    return path
+
+
+def sidechain(kind='music'):
+    return ('sidechaincompress=threshold=0.035:ratio=6:attack=12:release=220:knee=2.5:link=average:detection=rms'
+            if kind=='music' else
+            'sidechaincompress=threshold=0.06:ratio=2:attack=20:release=300:knee=2:link=average:detection=rms')
+
+
+def join_fades(seconds):
+    return f'afade=t=in:d=0.015,afade=t=out:st={max(0,seconds-.015):.9f}:d=0.015'
+
+
+def build_audio_graph(scene,timing,has_voice,effects,has_music,has_ambience=False,export_stems=False):
     samples=math.ceil(timing.native_trim_sec*HZ)
-    graph=[f'[0:a]{audio_lock(samples)}[zero]'];labels=['[zero]'];index=1
+    graph=[f'[0:a]{audio_lock(samples)}[zero]'];labels=['[zero]','[voice]'];index=1
     if has_voice:
         graph.append(f'[{index}:a]aresample={HZ},highpass=f=85,equalizer=f=2800:t=q:w=1:g=2.5,'
                      f'acompressor=threshold=0.18:ratio=2:attack=10:release=100:makeup=1,'
-                     f'adelay=150:all=1,{audio_lock(samples)}[voice]')
-        labels.append('[voice]');index+=1
+                     f'adelay=150:all=1,{audio_lock(samples)}[voicebase]')
+        index+=1
+    else:graph.append(f'[0:a]{audio_lock(samples)}[voicebase]')
+    graph.append('[voicebase]asplit=4[voice][scm][sca][keyout]')
+    if not export_stems:graph.append('[keyout]anullsink')
     for i,effect in enumerate(effects):
         at=effect['at_sec'];length=effect['duration_sec']
         gain=f'if(between(t,0.15,{timing.speech_end_sec:.9f}),-8,-2)' if has_voice else '-2'
@@ -41,11 +74,21 @@ def build_audio_graph(scene,timing,has_voice,effects,has_music):
                      f"aeval='val(ch)*pow(10,({gain})/20)':c=stereo[fx{i}]")
         labels.append(f'[fx{i}]');index+=1
     if has_music:
-        bed=f'[{index}:a]{audio_lock(samples)},{bgm_gain(scene,timing)},afade=t=in:d=0.04'
+        graph.append(f'[{index}:a]{audio_lock(samples)},{bgm_gain(scene,timing)}[musicbase]')
+        bed=f'[musicbase][scm]{sidechain()}'
         if scene.get('bgm_freeze_drop'):
             bed+=','+freeze_gain(float(scene['bgm_freeze_drop']['at_sec']))
-        graph.append(bed+'[music]');labels.append('[music]')
-    graph.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,{audio_lock(samples)}[mix]')
+        graph.append(bed+'[music]');labels.append('[music]');index+=1
+    else:graph.append('[scm]anullsink')
+    graph.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,{audio_lock(samples)}[programraw]')
+    if export_stems:graph.append('[programraw]asplit=2[program][programmix]')
+    else:graph.append('[programraw]anull[programmix]')
+    if has_ambience:
+        graph.append(f'[{index}:a]{audio_lock(samples)},volume=-32dB[ambbase]')
+        graph.append(f'[ambbase][sca]{sidechain("ambience")}[amb]')
+        graph.append(f'[programmix][amb]amix=inputs=2:normalize=0:duration=first,{audio_lock(samples)}[mix]')
+    else:
+        graph.extend(['[sca]anullsink','[programmix]anull[mix]'])
     return ';'.join(graph)
 
 
@@ -54,10 +97,13 @@ def scene_audio(scene,timing,voice,effects,music,folder):
     if voice: inputs+=['-i',voice]
     for effect in effects: inputs+=['-i',effect['path']]
     if music: inputs+=['-stream_loop','-1','-i',music]
+    inputs+=['-stream_loop','-1','-i',ambience_bed(folder.parent)]
     dest=folder/'native_mix.wav'
-    graph=build_audio_graph(scene,timing,bool(voice),effects,bool(music))
+    graph=build_audio_graph(scene,timing,bool(voice),effects,bool(music),True,True)
     (folder/'audio_filtergraph.txt').write_text(graph,encoding='utf-8')
-    ff(*inputs,'-filter_complex',graph,'-map','[mix]','-c:a','pcm_f32le',dest)
+    ff(*inputs,'-filter_complex',graph,'-map','[mix]','-c:a','pcm_f32le',dest,
+       '-map','[program]','-c:a','pcm_f32le',folder/'program_mix.wav',
+       '-map','[keyout]','-c:a','pcm_f32le',folder/'dialogue_key.wav')
     return dest
 
 
@@ -92,14 +138,18 @@ def pace_scene(source,scene,timing,dest,fixture=False):
         'eq=contrast=1.03:saturation=1.04:brightness=0.005','unsharp=5:5:0.25:5:5:0']
     vf+=camera_filters(scene,timing)
     vf+=['tpad=stop_mode=clone:stop=2',f'trim=end_frame={timing.frames}',f'settb=1/{FPS}','setpts=N','format=yuv420p']
-    ff('-i',source,'-vf',','.join(vf),'-af',f'atempo={timing.speed:.12f},{audio_lock(timing.samples)}',
+    af=f'atempo={timing.speed:.12f},{audio_lock(timing.samples)},{join_fades(timing.rendered_sec)}'
+    ff('-i',source,'-vf',','.join(vf),'-af',af,
        '-c:v','libx264','-preset','ultrafast' if fixture else 'medium','-crf',18,'-threads',2,
        '-pix_fmt','yuv420p','-c:a','pcm_s16le','-r',FPS,'-fps_mode','cfr','-video_track_timescale',30000,'-f','mov',dest)
+    for before,after in (('program_mix.wav','program_paced.wav'),('dialogue_key.wav','dialogue_paced.wav')):
+        path=Path(dest).parent/before
+        if path.is_file():ff('-i',path,'-af',af,'-c:a','pcm_f32le',Path(dest).parent/after)
     return dest
 
 
-def loudness(path):
-    result=ff('-i',path,'-vn','-af',LOUDNORM+':print_format=json','-f','null','-',report=True).stderr.decode()
+def loudness(path,target=-14):
+    result=ff('-i',path,'-vn','-af',f'loudnorm=I={target}:TP=-1.0:LRA=7:print_format=json','-f','null','-',report=True).stderr.decode()
     data=json.loads(result[result.rindex('{'):result.rindex('}')+1])
     require(all(math.isfinite(float(data[k])) for k in ('input_i','input_tp','input_lra','input_thresh','target_offset')),'Silent/nonfinite audio master')
     return data
@@ -152,18 +202,35 @@ def concat_input(paths,listing):
     return ['-f','concat','-safe','0','-i',listing]
 
 
-def finish_reel(clips,scenes,timings,folder,logo=None,fixture=False,preview=False):
+def cinema_filters(enabled=True):
+    return (['noise=alls=3:allf=t','vignette=PI/6',
+             'eq=contrast=1.015:saturation=1.025:brightness=0.012:gamma=1.015','unsharp=5:5:0.18:5:5:0'] if enabled else [])
+
+
+def finish_reel(clips,scenes,timings,folder,logo=None,fixture=False,preview=False,cinema_finish=True,programs=None,voice_keys=None):
     pictures=apply_split_cuts(clips,scenes,timings,folder,fixture)
     joined=folder/'joined.mov'
-    ff(*concat_input(pictures,folder/'picture_concat.txt'),*concat_input(clips,folder/'audio_concat.txt'),
+    ff(*concat_input(pictures,folder/'picture_concat.txt'),*concat_input(programs or clips,folder/'audio_concat.txt'),
        '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','pcm_s16le','-video_track_timescale',30000,joined)
-    audio=folder/'master.m4a';measure=master_audio(joined,audio)
+    # One uninterrupted ambience stream across every hard picture cut and freeze-drop.
+    total=sum(t.frames for t in timings)/FPS;samples=round(total*HZ)
+    key_inputs=concat_input(voice_keys,folder/'key_concat.txt') if voice_keys else ['-f','lavfi','-i',f'anullsrc=r={HZ}:cl=stereo:d={total}']
+    ambient_mix=folder/'continuous_mix.wav'
+    graph=(f'[0:a]{audio_lock(samples)}[program];[1:a]{audio_lock(samples)}[key];'
+           f'[2:a]{audio_lock(samples)},volume=-32dB,{join_fades(total)}[bed];'
+           f'[bed][key]{sidechain("ambience")}[ducked];'
+           f'[program][ducked]amix=inputs=2:normalize=0:duration=first,{audio_lock(samples)}[mix]')
+    ff('-i',joined,*key_inputs,'-stream_loop','-1','-i',ambience_bed(folder),
+       '-filter_complex',graph,'-map','[mix]','-c:a','pcm_f32le',ambient_mix)
+    audio=folder/'master.m4a';measure=master_audio(ambient_mix,audio)
     final=folder/('audio-preview.mp4' if preview else 'final.mp4')
     inputs=['-i',joined,'-i',audio]
+    texture=','.join([*cinema_filters(cinema_finish),'format=yuv420p'])
     if logo:
         inputs+=['-i',logo]
-        graph='[2:v]scale=108:-1,format=rgba,colorchannelmixer=aa=0.65[logo];[0:v][logo]overlay=W-w-42:72:eof_action=repeat,format=yuv420p[v]'
-    else:graph='[0:v]format=yuv420p[v]'
+        graph=(f'[0:v]{texture}[picture];[2:v]scale=108:108:force_original_aspect_ratio=decrease,format=rgba,colorchannelmixer=aa=0.65[logo];'
+               '[picture][logo]overlay=42:138:eof_action=repeat,format=yuv420p[v]')
+    else:graph=f'[0:v]{texture}[v]'
     ff(*inputs,'-filter_complex',graph,'-map','[v]','-map','1:a:0','-c:v','libx264','-preset','ultrafast' if fixture else 'medium',
        '-crf',18,'-threads',2,'-pix_fmt','yuv420p','-r',FPS,'-fps_mode','cfr','-c:a','copy','-video_track_timescale',30000,'-movflags','+faststart',final)
     light=folder/('audio-preview-720.mp4' if preview else 'final_720.mp4')

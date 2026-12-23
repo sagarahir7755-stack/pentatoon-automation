@@ -5,10 +5,37 @@ import re
 from core.studio_common import ROOT, require, number, read_json
 from core.camera_director import validate_camera
 from core.motion_rules import validate_motion
+from core.prompt_compiler import DEFAULT_LIGHTING
+from core.lipsync_engine import face_hygiene
 
 GRAMMAR = read_json(ROOT / 'config/story_grammar.json')
 PROPS = read_json(ROOT / 'config/prop_library.json')
 PRONUNCIATION = read_json(ROOT / 'config/pronunciation_map.json')['replacements']
+
+
+def assert_visual_only(prompt, scene):
+    """Reject quoted speech and copied dialogue fragments before any video request."""
+    require(not re.search(r'"[^"\n]+"|[“][^”\n]+[”]|(?<!\w)\x27[^\x27\n]+\x27(?!\w)', prompt),
+            'Quoted speech/text is prohibited in visual prompts')
+    require(not re.search(r'(?i)\b(?:says?|speaks?|shouts?|yells?|asks?|replies?|dialogue|tts_text)\s*[:=]', prompt),
+            'Spoken dialogue is prohibited in visual prompts')
+    def words(value):return re.sub(r'[^\w\s]', ' ', value.casefold()).split()
+    target=' '+' '.join(words(prompt))+' '
+    for field in ('dialogue','tts_text'):
+        tokens=words(scene.get(field,''))
+        if not tokens:continue
+        size=min(3,len(tokens))
+        require(not any(' '+' '.join(tokens[i:i+size])+' ' in target for i in range(len(tokens)-size+1)),
+                'Dialogue text leaked into visual prompt')
+
+
+def validate_retention(scene, seconds, warnings=None):
+    """Check estimated preflight timing and measured timing again before video spend."""
+    if scene['action_type'] not in ('dialogue','reaction'):return
+    dynamic=any(c['type'] in ('punch_in','dramatic_zoom') for c in scene.get('camera_fx',[]))
+    require(seconds <= 3.5 or dynamic, 'Static speaking/reaction clip exceeds 3.5s; add punch_in, dramatic_zoom or active motion')
+    if seconds >= 3.2 and not dynamic and warnings is not None:
+        warnings.append(f'Scene {scene["scene_id"]}: approaches 3.5s; recommend punch_in for visual retention')
 
 
 def phonetic_text(text):
@@ -20,6 +47,7 @@ def phonetic_text(text):
 def lint_prompt(scene, prop_locks):
     prompt = scene.get('visual_prompt', '')
     require(isinstance(prompt, str) and 25 <= len(prompt.split()) <= 250, 'visual_prompt requires 25–250 words')
+    assert_visual_only(prompt+' '+scene.get('visual_beat',{}).get('action',''),scene)
     # Lint author input, not the compiler's trusted negative exclusion clauses.
     text = ' '.join([prompt, scene.get('dialogue', ''), scene.get('tts_text', ''),
                      scene.get('visual_beat', {}).get('action', '')])
@@ -51,6 +79,12 @@ def validate_script(manifest, names):
     require(m.get('mid_action_hook') is True, 'Scene 1 requires mid_action_hook')
     require(isinstance(m.get('prop_locks', {}), dict), 'prop_locks must be an object')
     require(type(m.get('watermark', True)) is bool, 'watermark must be boolean')
+    m.setdefault('lighting_lock',DEFAULT_LIGHTING)
+    require(isinstance(m['lighting_lock'],str) and 20 <= len(m['lighting_lock']) <= 600, 'Invalid reel lighting_lock')
+    require(type(m.get('cinema_finish',True)) is bool, 'cinema_finish must be boolean')
+    require(not m.get('captions',False), 'Burned captions are disabled; use platform captions outside the face band')
+    hook=m.get('hook_stinger_sfx')
+    require(hook is None or isinstance(hook,dict), 'hook_stinger_sfx must be an explicit SFX object')
     warnings, axis, previous = [], {}, None
     seen_ids = set()
     for i, s in enumerate(scenes):
@@ -65,6 +99,9 @@ def validate_script(manifest, names):
         s.setdefault('shot_type', default['shot_type'])
         s.setdefault('action_type', kind if kind in ('reaction','chase','slapstick') else 'dialogue')
         s.setdefault('emotion', 'normal')
+        require(s.get('lighting_lock',m['lighting_lock']) == m['lighting_lock'], 'Per-scene lighting cannot override the reel lock')
+        s['lighting_lock']=m['lighting_lock']
+        assert_visual_only(s['lighting_lock'],s)
         s.setdefault('lipsync_mode', 'v3' if s.get('speaker') else 'off')
         s.setdefault('continuity_from_prev', s.get('chain_from_prev_last_frame', False))
         require(isinstance(s.get('characters'),list) and all(isinstance(x,str) for x in s['characters']),'characters must be a filename/slug list')
@@ -82,7 +119,8 @@ def validate_script(manifest, names):
         require(s['lipsync_mode'] in ('v3','v2_pro','off'), 'Unknown lipsync_mode')
         if not s.get('speaker'):
             require(not s.get('dialogue') and not s.get('tts_text') and s['lipsync_mode'] == 'off', 'Silent scene cannot contain speech or lip-sync')
-            require(number(s['target_duration_sec'], 2.2, 4.0), 'Silent scene target must be 2.2–4.0 seconds')
+            minimum=2.0 if s['action_type'] in ('chase','run') else 2.2
+            require(number(s['target_duration_sec'], minimum, 4.0), 'Silent scene target outside allowed action duration')
         else:
             require(isinstance(s.get('dialogue'), str) and s['dialogue'].strip(), 'Speaking scene needs dialogue')
             line = s.get('tts_text', '')
@@ -117,7 +155,12 @@ def validate_script(manifest, names):
             if cue['type'] == 'impact_shake':
                 require(s['action_type'] == 'slapstick' and s.get('visual_beat',{}).get('at_sec') == cue.get('at_sec'), 'Shake must match the declared contact')
         s['camera_fx'] = fx
+        validate_retention(s,s['target_duration_sec'],warnings)
+        face_hygiene(s)
         events = list(s.get('sfx_events', []))
+        if i == 0 and hook:
+            require('at_sec' not in hook or hook['at_sec'] == 0, 'Hook stinger must start at 0.0s')
+            events.append({**hook,'at_sec':0.0,'hook_stinger':True})
         if s.get('sfx_prompt'):
             events.insert(0, {'at_sec':s.get('sfx_timing','post_dialogue'), 'sfx_prompt':s['sfx_prompt'], 'duration_sec':.5})
         drop = s.get('bgm_freeze_drop')

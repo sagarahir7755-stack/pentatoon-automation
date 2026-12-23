@@ -11,7 +11,7 @@ import shutil
 import tempfile
 from core import legacy_seedance as legacy
 from core.studio_common import *
-from core.script_validator import validate_script
+from core.script_validator import validate_script,validate_retention
 from core.camera_director import SHOTS
 from core.motion_rules import speed_for
 from core.prompt_compiler import compile_seedance_prompt
@@ -91,7 +91,7 @@ def assemble(m,registry,root,cache,*,fixture=False,preview=False):
     for scene in m['scenes']:
         fields=('characters','background','background_crop_mode','screen_positions','speaker','dialogue','tts_text',
                 'visual_prompt','action_type','shot_type','emotion','voice_override','video_tier','lipsync_mode',
-                'continuity_from_prev','end_tail_sec','target_duration_sec','props','resolved_props','resolved_sfx','visual_beat')
+                'continuity_from_prev','end_tail_sec','target_duration_sec','props','resolved_props','resolved_sfx','visual_beat','lighting_lock')
         author_key=input_hash({k:scene.get(k) for k in fields})
         old=cache.data.get('author_inputs',{}).get(str(scene['scene_id']))
         require(not old or old==author_key or scene['scene_id'] in cache.regenerate,
@@ -103,6 +103,7 @@ def assemble(m,registry,root,cache,*,fixture=False,preview=False):
         folder=root/f'scene_{scene["scene_id"]:03d}';folder.mkdir(exist_ok=True)
         voice,active=engine.speech(scene,folder)
         timing=clip_timing(scene,active)
+        validate_retention(scene,timing.rendered_sec)
         effects=engine.effects(scene,folder,timing)
         plans.append((scene,folder,voice,timing,effects))
     total=sum(p[3].rendered_sec for p in plans)
@@ -172,7 +173,9 @@ def assemble(m,registry,root,cache,*,fixture=False,preview=False):
         clips.append(finish_scene(paced,folder/'scene.mp4'))
     timings=[p[3] for p in plans]
     final,light=finish_reel(clips,m['scenes'],timings,root,ROOT/'assets/logo.png' if m.get('watermark',True) else None,
-                            fixture=fixture or preview,preview=preview)
+                            fixture=fixture or preview,preview=preview,cinema_finish=m.get('cinema_finish',True),
+                            programs=[folder/'program_paced.wav' for _,folder,*_ in plans],
+                            voice_keys=[folder/'dialogue_paced.wav' for _,folder,*_ in plans])
     report=run_qa(m['scenes'],clips,final,root,storyboard=preview,light=light)
     if not preview:
         # Stable old output filename remains a byte-identical full-HD compatibility alias.
@@ -194,10 +197,13 @@ def preflight(m,registry,b,pins_only=False):
     if os.getenv('GITHUB_ACTIONS')=='true':require(not any(os.getenv(k) for k in legacy.PROVIDER_KEYS+legacy.DELIVERY_KEYS),'Preflight must be credential-free')
     with tempfile.TemporaryDirectory(prefix='pentatoon_studio_v2_') as tmp:
         root=Path(tmp);cache=SceneCache(root)
-        final,report=assemble(deepcopy(m),registry,root,cache,fixture=True)
-        telegram.minimal_mock_check(delivery_manifest(m,registry),final,root)
-        for filename in ('qa_report.json','qa_contact_sheet.jpg','audio_qa.json'):
-            shutil.copyfile(root/filename,BUILD/('fixture_'+filename))
+        try:
+            final,report=assemble(deepcopy(m),registry,root,cache,fixture=True)
+            telegram.minimal_mock_check(delivery_manifest(m,registry),final,root)
+        finally:
+            # Keep review evidence even when the offline fixture itself trips QA.
+            for filename in ('qa_report.json','qa_contact_sheet.jpg','audio_qa.json','cover_frame.jpg'):
+                if (root/filename).is_file():shutil.copyfile(root/filename,BUILD/('fixture_'+filename))
     save_json(BUILD/'preflight.json',b)
     lines=['|Scene|Shot|Tier|Lip-sync|Crop|','|---|---|---|---|---|']
     lines += [f'|{s["scene_id"]}|{s["shot_type"]}|{route(s)}|{s["lipsync_mode"]}|{s["background_crop_mode"]}|' for s in m['scenes']]

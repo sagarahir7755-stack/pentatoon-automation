@@ -67,3 +67,30 @@ The workflow uses read-only contents/actions permissions, manual dispatch, defau
 - [ElevenLabs SFX](https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert)
 
 A zero-cost local pass cannot certify model acceptance, actual face/prop consistency, lip motion, pronunciation or comedy. qa_report.json records these review requirements. Never repeat a refused paid request automatically.
+
+
+## v2.1 additive manifest fields and workflow
+
+Keep `schema_version: 2` and the existing CLI. Add these optional reel fields:
+
+```json
+{
+  "lighting_lock": "warm vibrant late-afternoon Indian village golden sunlight, consistent soft directional shadows, cohesive Pixar-grade color temperature across all shots",
+  "cinema_finish": true,
+  "hook_stinger_sfx": {
+    "sfx_prompt": "One short playful wooden comic pop, no speech or music.",
+    "duration_sec": 0.5
+  },
+  "watermark": true
+}
+```
+
+Omit `hook_stinger_sfx` for a quiet opening; if present it starts exactly at 0.0s. Do not put spoken lines or quotes in `visual_prompt`, prop states, lighting or beat actions. Keep `dialogue`/Devanagari `tts_text` in their existing fields. `emotion` selects both vocal controls and the matching facial directive; `visual_acting` is never sent as a TTS voice setting. Do not override lighting per scene. DNA reads only the selected cast and falls back to exact reference preservation when custom descriptions are absent.
+
+For a static dialogue/reaction `target_duration_sec > 3.5`, declare `camera_fx: [{"type":"punch_in"}]` or `dramatic_zoom`; measured speech timing is checked again before Seedance. Chase/run targets accept 2.0–3.2s, remain silent and side-tracked. Lens and safe-zone directions are automatic. Optional branding is applied in post at the top left; no subtitles are burned into the master.
+
+The speech outputs retain raw MP3, trimmed PCM, -16 LUFS matched PCM and measurement receipts. The mixer exports paced program/dialogue-key stems; a single continuous breeze is sidechained below the final concatenated program. Reusable foley cache keys cover prompt, model, duration and output format only. `assets/sfx_cache` is restored/saved using manual workflow cache steps and copied into the existing raw backup; generated binaries are ignored by Git. Ambience is deterministic local synthesis when the optional source WAV is absent.
+
+`qa_report.json` includes `av_sync_delta_sec`, `av_start_delta_sec`, `max_frozen_sec`, all prior technical checks and the chosen cover timestamp/scene. `qa_contact_sheet.jpg` alone carries safe-zone guides. `cover_frame.jpg` is a 1080x1920 frame from the hook or climax selected by contrast/edge scoring. Judge faces, props, mouth targeting, character motion and cover suitability visually. This turn validates synthetic local outputs, never paid provider quality.
+
+Verified API references: [Seedance 2.0](https://fal.ai/models/bytedance/seedance-2.0/reference-to-video/api), [fast](https://fal.ai/models/bytedance/seedance-2.0/fast/reference-to-video/api), [sync v3](https://fal.ai/models/fal-ai/sync-lipsync/v3/api), [sync v2 Pro](https://fal.ai/models/fal-ai/sync-lipsync/v2/pro/api), [FFmpeg filters](https://ffmpeg.org/ffmpeg-filters.html), [GitHub cache](https://github.com/actions/cache). Endpoints and paid retry policy are unchanged.

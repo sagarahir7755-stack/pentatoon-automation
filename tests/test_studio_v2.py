@@ -10,18 +10,19 @@ import unittest
 from unittest.mock import patch
 import zipfile
 from core.studio_common import ROOT,read_json,save_json,file_hash,input_hash,ff,probe,duration,StudioError
-from core.script_validator import validate_script,lint_prompt,phonetic_text
-from core.camera_director import validate_camera
-from core.prompt_compiler import compile_seedance_prompt
+from core.script_validator import validate_script,lint_prompt,phonetic_text,validate_retention,assert_visual_only
+from core.camera_director import validate_camera,LENSES,SAFE_ZONE
+from core.prompt_compiler import compile_seedance_prompt,character_dna,DNA_FALLBACK,DEFAULT_LIGHTING
 from core.motion_rules import motion_direction,speed_for,validate_motion
-from core.audio_engine import AudioEngine,trim_speech,voice_quality_gate,voice_settings,list_voices
+from core.audio_engine import AudioEngine,trim_speech,normalize_dialogue,voice_quality_gate,voice_settings,list_voices,EMOTIONS
 from core.voice_registry import resolve_voice
-from core.lipsync_engine import clip_timing,lipsync_payload,hard_trim
-from core.cache_manager import SceneCache,scene_input_hash
+from core.lipsync_engine import clip_timing,lipsync_payload,hard_trim,face_hygiene
+from core.cache_manager import SceneCache,scene_input_hash,SFXCache
 from core.seedance_client import FalClient,route,add_continuity
 from core.ffmpeg_master import (scene_audio,pace_scene,finish_scene,build_audio_graph,freeze_gain,
-                               camera_filters,finish_reel,storyboard_card,storyboard_video)
-from core.qa_gate import inspect_clip,contact_sheet,run_qa
+                               camera_filters,finish_reel,storyboard_card,storyboard_video,ambience_bed,
+                               cinema_filters,join_fades,loudness)
+from core.qa_gate import inspect_clip,contact_sheet,run_qa,safe_zone_guides,freeze_spans
 
 REGISTRY=read_json(ROOT/'config/voices.json')
 NAMES={k:v['public_name'] for k,v in REGISTRY['voices'].items()}
@@ -218,13 +219,105 @@ class VoiceTimingTests(unittest.TestCase):
     def test_named_profile_routes_tts_without_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp);engine=AudioEngine(None,REGISTRY)
-            def fake_synthesis(route,body,path):path.write_bytes(b'mock speech')
-            def fake_trim(source,target):target.write_bytes(b'mock pcm');return 2.4
-            with patch.object(engine,'synthesize',side_effect=fake_synthesis) as tts,\
-                 patch('core.audio_engine.trim_speech',side_effect=fake_trim):
+            def fake_synthesis(route,body,path):
+                ff('-f','lavfi','-i','sine=f=510:r=48000:d=2.4','-c:a','libmp3lame',path)
+            with patch.object(engine,'synthesize',side_effect=fake_synthesis) as tts:
                 engine.speech({'speaker':'VillageBuddy','tts_text':'बबुआ यहाँ आओ'},folder)
             self.assertEqual(tts.call_count,1)
             self.assertEqual(tts.call_args.args[0],'text-to-speech/oHxj8sUpVpscBK7Mmroq')
+            self.assertAlmostEqual(read_json(folder/'speech_measurement.json')['dialogue_LUFS'],-16,delta=.6)
+
+
+class CinemaPromptTests(unittest.TestCase):
+    def compiled(self,scene):
+        references=refs(scene)
+        return compile_seedance_prompt(scene,[r['url'] for r in references],references)
+
+    def test_all_lenses_and_mobile_safe_zones(self):
+        for shot,lens in LENSES.items():
+            scene=validated()['scenes'][0];scene['shot_type']=shot
+            if shot=='side_profile_track':scene.update(speaker=None,lipsync_mode='off')
+            text=self.compiled(scene)
+            for expected in (lens,'22%–55%','bottom 22%','right 15%','central safe zone'):
+                self.assertIn(expected,text)
+
+    def test_global_lighting_default_and_override_rejection(self):
+        raw=deepcopy(RAW);raw.pop('lighting_lock')
+        scenes=validate_script(raw,NAMES)[0]['scenes']
+        self.assertTrue(all(DEFAULT_LIGHTING in self.compiled(s) for s in scenes))
+        raw['lighting_lock']='Cool clear village morning, consistent blue shadows and bright daylight'
+        scenes=validate_script(raw,NAMES)[0]['scenes']
+        self.assertTrue(all(raw['lighting_lock'] in self.compiled(s) for s in scenes))
+        raw['scenes'][1]['lighting_lock']='Different night lighting across this scene'
+        with self.assertRaisesRegex(StudioError,'lighting'):validate_script(raw,NAMES)
+
+    def test_visual_prompt_blocks_dialogue_quotes_and_fragments(self):
+        scene=validated()['scenes'][0]
+        for text in (scene['dialogue'],scene['tts_text'],'Romanbhau says: hello there',
+                     'He points and says “hello there”.',"He replies 'hello there'."):
+            with self.assertRaises(StudioError):assert_visual_only(text,scene)
+        scene['visual_prompt']+=' '+scene['dialogue']
+        with self.assertRaisesRegex(StudioError,'Dialogue'):self.compiled(scene)
+        for s in validated()['scenes']:
+            text=self.compiled(s)
+            if s.get('dialogue'):self.assertNotIn(s['dialogue'],text)
+            if s.get('tts_text'):self.assertNotIn(s['tts_text'],text)
+
+    def test_lipsync_face_hygiene_and_profile_rejection(self):
+        scene=validated()['scenes'][0]
+        for mode in ('v3','v2_pro'):
+            scene['lipsync_mode']=mode;text=self.compiled(scene)
+            for word in ('3/4 front','mouth NEVER blocked','mouths firmly closed','no exaggerated open-cavern'):
+                self.assertIn(word,text)
+            scene['shot_type']='side_profile_track'
+            with self.assertRaisesRegex(StudioError,'90-degree'):lipsync_payload(scene,'v','a')
+            scene['shot_type']='medium_two_shot'
+        scene['lipsync_mode']='off';self.assertEqual(face_hygiene(scene),'')
+
+    def test_emotion_visual_sync_never_enters_tts_settings(self):
+        scene=validated()['scenes'][0]
+        for emotion,preset in EMOTIONS['presets'].items():
+            scene['emotion']=emotion
+            self.assertIn(preset['visual_acting'],self.compiled(scene))
+            self.assertEqual(set(voice_settings(scene)),set(EMOTIONS['defaults']))
+
+    def test_dna_inventory_anchors_and_safe_fallback(self):
+        dna=read_json(ROOT/'config/character_dna.json')['characters']
+        active=read_json(ROOT/'characters_manifest.json')['characters']
+        old=read_json(ROOT/'characters_legacy_manifest.json')['characters']
+        self.assertEqual(set(dna),set(REGISTRY['voices']))
+        for row in active+old:
+            key=row.get('name',row.get('slug'))
+            self.assertEqual(dna[key]['reference_sha256'],row['sha256'])
+            self.assertEqual(dna[key]['reference_path'],row['path'])
+        self.assertIn('flame-pattern mask',character_dna('cobralee'))
+        self.assertEqual(character_dna('future_character'),DNA_FALLBACK)
+        text=self.compiled(validated()['scenes'][0])
+        for token in ('CHARACTER DNA','5-finger cartoon grip','ZERO speech bubbles','ZERO gibberish letters','ZERO watermarks'):
+            self.assertIn(token,text)
+
+    def test_retention_estimate_and_measured_gate(self):
+        scene=validated()['scenes'][0];scene['camera_fx']=[]
+        with self.assertRaisesRegex(StudioError,'3.5s'):validate_retention(scene,3.51)
+        warnings=[];validate_retention(scene,3.4,warnings);self.assertIn('punch_in',warnings[0])
+        for kind in ('punch_in','dramatic_zoom'):
+            scene['camera_fx']=[{'type':kind}];validate_retention(scene,5)
+        scene.update(camera_fx=[],action_type='walk');validate_retention(scene,5)
+        raw=deepcopy(RAW);raw['scenes'][0]['camera_fx']=[]
+        with self.assertRaisesRegex(StudioError,'3.5s'):validate_script(raw,NAMES)
+
+    def test_short_waist_up_chase_and_hook_stinger(self):
+        scene=validated()['scenes'][3]
+        scene.update(action_type='chase',shot_type='side_profile_track',runner='taklubos',travel_direction='left_to_right',target_duration_sec=2)
+        validate_motion(scene);self.assertEqual(clip_timing(scene).native_trim_sec,2)
+        self.assertIn('waist-up / three-quarter',motion_direction(scene))
+        self.assertIn('natural weight distribution',motion_direction(scene))
+        scene['target_duration_sec']=3.3
+        with self.assertRaisesRegex(StudioError,'3.2s'):validate_motion(scene)
+        first=validated()['scenes'][0]
+        self.assertEqual([c['at_sec'] for c in first['resolved_sfx'] if c.get('hook_stinger')],[0])
+        raw=deepcopy(RAW);raw.pop('hook_stinger_sfx')
+        self.assertFalse(validate_script(raw,NAMES)[0]['scenes'][0]['resolved_sfx'])
 
 
 class CacheTests(unittest.TestCase):
@@ -308,6 +401,114 @@ class FFmpegTests(unittest.TestCase):
         measured=trim_speech(source,clean)
         self.assertGreater(measured,2.39);self.assertLess(measured,2.48)
 
+    def test_sixty_ms_tail_margin_and_speaker_loudness_match(self):
+        import numpy as np
+        source=self.root/'breath.wav';clean=self.root/'breath_clean.wav'
+        ff('-i',self.speech,'-af','adelay=300,apad=pad_dur=0.5',source)
+        trim_speech(source,clean)
+        raw=ff('-i',clean,'-f','f32le','-ac',1,'pipe:1').stdout
+        samples=np.frombuffer(raw,dtype=np.float32)
+        tail=(len(samples)-1-np.flatnonzero(abs(samples)>0.0001)[-1])/48000
+        self.assertGreaterEqual(tail,.05);self.assertLessEqual(tail,.08)
+        levels=[]
+        for tag,gain in (('quiet',.3),('loud',2)):
+            src=self.root/(tag+'.wav');dest=self.root/(tag+'_matched.wav')
+            ff('-i',self.speech,'-af',f'volume={gain}',src)
+            info=normalize_dialogue(src,dest);levels.append(float(info['input_i']))
+            self.assertAlmostEqual(duration(src),duration(dest),delta=1/48000)
+            self.assertAlmostEqual(levels[-1],-16,delta=.6)
+        self.assertLess(abs(levels[0]-levels[1]),.4)
+
+    def test_seamless_ambience_is_small_and_deterministic(self):
+        import numpy as np
+        first=ambience_bed(self.root/'amb1');second=ambience_bed(self.root/'amb2')
+        self.assertLess(first.stat().st_size,150000);self.assertEqual(file_hash(first),file_hash(second))
+        raw=ff('-i',first,'-f','f32le','-ac',1,'pipe:1').stdout
+        a=np.frombuffer(raw,dtype=np.float32)
+        self.assertAlmostEqual(duration(first),2,delta=.001)
+        self.assertLess(abs(a[0]-a[-1]),np.quantile(abs(np.diff(a)),.99)*1.2)
+
+    def test_sidechain_music_recovers_and_ambience_survives_freeze(self):
+        import numpy as np
+        scene=validated()['scenes'][0];scene['end_tail_sec']=1.8;t=clip_timing(scene,2.4)
+        folder=self.root/'sidechain';folder.mkdir()
+        scene_audio(scene,t,self.speech,[],self.music,folder)
+        raw=ff('-i',folder/'program_mix.wav','-f','f32le','-ac',1,'pipe:1').stdout
+        a=np.frombuffer(raw,dtype=np.float32)
+        def level(start,end):
+            cut=a[round(start*48000):round(end*48000)]
+            return abs(np.mean(cut*np.exp(-2j*np.pi*210*np.arange(len(cut))/48000)))
+        self.assertGreater(level(3.2,3.6),1.5*level(1,2))
+        scene.update(speaker=None,action_type='reaction',target_duration_sec=3,bgm_freeze_drop={'at_sec':1})
+        t=clip_timing(scene);drop=self.root/'ambient_drop';drop.mkdir()
+        scene_audio(scene,t,None,[],self.music,drop)
+        program=np.frombuffer(ff('-i',drop/'program_mix.wav','-f','f32le','-ac',1,'pipe:1').stdout,dtype=np.float32)
+        mixed=np.frombuffer(ff('-i',drop/'native_mix.wav','-f','f32le','-ac',1,'pipe:1').stdout,dtype=np.float32)
+        self.assertEqual(abs(program[48010:]).max(),0)
+        self.assertGreater(np.sqrt(np.mean(mixed[50000:]**2)),0.00001)
+
+    def test_program_microfades_have_zero_click_endpoints(self):
+        import numpy as np
+        path=self.root/'faded.wav'
+        ff('-i',self.speech,'-af',join_fades(2.4),'-c:a','pcm_f32le',path)
+        a=np.frombuffer(ff('-i',path,'-f','f32le','-ac',1,'pipe:1').stdout,dtype=np.float32)
+        self.assertLess(abs(a[0]),1e-6);self.assertLess(abs(a[-1]),.0002)
+        self.assertGreater(abs(a[500:1000]).max(),.01)
+
+    def test_sfx_prompt_cache_reuses_without_second_request(self):
+        import shutil
+        root=self.root/'sfx_hit';root.mkdir();seed=root/'seed.mp3';ff('-i',self.speech,'-t',.5,seed)
+        body={'text':'One brief comic pop, no voice.','duration_seconds':.5,'model_id':'eleven_text_to_sound_v2'}
+        def response(*args,**kwargs):shutil.copyfile(seed,kwargs['target']);return True
+        with patch('core.audio_engine.ROOT',root),patch.dict(os.environ,{'ELEVENLABS_API_KEY':'mock'}),\
+             patch('core.audio_engine.request',side_effect=response) as request:
+            for name in ('run_a','run_b'):
+                cache=SceneCache(root/name);folder=cache.root/'scene_001';folder.mkdir()
+                AudioEngine(cache,REGISTRY).cached_effect(body,folder/'effect_0.mp3')
+                self.assertEqual(file_hash(folder/'effect_0.mp3'),file_hash(seed))
+                self.assertTrue(list((cache.root/'sfx_cache').glob('*.json')))
+            self.assertEqual(request.call_count,1)
+        shared=SFXCache(root/'assets/sfx_cache')
+        self.assertIsNone(shared.lookup({**body,'duration_seconds':.75}))
+        restored=SFXCache(root/'new_cache',root/'run_b/sfx_cache')
+        self.assertEqual(file_hash(restored.lookup(body)),file_hash(seed))
+
+    def test_sfx_ambiguous_and_corrupt_cache_never_bill(self):
+        root=self.root/'sfx_pending';root.mkdir();cache=SceneCache(root/'run');folder=cache.root/'scene_001';folder.mkdir()
+        body={'text':'One short footstep in dry dirt.','duration_seconds':.5,'model_id':'eleven_text_to_sound_v2'}
+        shared=SFXCache(root/'assets/sfx_cache');shared.mark(body,'submitting')
+        with patch('core.audio_engine.ROOT',root),patch('core.audio_engine.request') as request:
+            with self.assertRaisesRegex(StudioError,'charge/refusal'):
+                AudioEngine(cache,REGISTRY).cached_effect(body,folder/'effect_0.mp3')
+            request.assert_not_called()
+        seed=root/'seed.mp3';ff('-i',self.speech,'-t',.5,seed);shared.mark(body,'done',seed)
+        (shared.root/(shared.key(body)+'.mp3')).write_bytes(b'corrupt')
+        with self.assertRaisesRegex(StudioError,'integrity'):shared.lookup(body)
+
+    def test_texture_toggle_and_grain_does_not_hide_freeze(self):
+        self.assertEqual(cinema_filters(False),[])
+        self.assertIn('noise=alls=3:allf=t',cinema_filters(True));self.assertIn('vignette=PI/6',cinema_filters(True))
+        path=self.root/'grain_freeze.mp4'
+        ff('-f','lavfi','-i','color=c=orange:s=360x640:r=30:d=1.2','-f','lavfi','-i','sine=f=510:r=48000:d=1.2',
+           '-vf',','.join(cinema_filters()),'-c:v','libx264','-preset','ultrafast','-threads',2,'-c:a','aac',path)
+        result=inspect_clip(path,expected_dimensions=(360,640))
+        self.assertFalse(result['checks']['no_frozen_stalls']);self.assertGreater(result['max_frozen_sec'],.7)
+        self.assertTrue(result['checks']['av_sync'])
+        self.assertEqual(freeze_spans('freeze_start: 0.2\nfreeze_end: 0.9',1.2),[.7])
+
+    def test_av_duration_mismatch_is_rejected(self):
+        path=self.root/'av_mismatch.mp4'
+        ff('-f','lavfi','-i','testsrc2=s=360x640:r=30:d=1','-f','lavfi','-i','sine=f=510:r=48000:d=1.3',
+           '-c:v','libx264','-preset','ultrafast','-threads',2,'-c:a','aac',path)
+        report=inspect_clip(path,expected_dimensions=(360,640))
+        self.assertFalse(report['checks']['av_sync']);self.assertGreater(report['av_sync_delta_sec'],.08)
+
+    def test_contact_guides_do_not_touch_safe_face_interior(self):
+        from PIL import Image
+        frame=Image.new('RGB',(360,640),(80,90,100));guided=safe_zone_guides(frame)
+        self.assertEqual(guided.getpixel((180,180)),frame.getpixel((180,180)))
+        self.assertNotEqual(guided.getpixel((340,600)),frame.getpixel((340,600)))
+
     def test_trim_fx_audio_qa_and_contact_sheet(self):
         scene=validated()['scenes'][0];scene['camera_fx']=[{'type':'dramatic_zoom'},{'type':'punch_in'},{'type':'whip_cut'}]
         t=clip_timing(scene,2.4)
@@ -319,6 +520,10 @@ class FFmpegTests(unittest.TestCase):
         final=finish_scene(paced,folder/'scene.mp4')
         report=run_qa([scene],[final],final,folder)
         self.assertTrue(report['pass']);self.assertTrue((folder/'qa_contact_sheet.jpg').stat().st_size>10000)
+        from PIL import Image
+        with Image.open(folder/'cover_frame.jpg') as image:self.assertEqual(image.size,(1080,1920))
+        self.assertIn('cover_frame',report);self.assertEqual(report['safe_zone_guides'],SAFE_ZONE)
+        self.assertLessEqual(report['master']['av_sync_delta_sec'],.08)
         video=next(s for s in probe(final)['streams'] if s['codec_type']=='video')
         self.assertEqual(video['avg_frame_rate'],'30/1')
 
@@ -386,13 +591,18 @@ class FFmpegTests(unittest.TestCase):
         old=SceneCache(source,old_binding)
         voice=source/'scene_001/speech.mp3';voice.parent.mkdir()
         ff('-i',self.speech,voice);old.mark(voice,'same-actual-tts-input','done');old.scene(1,'same-scene')
+        body={'text':'One original comic foley tone.','duration_seconds':2.4,'model_id':'eleven_text_to_sound_v2'}
+        shared=SFXCache(self.root/'archive_foley',source/'sfx_cache');shared.mark(body,'done',voice)
         archive=self.root/'resume.zip'
         with zipfile.ZipFile(archive,'w') as z:
             z.write(old.path,'cache_manifest.json');z.write(voice,'scene_001/speech.mp3')
+            for path in (source/'sfx_cache').iterdir():z.write(path,'sfx_cache/'+path.name)
         new_binding=dict(old_binding,run='456',resume='123',commit='b'*40,mode='full_paid',engine='new-logging-ffmpeg-qa')
         restored=SceneCache(self.root/'restored',new_binding)
         restored.restore(archive,{'run':'123','commit':'a'*40,'sha256':file_hash(archive)})
         self.assertEqual(restored.lookup(restored.root/'scene_001/speech.mp3','same-actual-tts-input')['status'],'done')
+        reused=SFXCache(self.root/'archive_foley_restored',restored.root/'sfx_cache')
+        self.assertEqual(file_hash(reused.lookup(body)),file_hash(voice))
 
 
 class WorkflowTests(unittest.TestCase):
@@ -407,6 +617,10 @@ class WorkflowTests(unittest.TestCase):
         steps=data['jobs']['production']['steps']
         backup=next(s for s in steps if s.get('with',{}).get('name')=='raw-clips-and-logs-backup')
         self.assertEqual(backup['if'],'always()');self.assertEqual(backup['uses'],'actions/upload-artifact@v4')
+        sfx=[s for s in steps if s.get('with',{}).get('path')=='assets/sfx_cache']
+        self.assertEqual({s['uses'] for s in sfx},{'actions/cache/restore@v4','actions/cache/save@v4'})
+        final=next(s for s in steps if s.get('id')=='final_artifact')
+        self.assertIn('cover_frame.jpg',final['with']['path'])
 
 
 if __name__=='__main__':unittest.main()

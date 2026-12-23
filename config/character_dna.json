@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "source_files": [
+    "character_profiles.json",
+    "characters_manifest.json",
+    "characters_legacy_manifest.json"
+  ],
+  "characters": {
+    "bekli": {
+      "public_name": "Bekli",
+      "reference_path": "characters/bekli.png",
+      "reference_sha256": "9abd79ee11d4b03f40fda5131873aeb721de6a34f5883b956ae5c9351754990a",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "broklibadsha": {
+      "public_name": "Broklibadsha",
+      "reference_path": "characters/broklibadsha.png",
+      "reference_sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "bumbaga": {
+      "public_name": "Bumbaga",
+      "reference_path": "characters/bumbaga.png",
+      "reference_sha256": "02f797053fa661bf94245153b8d26b73628d6894058d624cc4affc007688a9cf",
+      "anchor_tokens": [
+        "Large, stocky muscular build",
+        "black braided hair with red beads, black angular face paint, short goatee, red/black bead necklace",
+        "dark geometric markings on torso, arms and one lower leg",
+        "black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps"
+      ],
+      "source": "existing visual_profile"
+    },
+    "chachacha": {
+      "public_name": "Chachacha",
+      "reference_path": "characters/chachacha.png",
+      "reference_sha256": "934168474554fd27e4ceb87f8976098620136871732634322ed678ef5d3a122b",
+      "anchor_tokens": [
+        "Broad muscular build, long highlighted brown hair, brown beard, stern brows",
+        "black trunks with silver skull-like geometric crest, black elbow and knee pads, white hand wraps, tall black lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "cobralee": {
+      "public_name": "Cobralee",
+      "reference_path": "characters/cobralee.png",
+      "reference_sha256": "9b059b0c9a3aba8eda1d4b3e7e8cf375edad18490dbfe62e967ed6a9a44948f0",
+      "anchor_tokens": [
+        "Red, white and gold flame-pattern mask with exposed mouth",
+        "matching long open coat with raised collar, gold shoulder trim, red lining, matching trunks, knee pads and white/red/gold tall boots",
+        "preserve complete mask and coat"
+      ],
+      "source": "existing visual_profile"
+    },
+    "eddie": {
+      "public_name": "Eddie",
+      "reference_path": "characters/eddie.png",
+      "reference_sha256": "e12f093b409f31a5e270ab974d33988babe19890d269bc7eb6dbe254ea46f425",
+      "anchor_tokens": [
+        "Short swept light-brown hair, thick light-brown beard, blue eyes",
+        "black stylized arm markings",
+        "white elbow sleeves with red details, white long trousers with red/black graphics and maple-leaf motifs, white/red knee pads and red/black/white lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "eleraat": {
+      "public_name": "Eleraat",
+      "reference_path": "characters/eleraat.png",
+      "reference_sha256": "7dc9fe0f5e09aaceb2497f78693552a87acc16e98e9a18fb4562c420901669b4",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "feyrinix": {
+      "public_name": "Feyrinix",
+      "reference_path": "characters/feyrinix.png",
+      "reference_sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f",
+      "anchor_tokens": [
+        "Silver and black angular full-head mask with lime accents, red forehead emblem and open mouth, small dark chin marking",
+        "black geometric chest and arm markings",
+        "black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "fonchheena": {
+      "public_name": "Fonchheena",
+      "reference_path": "characters/fonchheena.png",
+      "reference_sha256": "7319ac1e930e1ddf5fb6f6b4ad791815e10fd744a1e4311959008bba6bfc8170",
+      "anchor_tokens": [
+        "Stylized muscular 3D cartoon athlete with warm smile, expressive brown eyes and short dark stubble",
+        "black cap with a white geometric emblem, silver pendant on a chain, black wristbands, blue denim cargo shorts with black belt, black knee pads, black athletic shoes with lime-green laces and soles. Preserve the exact reference outfit and accessories"
+      ],
+      "source": "existing visual_profile"
+    },
+    "gandurollins": {
+      "public_name": "Rollin",
+      "reference_path": "characters/gandurollins.png",
+      "reference_sha256": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "gatar": {
+      "public_name": "Gatar",
+      "reference_path": "characters/gatar.png",
+      "reference_sha256": "62bc1ee3a1ce511465a075df68070fc2bb85f948a2018de1ef90da597847d8ad",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "jakofattu": {
+      "public_name": "Jakofattu",
+      "reference_path": "characters/jakofattu.png",
+      "reference_sha256": "0495e212c58723664add670313375c84616fe223f2a0c00562d978477583222c",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "jogiuso": {
+      "public_name": "Jogiuso",
+      "reference_path": "characters/jogiuso.png",
+      "reference_sha256": "dbff55feef80ec8e121a204cb1ad8865a5f4486e73dfb4fd06cac73e5b0ac73f",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "kejetayals": {
+      "public_name": "Kejetayals",
+      "reference_path": "characters/kejetayals.png",
+      "reference_sha256": "62af5c4a29caa50c2007bc149246406a7d894bed039f5f7f739a634e153c9980",
+      "anchor_tokens": [
+        "Shoulder-length swept brown hair, trimmed brown beard, blue eyes",
+        "blue sleeveless open vest with white/black stripes and star motif, matching blue gloves, elbow sleeves and tights, black knee pads, blue/black shin guards with white lightning marks and black lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "kenowins": {
+      "public_name": "Kenowins",
+      "reference_path": "characters/kenowins.png",
+      "reference_sha256": "ce68a9c9e7d20235c1f74025baf6d58ce09c60ff8176e49d3e01501dd43141d5",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "kodibhai": {
+      "public_name": "Kodibhai",
+      "reference_path": "characters/kodibhai.png",
+      "reference_sha256": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "lofi": {
+      "public_name": "Lofi",
+      "reference_path": "characters/lofi.png",
+      "reference_sha256": "44c5a0053fcdc076abc8be0c08944213d45d3f6dde6e647a2c8b558bd93eeab8",
+      "anchor_tokens": [
+        "Smiling dark-skinned muscular character with short black locs tipped blond, short beard, black upper-arm marking",
+        "bright turquoise/pink/yellow/orange sleeveless hooded vest with one white shoulder piece, matching tropical-pattern tights, black elbow pads, white wrist tape, pink knee pads and colorful lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "lokandkeys": {
+      "public_name": "Lokandkeys",
+      "reference_path": "characters/lokandkeys.png",
+      "reference_sha256": "ce3024d1b696235e5c74dcd7b6146c00b3874499cebe5bee5499bab51b9cd7c5",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "menghusen": {
+      "public_name": "Menghusen",
+      "reference_path": "characters/menghusen.png",
+      "reference_sha256": "86dbf7b4ef8510b8673d468dca15cec10460fa0137300e8dfc0cb77b8aac742a",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "obadoba": {
+      "public_name": "Obadoba",
+      "reference_path": "characters/obadoba.png",
+      "reference_sha256": "7834ef4bdae0ba52a5027c567acee1392eef4d40151b7cb9702ab3a94a83e30a",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "pankwa": {
+      "public_name": "Pankwa",
+      "reference_path": "characters/pankwa.png",
+      "reference_sha256": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "pentabro": {
+      "public_name": "PentaBro",
+      "reference_path": "characters/pentabro.png",
+      "reference_sha256": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee",
+      "anchor_tokens": [
+        "Full black/white/red patterned torso-covering singlet/bodysuit",
+        "preserve reference hair, build and accessories"
+      ],
+      "source": "existing visual_profile"
+    },
+    "pentingpappu": {
+      "public_name": "Pentingpappu",
+      "reference_path": "characters/pentingpappu.png",
+      "reference_sha256": "60cd4584e5694e44d49c0c2d314925aada71f7e8d1d69ef768ecf0d7113950d4",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "rogiuso": {
+      "public_name": "Rogiuso",
+      "reference_path": "characters/rogiuso.png",
+      "reference_sha256": "2407c8a507a399e69a6172f189df1512dbeb0300afa6b4fed431a687c2265237",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "romanbhau": {
+      "public_name": "Romanbhau",
+      "reference_path": "characters/romanbhau.png",
+      "reference_sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "rudolph": {
+      "public_name": "Rudolph",
+      "reference_path": "characters/rudolph.png",
+      "reference_sha256": "ed631f423afae8b514038e0c5f05b138d2f6f9b7a58fb87982c121a30bdb4bba",
+      "anchor_tokens": [
+        "Long wavy swept light-brown hair, clean-shaven smiling face, blue eyes",
+        "black wrist wraps, black long tights with hot-pink and silver trim, lightning and wing-like motifs, silver side studs, black/pink lace-up boots with white laces"
+      ],
+      "source": "existing visual_profile"
+    },
+    "safedsaand": {
+      "public_name": "Safedsaand",
+      "reference_path": "characters/safedsaand.png",
+      "reference_sha256": "ea8a9294d637be808e03abf047ecfdd88c9bc56582bab03b7191323349f0f73b",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "sandyviper": {
+      "public_name": "Sandyviper",
+      "reference_path": "characters/sandyviper.png",
+      "reference_sha256": "253f8203585d0e97718fb37e93a5d504a0a850bdabe62b24a521a278f945248d",
+      "anchor_tokens": [
+        "Stylized muscular 3D cartoon athlete with close-cropped brown hair, raised brows and a confident crooked smile",
+        "dark flowing geometric markings on both arms and one side of the torso. Black sports trunks with red/silver angular accents and a silver S emblem, black wrist wraps and knee pads, tall black lace-up boots. Preserve the exact reference outfit and markings"
+      ],
+      "source": "existing visual_profile"
+    },
+    "seminobren": {
+      "public_name": "Seminobren",
+      "reference_path": "characters/seminobren.png",
+      "reference_sha256": "f8bd7c2953d5d94ef2cec9eece2e06e369ffb2df00e4f5d6bf87e0d8d7407de6",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "solocholo": {
+      "public_name": "Solocholo",
+      "reference_path": "characters/solocholo.png",
+      "reference_sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "taklubos": {
+      "public_name": "Taklubos",
+      "reference_path": "characters/taklubos.png",
+      "reference_sha256": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43",
+      "anchor_tokens": [
+        "Bald muscular character, wide emphatic expression, dark geometric marking over one shoulder/chest and small opposite upper-arm marking",
+        "black trunks with silver horned motif, black elbow/knee pads, white wrist tape on one wrist and tall black lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "tinbambroz": {
+      "public_name": "Tinbambroz",
+      "reference_path": "characters/tinbambroz.png",
+      "reference_sha256": "02ef4f5f026ec5bb2e328d37ead0fa1ac0f68641fbf58f2c9888c3a442edc907",
+      "anchor_tokens": [
+        "Tousled brown hair, light stubble, black ribbed tank top, white hand wraps with dark edges, dark blue jeans, black eyelet belt with silver buckle, dark lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "zombista": {
+      "public_name": "Zombista",
+      "reference_path": "characters/zombista.png",
+      "reference_sha256": "3d09377b7e260642a9c6393d52b9509c3395d94cd48d01babb8e3152bbf3e7c4",
+      "anchor_tokens": [
+        "Bald muscular character with short dark beard",
+        "extensive dark geometric arm, torso and one lower-leg markings",
+        "plain black trunks, black elbow and knee pads, red/black/white lace-up boots"
+      ],
+      "source": "existing visual_profile"
+    },
+    "albelenait": {
+      "public_name": "AlbelaNattu",
+      "reference_path": "characters_legacy/albelenait.png",
+      "reference_sha256": "6c5c65063ac67ac416340001576b90be06ebef5c27dde73065047df3de655fa7",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "bearhabu": {
+      "public_name": "BhaluBabu",
+      "reference_path": "characters_legacy/bearhabu.png",
+      "reference_sha256": "b4b9f59d216eb037fa64391a3843de0737dcda2ee3789f7e5f971802ed81d131",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "bhindimortan": {
+      "public_name": "BhindiChacha",
+      "reference_path": "characters_legacy/bhindimortan.png",
+      "reference_sha256": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "bombista": {
+      "public_name": "BamBhole",
+      "reference_path": "characters_legacy/bombista.png",
+      "reference_sha256": "6604547f6220e468b90735abc5b931ab36eee604623e95f08de58567b59c00f1",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "broklibadsha_old": {
+      "public_name": "HariBadshah",
+      "reference_path": "characters_legacy/broklibadsha_old.png",
+      "reference_sha256": "79ea53a354114de3c1cc315d59f7350e3d09f4a4d246b8b6908f1f64c10eeb7d",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "chachachaboss": {
+      "public_name": "ChachaSeth",
+      "reference_path": "characters_legacy/chachachaboss.png",
+      "reference_sha256": "2072f9c458e720347dbe82069a805db95c976faa9be79b0b0474cbd41b6e9e02",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "dutidutidomdom": {
+      "public_name": "DamruLal",
+      "reference_path": "characters_legacy/dutidutidomdom.png",
+      "reference_sha256": "bee03e21a401ba51cab22422a8e954cc165aa5cf1d304ebb2a61f7394e0254ee",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "dutidutidomdom_v1": {
+      "public_name": "DholuKaka",
+      "reference_path": "characters_legacy/dutidutidomdom_v1.png",
+      "reference_sha256": "6f6254daaf6843c2b54d0d01eaccba97c790c8a958af6f348c14e37cd676a813",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "edva": {
+      "public_name": "GudduBhau",
+      "reference_path": "characters_legacy/edva.png",
+      "reference_sha256": "f1868d421eefd8b7d8b76eab6a98c41e74bf732aaead7d5998033f856b634c93",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "eledin": {
+      "public_name": "ElaichiLal",
+      "reference_path": "characters_legacy/eledin.png",
+      "reference_sha256": "5e2f7c3d97bd76cb451bcb79c868fed8013e2cb66c4b4809be6621840ab0a655",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "goliguntha": {
+      "public_name": "GoluGathri",
+      "reference_path": "characters_legacy/goliguntha.png",
+      "reference_sha256": "657cd592f8a999d265ebb96bbd01be549e44af4495ee544f7c67d0953c6b261c",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "goncheena": {
+      "public_name": "GoluDada",
+      "reference_path": "characters_legacy/goncheena.png",
+      "reference_sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "goncheena_v1": {
+      "public_name": "GoluBhai",
+      "reference_path": "characters_legacy/goncheena_v1.png",
+      "reference_sha256": "c70d7786847be64bf00bc37f955711c4ec4fe4c1916d00e996000b8e2fdc9d82",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "goncheena_v2": {
+      "public_name": "GoluLala",
+      "reference_path": "characters_legacy/goncheena_v2.png",
+      "reference_sha256": "fda9cff1f32d28dd2622c9723186094bcf15f3a97bb5d66e0a5b97e1cbf9f8da",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "goncheena_v3": {
+      "public_name": "GoluUstad",
+      "reference_path": "characters_legacy/goncheena_v3.png",
+      "reference_sha256": "ce74556bace1b620c114cf7f21a50230cd2cb588263dff65d7295d5ff27d3389",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "jedister": {
+      "public_name": "JadduMiya",
+      "reference_path": "characters_legacy/jedister.png",
+      "reference_sha256": "b0a55d61db01dfbc21d83bf7bb697f87998800ed32e4d1ad4fc7ebd9b270ce6e",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "khandarmaker": {
+      "public_name": "KhandarLal",
+      "reference_path": "characters_legacy/khandarmaker.png",
+      "reference_sha256": "efabb5d507aed3d17e8002ebf9becec91d7355c4629f78e0a2e1e55c63fb88ad",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "ortanwa": {
+      "public_name": "OmiPahalwan",
+      "reference_path": "characters_legacy/ortanwa.png",
+      "reference_sha256": "e004c18beb9773e1908e9646ec3ff3a7b4732007b98e151c73d4222973ce9157",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "remistabhai": {
+      "public_name": "RamuMistri",
+      "reference_path": "characters_legacy/remistabhai.png",
+      "reference_sha256": "ad59c9cbad714e583c294ab286bce125778b64171678d507de2f61290f92b926",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "ripmami": {
+      "public_name": "RimpiMaasi",
+      "reference_path": "characters_legacy/ripmami.png",
+      "reference_sha256": "9af998d127951715be16b920b5b55e569424dd34a8c3a55a30208ea5974528da",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "roktaklu": {
+      "public_name": "RajuTakla",
+      "reference_path": "characters_legacy/roktaklu.png",
+      "reference_sha256": "0c46714ce995d1126aaecd951775c72d7cf6fa222dc214efa0aa5ef2fa7530d8",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "safedsand": {
+      "public_name": "DoodhSingh",
+      "reference_path": "characters_legacy/safedsand.png",
+      "reference_sha256": "79b4067ec942a4ca614236398dd4a492621f9b5ff21a3c4d58bc0bbe9b231840",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "sinabhai": {
+      "public_name": "SeenuBhai",
+      "reference_path": "characters_legacy/sinabhai.png",
+      "reference_sha256": "113fb3a9e34349294472771a7e94c90aecb04727b596f24ba22f431b410ed765",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "tiffinwali": {
+      "public_name": "TiffinDidi",
+      "reference_path": "characters_legacy/tiffinwali.png",
+      "reference_sha256": "3b5e62063c7ea7c8b90a0ef041888d65ec9ac31ec5c4149cc1add6145b16a5df",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "tublestayar": {
+      "public_name": "TilluTyre",
+      "reference_path": "characters_legacy/tublestayar.png",
+      "reference_sha256": "a4f7b822461df01ade23b396994e0dc025f9f658cfdf640fdfddf03642cb6b17",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "tublestayar_v1": {
+      "public_name": "TyreBabu",
+      "reference_path": "characters_legacy/tublestayar_v1.png",
+      "reference_sha256": "36724330f8ce35110e7b2c33532d619537acb25ab3d96e7ad51b9757a8bc512e",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    },
+    "vakuri": {
+      "public_name": "VaaniBai",
+      "reference_path": "characters_legacy/vakuri.png",
+      "reference_sha256": "79e987f70172c150f29e546fcbfe5559b911188f31c73bb8774fc6f5e9936bda",
+      "anchor_tokens": [
+        "Exact reference hair silhouette or baldness and facial hair",
+        "Identical reference outfit colors, patterns and complete costume",
+        "Same reference build, height tier and signature accessories; never invent new features"
+      ],
+      "source": "reference-only fallback; no invented visual traits"
+    }
+  }
+}

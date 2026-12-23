@@ -20,6 +20,7 @@ def validate_motion(scene, previous=None):
         require(scene['shot_type'] == 'side_profile_track', 'Running requires side_profile_track')
         require(not previous or previous['action_type'] not in ('run', 'chase'), 'Consecutive chase/run clips prohibited')
         require(not scene.get('speaker'), 'Chase/run must be silent')
+        require(2.0 <= scene.get('target_duration_sec', 3.0) <= 3.2, 'Use short 2.0–3.2s chase/run bursts')
         if action == 'chase':
             require(len(scene['cast']) == 2 and scene.get('runner') in scene['cast'], 'Chase needs two characters and a runner')
     if action in ('walk', 'run', 'chase'):
@@ -41,6 +42,8 @@ def motion_direction(scene):
         runner = scene['public_names'].get(scene.get('runner'), 'runner')
         return (f'At 0.0s already at full speed mid-stride, {runner} travels {scene["travel_direction"]}. '
                 'Pure 90-degree side-profile lateral tracking, heavy horizontal background motion blur, sharp faces, real displacement and grounded push-off. '
+                'Prefer crisp waist-up / three-quarter dynamic tracking in short 2.0–3.2s kinetic bursts; '
+                'consistent anatomy, natural weight distribution, grounded footsteps, dynamic cloth swing, no tangled or crossing legs. '
                 'Furious scowling pursuer and terrified panicked runner, ZERO smiling, zero warm-up frames, no static running. Tiny footfall dust; natural cloth and hair motion.')
     if action == 'slapstick':
         return ('Crisp two-shot: one playful staged cartoon contact, clear weight transfer and immediate readable recoil, grounded recovery. '

@@ -6,14 +6,39 @@ from pathlib import Path
 from PIL import Image,ImageOps,ImageDraw,ImageFont
 from core.studio_common import FPS,require,ff,probe,run,save_json,file_hash
 from core.ffmpeg_master import loudness
+from core.camera_director import SAFE_ZONE
+
+
+def stream_seconds(stream, fallback=0.):
+    from fractions import Fraction
+    if 'duration_ts' in stream and stream.get('time_base'):
+        return float(int(stream['duration_ts'])*Fraction(stream['time_base']))
+    return float(stream.get('duration',fallback))
+
+
+def freeze_spans(logs, seconds):
+    spans=[];start=None
+    for kind,value in re.findall(r'freeze_(start|end):\s*([\d.]+)',logs):
+        if kind=='start':start=float(value)
+        elif start is not None:
+            spans.append(max(0,float(value)-start));start=None
+    if start is not None:spans.append(max(0,seconds-start))
+    return spans
 
 
 def inspect_clip(path,*,expected_dimensions=(1080,1920),storyboard=False):
     meta=probe(path);video=next(s for s in meta['streams'] if s['codec_type']=='video')
+    audio=next((s for s in meta['streams'] if s['codec_type']=='audio'),None)
+    require(audio is not None,'QA requires the mastered audio stream')
     length=float(meta['format']['duration'])
-    logs=ff('-i',path,'-vf','blackdetect=d=0.10:pix_th=0.10,freezedetect=n=-50dB:d=0.65',
+    video_sec=stream_seconds(video,length);audio_sec=stream_seconds(audio,length)
+    av_delta=abs(video_sec-audio_sec)
+    start_delta=abs(float(video.get('start_time',0))-float(audio.get('start_time',0)))
+    # Spatial averaging prevents the final ultra-light grain from hiding a freeze.
+    logs=ff('-i',path,'-vf','blackdetect=d=0.10:pix_th=0.10,scale=270:480,gblur=sigma=1.2,freezedetect=n=-50dB:d=0.70',
             '-af','silencedetect=noise=-45dB:d=0.1','-f','null','-',report=True).stderr.decode()
     freezes=[float(x) for x in re.findall(r'freeze_start: ([\d.]+)',logs)]
+    stalls=freeze_spans(logs,video_sec)
     black=[float(x) for x in re.findall(r'black_duration:([\d.]+)',logs)]
     events=re.findall(r'silence_(start|end): ([\d.]+)',logs)
     trailing=length-float(events[-1][1]) if events and events[-1][0]=='start' else 0.
@@ -27,13 +52,29 @@ def inspect_clip(path,*,expected_dimensions=(1080,1920),storyboard=False):
     checks={'resolution':(video['width'],video['height'])==tuple(expected_dimensions),
             'cfr_30fps':cfr and video['avg_frame_rate']=='30/1',
             'h264_yuv420p':video['codec_name']=='h264' and video.get('pix_fmt')=='yuv420p',
-            'no_black_stalls':not black,'no_frozen_stalls':True if storyboard else not freezes,
+            'no_black_stalls':not black,'no_frozen_stalls':True if storyboard else max(stalls,default=0)<=.70+1e-6,
+            'av_sync':av_delta<=.08 and start_delta<=.08,
             'trailing_silence':trailing<=.65+1/FPS,'integrated_loudness':-15.5<=integrated<=-12.5,
             'true_peak':peak<=-.8}
     return {'path':Path(path).name,'sha256':file_hash(path),'duration_sec':length,'frames':len(pts),
             'shot_review':'storyboard cards: freeze detection exempt' if storyboard else 'semantic motion/identity/lip-sync requires visual review',
             'trailing_silence_sec':round(trailing,4),'LUFS':integrated,'dBTP':peak,
-            'freeze_starts':freezes,'black_durations':black,'checks':checks,'pass':all(checks.values())}
+            'video_duration_sec':video_sec,'audio_duration_sec':audio_sec,'av_sync_delta_sec':round(av_delta,6),
+            'av_start_delta_sec':round(start_delta,6),'max_frozen_sec':round(max(stalls,default=0),6),
+            'freeze_durations_sec':stalls,'freeze_starts':freezes,'black_durations':black,'checks':checks,'pass':all(checks.values())}
+
+
+def safe_zone_guides(frame):
+    """Guides are review-only: never burned into the delivery MP4 or cover."""
+    frame=frame.convert('RGBA');w,h=frame.size
+    layer=Image.new('RGBA',(w,h),(0,0,0,0));draw=ImageDraw.Draw(layer)
+    draw.rectangle((0,int(h*SAFE_ZONE['ui_bottom']),w,h),fill=(255,120,70,38))
+    draw.rectangle((int(w*SAFE_ZONE['ui_right']),0,w,h),fill=(255,120,70,38))
+    draw.rectangle((int(w*.04),int(h*SAFE_ZONE['face_top']),int(w*.84),int(h*SAFE_ZONE['face_bottom'])),
+                   outline=(100,230,190,160),width=2)
+    draw.rectangle((int(w*.12),int(h*.35),int(w*.80),int(h*.76)),outline=(250,215,110,90),width=1)
+    draw.text((6,int(h*.22)+4),'face band 22–55%',fill=(170,255,220,180))
+    return Image.alpha_composite(frame,layer).convert('RGB')
 
 
 def contact_sheet(scenes,clips,dest):
@@ -48,7 +89,7 @@ def contact_sheet(scenes,clips,dest):
             import io
             with Image.open(io.BytesIO(raw)) as im:frame=ImageOps.fit(im.convert('RGB'),(width,height))
             y=row*(height+bar);x=col*width
-            canvas.paste(frame,(x,y+bar))
+            canvas.paste(safe_zone_guides(frame),(x,y+bar))
             label=f'S{scene["scene_id"]} {length:.3f}s | {("start","middle","end")[col]}'
             draw.text((x+8,y+4),label,fill='white',font=font)
             draw.text((x+8,y+25),scene['shot_type'],fill=(225,190,100),font=font)
@@ -56,16 +97,42 @@ def contact_sheet(scenes,clips,dest):
     return dest
 
 
+def cover_frame(scenes,clips,final,dest):
+    """Choose a contrast/edge-rich hook or climax frame; no captions or guides."""
+    import io
+    import numpy as np
+    from PIL import ImageFilter
+    candidates=[];offset=0.
+    for scene,clip in zip(scenes,clips):
+        seconds=stream_seconds(next(s for s in probe(clip)['streams'] if s['codec_type']=='video'))
+        if scene.get('archetype') in ('hook','twist','punchline') or not candidates:
+            for fraction in (.30,.50,.70):candidates.append((offset+seconds*fraction,scene['scene_id']))
+        offset+=seconds
+    ranked=[]
+    for stamp,sid in candidates:
+        raw=ff('-ss',stamp,'-i',final,'-frames:v',1,'-vf','scale=270:480','-f','image2pipe','-vcodec','png','pipe:1').stdout
+        with Image.open(io.BytesIO(raw)) as image:
+            gray=image.convert('L');a=np.asarray(gray,dtype=float)
+            edge=np.asarray(gray.filter(ImageFilter.FIND_EDGES),dtype=float)[2:-2,2:-2]
+            score=float(edge.var()*.7+a.std()*3-500*((a<10).mean()+(a>248).mean()))
+            ranked.append((score,stamp,sid))
+    score,stamp,sid=max(ranked)
+    ff('-ss',stamp,'-i',final,'-frames:v',1,'-vf','scale=1080:1920:flags=lanczos','-q:v',2,dest)
+    return {'path':Path(dest).name,'scene_id':sid,'time_sec':round(stamp,4),'selection':'local contrast/edge heuristic',
+            'score':round(score,3),'sha256':file_hash(dest),'dimensions':[1080,1920]}
+
+
 def run_qa(scenes,clips,final,folder,*,storyboard=False,light=None):
-    rows=[inspect_clip(p,storyboard=storyboard) for p in clips]
+    rows=[dict(inspect_clip(p,storyboard=storyboard),scene_id=s['scene_id'],shot_type=s['shot_type']) for s,p in zip(scenes,clips)]
     master=inspect_clip(final,storyboard=storyboard)
-    report={'schema_version':2,'scenes':rows,'master':master,
-            'semantic_review_required':['identity/cast/prop geometry','actual lip-sync and pronunciation','comedy/contact/loop quality'],
+    report={'schema_version':2,'cinema_version':'2.1','scenes':rows,'master':master,'safe_zone_guides':SAFE_ZONE,
+            'semantic_review_required':['identity/cast/prop geometry','actual lip-sync and pronunciation','comedy/contact/loop quality','faces/props inside safe zones and unobstructed mouths'],
             'pass':all(x['pass'] for x in rows) and master['pass']}
     if light:
         report['lightweight']=inspect_clip(light,expected_dimensions=(720,1280),storyboard=storyboard)
         report['pass'] &= report['lightweight']['pass']
-    save_json(folder/'qa_report.json',report)
     contact_sheet(scenes,clips,folder/'qa_contact_sheet.jpg')
+    report['cover_frame']=cover_frame(scenes,clips,final,folder/'cover_frame.jpg')
+    save_json(folder/'qa_report.json',report)
     require(report['pass'],'Studio technical QA failed; inspect qa_report.json and contact sheet before delivery')
     return report

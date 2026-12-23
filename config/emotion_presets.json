@@ -1,14 +1,50 @@
 {
   "model_id": "eleven_multilingual_v2",
-  "defaults": {"stability": 0.36, "similarity_boost": 0.78, "style": 0.74, "use_speaker_boost": true},
+  "defaults": {
+    "stability": 0.36,
+    "similarity_boost": 0.78,
+    "style": 0.74,
+    "use_speaker_boost": true
+  },
   "presets": {
-    "normal": {},
-    "angry": {"stability": 0.30, "style": 0.82},
-    "shocked": {"stability": 0.28, "style": 0.85},
-    "smug": {"stability": 0.42, "style": 0.76},
-    "panicked": {"stability": 0.26, "style": 0.84},
-    "sarcastic": {"stability": 0.44, "style": 0.72},
-    "whisper": {"stability": 0.52, "style": 0.32, "use_speaker_boost": false},
-    "celebrating": {"stability": 0.29, "style": 0.88}
+    "normal": {
+      "visual_acting": "Alert friendly eyes, relaxed eyebrows, conversational small hand gestures and subtle chest breathing."
+    },
+    "angry": {
+      "stability": 0.3,
+      "style": 0.82,
+      "visual_acting": "Sharply furrowed brows, intense glare toward scene partner, forward lean and emphatic controlled cartoon gesture; no smile."
+    },
+    "shocked": {
+      "stability": 0.28,
+      "style": 0.85,
+      "visual_acting": "Widened eyes, raised eyebrows, slight backward recoil and expressive jaw tension; lips stay relaxed for later lip-sync, no cavernous mouth."
+    },
+    "smug": {
+      "stability": 0.42,
+      "style": 0.76,
+      "visual_acting": "Cocked eyebrow, confident small side-smirk, lifted chin and proud posture; never stare at the camera."
+    },
+    "panicked": {
+      "stability": 0.26,
+      "style": 0.84,
+      "visual_acting": "Wide worried eyes, tense raised brows, quick alert head turns and nervous shoulders; terrified expression, zero smiling."
+    },
+    "sarcastic": {
+      "stability": 0.44,
+      "style": 0.72,
+      "visual_acting": "One raised eyebrow, knowing restrained side-smirk, a small head tilt and understated palm-up gesture toward the partner."
+    },
+    "whisper": {
+      "stability": 0.52,
+      "style": 0.32,
+      "use_speaker_boost": false,
+      "visual_acting": "Focused eyes, slight confidential forward lean and small restrained gestures; mouth unobstructed, listeners closed-lipped."
+    },
+    "celebrating": {
+      "stability": 0.29,
+      "style": 0.88,
+      "visual_acting": "Bright delighted eyes, lifted eyebrows, buoyant shoulder bounce and joyful hands below the chin; natural relaxed mouth shape."
+    }
   }
 }

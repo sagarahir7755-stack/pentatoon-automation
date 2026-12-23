@@ -7,6 +7,8 @@ from pathlib import Path
 from core.studio_common import ROOT,HZ,require,number,read_json,save_json,input_hash,file_hash,ff,duration,StudioError
 from core.seedance_client import request
 from core.voice_registry import resolve_voice,shared_voice_allowed
+from core.cache_manager import SFXCache
+import shutil
 
 EMOTIONS=read_json(ROOT/'config/emotion_presets.json')
 ENGLISH_NARRATORS={'eric','roger','brian','charlie','liam','george','adam','chris','harry','will','jessica','sarah','laura','lily','rachel','bill','daniel','callum'}
@@ -17,7 +19,8 @@ def voice_settings(scene):
     require(emotion in EMOTIONS['presets'],'Unknown emotion preset')
     override=scene.get('voice_override',{})
     require(isinstance(override,dict) and override.keys() <= EMOTIONS['defaults'].keys(),'Invalid voice_override')
-    settings={**EMOTIONS['defaults'],**EMOTIONS['presets'][emotion],**override}
+    numeric={k:v for k,v in EMOTIONS['presets'][emotion].items() if k in EMOTIONS['defaults']}
+    settings={**EMOTIONS['defaults'],**numeric,**override}
     require(all(number(settings[k],0,1) for k in ('stability','similarity_boost','style')) and
             type(settings['use_speaker_boost']) is bool,'Invalid voice setting values')
     return settings
@@ -70,12 +73,28 @@ def list_voices(dest):
 def trim_speech(source,dest):
     """Trim both edges only; keep internal pauses and consonant attacks/tails."""
     start='silenceremove=start_periods=1:start_duration=0.012:start_threshold=-52dB:start_silence=0.015:detection=rms:window=0.010'
-    tail=start.replace('start_silence=0.015','start_silence=0.040')
+    # silenceremove consumes the 12ms confirmation window from start_silence;
+    # retain 72ms here so the decoded trailing breath is a full 60ms.
+    tail=start.replace('start_silence=0.015','start_silence=0.072')
     ff('-i',source,'-vn','-af',f'aresample={HZ},aformat=channel_layouts=mono,{start},areverse,{tail},areverse,asetpts=N/SR/TB',
        '-c:a','pcm_s16le','-ar',HZ,'-ac',1,dest)
     active=duration(dest)
     require(active>.08,'No usable speech after edge trim')
     return active
+
+
+def normalize_dialogue(source,dest):
+    """Keep raw MP3; match each measured speech stem to -16 LUFS in lossless PCM."""
+    from core.ffmpeg_master import loudness
+    measured=loudness(source,target=-16)
+    norm=('loudnorm=I=-16:TP=-1.0:LRA=7:linear=true:measured_I={input_i}:measured_TP={input_tp}:'
+          'measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}').format(**measured)
+    samples=round(duration(source)*HZ)
+    lock=f'aresample={HZ},aformat=channel_layouts=mono,apad=whole_len={samples},atrim=end_sample={samples},asetpts=N/SR/TB'
+    ff('-i',source,'-vn','-af',norm+','+lock,'-c:a','pcm_s16le','-ar',HZ,'-ac',1,dest)
+    after=loudness(dest,target=-16)
+    require(-17<=float(after['input_i'])<=-15,'Dialogue loudness matching failed')
+    return after
 
 
 class AudioEngine:
@@ -112,10 +131,35 @@ class AudioEngine:
             self.synthesize('text-to-speech/'+row['voice_id'],{'model_id':'eleven_multilingual_v2',
                 'text':scene['tts_text'],'voice_settings':voice_settings(scene)},source)
         clean=folder/'speech_clean.wav'
-        active=trim_speech(source,clean)
+        trim_speech(source,clean)
+        matched=folder/'speech_matched.wav'
+        match=normalize_dialogue(clean,matched)
+        active=duration(matched)
         save_json(folder/'speech_measurement.json',{'active_speech_sec':active,'raw_sha256':file_hash(source),
-                                                   'clean_sha256':file_hash(clean),'opening_lead_sec':.15})
-        return clean,active
+                   'clean_sha256':file_hash(clean),'matched_sha256':file_hash(matched),'dialogue_LUFS':float(match['input_i']),
+                   'trailing_breath_sec':.060,'opening_lead_sec':.15})
+        return matched,active
+
+    def cached_effect(self, body, path):
+        """Reuse disk foley before considering a billable sound-generation request."""
+        shared=SFXCache(ROOT/'assets/sfx_cache',self.cache.root/'sfx_cache')
+        stage_key=input_hash(['sound-generation',body,'mp3_44100_128'])
+        old=self.cache.lookup(path,stage_key)
+        if old:
+            require(old['status']=='done','SFX stage must be complete')
+            shared.mark(body,'done',path)
+            return
+        hit=shared.lookup(body)
+        if hit:
+            shutil.copyfile(hit,path)
+            self.cache.mark(path,stage_key,'done',sfx_cache_key=shared.key(body))
+            return
+        shared.mark(body,'submitting')
+        try:self.synthesize('sound-generation',body,path)
+        except StudioError as exc:
+            if 'Provider refused HTTP' in str(exc):shared.mark(body,'failed')
+            raise
+        shared.mark(body,'done',path)
 
     def effects(self,scene,folder,timing):
         effects=[]
@@ -128,7 +172,7 @@ class AudioEngine:
                 ff('-f','lavfi','-i',f'sine=frequency={1000+i*150}:sample_rate={HZ}:duration={length}',
                    '-af',f'afade=t=out:st={length-.05}:d=0.05',path)
             else:
-                self.synthesize('sound-generation',{'text':cue['sfx_prompt'],'duration_seconds':length,
+                self.cached_effect({'text':cue['sfx_prompt'],'duration_seconds':length,
                      'model_id':'eleven_text_to_sound_v2'},path)
             effects.append(dict(path=path,at_sec=at,duration_sec=length,freeze_drop=cue.get('freeze_drop',False)))
         return effects

@@ -135,3 +135,12 @@ Use [REEL_DIRECTOR_BLUEPRINT.md](REEL_DIRECTOR_BLUEPRINT.md) and [the v2 templat
 Full paid runs reject unapproved auto voices by default. list_voices is one nonbillable account GET. All paid modes require fresh manual approval and free full preflight. Cache generation inputs per scene/stage, preserve accepted jobs and raw media, never retry ambiguous charges. Always retain technical QA/contact sheet and the unchanged four-message Telegram delivery. Synthetic tests prove technical execution; real generated identities, props, pronunciation, lip-sync and comedy still require review. No protected asset or delivery module changes.
 
 **Current locked READ-ONLY PRODUCTION_RULES.md blob: `6a44b113aa8dd980abd1c00df3455e74ebdc3760`.** This supersedes all historical pins above. The same blob is pinned in config/studio_rules_lock.json, the compatibility engine and the manual workflow. Further edits require explicit owner authorization.
+
+
+## Studio v2.1 cinema additions (2026-12-23 IST)
+
+The v2.1 additive cinema lock in `PRODUCTION_RULES.md` governs new studio production. Keep the existing modules and locked Hindi voices. Every scene receives shot-specific 35/50/85mm optics, a shared `lighting_lock`, 9:16 face/prop safe zones, reference-backed DNA and emotion-matched visual acting. Seedance receives visual direction only; the audio pipeline owns all dialogue. Show a clean, unobstructed 3/4 speaking face with closed-mouth listeners. Long static speech/reaction needs explicit camera energy; 2.0–3.2s chases use waist-up/three-quarter tracking.
+
+Edge trim retains a 60ms tail margin; match individual speech stems to -16 LUFS before mixing. Dialogue drives smooth BGM and ambience sidechains. BGM freeze-drop is still an exact hard mute, while a continuous -32 dB outdoor breeze survives the pause. Apply 15ms audio-only join fades and optional explicit opening stinger. `cinema_finish: true` adds subtle grain/vignette/color/sharpness; captions stay disabled. The optional logo moves to the top-left safe corner.
+
+Reusable SFX are prompt/parameter cached across manual runs with verified receipts and no paid retries. QA now reports frozen-span duration and A/V duration/start deltas, with limits 0.70s and 0.08s. Artifacts include guided contact sheets and a locally selected 1080x1920 cover. These are technical checks plus visual-review aids, not a guarantee of first-attempt semantic quality.

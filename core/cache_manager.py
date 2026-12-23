@@ -7,6 +7,78 @@ import zipfile
 from core.studio_common import require, read_json, save_json, file_hash, input_hash
 
 
+class SFXCache:
+    """Cross-run prompt/parameter cache; ambiguous charges are never resubmitted."""
+    def __init__(self, root, backup=None):
+        self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True)
+        require(not self.root.is_symlink(),'Unsafe SFX cache directory')
+        self.backup=None
+        if backup:
+            target=Path(backup);target.mkdir(parents=True,exist_ok=True)
+            self.merge(target)
+            self.backup=target
+            self.export()
+
+    @staticmethod
+    def key(body):
+        return input_hash({'route':'sound-generation','body':body,'output_format':'mp3_44100_128'})
+
+    def record(self, key):
+        path=self.root/(key+'.json')
+        if not path.exists():return None
+        require(not path.is_symlink(),'Unsafe SFX cache record')
+        row=read_json(path)
+        require(row.get('schema_version')==1 and row.get('key')==key and self.key(row['body'])==key
+                and row.get('status') in ('done','submitting','failed'), 'Invalid SFX cache record')
+        return row
+
+    def lookup(self, body):
+        key=self.key(body);row=self.record(key)
+        if not row:return None
+        require(row['status']=='done','SFX charge/refusal preserved; review before any manual cache repair')
+        path=self.root/(key+'.mp3')
+        require(path.is_file() and not path.is_symlink() and file_hash(path)==row.get('sha256'),'SFX cache integrity mismatch')
+        from core.studio_common import ff
+        ff('-i',path,'-f','null','-')
+        self.export()
+        return path
+
+    def mark(self, body, status, source=None):
+        key=self.key(body)
+        row={'schema_version':1,'key':key,'body':body,'status':status}
+        if status=='done':
+            dest=self.root/(key+'.mp3')
+            require(source is not None and Path(source).is_file(),'Missing completed SFX')
+            if dest.exists():require(file_hash(dest)==file_hash(source),'Conflicting SFX cache result')
+            else:shutil.copyfile(source,dest)
+            row['sha256']=file_hash(dest)
+        save_json(self.root/(key+'.json'),row)
+        self.export()
+
+    def export(self):
+        if not self.backup:return
+        for path in self.root.iterdir():
+            if re.fullmatch(r'[0-9a-f]{64}\.(?:json|mp3)',path.name):
+                require(not path.is_symlink(),'Unsafe SFX cache member')
+                shutil.copyfile(path,self.backup/path.name)
+
+    def merge(self, source):
+        """Only completed, verified same-repo recovery receipts or saved journals."""
+        source=Path(source)
+        for path in source.glob('*.json'):
+            require(re.fullmatch(r'[0-9a-f]{64}\.json',path.name) and not path.is_symlink(),'Unsafe restored SFX path')
+            row=read_json(path);key=path.stem
+            require(row.get('schema_version')==1 and row.get('key')==key and self.key(row['body'])==key
+                    and row.get('status') in ('done','submitting','failed'),'Invalid restored SFX receipt')
+            old=self.record(key)
+            if row['status']=='done':
+                media=source/(key+'.mp3')
+                require(media.is_file() and not media.is_symlink() and file_hash(media)==row.get('sha256'),'Restored SFX digest mismatch')
+                self.mark(row['body'],'done',media)
+            elif old is None:
+                save_json(self.root/path.name,row)
+
+
 def scene_input_hash(*, reference_hashes, compiled_prompt, tts_text, voice_id,
                      emotion_settings, seedance_tier, lipsync_mode, end_tail_sec,
                      duration=None, endpoint=None):
@@ -108,6 +180,14 @@ class SceneCache:
                 target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
                 with archive.open(name) as src,target.open('xb') as dst: shutil.copyfileobj(src,dst)
                 require(file_hash(target)==row['sha256'],'Continuity frame hash mismatch')
+            for name in names:
+                if not name.startswith('sfx_cache/'):continue
+                require(re.fullmatch(r'sfx_cache/[0-9a-f]{64}\.(?:json|mp3)',name),'Unknown SFX recovery path')
+                info=archive.getinfo(name)
+                require(0<info.file_size<5_000_000 and not (info.external_attr>>16)&0o170000==0o120000,'Invalid SFX recovery file')
+                total+=info.file_size;require(total<2_000_000_000,'Recovery archive too large')
+                target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                with archive.open(name) as src,target.open('xb') as dst:shutil.copyfileobj(src,dst)
             self.data = old
             self.data['source'] = receipt
             self.data['binding'] = self.binding

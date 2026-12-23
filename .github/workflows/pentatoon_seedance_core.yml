@@ -60,7 +60,7 @@ jobs:
       MANIFEST_PATH: ${{ inputs.manifest_path }}
       FAL_MODEL_ENDPOINT: ${{ vars.FAL_MODEL_ENDPOINT }}
       FAL_LIPSYNC_ENDPOINT: ${{ vars.FAL_LIPSYNC_ENDPOINT }}
-      RULES_BLOB: 6a44b113aa8dd980abd1c00df3455e74ebdc3760
+      RULES_BLOB: e10bab3ac537b4aee2b5617847a523512a7869ed
     steps:
       - uses: actions/checkout@v4
         with:
@@ -147,6 +147,13 @@ jobs:
           path: .seedance-music
           key: seedance-music-v1-${{ github.run_id }}
           restore-keys: seedance-music-v1-
+      - name: Restore reusable ElevenLabs foley cache
+        if: inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid')
+        uses: actions/cache/restore@v4
+        with:
+          path: assets/sfx_cache
+          key: pentatoon-sfx-v21-${{ github.run_id }}
+          restore-keys: pentatoon-sfx-v21-
       - name: ElevenLabs preview and audio QA
         if: inputs.approve_paid && inputs.run_mode == 'audio_preview'
         env:
@@ -175,6 +182,7 @@ jobs:
             build/seedance/final_720.mp4
             build/seedance/qa_report.json
             build/seedance/qa_contact_sheet.jpg
+            build/seedance/cover_frame.jpg
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
@@ -205,3 +213,9 @@ jobs:
         with:
           path: .seedance-music
           key: seedance-music-v1-${{ github.run_id }}
+      - name: Preserve SFX receipts and media for later manual runs
+        if: always() && inputs.approve_paid && (inputs.run_mode == 'audio_preview' || inputs.run_mode == 'full_paid') && hashFiles('assets/sfx_cache/*.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: assets/sfx_cache
+          key: pentatoon-sfx-v21-${{ github.run_id }}
