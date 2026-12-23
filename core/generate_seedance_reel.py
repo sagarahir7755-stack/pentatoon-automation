@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import logging
@@ -33,13 +34,13 @@ import asset_integrity as integrity
 BUILD = ROOT / "build" / "seedance"
 PREVIEW = BUILD / "audio-preview.mp3"
 LEGACY = ROOT / "characters_legacy_manifest.json"
-EXTRAS = {"chain_from_prev_last_frame", "camera_fx", "video_tier", "offscreen_only",
+EXTRAS = {"lipsync_mode", "visual_beat", "chain_from_prev_last_frame", "camera_fx", "video_tier", "offscreen_only",
           "sfx_events", "bgm_freeze_drop", "voice_override", "offscreen_voice",
           "j_cut_sec", "l_cut_sec", "actor", "runner", "singing"}
 FINAL = BUILD / "final.mp4"
 REGISTRY = ROOT / "config/voices.json"
 TEMPLATE = "reels/template_seedance_reel.json"
-RULES_BLOB = "2fcd2bf228927b222185614fcfb04f74bfab14e2"
+RULES_BLOB = "32b1351f5256eb6a3130e5db25509fb7a41f3c8e"
 MODELS = ("bytedance/seedance-2.0/reference-to-video",
           "bytedance/seedance-2.0/fast/reference-to-video")
 SYNCS = ("fal-ai/sync-lipsync/v3", "fal-ai/sync-lipsync/v2/pro")
@@ -408,10 +409,21 @@ class Timing:
 def schedule(scene, speech, effect=0.0, cue_end=0.):
     """Times in the manifest are in native seconds. Round only at frame/sample boundaries."""
     pace = RATES[scene["speed_mode"]]
-    tail = 1.5 if scene.get("singing") else 0.6
     when = scene["sfx_timing"]
     at = speech + 0.08 if when == "post_dialogue" else when
     requested = scene["fallback_duration"]
+    if visible_speech(scene):
+        # Provider seconds are a source budget, never the length of the final edit.
+        tail = 1.5 if scene.get("singing") else .55
+        beat = scene.get("visual_beat", {})
+        if beat.get("at_sec") == "post_dialogue":
+            tail = max(tail, .08 / pace + beat["duration_sec"])
+        frames = math.ceil((speech / pace + tail) * FPS)
+        require(cue_end <= frames / FPS * pace, "Effect would overrun the speaking edit")
+        duration = max(4, math.ceil(frames / FPS * pace))
+        require(duration <= 15, "Split this line before video generation")
+        return Timing(duration, frames, pace, speech, at, effect)
+    tail = 1.5 if scene.get("singing") else .6
     if requested < 4:
         # Provider floor is four seconds. Keep the original pace and trim the spare source.
         require(speech == 0 or (requested - speech / pace) >= tail + 1/FPS,
@@ -438,8 +450,60 @@ def visible_speech(scene):
     return bool(scene["speaker"] and scene["dialogue"] and not scene.get("offscreen_only"))
 
 
+def lip_endpoint(scene):
+    if not visible_speech(scene):
+        return None
+    default = "off" if scene["speaker"] in {"pentabro", "cobralee", "feyrinix"} else None
+    mode = scene.get("lipsync_mode", default)
+    return {"v3": SYNCS[0], "v2_pro": SYNCS[1], "off": None, None: SYNC}[mode]
+
+
 def endpoint(scene):
     return MODELS[1] if scene.get("video_tier", "standard") == "fast" else MODEL
+
+
+def cue_time(value):
+    return number(value, 0, 14.9) or value in ("word", "post_dialogue")
+
+
+def validate_beat(s):
+    beat = s.get("visual_beat")
+    if "visual_beat" in s:
+        require(isinstance(beat, dict) and beat.get("kind") in ("impact", "twist")
+                and cue_time(beat.get("at_sec")) and s["kind"] != "reaction",
+                "Declare a visible contact or twist")
+        when = beat["at_sec"]
+        keys = {"kind", "action", "at_sec"}
+        if when == "word":
+            keys.add("word")
+            word = public(beat.get("word"), 80)
+            matches = re.findall(r"(?<!\w)" + re.escape(word) + r"(?!\w)", s["dialogue"])
+            require(visible_speech(s) and len(matches) == 1,
+                    "Choose one unique spoken word for the twist")
+        elif when == "post_dialogue":
+            keys.add("duration_sec")
+            require(visible_speech(s) and number(beat.get("duration_sec"), .25, 3),
+                    "A post-dialogue action needs a bounded duration")
+        require(set(beat) == keys, "Invalid visual beat fields")
+        public(beat["action"], 350)
+
+    def aligned(at, contact=False):
+        require(beat and beat["at_sec"] == at and (not contact or beat["kind"] == "impact"),
+                "Match the cue to an explicit visual impact or twist")
+
+    if s["kind"] == "impact" or s["sfx_prompt"]:
+        aligned(s["sfx_timing"], s["kind"] == "impact")
+    for cue in s["camera_fx"]:
+        if cue["type"] in ("dramatic_zoom", "impact_shake") or isinstance(cue["at_sec"], str):
+            aligned(cue["at_sec"])
+    if "bgm_freeze_drop" in s:
+        aligned(s["bgm_freeze_drop"]["at_sec"])
+    for cue in s.get("sfx_events", []):
+        # Incidental Foley may be independent. Never let a hit bypass the beat via the array.
+        if (s["kind"] == "dialogue" or isinstance(cue["at_sec"], str)
+                or re.search(r"(?i)slap|impact|thud|punch|smack|crash|splat|whack|hit|bang|थप्पड़",
+                             cue["sfx_prompt"])):
+            aligned(cue["at_sec"])
 
 
 def validate_camera(scene):
@@ -449,15 +513,12 @@ def validate_camera(scene):
     require(isinstance(cues, list), "Camera cues must be an object or array")
     for cue in cues:
         require(isinstance(cue, dict) and {"type", "at_sec", "duration_sec"} <= cue.keys()
-                and (number(cue["at_sec"], 0, 15) or
-                     scene["kind"] == "dialogue" and cue["at_sec"] == "post_dialogue"
-                     and (scene.get("bgm_freeze_drop") or {}).get("at_sec") == "post_dialogue"),
+                and cue_time(cue["at_sec"]),
                 "Invalid camera cue")
         extras = cue.keys() - {"type", "at_sec", "duration_sec"}
         kind, length = cue["type"], cue["duration_sec"]
         if kind == "impact_shake":
-            require((scene["kind"] == "impact" or cue["at_sec"] == "post_dialogue")
-                    and extras == {"intensity"}
+            require(extras == {"intensity"}
                     and number(length, .25, .45) and number(cue["intensity"], 8, 18),
                     "Invalid impact shake")
         elif kind == "dramatic_zoom":
@@ -466,7 +527,7 @@ def validate_camera(scene):
         else:
             require(kind == "freeze_frame_beat" and not extras and number(length, .35, .65),
                     "Invalid freeze beat")
-    scene["camera_fx"] = sorted(cues, key=lambda c: 16 if c["at_sec"] == "post_dialogue" else c["at_sec"])
+    scene["camera_fx"] = cues
 
 
 def fx_windows(scene, t):
@@ -508,27 +569,30 @@ def validate_audio(s, i, scenes, used, approved):
     require(isinstance(events, list), "SFX array required")
     for cue in events:
         require(isinstance(cue, dict) and set(cue) == {"at_sec", "sfx_prompt"}
-                and number(cue["at_sec"], 0, 14.3), "Invalid Foley cue")
+                and cue_time(cue["at_sec"]), "Invalid Foley cue")
         public(cue["sfx_prompt"], 450)
     if "bgm_freeze_drop" in s:
         drop = s["bgm_freeze_drop"]
         require(isinstance(drop, dict) and set(drop) == {"at_sec", "duration_sec", "sfx_prompt"}
-                and (number(drop["at_sec"], 0, 14) or
-                     kind == "dialogue" and drop["at_sec"] == "post_dialogue")
+                and cue_time(drop["at_sec"])
                 and number(drop["duration_sec"], .4, .6),
                 "Invalid freeze-drop")
         public(drop["sfx_prompt"], 450)
     require(kind != "reaction" or not (s["sfx_prompt"] or events or s.get("bgm_freeze_drop")),
             "No reaction effects")
     if kind == "impact" and not s["sfx_prompt"]:
-        require(events and .4 <= events[0]["at_sec"] <= s["fallback_duration"] - .6,
+        require(events and number(events[0]["at_sec"], .4, s["fallback_duration"] - .6),
                 "First impact cue must identify the contact")
         s["sfx_timing"] = events[0]["at_sec"]
+    validate_beat(s)
     for key in ("j_cut_sec", "l_cut_sec"):
         if key in s:
             v = s[key]
             require(type(v) in (int, float) and math.isfinite(v) and v >= 0, "Invalid split cut")
             s[key] = min(.45, max(.20, v)) if v else 0.
+        neighbor = i - 2 if key == "j_cut_sec" else i
+        if visible_speech(s) or (0 <= neighbor < len(scenes) and visible_speech(scenes[neighbor])):
+            s[key] = 0.0
     require(not s.get("j_cut_sec") or i > 1 and not scenes[i-2].get("l_cut_sec"),
             "J-cut needs an incoming boundary without an L-cut")
     require(not s.get("l_cut_sec") or i < len(scenes), "Last shot has no outgoing cut")
@@ -562,6 +626,7 @@ def validate(m, registry, entries):
         require(type(s.get("chain_from_prev_last_frame", False)) is bool
                 and (i > 1 or not s.get("chain_from_prev_last_frame"))
                 and type(s.get("offscreen_only", False)) is bool
+                and s.get("lipsync_mode", "v3") in ("v3", "v2_pro", "off")
                 and s.get("video_tier", "standard") in ("standard", "fast"), "Invalid shot routing")
         if s["speaker"] == "":
             s["speaker"] = None
@@ -612,8 +677,8 @@ def validate(m, registry, entries):
             public(s["sfx_prompt"], 450)
             require((kind == "impact" and type(when) in (int, float)
                      and 0.4 <= when <= s["fallback_duration"] - 0.6)
-                    or (kind == "dialogue" and when == "post_dialogue"),
-                    "Only timed impacts and post-dialogue stings allowed")
+                    or (kind == "dialogue" and cue_time(when)),
+                    "Only timed impacts and dialogue beats allowed")
         else:
             require(when is None, "Missing matching SFX and timing")
         s["cast"] = cast
@@ -631,6 +696,9 @@ def validate(m, registry, entries):
     offsets.append(0)
     for i, s in enumerate(scenes):
         s["cut_in"], s["cut_out"] = offsets[i:i+2]
+        if visible_speech(s):
+            require(s["cut_in"] == s["cut_out"] == 0, "Speaking boundary shifted")
+            print(f"Scene {s['scene_id']}: visible speech locked at 0 ms, sync {lip_endpoint(s) or 'off'}")
         s["sides"] = [("LEFT", "RIGHT")[axis[k]] if k in axis else "CENTER" for k in s["cast"]]
     require(m["asset_pins"] == {p: entries[p]["sha256"] for p in used}, "Scene pin mismatch")
     return table
@@ -643,6 +711,9 @@ def direction(s, t):
         "Only the assigned fictional cast. No doubles, reflections, text, popups, stickers, sparks, "
         "stars, smoke clouds, morphing, swapped faces, outfits or roles. Preserve each reference's "
         "exact anatomy, silhouette, hair, colors, patterns, accessories and full clothing.",
+        "No floating props, inflated pink cheek lumps, balloons, random thumbs-up gestures or "
+        "frozen mannequin poses. Natural active head and hand gestures and blinking from 0.0s to "
+        "clip end. Match prop color, size, position and state across cuts except for scripted changes.",
         "Keep 180-degree axis, positions, matched boundary poses and prop ownership. "
         "15% headroom, eyes near upper third, same relative scale. Never address or look into the lens.",
         "Flat dirt plane, firmly planted feet, crisp grounded contact shadows under the characters' boots "
@@ -671,23 +742,27 @@ def direction(s, t):
     elif len(s["cast"]) == 1:
         parts.append("Hold the off-screen partner eyeline three-quarters away from the camera.")
     if visible_speech(s):
-        shots = ("Knee-up two-shot on established marks.", "Three-quarter medium close-up "
-                 "over the listener's shoulder. Keep the speaker's face clear.",
-                 "Waist-up medium close-up.")
-        parts.append(shots[(s["shot"]-1) % 3] if len(s["cast"]) == 2 else "Waist-up solo.")
+        sync = lip_endpoint(s)
+        if sync:
+            parts.append("Medium close-up. Only the unmasked speaker's face is visible and in focus. "
+                         "Frame the silent listener from behind at the edge, mouth hidden." if len(s["cast"]) == 2
+                         else "Unmasked solo medium close-up, face clear.")
+        else:
+            parts.append("Keep any mask intact. Express speech through rhythmic head and body movement.")
         parts.append("natural eye blinks, expressive eyebrow lifts, and subtle head bobs synced to speech")
         for key, name in zip(s["cast"], s["names"]):
             if key == s["speaker"]:
-                parts.append(f"{name} speaks with clear expressive lip-sync. Visibly mouth the line once "
-                             f"from 0.0 to {t.speech:.3f}s. Exact line “{s['dialogue']}”. "
-                             "Settle into silent reaction for the remaining time, no ad-libs.")
+                movement = "mouth the line" if sync else "gesture while speaking"
+                parts.append(f"{name} alone must {movement} once from 0.0 to {t.speech:.3f}s. "
+                             f"Exact line “{s['dialogue']}”. Continue moving silently through the cut "
+                             f"at {t.frames / FPS * t.speed:.3f}s, no ad-libs.")
             else:
-                parts.append(f"{name} listens silently with mouth firmly closed and reactive eyebrows.")
-        if any(c["type"] == "impact_shake" for c in s["camera_fx"]):
-            parts.append(f"At {s['bgm_freeze_drop']['at_sec']:.3f}s land the scored surprise with a silent expression.")
+                parts.append(f"{name} listens silently with mouth firmly closed.")
     else:
         parts.append("Wordless beat. No dialogue or lip movement.")
-    if len(s["cast"]) == 1 or s["kind"] == "reaction" or (s["speaker"] and s["shot"] % 3 != 1):
+    if beat := s.get("visual_beat"):
+        parts.append(f"At exactly {s['beat_time']:.4f}s, {beat['action']}")
+    if len(s["cast"]) == 1 or s["kind"] == "reaction" or visible_speech(s):
         parts.append("50mm cinema lens look, shallow depth of field with softly blurred village background (subtle bokeh)")
     if s["kind"] in ("walk", "chase", "impact"):
         parts.append("natural secondary motion on hair, beard, loose cloth, and accessories reacting "
@@ -779,7 +854,7 @@ def check_repair_manifest(archive, prior, current, ids, files):
         required = ["seedance.mp4"]
         if a["speaker"] or a.get("offscreen_voice"):
             required.append("speech.mp3")
-        if visible_speech(a):
+        if lip_endpoint(a):
             required.append("synced.mp4")
         total = len(a.get("sfx_events", [])) + bool(a["sfx_prompt"]) + bool(a.get("bgm_freeze_drop"))
         required.extend("effect.mp3" if not j else f"effect_{j}.mp3" for j in range(total))
@@ -867,17 +942,38 @@ class Progress:
         save(self.path, self.data)
 
 
-def eleven(route, body, path, *, music=False):
-    key = fingerprint([route, body])
+def word_start(line, word, alignment):
+    match = re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", line)
+    require(match and isinstance(alignment, dict) and
+            "".join(alignment.get("characters", [])) == line,
+            "Missing exact speech alignment. Do not guess a punchline time.")
+    starts = alignment.get("character_start_times_seconds")
+    require(isinstance(starts, list) and len(starts) == len(line)
+            and number(starts[match.start()], 0, 15), "Invalid word timestamp")
+    return starts[match.start()]
+
+
+def eleven(route, body, path, *, music=False, word=None):
+    # Request alignment in the same TTS submission. Restore it with the original MP3.
+    if word:
+        route += "/with-timestamps"
+    key = fingerprint([route, body, word] if word else [route, body])
     old = progress.lookup(path, key)
     if old.get("status") in ("done", "fallback"):
-        return old["status"] == "done"
+        return old["word_start"] if word else old["status"] == "done"
     progress.mark(path, key, "submitting")
     event("ElevenLabs submission", file=path.name, body_hash=key)
+    details = {}
     try:
-        ok = request("POST", "https://api.elevenlabs.io/v1/" + route + "?output_format=mp3_44100_128",
-                     headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Accept": "audio/mpeg"},
-                     payload=body, target=path, music=music)
+        result = request("POST", "https://api.elevenlabs.io/v1/" + route + "?output_format=mp3_44100_128",
+                         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"],
+                                  "Accept": "application/json" if word else "audio/mpeg"},
+                         payload=body, target=None if word else path, music=music)
+        if word:
+            with path.open("xb") as audio:
+                audio.write(base64.b64decode(result["audio_base64"], validate=True))
+            details["word_start"] = word_start(body["text"], word, result.get("alignment"))
+        ok = bool(result)
     except Rejected:
         progress.mark(path, key, "failed")
         raise
@@ -886,8 +982,8 @@ def eleven(route, body, path, *, music=False):
             ff("-i", path, "-map", "0:a:0", "-f", "null", "-")
         else:
             seconds(path)
-    progress.mark(path, key, "done" if ok else "fallback")
-    return ok
+    progress.mark(path, key, "done" if ok else "fallback", **details)
+    return details["word_start"] if word else ok
 
 
 def queue_url(url):
@@ -951,14 +1047,41 @@ def fal_job(endpoint, body_factory, dest, key, duration):
     raise Invalid("Queue timed out. Inspect saved request ID before any further spending.")
 
 
-def trim_speech(source, dest):
+def trim_speech(source, dest, *, measure_lead=False):
     # Reverse for the second edge so pauses within a line are never removed.
     edge = ("silenceremove=start_periods=1:start_duration=0.012:start_threshold=-52dB:"
             "start_silence=0.040:detection=rms:window=0.010")
-    ff("-i", source, "-vn", "-af", f"aresample={HZ},{edge},areverse,{edge},areverse,asetpts=N/SR/TB",
+    start = f"aresample={HZ},aformat=channel_layouts=mono"
+    lead = 0.
+    if measure_lead:
+        # Count decoded samples removed at the front only. Ignore MP3 container padding.
+        def samples(chain):
+            return len(ff("-i", source, "-vn", "-af", chain, "-f", "s16le", "pipe:1").stdout) // 2
+        lead = (samples(start) - samples(f"{start},{edge}")) / HZ
+    ff("-i", source, "-vn", "-af", f"{start},{edge},areverse,{edge},areverse,asetpts=N/SR/TB",
        "-ar", HZ, "-ac", 1, "-c:a", "pcm_s16le", dest)
     require(dest.stat().st_size > HZ * .08, "No usable voice after edge trim")
-    return seconds(dest)
+    return seconds(dest), lead
+
+
+def resolve_beat(scene, speech, onset):
+    beat = scene.get("visual_beat")
+    if not beat:
+        return
+    when = beat["at_sec"]
+    at = onset if when == "word" else speech + .08 if when == "post_dialogue" else when
+    require(number(at, 0, 15), "Missing beat time")
+    if visible_speech(scene) and when != "post_dialogue":
+        require(at < speech, "Visual cue cannot start in the silent dialogue tail")
+    elif not visible_speech(scene):
+        require(at < scene["fallback_duration"], "Visual beat outside source")
+    scene["beat_time"] = at
+    for cue in [*scene["camera_fx"], *scene.get("sfx_events", []), scene.get("bgm_freeze_drop")]:
+        if cue and cue["at_sec"] == when:
+            cue["at_sec"] = at
+    if scene["sfx_timing"] == when:
+        scene["sfx_timing"] = at
+    scene["camera_fx"].sort(key=lambda c: c["at_sec"])
 
 
 DISTANCE = {
@@ -973,6 +1096,8 @@ def audio_plan(scene, registry, folder, *, fixture):
     off = scene.get("offscreen_voice", {})
     speaker = scene["speaker"] or off.get("speaker")
     speech = 0.
+    word = scene.get("visual_beat", {}).get("word")
+    onset = None
     if speaker:
         voice = folder / "speech.mp3"
         line = off.get("dialogue", scene["dialogue"])
@@ -980,27 +1105,29 @@ def audio_plan(scene, registry, folder, *, fixture):
             tone(voice, min(5.0, max(1.0, len(line.split()) / 3.5)), 510)
         else:
             row = registry["voices"][speaker]
-            eleven("text-to-speech/" + row["voice_id"], {
+            onset = eleven("text-to-speech/" + row["voice_id"], {
                 "model_id": registry["model_id"], "text": line,
-                "voice_settings": {**row["voice_settings"], **scene.get("voice_override", {})}}, voice)
+                "voice_settings": {**row["voice_settings"], **scene.get("voice_override", {})}}, voice, word=word)
         clean = folder / "speech_clean.wav"
-        speech = off.get("at_sec", 0) + trim_speech(voice, clean)
+        length, lead = trim_speech(voice, clean, measure_lead=bool(word))
+        speech = off.get("at_sec", 0) + length
+        if word:
+            if fixture:
+                # Synthetic tones have no provider timestamps.
+                onset = word_start(line, word, {"characters": list(line),
+                    "character_start_times_seconds": [lead + length*i/len(line) for i in range(len(line))]})
+            require(onset >= lead or line.startswith(word), "Word time precedes the cleaned line")
+            onset = max(0., onset - lead)
         voice = clean
         if off.get("distance", "normal") != "normal":
             speech += .09  # keep the echo inside the protected vocal window
-        schedule(scene, speech)
 
-    # Anchor the punchline to the measured line, preserving the complete mouth movement.
-    drop = scene.get("bgm_freeze_drop")
-    if drop and drop["at_sec"] == "post_dialogue":
-        drop["at_sec"] = speech + .08
-        for cue in scene["camera_fx"]:
-            if cue["at_sec"] == "post_dialogue":
-                cue["at_sec"] = drop["at_sec"]
+    resolve_beat(scene, speech, onset)
+    if speech:
+        fx_windows(scene, schedule(scene, speech))
     cues = list(scene.get("sfx_events", []))
     if scene["sfx_prompt"]:
-        when = scene["sfx_timing"]
-        cues.insert(0, dict(at_sec=speech+.08 if when == "post_dialogue" else when,
+        cues.insert(0, dict(at_sec=scene["sfx_timing"],
                             sfx_prompt=scene["sfx_prompt"]))
     if scene.get("bgm_freeze_drop"):
         cues.append(scene["bgm_freeze_drop"])
@@ -1016,7 +1143,8 @@ def audio_plan(scene, registry, folder, *, fixture):
         require(length <= .65, "Unexpected SFX duration")
         drop = cue.get("duration_sec", 0)
         at = cue["at_sec"]
-        end = max(end, at + max(length, (drop + .12) * 1.22 if drop else 0))
+        pace = RATES[scene["speed_mode"]] if visible_speech(scene) else 1.22
+        end = max(end, at + max(length, (drop + .12) * pace if drop else 0))
         effects.append((effect, at, drop))
     timing = schedule(scene, speech, cue_end=end)
     if scene["kind"] == "impact":
@@ -1029,8 +1157,8 @@ def audio_plan(scene, registry, folder, *, fixture):
                   resolution="720p", generate_audio=False, codec="H264", bitrate_mode="high")
     pins = scene["pins"]
     save(folder / "plan.json", dict(timing=vars(timing), shot=script, pins=pins,
-                                    endpoint=endpoint(scene), lip_sync=visible_speech(scene),
-                                    prompt_hash=fingerprint([script, pins, endpoint(scene), SYNC]),
+                                    endpoint=endpoint(scene), lip_sync=lip_endpoint(scene),
+                                    prompt_hash=fingerprint([script, pins, endpoint(scene), lip_endpoint(scene)]),
                                     voice_sha256=digest(voice) if voice else None,
                                     effects=[dict(sha256=digest(p), at_sec=a, freeze=d) for p, a, d in effects]))
     return timing, script, voice, effects
@@ -1125,20 +1253,20 @@ def generate(scene, plan, folder, uploaded, refs):
     key = fingerprint([model, body, scene["pins"], [digest(p) for p in refs]])
     url = fal_job(model, lambda: dict(body, image_urls=[upload(p) for p in refs]),
                   raw, key, t.duration)
-    if not visible_speech(scene):
+    sync = lip_endpoint(scene)
+    if not sync:
         return raw
-    padded = folder / "sync.wav"
-    ff("-i", voice, "-af", f"aresample={HZ},apad=whole_len={t.duration*HZ},atrim=end_sample={t.duration*HZ}",
-       "-ac", 1, "-c:a", "pcm_s16le", padded)
+
     def lip_body():
-        lip = {"video_url": url or upload(raw), "audio_url": upload(padded), "sync_mode": "silence",
+        # Silence preserves the video handle without stretching the clean, zero-origin voice.
+        lip = {"video_url": url or upload(raw), "audio_url": upload(voice), "sync_mode": "silence",
                "enable_safety_checker": True}
-        if SYNC == SYNCS[0] and len(scene["cast"]) == 2:
+        if sync == SYNCS[0] and len(scene["cast"]) == 2:
             lip["options"] = {"active_speaker_detection": {"auto_detect": True, "v3": True}}
         return lip
 
     synced = folder / "synced.mp4"
-    fal_job(SYNC, lip_body, synced, fingerprint([SYNC, digest(raw), digest(voice), key]), t.duration)
+    fal_job(sync, lip_body, synced, fingerprint([sync, digest(raw), digest(voice), key]), t.duration)
     return synced
 
 
@@ -1326,6 +1454,8 @@ def camera_filters(scene, t, hit):
     filters = []
     for start, count, cue in fx_windows(scene, t):
         kind = cue["type"]
+        if scene["kind"] == "impact" and not hit and kind in ("impact_shake", "dramatic_zoom"):
+            continue
         last = start + count - 1
         if kind == "freeze_frame_beat":
             # Repeat frame F, discard exactly the covered originals, then resume at F+count.
@@ -1337,8 +1467,6 @@ def camera_filters(scene, t, hit):
         phase = f"((on-{start})/{max(1,count-1)})"
         dx = dy = "0"
         if kind == "impact_shake":
-            if not hit and scene["kind"] != "dialogue":
-                continue
             amp = cue["intensity"]
             zoom = f"1+{(amp+2)/320:.7f}*{gate}"
             dx = f"{amp}*{gate}*(1-{phase})*cos(2.7*(on-{start}))"
@@ -1354,7 +1482,9 @@ def camera_filters(scene, t, hit):
 
 def picture(source, scene, t, folder, hit):
     n = t.frames
-    filters = ["fps=24", "scale=720:1280:flags=lanczos", "setsar=1", "settb=AVTB",
+    if visible_speech(scene):
+        require(scene["cut_in"] == scene["cut_out"] == 0, "Refusing shifted speech")
+    filters = ["setpts=PTS-STARTPTS", "fps=24", "scale=720:1280:flags=lanczos", "setsar=1", "settb=AVTB",
                f"setpts=(PTS-STARTPTS)/{t.speed:.12f}", "fps=24",
                "tpad=stop_mode=clone:stop=3", f"trim=end_frame={n}", "settb=1/24", "setpts=N"]
     if scene["kind"] == "chase":
@@ -1546,7 +1676,7 @@ def shot_plan(scenes, binding):
         fx = ", ".join(c["type"] for c in s["camera_fx"]) or "none"
         scope = "repair" if i in binding["repair"] else "reuse" if binding["repair"] else "normal"
         bridge = i-1 if s.get("chain_from_prev_last_frame") else "none"
-        sync = "yes" if visible_speech(s) else "skip"
+        sync = lip_endpoint(s) or "skip"
         rows.append(f"|{i}|{tier}|{sync}|{bridge}|{fx}|{scope}|")
     (BUILD / "shot_plan.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
