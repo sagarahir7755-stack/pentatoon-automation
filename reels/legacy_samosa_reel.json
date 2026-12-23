@@ -8,9 +8,12 @@
   "scenes": [
     {
       "scene_id": 1,
-      "characters": ["characters_legacy/broklibadsha_old.png", "characters_legacy/sinabhai.png"],
-      "background": "backgrounds/village_bg.png",
-      "background_crop_mode": "crop_a",
+      "characters": [
+        "sinabhai.png",
+        "broklibadsha_old.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "A",
       "video_tier": "standard",
       "speed": 1.0,
       "j_cut_sec": 0.0,
@@ -19,14 +22,40 @@
       "speaker": "broklibadsha_old",
       "dialogue": "Sun be budbak, aaj ka yeh samosa sirf mera hai!",
       "tts_text": "सुन बे बुड़बक, आज का ये समोसा सिर्फ मेरा है!",
-      "camera_fx": ["dramatic_zoom"],
-      "props": ["samosa_plate"]
+      "camera_fx": {
+        "type": "dramatic_zoom",
+        "at_sec": "word",
+        "duration_sec": 0.46,
+        "target_scale": 1.16
+      },
+      "props": [
+        "samosa_plate"
+      ],
+      "kind": "dialogue",
+      "speed_mode": "normal",
+      "singing": false,
+      "fallback_duration": 6.5,
+      "sfx_prompt": "",
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "visual_prompt": "At a sunlit village snack stall, the boss on the right is already pulling the small steel plate close across the wooden counter. He fixes his guard on the left with a warning glare and raises one finger beside his cheek, clear of his lips. Only the back of the guard's shoulder edges into frame. The boss finishes by planting both palms around the plate as if guarding a treasure. The single samosa stays upright.",
+      "visual_beat": {
+        "kind": "twist",
+        "at_sec": "word",
+        "word": "mera",
+        "tts_word": "मेरा",
+        "action": "The boss proudly taps his own chest with one thumb and arches a brow at his guard, keeping his speaking mouth unobstructed."
+      }
     },
     {
       "scene_id": 2,
-      "characters": ["characters_legacy/sinabhai.png", "characters_legacy/ortanwa.png"],
-      "background": "backgrounds/village_bg2.png",
-      "background_crop_mode": "crop_b",
+      "characters": [
+        "sinabhai.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "B",
       "video_tier": "standard",
       "speed": 1.0,
       "j_cut_sec": 0.0,
@@ -35,13 +64,28 @@
       "speaker": "sinabhai",
       "dialogue": "Haan boss, ek makkhi bhi aayi toh e ka haal hoga!",
       "tts_text": "हाँ बॉस, एक मक्खी भी आई तो ई का हाल होगा!",
-      "props": ["samosa_plate"]
+      "props": [
+        "samosa_plate"
+      ],
+      "kind": "dialogue",
+      "speed_mode": "normal",
+      "singing": false,
+      "fallback_duration": 6.5,
+      "sfx_prompt": "",
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "visual_prompt": "Solo reverse close-up of the guard on the left of the same counter. He nods sharply to his boss offscreen right. The steel plate with its one samosa stays on the counter at the bottom right. He tracks an imaginary fly with just his eyes, then pinches the air well beside his face. He shifts his gaze toward the approaching challenger just outside the frame. Keep his lips clear and no other face visible."
     },
     {
       "scene_id": 3,
-      "characters": ["characters_legacy/ortanwa.png", "characters_legacy/broklibadsha_old.png"],
-      "background": "backgrounds/village_bg.png",
-      "background_crop_mode": "crop_a",
+      "characters": [
+        "ortanwa.png",
+        "broklibadsha_old.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "A",
       "video_tier": "fast",
       "speed": 1.0,
       "j_cut_sec": 0.0,
@@ -50,29 +94,74 @@
       "speaker": "ortanwa",
       "dialogue": "Zyada mat phool babua, abhi dekhna!",
       "tts_text": "ज़्यादा मत फूल बबुआ, अभी देखना!",
-      "props": ["samosa_plate"]
+      "props": [
+        "samosa_plate"
+      ],
+      "kind": "dialogue",
+      "speed_mode": "normal",
+      "singing": false,
+      "fallback_duration": 6.5,
+      "sfx_prompt": "",
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "visual_prompt": "At the same counter the challenger at left leans toward the boss at right, whose back shoulder alone frames the shot. He delivers the warning with one eyebrow raised, looking straight at the boss. After the last word he points down the lane with a sudden flick of his wrist. The boss turns to follow the gesture, leaving the plate with the single samosa unguarded at the near edge of the counter. Hold on the challenger's knowing expression."
     },
     {
       "scene_id": 4,
-      "characters": ["characters_legacy/tublestayar.png", "characters_legacy/broklibadsha_old.png"],
-      "background": "backgrounds/village_bg3.png",
-      "background_crop_mode": "crop_b",
+      "characters": [
+        "tublestayar.png",
+        "broklibadsha_old.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "B",
       "video_tier": "fast",
       "speed": 1.15,
       "j_cut_sec": 0.0,
       "l_cut_sec": 0.25,
       "lipsync_mode": "off",
       "speaker": null,
-      "bgm_freeze_drop": true,
-      "camera_fx": ["impact_shake"],
-      "sfx_prompt": "cartoon rubber bounce boing followed by quick whoosh",
-      "props": ["samosa_plate"]
+      "bgm_freeze_drop": {
+        "at_sec": 2.25,
+        "duration_sec": 0.5,
+        "sfx_prompt": "cartoon rubber bounce boing followed by quick whoosh"
+      },
+      "camera_fx": {
+        "type": "impact_shake",
+        "at_sec": 2.25,
+        "duration_sec": 0.32,
+        "intensity": 10
+      },
+      "sfx_prompt": "",
+      "props": [
+        "samosa_plate"
+      ],
+      "kind": "chase",
+      "speed_mode": "chase",
+      "dialogue": "",
+      "singing": false,
+      "fallback_duration": 5,
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "runner": "tublestayar",
+      "visual_prompt": "Cut directly to the getaway beside the long wooden stall. The panicked thief at left sprints left with the same steel plate held level in both hands, the single samosa stable on it. The furious boss at right pursues one stride behind, eyes locked on the thief. In a clear full-body side view the thief slides the plate onto the low counter alongside his route without slowing. Both dash past the parked plate, keeping their order as the shot follows them left. Keep the food intact and both mouths shut.",
+      "visual_beat": {
+        "kind": "impact",
+        "at_sec": 2.25,
+        "action": "The thief plants his boot with a springy rebound as the steel plate touches down flat on the wooden counter. His fingers release the rim. The one samosa wobbles once and settles upright on the plate."
+      }
     },
     {
       "scene_id": 5,
-      "characters": ["characters_legacy/ortanwa.png", "characters_legacy/broklibadsha_old.png"],
-      "background": "backgrounds/village_bg2.png",
-      "background_crop_mode": "crop_a",
+      "characters": [
+        "ortanwa.png",
+        "broklibadsha_old.png"
+      ],
+      "background": "village_bg.png",
+      "background_crop_mode": "A",
       "video_tier": "standard",
       "speed": 1.0,
       "j_cut_sec": 0.0,
@@ -81,7 +170,37 @@
       "speaker": "broklibadsha_old",
       "dialogue": "Arre hamra samosa! Yeh ka ho gaya?!",
       "tts_text": "अरे हमरा समोसा! ये का हो गया?!",
-      "props": ["samosa_plate"]
+      "props": [
+        "samosa_plate"
+      ],
+      "kind": "dialogue",
+      "speed_mode": "normal",
+      "singing": false,
+      "fallback_duration": 6.5,
+      "sfx_prompt": "",
+      "sfx_timing": null,
+      "allow_fourth_wall": false,
+      "chain_from_prev_last_frame": false,
+      "offscreen_only": false,
+      "visual_prompt": "Back at the same counter, the breathless boss on the right turns to the challenger on the left. The challenger's back and shoulder obscure his face. The boss looks down at his empty hands and speaks in disbelief, mouth fully visible. As he finishes, the challenger silently slides the same small steel plate with its one untouched golden samosa into the gap between them. The boss spots it right under his nose, blinks twice and lowers his accusing finger in embarrassment. Hold the stunned expression for half a second."
     }
-  ]
+  ],
+  "mid_action_hook": true,
+  "bgm_config": {
+    "source": "repository",
+    "fallback": "bgm/cartoon_comedy_1.mp3"
+  },
+  "telegram_titles": [
+    "Broklibadsha Ka VIP Samosa",
+    "Ek Samosa Aur Do Pehredaar",
+    "Samosa Bach Gaya, Izzat Nahi"
+  ],
+  "asset_pins": {
+    "characters_legacy/broklibadsha_old.png": "79ea53a354114de3c1cc315d59f7350e3d09f4a4d246b8b6908f1f64c10eeb7d",
+    "characters_legacy/ortanwa.png": "e004c18beb9773e1908e9646ec3ff3a7b4732007b98e151c73d4222973ce9157",
+    "characters_legacy/sinabhai.png": "113fb3a9e34349294472771a7e94c90aecb04727b596f24ba22f431b410ed765",
+    "characters_legacy/tublestayar.png": "a4f7b822461df01ade23b396994e0dc025f9f658cfdf640fdfddf03642cb6b17",
+    "backgrounds/village_bg.png": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8",
+    "bgm/cartoon_comedy_1.mp3": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8"
+  }
 }
