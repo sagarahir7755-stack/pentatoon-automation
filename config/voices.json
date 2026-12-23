@@ -333,6 +333,276 @@
         "similarity_boost": 0.8,
         "style": 0.15
       }
+    },
+    "albelenait": {
+      "public_name": "AlbelaNattu",
+      "voice_id": "REPLACE_ALBELANATTU",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "bearhabu": {
+      "public_name": "BhaluBabu",
+      "voice_id": "REPLACE_BHALUBABU",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "bhindimortan": {
+      "public_name": "BhindiChacha",
+      "voice_id": "REPLACE_BHINDICHACHA",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "bombista": {
+      "public_name": "BamBhole",
+      "voice_id": "REPLACE_BAMBHOLE",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "broklibadsha_old": {
+      "public_name": "HariBadshah",
+      "voice_id": "REPLACE_HARIBADSHAH",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "chachachaboss": {
+      "public_name": "ChachaSeth",
+      "voice_id": "REPLACE_CHACHASETH",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "dutidutidomdom": {
+      "public_name": "DamruLal",
+      "voice_id": "REPLACE_DAMRULAL",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "dutidutidomdom_v1": {
+      "public_name": "DholuKaka",
+      "voice_id": "REPLACE_DHOLUKAKA",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "edva": {
+      "public_name": "GudduBhau",
+      "voice_id": "REPLACE_GUDDUBHAU",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "eledin": {
+      "public_name": "ElaichiLal",
+      "voice_id": "REPLACE_ELAICHILAL",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "goliguntha": {
+      "public_name": "GoluGathri",
+      "voice_id": "REPLACE_GOLUGATHRI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "goncheena": {
+      "public_name": "GoluDada",
+      "voice_id": "REPLACE_GOLUDADA",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "goncheena_v1": {
+      "public_name": "GoluBhai",
+      "voice_id": "REPLACE_GOLUBHAI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "goncheena_v2": {
+      "public_name": "GoluLala",
+      "voice_id": "REPLACE_GOLULALA",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "goncheena_v3": {
+      "public_name": "GoluUstad",
+      "voice_id": "REPLACE_GOLUUSTAD",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "jedister": {
+      "public_name": "JadduMiya",
+      "voice_id": "REPLACE_JADDUMIYA",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "khandarmaker": {
+      "public_name": "KhandarLal",
+      "voice_id": "REPLACE_KHANDARLAL",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "ortanwa": {
+      "public_name": "OmiPahalwan",
+      "voice_id": "REPLACE_OMIPAHALWAN",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "remistabhai": {
+      "public_name": "RamuMistri",
+      "voice_id": "REPLACE_RAMUMISTRI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "ripmami": {
+      "public_name": "RimpiMaasi",
+      "voice_id": "REPLACE_RIMPIMAASI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "roktaklu": {
+      "public_name": "RajuTakla",
+      "voice_id": "REPLACE_RAJUTAKLA",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "safedsand": {
+      "public_name": "DoodhSingh",
+      "voice_id": "REPLACE_DOODHSINGH",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "sinabhai": {
+      "public_name": "SeenuBhai",
+      "voice_id": "REPLACE_SEENUBHAI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "tiffinwali": {
+      "public_name": "TiffinDidi",
+      "voice_id": "REPLACE_TIFFINDIDI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "tublestayar": {
+      "public_name": "TilluTyre",
+      "voice_id": "REPLACE_TILLUTYRE",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "tublestayar_v1": {
+      "public_name": "TyreBabu",
+      "voice_id": "REPLACE_TYREBABU",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
+    },
+    "vakuri": {
+      "public_name": "VaaniBai",
+      "voice_id": "REPLACE_VAANIBAI",
+      "direction": "Original desi comedy voice, clear Hindi with natural regional inflection. Awaiting approved casting.",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.15
+      }
     }
   }
 }
