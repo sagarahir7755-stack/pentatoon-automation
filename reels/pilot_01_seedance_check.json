@@ -14,8 +14,7 @@
     "backgrounds/village_bg.png": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8",
     "bgm/cartoon_comedy_1.mp3": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8",
     "characters/romanbhau.png": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
-    "characters/taklubos.png": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43",
-    "characters_legacy/roktaklu.png": "0c46714ce995d1126aaecd951775c72d7cf6fa222dc214efa0aa5ef2fa7530d8"
+    "characters/taklubos.png": "e07b701b4590ba0fb2242efbca83e66e1130facc714bbbfc5acc5c3e946f0c43"
   },
   "scenes": [
     {
@@ -29,9 +28,9 @@
       "background_crop_mode": "A",
       "speed_mode": "normal",
       "speaker": "romanbhau",
-      "dialogue": "Arre Taklubos, e mirchi wala laddoo mat chhuna, munh se dhuaan nikal jaayi!",
+      "dialogue": "Arre Taklubos, yeh mirchi wala laddoo mat chhuna budbak, munh se dhuaan nikal jayega!",
       "singing": false,
-      "fallback_duration": 4,
+      "fallback_duration": 6.5,
       "visual_prompt": "Medium close-up in a sunlit village lane. Unmasked Romanbhau on the left is already sternly pointing to a single spicy red-orange laddoo on a small wooden plate on the stall counter. His eyebrows arch, his wrist pivots in warning and he draws the plate closer as he speaks. Only Taklubos's shoulder and the back of his head edge into the right foreground. Keep Romanbhau's mouth clear. No fire or vapor.",
       "sfx_prompt": "",
       "sfx_timing": null,
@@ -41,28 +40,33 @@
       "offscreen_only": false,
       "lipsync_mode": "v3",
       "j_cut_sec": 0.0,
-      "l_cut_sec": 0.0
+      "l_cut_sec": 0.0,
+      "speed": 1.0,
+      "props": [
+        "laddoo_plate"
+      ],
+      "tts_text": "अरे तकलू बॉस, ये मिर्ची वाला लड्डू मत छूना बुड़बक, मुँह से धुआँ निकल जाएगा!"
     },
     {
       "scene_id": 2,
       "kind": "dialogue",
       "characters": [
-        "roktaklu.png",
+        "romanbhau.png",
         "taklubos.png"
       ],
       "background": "village_bg.png",
       "background_crop_mode": "B",
       "speed_mode": "normal",
       "speaker": "taklubos",
-      "dialogue": "Arre humra pet lohaa ke ba... aaah, e ka ho gayil!",
+      "dialogue": "Arre mera pet lohe ka hai babua... aaah, yeh ka ho gaya!",
       "singing": false,
-      "fallback_duration": 4,
-      "visual_prompt": "Same sunlit stall, medium close-up on unmasked Taklubos at right. RajuTakla is beside him at the left edge, seen from behind in soft focus. Taklubos boasts, takes one small bite of the same spicy red-orange laddoo in the pause before aaah and immediately lowers it clear of his lips. Keep the bitten sweet over the same wooden plate. RajuTakla flinches silently. End with Taklubos blinking and fanning his mouth from the side. No flames or vapor.",
+      "fallback_duration": 6.5,
+      "visual_prompt": "Same sunlit stall, medium close-up on unmasked Taklubos at right. Romanbhau reacts at the left foreground edge, seen from behind in soft focus with his mouth hidden. Taklubos boasts at a relaxed pace, takes one small bite of the SAME single round orange-red besan-chili laddoo during the pause before aaah, and lowers it clear of his lips. Keep the ONE bitten laddoo over the same wooden plate, no extra sweets. At aaah his face flushes red with normal cheek shape, small sweat beads and wide-eyed comic shock. Romanbhau flinches silently. Allow time for the bite, gasp and red-faced sweating reaction; end with Taklubos blinking and fanning his mouth from the side. No flames or vapor.",
       "sfx_prompt": "",
       "sfx_timing": null,
       "allow_fourth_wall": false,
       "video_tier": "standard",
-      "chain_from_prev_last_frame": false,
+      "chain_from_prev_last_frame": true,
       "offscreen_only": false,
       "lipsync_mode": "v3",
       "j_cut_sec": 0.0,
@@ -71,19 +75,28 @@
         "kind": "twist",
         "at_sec": "word",
         "word": "aaah",
-        "action": "Taklubos jolts wide-eyed at the spice, eyebrows shooting up as he gasps. His cheeks stay their normal shape and color."
+        "action": "Taklubos jolts wide-eyed at the spice, eyebrows shooting up as he gasps; his face flushes red with tiny sweat beads, cheeks stay their normal shape, and his free hand fans beside his unobstructed mouth.",
+        "tts_word": "आआआह"
       },
       "bgm_freeze_drop": {
         "at_sec": "word",
         "duration_sec": 0.5,
-        "sfx_prompt": "One brief spice sizzle with an immediate bright rising whistle, a single playful accent with no voice, bell or music."
+        "sfx_prompt": "One soft short comic spice sizzle, gentle airy accent below the gasp, no whistle, no voice, bell or music."
       },
       "camera_fx": {
         "type": "dramatic_zoom",
         "at_sec": "word",
         "duration_sec": 0.46,
         "target_scale": 1.16
-      }
+      },
+      "speed": 1.0,
+      "props": [
+        "laddoo_plate"
+      ],
+      "tts_text": "अरे मेरा पेट लोहे का है बबुआ... आआआह, ये का हो गया!"
     }
-  ]
+  ],
+  "prop_locks": {
+    "laddoo_plate": "small round wooden plate holding EXACTLY ONE round orange-red Indian besan-chili laddoo, slightly crumbly texture, no stem, no spikes, no extra laddoos; keep the same large sweet and plate in both scenes; after the single bite the SAME one laddoo has one small bite missing and remains over the plate, never splits into several sweets"
+  }
 }
