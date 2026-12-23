@@ -23,20 +23,23 @@
     },
     "broklibadsha": {
       "public_name": "Broklibadsha",
-      "voice_id": "ceabou0x6JofAKs3sGvU",
-      "direction": "resonant, energetic Hindi with Punjabi touches",
+      "voice_id": "qDuRKMlYmrm8trt5QyBn",
+      "direction": "deep heavy boss male",
       "voice_settings": {
-        "stability": 0.38,
+        "stability": 0.36,
         "similarity_boost": 0.78,
-        "style": 0.54,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "The Corporate Showboat",
-      "voice_lock": "auto",
+      "voice_name": "Broklibadsha Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "boastful_bass",
-      "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/overconfident"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Broklibadsha"
     },
     "bumbaga": {
       "public_name": "Bumbaga",
@@ -74,20 +77,23 @@
     },
     "cobralee": {
       "public_name": "Cobralee",
-      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-      "direction": "bright, precise Hindi with theatrical emphasis",
+      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "direction": "upbeat hyper cartoon young male",
       "voice_settings": {
-        "stability": 0.34,
-        "similarity_boost": 0.82,
-        "style": 0.48,
-        "use_speaker_boost": false
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
       },
-      "voice_name": "Liam",
-      "voice_lock": "auto",
+      "voice_name": "Cobralee Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "energetic_hero",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Cobralee"
     },
     "eddie": {
       "public_name": "Eddie",
@@ -159,20 +165,23 @@
     },
     "gandurollins": {
       "public_name": "Rollin",
-      "voice_id": "N2lVS1w4EtoT3dr4eOWO",
-      "direction": "deeper, brisk Hindi with light Bhojpuri accent",
+      "voice_id": "8vqXJx9Riwp7L4KLhsU3",
+      "direction": "excited mischievous young male",
       "voice_settings": {
-        "stability": 0.38,
-        "similarity_boost": 0.83,
-        "style": 0.39,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "Callum",
-      "voice_lock": "auto",
+      "voice_name": "Rollin Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "sly_fast",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Rollin"
     },
     "gatar": {
       "public_name": "Gatar",
@@ -261,20 +270,23 @@
     },
     "kodibhai": {
       "public_name": "Kodibhai",
-      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
-      "direction": "animated, rising-and-falling Hindi",
+      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "direction": "rich confident expressive male",
       "voice_settings": {
-        "stability": 0.37,
-        "similarity_boost": 0.85,
-        "style": 0.49,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "George",
-      "voice_lock": "auto",
+      "voice_name": "Kodibhai Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "theatrical_hero",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Kodibhai"
     },
     "lofi": {
       "public_name": "Lofi",
@@ -414,20 +426,23 @@
     },
     "romanbhau": {
       "public_name": "Romanbhau",
-      "voice_id": "nPczCjzI2devNBz1zQrb",
-      "direction": "steady, firm Hindi",
+      "voice_id": "qDuRKMlYmrm8trt5QyBn",
+      "direction": "deep heavy boss male",
       "voice_settings": {
-        "stability": 0.61,
-        "similarity_boost": 0.88,
-        "style": 0.21,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "Brian",
-      "voice_lock": "auto",
+      "voice_name": "Romanbhau Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "deep_boss",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Romanbhau"
     },
     "rudolph": {
       "public_name": "Rudolph",
@@ -516,20 +531,23 @@
     },
     "taklubos": {
       "public_name": "Taklubos",
-      "voice_id": "IKne3meq5aSn9XLyUdCD",
-      "direction": "strong, resonant Hindi with controlled emphatic delivery",
+      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "direction": "loud excited dramatic commentator male",
       "voice_settings": {
-        "stability": 0.32,
-        "similarity_boost": 0.84,
-        "style": 0.56,
-        "use_speaker_boost": false
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
       },
-      "voice_name": "Charlie",
-      "voice_lock": "auto",
+      "voice_name": "Taklubos Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "loud_comic",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Taklubos"
     },
     "tinbambroz": {
       "public_name": "Tinbambroz",
@@ -635,37 +653,43 @@
     },
     "broklibadsha_old": {
       "public_name": "HariBadshah",
-      "voice_id": "NJqYu8vTPWHrs6ssts2Q",
-      "direction": "Original boastful bass performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "qDuRKMlYmrm8trt5QyBn",
+      "direction": "deep heavy boss male",
       "voice_settings": {
-        "stability": 0.5,
-        "similarity_boost": 0.8,
-        "style": 0.4,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "The Aristocratic Tycoon",
-      "voice_lock": "auto",
+      "voice_name": "HariBadshah Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "boastful_bass",
-      "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/cocky"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "HariBadshah"
     },
     "chachachaboss": {
       "public_name": "ChachaSeth",
-      "voice_id": "h5Y1FuVdhGSO2kZMW7ub",
-      "direction": "Original deep boss performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "direction": "deep commanding elder/boss male",
       "voice_settings": {
-        "stability": 0.64,
-        "similarity_boost": 0.84,
-        "style": 0.24,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "The Stalwart Commander",
-      "voice_lock": "auto",
+      "voice_name": "Chachachaboss Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "deep_boss",
-      "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/heroic"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Chachachaboss"
     },
     "dutidutidomdom": {
       "public_name": "DamruLal",
@@ -856,20 +880,23 @@
     },
     "ortanwa": {
       "public_name": "OmiPahalwan",
-      "voice_id": "cjVigY5qzO86Huf0OWal",
-      "direction": "Original sly skeptic performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "ZUHctP985w6rpaa1NEWz",
+      "direction": "intense middle-aged male",
       "voice_settings": {
-        "stability": 0.54,
-        "similarity_boost": 0.82,
-        "style": 0.24,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "Eric",
-      "voice_lock": "auto",
+      "voice_name": "OmiPahalwan Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "sly_skeptic",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "OmiPahalwan"
     },
     "remistabhai": {
       "public_name": "RamuMistri",
@@ -890,20 +917,23 @@
     },
     "ripmami": {
       "public_name": "RimpiMaasi",
-      "voice_id": "EXAVITQu4vr4xnSDxMaL",
-      "direction": "Original fierce female performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "JG3V6gojK42W5CRu9q07",
+      "direction": "intense cartoon loud aunty female",
       "voice_settings": {
-        "stability": 0.5,
-        "similarity_boost": 0.86,
-        "style": 0.34,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "Sarah",
-      "voice_lock": "auto",
+      "voice_name": "Ripmami Hindi",
+      "voice_lock": "manual",
       "gender": "female",
       "archetype": "fierce_female",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Ripmami"
     },
     "roktaklu": {
       "public_name": "RajuTakla",
@@ -941,54 +971,63 @@
     },
     "sinabhai": {
       "public_name": "SeenuBhai",
-      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
-      "direction": "Original warm hero performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "direction": "loud excited dramatic commentator male",
       "voice_settings": {
-        "stability": 0.47,
-        "similarity_boost": 0.83,
-        "style": 0.3,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "Roger",
-      "voice_lock": "auto",
+      "voice_name": "SeenuBhai Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "warm_hero",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "SeenuBhai"
     },
     "tiffinwali": {
       "public_name": "TiffinDidi",
-      "voice_id": "cgSgspJ2msm6clMCkdW9",
-      "direction": "Original comic female performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "ni6cdqyS9wBvic5LPA7M",
+      "direction": "casual conversational young female",
       "voice_settings": {
-        "stability": 0.33,
-        "similarity_boost": 0.82,
-        "style": 0.51,
-        "use_speaker_boost": false
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
       },
-      "voice_name": "Jessica",
-      "voice_lock": "auto",
+      "voice_name": "Tiffinwali Hindi",
+      "voice_lock": "manual",
       "gender": "female",
       "archetype": "comic_female",
-      "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Tiffinwali"
     },
     "tublestayar": {
       "public_name": "TilluTyre",
-      "voice_id": "WjMrmUR5tj0UQKyJ7WGr",
-      "direction": "Original theatrical boss performance with clear Hindi and expressive Bhojpuri comic timing.",
+      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "direction": "upbeat hyper cartoon young male",
       "voice_settings": {
-        "stability": 0.47,
-        "similarity_boost": 0.8,
-        "style": 0.41,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "The Gentleman Illusionist",
-      "voice_lock": "auto",
+      "voice_name": "Tublestayar Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "theatrical_boss",
-      "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/trickster"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Tublestayar"
     },
     "tublestayar_v1": {
       "public_name": "TyreBabu",
@@ -1023,6 +1062,369 @@
       "archetype": "fierce_female",
       "voice_source": "premade",
       "catalog_url": "https://api.elevenlabs.io/v1/voices"
+    }
+  },
+  "voice_profiles": {
+    "Cobralee": {
+      "public_name": "Cobralee",
+      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "direction": "upbeat hyper cartoon young male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Cobralee Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Cobralee",
+      "character_key": "cobralee"
+    },
+    "Tublestayar": {
+      "public_name": "Tublestayar",
+      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "direction": "upbeat hyper cartoon young male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Tublestayar Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Tublestayar",
+      "character_key": "tublestayar"
+    },
+    "Taklubos": {
+      "public_name": "Taklubos",
+      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "direction": "loud excited dramatic commentator male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Taklubos Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Taklubos",
+      "character_key": "taklubos"
+    },
+    "SeenuBhai": {
+      "public_name": "SeenuBhai",
+      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "direction": "loud excited dramatic commentator male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "SeenuBhai Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "SeenuBhai",
+      "character_key": "sinabhai"
+    },
+    "Sinabhai": {
+      "public_name": "Sinabhai",
+      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "direction": "loud excited dramatic commentator male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Sinabhai Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Sinabhai",
+      "character_key": "sinabhai"
+    },
+    "Romanbhau": {
+      "public_name": "Romanbhau",
+      "voice_id": "qDuRKMlYmrm8trt5QyBn",
+      "direction": "deep heavy boss male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Romanbhau Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Romanbhau",
+      "character_key": "romanbhau"
+    },
+    "Broklibadsha": {
+      "public_name": "Broklibadsha",
+      "voice_id": "qDuRKMlYmrm8trt5QyBn",
+      "direction": "deep heavy boss male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Broklibadsha Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Broklibadsha",
+      "character_key": "broklibadsha"
+    },
+    "HariBadshah": {
+      "public_name": "HariBadshah",
+      "voice_id": "qDuRKMlYmrm8trt5QyBn",
+      "direction": "deep heavy boss male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "HariBadshah Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "HariBadshah",
+      "character_key": "broklibadsha_old"
+    },
+    "OmiPahalwan": {
+      "public_name": "OmiPahalwan",
+      "voice_id": "ZUHctP985w6rpaa1NEWz",
+      "direction": "intense middle-aged male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "OmiPahalwan Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "OmiPahalwan",
+      "character_key": "ortanwa"
+    },
+    "Ortanwa": {
+      "public_name": "Ortanwa",
+      "voice_id": "ZUHctP985w6rpaa1NEWz",
+      "direction": "intense middle-aged male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Ortanwa Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Ortanwa",
+      "character_key": "ortanwa"
+    },
+    "Chachachaboss": {
+      "public_name": "Chachachaboss",
+      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "direction": "deep commanding elder/boss male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Chachachaboss Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Chachachaboss",
+      "character_key": "chachachaboss"
+    },
+    "Rollin": {
+      "public_name": "Rollin",
+      "voice_id": "8vqXJx9Riwp7L4KLhsU3",
+      "direction": "excited mischievous young male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Rollin Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Rollin",
+      "character_key": "gandurollins"
+    },
+    "Kodibhai": {
+      "public_name": "Kodibhai",
+      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "direction": "rich confident expressive male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Kodibhai Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Kodibhai",
+      "character_key": "kodibhai"
+    },
+    "VillageBuddy": {
+      "public_name": "VillageBuddy",
+      "voice_id": "oHxj8sUpVpscBK7Mmroq",
+      "direction": "excited young village male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "VillageBuddy Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "VillageBuddy",
+      "character_key": null
+    },
+    "VillageFriend": {
+      "public_name": "VillageFriend",
+      "voice_id": "6MoEUz34rBRrmmyxgRm4",
+      "direction": "casual conversational male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "VillageFriend Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "VillageFriend",
+      "character_key": null
+    },
+    "DesiStoryteller": {
+      "public_name": "DesiStoryteller",
+      "voice_id": "Vn4e1qbAEoawHqqSIJvz",
+      "direction": "friendly unfiltered male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "DesiStoryteller Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "DesiStoryteller",
+      "character_key": null
+    },
+    "Ripmami": {
+      "public_name": "Ripmami",
+      "voice_id": "JG3V6gojK42W5CRu9q07",
+      "direction": "intense cartoon loud aunty female",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Ripmami Hindi",
+      "voice_lock": "manual",
+      "gender": "female",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Ripmami",
+      "character_key": "ripmami"
+    },
+    "Tiffinwali": {
+      "public_name": "Tiffinwali",
+      "voice_id": "ni6cdqyS9wBvic5LPA7M",
+      "direction": "casual conversational young female",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Tiffinwali Hindi",
+      "voice_lock": "manual",
+      "gender": "female",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Tiffinwali",
+      "character_key": "tiffinwali"
+    },
+    "SweetDidi": {
+      "public_name": "SweetDidi",
+      "voice_id": "U5UXnPygDjprjuoeZRK4",
+      "direction": "pleasant young female",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "SweetDidi Hindi",
+      "voice_lock": "manual",
+      "gender": "female",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "SweetDidi",
+      "character_key": null
     }
   }
 }

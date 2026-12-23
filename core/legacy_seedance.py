@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import asset_catalog as catalog
 import asset_integrity as integrity
+from core.voice_registry import approved_hindi_profile, shared_voice_allowed
 
 BUILD = ROOT / "build" / "seedance"
 PREVIEW = BUILD / "audio-preview.mp3"
@@ -301,13 +302,15 @@ def resolve_speakers(m, registry, live, state):
                  and not v.get("is_legacy") and ((v.get("fine_tuning") or {}).get("state") or {}).get(
                      registry["model_id"]) != "failed"}
     prior = state.get("assignments", {})
-    chosen, used = {}, set()
+    chosen, used = {}, {}
 
     def reserve(k, vid, name, reason):
         row = table[k]
-        require(valid_voice_id(vid) and vid not in used,
+        peers = used.get(vid, [])
+        require(valid_voice_id(vid) and (not peers or
+                reason == "manual" and shared_voice_allowed(registry, [*peers, k], vid)),
                 f"Invalid or duplicate assignment for {row['public_name']}")
-        used.add(vid)
+        used.setdefault(vid, []).append(k)
         # Only bounded plain names and public voice IDs enter logs and artifacts.
         name = re.sub(r"[^\w .,'()–-]", " ", str(name or "")).strip()[:80] or "Account voice"
         chosen[k] = dict(character=row["public_name"], voice_name=name, voice_id=vid,
@@ -379,7 +382,20 @@ def voices(registry):
     require(registry["schema_version"] == 1 and registry["model_id"] == "eleven_multilingual_v2"
             and set(table) == set(catalog.CHARACTERS) | set(legacy), "Incomplete voice registry")
     public(registry["bgm_prompt"])
-    assigned = set()
+    profiles = registry.get("voice_profiles", {})
+    require(isinstance(profiles, dict), "Invalid named voice profiles")
+    for name, profile in profiles.items():
+        require(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", name) is not None
+                and approved_hindi_profile(profile)
+                and profile.get("public_name") == name and profile.get("voice_profile") == name,
+                "Invalid approved Hindi voice profile")
+        # Profile aliases are internal selectors; public titles still use the
+        # canonical asset row's checked public_name below.
+        key = profile.get("character_key")
+        require(key is None or key in table and approved_hindi_profile(table[key])
+                and table[key]["voice_id"] == profile["voice_id"],
+                "Named Hindi profile differs from its character lock")
+    assigned = {}
     for k, row in table.items():
         name = clean_title(row["public_name"])
         require(k not in legacy or name == legacy[k]["display_name"], "Legacy name mismatch")
@@ -390,8 +406,10 @@ def voices(registry):
                 and isinstance(row.get("voice_name"), str) and row["voice_name"].strip()
                 and re.fullmatch("[a-z][a-z_]*", row.get("archetype", "")),
                 f"Missing or invalid voice assignment for {name}")
-        require(vid not in assigned, "Separate character voice IDs required")
-        assigned.add(vid)
+        peers = assigned.get(vid, [])
+        require(not peers or shared_voice_allowed(registry, [*peers, k], vid),
+                "Shared voice IDs require explicit approved Hindi profiles")
+        assigned.setdefault(vid, []).append(k)
         controls = {"stability", "similarity_boost", "style"}
         require(set(settings) == controls | {"use_speaker_boost"}
                 and type(settings["use_speaker_boost"]) is bool

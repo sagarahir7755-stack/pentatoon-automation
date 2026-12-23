@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from core.studio_common import ROOT,HZ,require,number,read_json,save_json,input_hash,file_hash,ff,duration,StudioError
 from core.seedance_client import request
+from core.voice_registry import resolve_voice,shared_voice_allowed
 
 EMOTIONS=read_json(ROOT/'config/emotion_presets.json')
 ENGLISH_NARRATORS={'eric','roger','brian','charlie','liam','george','adam','chris','harry','will','jessica','sarah','laura','lily','rachel','bill','daniel','callum'}
@@ -23,14 +24,16 @@ def voice_settings(scene):
 
 
 def voice_quality_gate(scenes,registry,mode='full_paid',allow_auto_voices=False,live=None):
-    table=registry['voices']; missing=[]; chosen={}; ids=set()
+    missing=[]; chosen={}; ids={}
     catalog={v['voice_id']:v for v in live or []}
     for key in sorted({s['speaker'] for s in scenes if s.get('speaker')}):
-        row=table.get(key,{})
+        row=resolve_voice(registry,key)
         vid=row.get('voice_id','')
         require(re.fullmatch(r'[A-Za-z0-9]{20}',vid) is not None,f'config/voices.json: voices.{key}.voice_id missing')
-        require(vid not in ids,'Distinct per-character voice IDs required')
-        ids.add(vid)
+        peers=ids.get(vid,[])
+        require(not peers or shared_voice_allowed(registry,[*peers,key],vid),
+                'Shared voice IDs require explicit approved Hindi profiles')
+        ids.setdefault(vid,[]).append(key)
         approved=row.get('voice_lock')=='manual' or row.get('approved_for_hindi') is True
         if mode=='full_paid' and not allow_auto_voices and not approved:
             missing.append(f'voices.{key}.voice_lock / voices.{key}.voice_id ({row.get("voice_name","unknown")} [auto])')
@@ -105,7 +108,7 @@ class AudioEngine:
             ff('-f','lavfi','-i',f'sine=frequency=510:sample_rate={HZ}:duration={seconds}',
                '-af','afade=t=in:d=0.01,afade=t=out:st='+str(seconds-.04)+':d=0.04','-c:a','libmp3lame',source)
         else:
-            row=self.registry['voices'][scene['speaker']]
+            row=resolve_voice(self.registry,scene['speaker'])
             self.synthesize('text-to-speech/'+row['voice_id'],{'model_id':'eleven_multilingual_v2',
                 'text':scene['tts_text'],'voice_settings':voice_settings(scene)},source)
         clean=folder/'speech_clean.wav'

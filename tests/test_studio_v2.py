@@ -14,7 +14,8 @@ from core.script_validator import validate_script,lint_prompt,phonetic_text
 from core.camera_director import validate_camera
 from core.prompt_compiler import compile_seedance_prompt
 from core.motion_rules import motion_direction,speed_for,validate_motion
-from core.audio_engine import trim_speech,voice_quality_gate,voice_settings,list_voices
+from core.audio_engine import AudioEngine,trim_speech,voice_quality_gate,voice_settings,list_voices
+from core.voice_registry import resolve_voice
 from core.lipsync_engine import clip_timing,lipsync_payload,hard_trim
 from core.cache_manager import SceneCache,scene_input_hash
 from core.seedance_client import FalClient,route,add_continuity
@@ -138,7 +139,8 @@ class VoiceTimingTests(unittest.TestCase):
 
     def test_voice_gate_and_emotions(self):
         scenes=validated()['scenes'];reg=deepcopy(REGISTRY)
-        for k in ('romanbhau','taklubos'):reg['voices'][k].update(voice_lock='auto',voice_name='Eric')
+        for k in ('romanbhau','taklubos'):
+            reg['voices'][k].update(voice_lock='auto',voice_name='Eric',approved_for_hindi=False)
         with self.assertRaisesRegex(StudioError,r'voices\.romanbhau\.voice_lock'):voice_quality_gate(scenes,reg)
         self.assertEqual(len(voice_quality_gate(scenes,reg,allow_auto_voices=True)),2)
         for k in ('romanbhau','taklubos'):reg['voices'][k]['voice_lock']='manual'
@@ -153,6 +155,76 @@ class VoiceTimingTests(unittest.TestCase):
             list_voices(Path(tmp)/'available_voices.json')
             self.assertEqual(get.call_count,1)
             self.assertEqual(get.call_args.args,('GET','https://api.elevenlabs.io/v1/voices'))
+
+    def test_owner_approved_hindi_profiles(self):
+        expected={
+            'Cobralee':'7b9mYhmnp0y2qSH1fNbL', 'Tublestayar':'7b9mYhmnp0y2qSH1fNbL',
+            'Taklubos':'FRV3NPxPa1DGVnfs6Dg5', 'SeenuBhai':'FRV3NPxPa1DGVnfs6Dg5',
+            'Sinabhai':'FRV3NPxPa1DGVnfs6Dg5',
+            'Romanbhau':'qDuRKMlYmrm8trt5QyBn', 'Broklibadsha':'qDuRKMlYmrm8trt5QyBn',
+            'HariBadshah':'qDuRKMlYmrm8trt5QyBn',
+            'OmiPahalwan':'ZUHctP985w6rpaa1NEWz', 'Ortanwa':'ZUHctP985w6rpaa1NEWz',
+            'Chachachaboss':'YkAJCVEzSQvG7K2YK9kx', 'Rollin':'8vqXJx9Riwp7L4KLhsU3',
+            'Kodibhai':'3AMu7jxQuQa3oRvRqUmb', 'VillageBuddy':'oHxj8sUpVpscBK7Mmroq',
+            'VillageFriend':'6MoEUz34rBRrmmyxgRm4', 'DesiStoryteller':'Vn4e1qbAEoawHqqSIJvz',
+            'Ripmami':'JG3V6gojK42W5CRu9q07', 'Tiffinwali':'ni6cdqyS9wBvic5LPA7M',
+            'SweetDidi':'U5UXnPygDjprjuoeZRK4',
+        }
+        chosen=voice_quality_gate([{'speaker':name} for name in expected],REGISTRY)
+        self.assertEqual(set(chosen),set(expected))
+        for name,vid in expected.items():
+            row=chosen[name]
+            self.assertEqual((row['voice_id'],row['language'],row['voice_lock']),(vid,'hi','manual'))
+            self.assertTrue(row['approved_for_hindi'])
+            if row['character_key']:
+                self.assertEqual(resolve_voice(REGISTRY,row['character_key'])['voice_id'],vid)
+
+    def test_template_has_no_automatic_voice_fallback(self):
+        with patch('core.audio_engine.request',side_effect=AssertionError('Offline only')):
+            chosen=voice_quality_gate(validated()['scenes'],REGISTRY,mode='full_paid',allow_auto_voices=False)
+        self.assertEqual({k:row['voice_id'] for k,row in chosen.items()},
+                         {'romanbhau':'qDuRKMlYmrm8trt5QyBn','taklubos':'FRV3NPxPa1DGVnfs6Dg5'})
+        self.assertTrue(all(row['voice_lock']=='manual' for row in chosen.values()))
+
+    def test_legacy_resolver_preserves_approved_shared_ids(self):
+        from core.legacy_seedance import voices,resolve_speakers
+        table=voices(REGISTRY)
+        keys=[k for k,row in table.items() if row.get('voice_profile')]
+        manifest={'scenes':[{'scene_id':i+1,'speaker':k} for i,k in enumerate(keys)]}
+        live=[{'voice_id':table[k]['voice_id'],'name':table[k]['voice_name']} for k in keys]
+        assignments=resolve_speakers(manifest,REGISTRY,live,{'files':{}})
+        self.assertEqual({k:r['voice_id'] for k,r in assignments.items()},
+                         {k:table[k]['voice_id'] for k in keys})
+        self.assertTrue(all(r['reason']=='manual' for r in assignments.values()))
+
+    def test_unapproved_shared_ids_still_fail(self):
+        from core.legacy_seedance import voices,Invalid,resolve_speakers
+        reg=deepcopy(REGISTRY);reg['voices']['tublestayar'].pop('voice_profile')
+        scenes=[{'scene_id':1,'speaker':'cobralee'},{'scene_id':2,'speaker':'tublestayar'}]
+        with self.assertRaisesRegex(StudioError,'Shared voice IDs'):voice_quality_gate(scenes,reg)
+        with self.assertRaisesRegex(Invalid,'Shared voice IDs'):voices(reg)
+        live=[{'voice_id':'7b9mYhmnp0y2qSH1fNbL','name':'Approved Hindi'}]
+        with self.assertRaisesRegex(Invalid,'duplicate assignment'):
+            resolve_speakers({'scenes':scenes},reg,live,{'files':{}})
+
+    def test_manual_voice_missing_never_remaps(self):
+        from core.legacy_seedance import resolve_speakers,Invalid
+        with self.assertRaisesRegex(Invalid,'Manual voice missing'):
+            resolve_speakers({'scenes':[{'scene_id':1,'speaker':'romanbhau'}]},REGISTRY,
+                             [{'voice_id':'a'*20,'name':'Eric','labels':{'gender':'male'}}],{'files':{}})
+        with self.assertRaisesRegex(StudioError,'unavailable'):
+            voice_quality_gate([{'speaker':'romanbhau'}],REGISTRY,live=[])
+
+    def test_named_profile_routes_tts_without_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);engine=AudioEngine(None,REGISTRY)
+            def fake_synthesis(route,body,path):path.write_bytes(b'mock speech')
+            def fake_trim(source,target):target.write_bytes(b'mock pcm');return 2.4
+            with patch.object(engine,'synthesize',side_effect=fake_synthesis) as tts,\
+                 patch('core.audio_engine.trim_speech',side_effect=fake_trim):
+                engine.speech({'speaker':'VillageBuddy','tts_text':'बबुआ यहाँ आओ'},folder)
+            self.assertEqual(tts.call_count,1)
+            self.assertEqual(tts.call_args.args[0],'text-to-speech/oHxj8sUpVpscBK7Mmroq')
 
 
 class CacheTests(unittest.TestCase):
