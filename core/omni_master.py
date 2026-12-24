@@ -85,7 +85,7 @@ def _camera(scene, seconds=0):
     return cues
 
 
-def _drop(scene, seconds):
+def _drop(scene, seconds, speed=1.):
     cue = scene.get('bgm_freeze_drop')
     if cue is None or cue is False:
         return None
@@ -94,7 +94,7 @@ def _drop(scene, seconds):
     at = cue.get('at_sec') if isinstance(cue, dict) else None
     require(at is None or number(at, 0, 8), 'Invalid BGM freeze timestamp')
     latest = max(0, seconds - length)
-    return min(latest, at) if at is not None else latest, min(seconds, length)
+    return min(latest, at / speed) if at is not None else latest, min(seconds, length)
 
 
 def validate_master(manifest):
@@ -105,6 +105,8 @@ def validate_master(manifest):
     for scene in manifest['scenes']:
         require(not scene.get('j_cut_sec') and not scene.get('l_cut_sec'), 'Native speech requires hard cuts')
         _camera(scene)
+        if 'speed_multiplier' in scene:
+            require(number(scene['speed_multiplier'], .5, 2.), 'Invalid clip speed_multiplier')
         _drop(scene, 8)
         assets.update(path for path, _, _ in _effects(manifest, scene))
         require(type(scene.get('post_speech_action', False)) is bool, 'Use a boolean post-speech flag')
@@ -128,24 +130,27 @@ def _cut(scene, path):
     duration = qa_gate.stream_seconds(video)
     require(duration > 0, 'Missing video duration')
     start, end, speech_end = 0., duration, 0.
-    speed = 1.
+    action = scene.get('action_type')
+    speed = 1.15 if action in ('chase', 'running', 'run', 'chase_run') else 1.05
+    if action == 'slapstick':
+        speed = scene.get('speed', 1.15)
+        require(number(speed, 1.15, 1.20), 'Invalid slapstick speed')
+    if 'speed_multiplier' in scene:
+        speed = scene['speed_multiplier']
+    require(number(speed, .5, 2.), 'Invalid clip speed_multiplier')
     if scene.get('speaker'):
         first, last = _boundaries(path, qa_gate.stream_seconds(audio, duration))
         # A valid but quiet clip below detector threshold is safer untrimmed.
         if last > first:
-            start, end = max(0., first - .15), min(duration, last + _tail(scene))
+            start, end = max(0., first - .25), min(duration, last + _tail(scene))
             speech_end = last - start
         else:
             speech_end = end
-    elif scene.get('action_type') in ('chase', 'run'):
-        speed = 1.20
+    elif action in ('chase', 'running', 'run', 'chase_run'):
         end = min(end, 3.2 * speed)
-    elif scene.get('action_type') == 'slapstick':
-        speed = scene.get('speed', 1.15)
-        require(number(speed, 1.15, 1.20), 'Invalid slapstick speed')
     frames = math.ceil((end - start) / speed * FPS - 1e-8)
     require(frames > 0, 'Empty scene cut')
-    return Cut(start, frames, speed, speech_end)
+    return Cut(start, frames, speed, speech_end / speed)
 
 
 def _pace(scene, path, cut, directory):
@@ -163,7 +168,7 @@ def _pace(scene, path, cut, directory):
     af = (f'volume={gain:.4f}dB,aresample=192000,alimiter=limit=0.84:level=false:latency=true,'
           f'{cinema.audio_lock(cut.samples)},{cinema.join_fades(cut.rendered_sec)}')
     fx = cinema.camera_filters({'camera_fx': _camera(scene, cut.rendered_sec)}, cut)
-    vf = [f'trim={span}', f'setpts=(PTS-STARTPTS)/{cut.speed}', f'fps={FPS}',
+    vf = [f'trim={span}', 'setpts=PTS-STARTPTS', f'setpts=PTS/{cut.speed}', f'fps={FPS}',
           'scale=1080:1920:flags=lanczos', 'setsar=1', 'colorbalance=rs=0.008:bs=-0.008:pl=1',
           *fx, 'tpad=stop_mode=clone:stop=2', f'trim=end_frame={cut.frames}',
           f'settb=1/{FPS}', 'setpts=N', 'format=yuv420p']
@@ -191,14 +196,14 @@ def _program(manifest, paced, cuts, work):
         if scene.get('speaker'):
             end = offset + min(cut.samples, round(cut.speech_end * HZ))
             speech_ranges.append(f'between(n,{offset},{end - 1})')
-        drop = _drop(scene, cut.rendered_sec)
+        drop = _drop(scene, cut.rendered_sec, cut.speed)
         if drop:
             start = offset + round(drop[0] * HZ)
             stop = start + round(drop[1] * HZ)
             # 15 ms ramps outside the declared full-mute interval.
             duck += (f",aeval='val(ch)*clip(max({start}-n,n-{stop})/{round(.015 * HZ)},0,1)':c=stereo")
         for path, at, length in _effects(manifest, scene):
-            when = cut.speech_end if at == 'post_speech' else float(at)
+            when = cut.speech_end if at == 'post_speech' else float(at) / cut.speed
             length = min(length, cut.rendered_sec - when)
             if length <= 0:
                 print('WARN SFX cue outside active cut', flush=True)

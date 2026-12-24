@@ -142,6 +142,13 @@ class TestRun(unittest.TestCase):
         self.assertEqual(job["env"]["RULES_BLOB"], engine.RULES_BLOB)
         self.assertEqual(job["steps"][-1]["if"], "always()")
         self.assertEqual(job["steps"][-1]["with"]["name"], "raw-clips-and-logs-backup")
+        masters = [s for s in job["steps"] if s.get("with", {}).get("name") == "final-master-reel"]
+        self.assertEqual(len(masters), 1)
+        self.assertEqual(masters[0]["uses"], "actions/upload-artifact@v4")
+        self.assertEqual(masters[0]["with"]["path"], "build/omni/final.mp4")
+        self.assertEqual(masters[0]["with"]["compression-level"], 0)
+        self.assertEqual(masters[0]["with"]["if-no-files-found"], "error")
+        self.assertIn("success()", masters[0]["if"])
         for key in ("FAL_KEY", "ELEVENLABS_API_KEY"):
             self.assertNotIn(key, text)
             for path in (ROOT / "core").glob("*omni*.py"):
@@ -329,21 +336,31 @@ class TestRun(unittest.TestCase):
             cache.plan(self.shots, {1,2}, MODEL, "720p")
 
     def test_four_message_delivery_order_and_receipts(self):
-        for name in ("final.mp4", "cover_frame.jpg", "qa_contact_sheet.jpg"):
-            (self.root/name).write_bytes(b"media")
         session = Mock()
         session.post.return_value.status_code = 200
         session.post.return_value.json.return_value = {"ok": True, "result": {"message_id": 12}}
-        with patch.dict(os.environ, {"TELEGRAM_TOKEN":"placeholder", "TELEGRAM_CHAT_ID":"11"}):
-            records = omni_delivery.deliver(prepare(SAMPLE), self.root, "130", Decimal("2.30"), session)
+        sample = deepcopy(SAMPLE)
+        sample["telegram_titles"] = [title + " #PentaToon #pentatoon7\nDescription: omit"
+                                     for title in SAMPLE["telegram_titles"]]
+        with patch.dict(os.environ, {"TELEGRAM_TOKEN": "placeholder", "TELEGRAM_CHAT_ID": "11",
+                                     "GITHUB_REPOSITORY": engine.REPO}):
+            records = omni_delivery.deliver(dict(prepare(SAMPLE), telegram_titles=sample["telegram_titles"]), self.root, "130", Decimal("2.30"), session)
             with self.assertRaises(StudioError):
-                omni_delivery.deliver(prepare(SAMPLE), self.root, "130", Decimal("2.30"), session)
-        self.assertEqual([r["method"] for r in records], ["sendVideo","sendDocument","sendDocument","sendMessage"])
-        self.assertEqual([r["file"] for r in records], ["final.mp4","cover_frame.jpg","qa_contact_sheet.jpg",None])
-        msg = session.post.call_args.kwargs["data"]["text"]
-        for token in ["@pentatoon7", "#pentatoon7", "resume_run_id = 130", "2.30", *SAMPLE["telegram_titles"]]:
-            self.assertIn(token, msg)
+                omni_delivery.deliver(dict(prepare(SAMPLE), telegram_titles=sample["telegram_titles"]), self.root, "130", Decimal("2.30"), session)
+        self.assertEqual([r["method"] for r in records], ["sendMessage"] * 4)
+        self.assertEqual([r["file"] for r in records], [None] * 4)
+        posts = [call.kwargs["data"]["text"] for call in session.post.call_args_list]
+        self.assertEqual(posts[:3], SAMPLE["telegram_titles"])
+        self.assertTrue(all("#" not in value and "\n" not in value for value in posts[:3]))
+        self.assertEqual(posts[3], "https://github.com/" + engine.REPO +
+                         "/actions/runs/130\nArtifact: final-master-reel")
         self.assertEqual(session.post.call_count, 4)
+        self.assertTrue(all("files" not in call.kwargs for call in session.post.call_args_list))
+        self.assertTrue(all(call.args[0].endswith("/sendMessage") for call in session.post.call_args_list))
+        altered = deepcopy(SAMPLE)
+        altered["telegram_titles"][0] += " @notpentatoon7"
+        with self.assertRaises(StudioError):
+            omni_delivery.reviewed_titles(dict(prepare(SAMPLE), telegram_titles=altered["telegram_titles"]))
 
     def test_mocked_single_scene_end_to_end(self):
         args = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "4", "--approve-paid"])

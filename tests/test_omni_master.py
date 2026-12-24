@@ -4,6 +4,7 @@ from io import StringIO
 from pathlib import Path
 import shutil
 import tempfile
+import math
 import unittest
 from unittest.mock import patch
 
@@ -29,14 +30,50 @@ class EditingTests(unittest.TestCase):
             for fields, tail in [({}, .30), ({'beat': 'punchline'}, .50), ({'emotion': 'shocked'}, .50),
                                  ({'post_speech_action': True, 'end_tail_sec': 1.}, 1.)]:
                 cut = edit._cut({**SCENE, **fields}, Path('offline'))
-                self.assertAlmostEqual(cut.start, .35)
-                self.assertAlmostEqual(cut.rendered_sec, 2.7 + tail)
+                self.assertAlmostEqual(cut.start, .25)
+                self.assertAlmostEqual(cut.rendered_sec, math.ceil((2.8 + tail) / 1.05 * 30 - 1e-8) / 30)
+                self.assertEqual(cut.speed, 1.05)
+                self.assertAlmostEqual(cut.speech_end, 2.8 / 1.05)
                 self.assertEqual(cut.samples, cut.frames * 1600)
             chase = edit._cut({'action_type': 'chase'}, Path('offline'))
-            self.assertEqual((chase.speed, chase.rendered_sec), (1.2, 3.2))
+            self.assertEqual((chase.speed, chase.rendered_sec), (1.15, 3.2))
         for fields in [{'end_tail_sec': .8}, {'post_speech_action': True, 'end_tail_sec': 1.01}]:
             with self.assertRaises(StudioError):
                 edit.validate_master({'scenes': [{**SCENE, **fields}]})
+
+    def test_speed_filters_and_native_audio_mastering_preserved(self):
+        meta = {'streams': [{'codec_type': kind, 'duration': '5'} for kind in ('video', 'audio')]}
+        with patch.object(edit, 'probe', return_value=meta), patch.object(edit, '_boundaries', return_value=(.5, 3.05)):
+            for action, expected in [(None, 1.05), ('running', 1.15), ('chase', 1.15),
+                                     ('run', 1.15), ('chase_run', 1.15)]:
+                scene = dict(SCENE, action_type=action)
+                with self.subTest(action=action):
+                    cut = edit._cut(scene, Path('offline'))
+                    self.assertEqual(cut.speed, expected)
+                    self.assertAlmostEqual(cut.speech_end, 2.8 / expected)
+                    with tempfile.TemporaryDirectory() as tmp, \
+                         patch.object(edit, 'ff') as mocked_ff, \
+                         patch.object(edit.cinema, 'loudness', return_value={'input_i': '-16'}):
+                        edit._pace(scene, Path('offline'), cut, Path(tmp) / 'paced')
+                        audio = mocked_ff.call_args_list[0].args
+                        rendered = mocked_ff.call_args_list[-1].args
+                        vf = rendered[rendered.index('-vf') + 1]
+                        self.assertIn(f'setpts=PTS/{expected}', vf)
+                        self.assertIn(f'atempo={expected}', audio[audio.index('-af') + 1])
+                        for stage in ('highpass=f=85', 'afftdn=nr=5', 'equalizer=f=2800',
+                                      'acompressor=threshold=0.18', 'alimiter=limit=0.84'):
+                            self.assertIn(stage, ' '.join(map(str, audio + rendered)))
+                        for stage in ('scale=1080:1920:flags=lanczos', 'format=yuv420p',
+                                      'fps=30', 'tpad=stop_mode=clone'):
+                            self.assertIn(stage, vf)
+        with patch.object(edit, 'probe', return_value=meta), patch.object(edit, '_boundaries', return_value=(.5, 3.05)):
+            self.assertEqual(edit._cut({**SCENE, 'speed_multiplier': 1.15}, Path('offline')).speed, 1.15)
+        for invalid in (.3, 2.1, 'fast', None, True):
+            with self.subTest(invalid=invalid), self.assertRaises(StudioError):
+                edit.validate_master({'scenes': [{**SCENE, 'speed_multiplier': invalid}]})
+
+    def test_speed_adjusted_bgm_drop(self):
+        self.assertAlmostEqual(edit._drop({'bgm_freeze_drop': {'at_sec': 2, 'duration_sec': .8}}, 4., 1.15)[0], 2 / 1.15)
 
     def test_no_static_retention_gap_or_invalid_drop(self):
         self.assertEqual(edit._camera(SCENE, 3.5), [])

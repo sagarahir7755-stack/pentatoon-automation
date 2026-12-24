@@ -190,6 +190,15 @@ jobs:
         run: |
           set -euo pipefail
           python core/generate_omni_reel.py --approve-paid --run-mode "$RUN_MODE" 2>&1 | tee build/omni/run.log
+      - name: Upload full-quality master as separate uncompressed artifact
+        if: success() && inputs.approve_paid && (inputs.run_mode == 'single_scene_test' || inputs.run_mode == 'full_paid')
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-master-reel
+          path: build/omni/final.mp4
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
       - name: Save all available raw clips, prompts, journals, masters and QA
         if: always()
         uses: actions/upload-artifact@v4
