@@ -1,16 +1,9 @@
 {
   "schema_version": 1,
   "kind": "canonical_character_inventory",
-  "source_commit": "269b74efd35a07c90907ad231c5fb7307be242b0",
-  "character_count": 33,
+  "source_commit": "806a487bbf54c58d92c4006f7815270782561a25",
+  "character_count": 30,
   "characters": [
-    {
-      "name": "bekli",
-      "path": "characters/bekli.png",
-      "git_blob": "762e2fc612ffbcf34e275a8d4c4f62b006709673",
-      "size_bytes": 1962910,
-      "sha256": "9abd79ee11d4b03f40fda5131873aeb721de6a34f5883b956ae5c9351754990a"
-    },
     {
       "name": "broklibadsha",
       "path": "characters/broklibadsha.png",
@@ -59,13 +52,6 @@
       "git_blob": "5ce52b0cd1eef9e27803c11b7dcac741d26c404b",
       "size_bytes": 1503491,
       "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
-    },
-    {
-      "name": "fonchheena",
-      "path": "characters/fonchheena.png",
-      "git_blob": "940a7380ba19bf4abe993c62de38baea775d43f8",
-      "size_bytes": 1630058,
-      "sha256": "7319ac1e930e1ddf5fb6f6b4ad791815e10fd744a1e4311959008bba6bfc8170"
     },
     {
       "name": "gandurollins",
@@ -192,13 +178,6 @@
       "git_blob": "a2c1477d3fd49b2ee7e53b497d2b3e333fc30846",
       "size_bytes": 890852,
       "sha256": "ea8a9294d637be808e03abf047ecfdd88c9bc56582bab03b7191323349f0f73b"
-    },
-    {
-      "name": "sandyviper",
-      "path": "characters/sandyviper.png",
-      "git_blob": "7c7c9238ff50be618e51ed7db0be3b119d57f4b3",
-      "size_bytes": 1489195,
-      "sha256": "253f8203585d0e97718fb37e93a5d504a0a850bdabe62b24a521a278f945248d"
     },
     {
       "name": "seminobren",

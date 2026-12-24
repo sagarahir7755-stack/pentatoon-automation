@@ -25,7 +25,8 @@ from core.ffmpeg_master import (scene_audio,pace_scene,finish_scene,build_audio_
 from core.qa_gate import inspect_clip,contact_sheet,run_qa,safe_zone_guides,freeze_spans
 
 REGISTRY=read_json(ROOT/'config/voices.json')
-NAMES={k:v['public_name'] for k,v in REGISTRY['voices'].items()}
+DNA=read_json(ROOT/'config/character_dna.json')['characters']
+NAMES={k:v['public_name'] for k,v in DNA.items()}
 RAW=read_json(ROOT/'reels/template_seedance_reel.json')
 
 
@@ -118,9 +119,25 @@ class GrammarTests(unittest.TestCase):
         self.assertNotIn('never-log-me',message);self.assertNotIn('https://',message);self.assertNotIn('Authorization',message)
 
 
+def extended_fixture():
+    """Exercise all 15 historical beats with an in-memory cast of available PNGs."""
+    story=read_json(ROOT/'reels/superglue_shahi_kursi.json')
+    # The original story and its production pins remain immutable. Only this test
+    # fixture is recast. All five test roles have distinct locked Hindi voices.
+    story['asset_pins']={k:v for k,v in story['asset_pins'].items() if k.startswith(('backgrounds/','bgm/'))}
+    text=json.dumps(story,ensure_ascii=False)
+    for old,key in (('broklibadsha_old','gandurollins'),('ortanwa','taklubos'),('tublestayar','cobralee')):
+        text=text.replace(old.capitalize(),NAMES[key]).replace(old,key)
+    story=json.loads(text.replace('ट्यूबलेसटायर','कोबराली').replace('ब्रोकली','रोलिन'))
+    for scene in story['scenes']:
+        for key in scene['cast_order']:
+            story['asset_pins'][DNA[key]['reference_path']]=DNA[key]['reference_sha256']
+    return story
+
+
 class ExtendedReelTests(unittest.TestCase):
     def reel(self):
-        return read_json(ROOT/'reels/superglue_shahi_kursi.json')
+        return extended_fixture()
 
     def test_extended_flag_preserves_short_defaults_and_caps(self):
         from core.script_validator import reel_limits
@@ -200,10 +217,10 @@ class ExtendedReelTests(unittest.TestCase):
 
     def test_five_distinct_locked_hindi_ids_and_aliases(self):
         expected={'romanbhau':('Romanbhau','qDuRKMlYmrm8trt5QyBn'),
-                  'broklibadsha_old':('Broklibadsha_old','YkAJCvEzSQvG7K2YK9kx'),
+                  'gandurollins':('Rollin','8vqXJx9Riwp7L4KLhsU3'),
                   'solocholo':('Solocholo','3AMU7jXQuQa3oRvRqUmb'),
-                  'ortanwa':('Ortanwa','zUHCtP98Sw6rpaa1NEwZ'),
-                  'tublestayar':('Tublestayar','7b9mYhmnp0y2qSH1FnBL')}
+                  'taklubos':('Taklubos','fRV3NpXPa1DGVnFs6Dg5'),
+                  'cobralee':('Cobralee','7b9mYhmnp0y2qSH1FnBL')}
         chosen=voice_quality_gate(self.reel()['scenes'],REGISTRY,allow_auto_voices=False)
         self.assertEqual(set(chosen),set(expected))
         self.assertEqual(len({r['voice_id'] for r in chosen.values()}),5)
@@ -233,11 +250,11 @@ class ExtendedReelTests(unittest.TestCase):
         reel=self.reel(); chosen=voice_quality_gate(reel['scenes'],REGISTRY,live=live)
         self.assertEqual(len(chosen),5)
         self.assertEqual(len({row['voice_id'] for row in chosen.values()}),5)
-        self.assertEqual(chosen['broklibadsha_old']['voice_id'],'YkAJCvEzSQvG7K2YK9kx')
+        self.assertEqual(chosen['taklubos']['voice_id'],'fRV3NpXPa1DGVnFs6Dg5')
         bad=deepcopy(REGISTRY)
-        bad['voices']['broklibadsha_old']['voice_id']='YkAJCVEzSQvG7K2YK9kx'
+        bad['voices']['taklubos']['voice_id']='FRV3NpXPa1DGVnFs6Dg5'
         with self.assertRaisesRegex(StudioError,
-                r'voices\.broklibadsha_old\.voice_id=YkAJCVEzSQvG7K2YK9kx'):
+                r'voices\.taklubos\.voice_id=FRV3NpXPa1DGVnFs6Dg5'):
             voice_quality_gate(reel['scenes'],bad,live=live)
 
     def test_reel_delivery_uses_existing_public_name_contract(self):
@@ -353,11 +370,11 @@ class VoiceTimingTests(unittest.TestCase):
 
     def test_unapproved_shared_ids_still_fail(self):
         from core.legacy_seedance import voices,Invalid,resolve_speakers
-        reg=deepcopy(REGISTRY);reg['voices']['tublestayar'].pop('voice_profile')
-        scenes=[{'scene_id':1,'speaker':'cobralee'},{'scene_id':2,'speaker':'tublestayar'}]
+        reg=deepcopy(REGISTRY);reg['voices']['broklibadsha'].pop('voice_profile')
+        scenes=[{'scene_id':1,'speaker':'romanbhau'},{'scene_id':2,'speaker':'broklibadsha'}]
         with self.assertRaisesRegex(StudioError,'Shared voice IDs'):voice_quality_gate(scenes,reg)
         with self.assertRaisesRegex(Invalid,'Shared voice IDs'):voices(reg)
-        live=[{'voice_id':'7b9mYhmnp0y2qSH1FnBL','name':'Approved Hindi'}]
+        live=[{'voice_id':'qDuRKMlYmrm8trt5QyBn','name':'Approved Hindi'}]
         with self.assertRaisesRegex(Invalid,'duplicate assignment'):
             resolve_speakers({'scenes':scenes},reg,live,{'files':{}})
 
@@ -437,10 +454,9 @@ class CinemaPromptTests(unittest.TestCase):
     def test_dna_inventory_anchors_and_safe_fallback(self):
         dna=read_json(ROOT/'config/character_dna.json')['characters']
         active=read_json(ROOT/'characters_manifest.json')['characters']
-        old=read_json(ROOT/'characters_legacy_manifest.json')['characters']
-        self.assertEqual(set(dna),set(REGISTRY['voices']))
-        for row in active+old:
-            key=row.get('name',row.get('slug'))
+        self.assertEqual(set(dna),{row['name'] for row in active})
+        for row in active:
+            key=row['name']
             self.assertEqual(dna[key]['reference_sha256'],row['sha256'])
             self.assertEqual(dna[key]['reference_path'],row['path'])
         self.assertIn('flame-pattern mask',character_dna('cobralee'))
@@ -448,6 +464,36 @@ class CinemaPromptTests(unittest.TestCase):
         text=self.compiled(validated()['scenes'][0])
         for token in ('CHARACTER DNA','5-finger cartoon grip','ZERO speech bubbles','ZERO gibberish letters','ZERO watermarks'):
             self.assertIn(token,text)
+
+    def test_live_assets_and_performance_directions_are_complete(self):
+        from core.legacy_seedance import voices, slug, character_path, Invalid
+        from pentatoon_v2_extensions import CHARACTER_CONTRAST_LOCKS
+        import asset_catalog
+        actual={p.stem for p in (ROOT/'characters').glob('*.png')}
+        profiles=read_json(ROOT/'character_profiles.json')['characters']
+        self.assertEqual(len(actual),30)
+        for table in (DNA,profiles,voices(REGISTRY),asset_catalog.CHARACTERS,CHARACTER_CONTRAST_LOCKS):
+            self.assertEqual(set(table),actual)
+        for key,row in DNA.items():
+            self.assertEqual(character_path(slug(key+'.png')),ROOT/row['reference_path'])
+            self.assertEqual(file_hash(character_path(key)),row['reference_sha256'])
+            self.assertEqual(row['public_name'],REGISTRY['voices'][key]['public_name'])
+            for cue in ('hats','caps','glasses','wardrobe swaps'):
+                self.assertIn(cue,row['visual_dna'])
+            for cue in ('pitch','age','energy','pace','Hindi','Bhojpuri'):
+                self.assertIn(cue,row['voice_dna'])
+        active_only={**REGISTRY,'voices':{k:REGISTRY['voices'][k] for k in actual}}
+        self.assertEqual(voices(active_only),voices(REGISTRY))
+        for key in REGISTRY['voices'].keys()-actual:
+            with self.assertRaises(Invalid):slug(key)
+            with self.assertRaises(Invalid):character_path(key)
+
+    def test_each_background_has_one_reviewed_lighting_tag(self):
+        tags=read_json(ROOT/'config/background_lighting.json')
+        self.assertEqual(set(tags),{p.name for p in (ROOT/'backgrounds').glob('*.png')})
+        self.assertEqual(tags['village_bg2.png'],'sunset')
+        self.assertEqual(tags['village_bg7.png'],'late_afternoon')
+        self.assertEqual(sum(v=='midday' for v in tags.values()),5)
 
     def test_retention_estimate_and_measured_gate(self):
         scene=validated()['scenes'][0];scene['camera_fx']=[]
@@ -624,7 +670,7 @@ class FFmpegTests(unittest.TestCase):
         from core.studio_runner import validate,assemble
         from core.legacy_seedance import inventory
         import shutil
-        manifest=read_json(ROOT/'reels/superglue_shahi_kursi.json')
+        manifest=extended_fixture()
         reel,_=validate(manifest,REGISTRY,inventory(False))
         with tempfile.TemporaryDirectory(prefix='pentatoon_preview_') as tmp:
             root=Path(tmp);cache=SceneCache(root)

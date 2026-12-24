@@ -7,7 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parent
 ROSTER_MANIFEST = ROOT / "characters_manifest.json"
 ROSTER = json.loads(ROSTER_MANIFEST.read_text(encoding="utf-8"))
-EXPECTED_CHARACTER_COUNT = 33
+EXPECTED_CHARACTER_COUNT = 30
 CHARACTER_NAMES = [entry["name"] for entry in ROSTER["characters"]]
 CHARACTER_HASHES = {entry["name"]: entry["git_blob"] for entry in ROSTER["characters"]}
 CHARACTERS = {name: ROOT / "characters" / (name + ".png") for name in CHARACTER_NAMES}
@@ -118,10 +118,20 @@ def validate_catalog():
     exact_files("characters", {e["path"] for e in ROSTER["characters"]})
     exact_files("backgrounds", {e["path"] for e in bg_entries})
     profiles = json.loads((ROOT / "character_profiles.json").read_text(encoding="utf-8"))["characters"]
-    if set(profiles) != set(CHARACTERS):
-        raise RuntimeError("Character profile roster mismatch")
+    dna = json.loads((ROOT / "config/character_dna.json").read_text(encoding="utf-8"))["characters"]
+    if set(profiles) != set(CHARACTERS) or set(dna) != set(CHARACTERS):
+        raise RuntimeError("Character profile or DNA roster mismatch")
+    lighting = json.loads((ROOT / "config/background_lighting.json").read_text(encoding="utf-8"))
+    if (set(lighting) != {path.name for path in BACKGROUNDS}
+            or any(tag not in {"morning", "midday", "late_afternoon", "sunset", "night"} for tag in lighting.values())):
+        raise RuntimeError("Background lighting inventory mismatch")
     for entry in ROSTER["characters"]:
         validate_pin(entry)
+        traits = dna[entry["name"]]
+        if (traits.get("reference_path") != entry["path"] or traits.get("reference_sha256") != entry["sha256"]
+                or any(not isinstance(traits.get(k), str) or not traits[k].strip()
+                       for k in ("visual_dna", "voice_dna", "public_name"))):
+            raise RuntimeError(f"Invalid or stale character DNA: {entry['name']}")
         if any(profiles[entry["name"]].get(k) != entry[k]
                for k in ("path", "git_blob", "size_bytes", "sha256")):
             raise RuntimeError(f"Character profile pin mismatch: {entry['name']}")

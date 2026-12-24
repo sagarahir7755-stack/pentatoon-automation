@@ -120,13 +120,6 @@ import json
 import re
 
 CHARACTER_CONTRAST_LOCKS = {
-    "bekli": {
-        "outfit": "Black long-sleeved high-neck cross-laced top, black shorts with yellow studded side stripes, fishnet tights, black/yellow knee pads and black lace-up boots",
-        "skin": "Covered torso and arms, small original chest cutout; no added tattoos",
-        "hands": "Black wristbands, black nail polish, bare fingers",
-        "face": "Long vivid orange wavy hair with small side braids, angular brows, dark eye makeup",
-        "exclude": "NO masculine beard, red gloves, grey zipper vest or borrowed tattoos"
-    },
     "broklibadsha": {
         "outfit": "Black athletic shorts with white angular stripes, black lace-up boots",
         "skin": "Bare massive torso with large central dark mountain/lightning chest marking; no Roman arm tattoo",
@@ -175,13 +168,6 @@ CHARACTER_CONTRAST_LOCKS = {
         "hands": "White wrist wraps",
         "face": "Silver-black angular mask with exposed mouth and dark chin marking",
         "exclude": "NO Pentabro red star skull mask, Cobralee flame coat or bare unmasked face"
-    },
-    "fonchheena": {
-        "outfit": "Black cap, silver pendant, blue denim cargo shorts, black knee pads, lime-laced black shoes",
-        "skin": "Preserve reference torso exposure and markings",
-        "hands": "Black wristbands",
-        "face": "Brown eyes, short dark stubble, warm smile",
-        "exclude": "NO long hair, red gloves, grey zipper vest or borrowed tattoos"
     },
     "gandurollins": {
         "outfit": "Fully clothed grey-black zippered vest, matching grey-black pants, knee pads and boots",
@@ -308,13 +294,6 @@ CHARACTER_CONTRAST_LOCKS = {
         "hands": "Red forearm wraps, bare fingers",
         "face": "Short spiked orange-red hair, distinctive red sideburns/moustache, blue eyes",
         "exclude": "NO full dark beard, red fingerless gloves, tribal tattoos or shirt"
-    },
-    "sandyviper": {
-        "outfit": "Black trunks with red/silver angular S emblem, black knee pads and boots",
-        "skin": "Bare torso; geometric markings on both arms and one torso side",
-        "hands": "Black wrist wraps",
-        "face": "Close-cropped brown hair, raised brows, crooked smile",
-        "exclude": "NO long hair, red gloves, zipper vest or borrowed markings"
     },
     "seminobren": {
         "outfit": "Black trousers with white angular side stripes, white belt and black boots with white laces",

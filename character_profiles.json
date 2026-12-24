@@ -3,15 +3,6 @@
   "status": "editorial_defaults_user_approved_feature_not_individually_voice_cast",
   "note": "Original fictional performance direction, not fixed audio voice IDs. Preserve already approved story-specific voices; use these as default suggestions and record any approved overrides. No real-person imitation. New entries eleraat and safedsaand are provisional neutral editorial defaults pending individual creative direction; no assumption of identity with retired names. 2026-12-14: eleven new character visual profiles are based on inspection of the exact committed PNGs; newly assigned personality/voice directions are provisional editorial defaults, not individual user voice approvals. Never infer real-world identity, imitate a real person, or claim Google approval. Preserve the exact reference outfit; do not remove garments or invent accessories. 2026-12-16: Two newly registered PNGs were visually inspected; their personality and voice suggestions remain provisional editorial defaults, not individual casting or provider approvals.",
   "characters": {
-    "bekli": {
-      "personality": "quick-witted, mischievous",
-      "voice": "bright, nimble, lightly playful Hindi",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
-      "path": "characters/bekli.png",
-      "git_blob": "762e2fc612ffbcf34e275a8d4c4f62b006709673",
-      "size_bytes": 1962910,
-      "sha256": "9abd79ee11d4b03f40fda5131873aeb721de6a34f5883b956ae5c9351754990a"
-    },
     "broklibadsha": {
       "personality": "boastful, easily flustered",
       "voice": "resonant, energetic Hindi with Punjabi touches",
@@ -84,17 +75,6 @@
       "git_blob": "5ce52b0cd1eef9e27803c11b7dcac741d26c404b",
       "size_bytes": 1503491,
       "sha256": "eb047523121d8753a9a9d694b9e204afa8816d265cc5d8d4c1b6e78c725bc51f"
-    },
-    "fonchheena": {
-      "personality": "upbeat, friendly, playful comic bravado",
-      "voice": "bright energetic Hindi, warm comic delivery",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
-      "visual_profile": "Stylized muscular 3D cartoon athlete with warm smile, expressive brown eyes and short dark stubble; black cap with a white geometric emblem, silver pendant on a chain, black wristbands, blue denim cargo shorts with black belt, black knee pads, black athletic shoes with lime-green laces and soles. Preserve the exact reference outfit and accessories.",
-      "visual_profile_source": "Direct visual inspection of exact pinned PNG on main, 2026-12-16; original reference is authoritative",
-      "path": "characters/fonchheena.png",
-      "git_blob": "940a7380ba19bf4abe993c62de38baea775d43f8",
-      "size_bytes": 1630058,
-      "sha256": "7319ac1e930e1ddf5fb6f6b4ad791815e10fd744a1e4311959008bba6bfc8170"
     },
     "gandurollins": {
       "personality": "sarcastic, confident comeback artist",
@@ -263,17 +243,6 @@
       "git_blob": "a2c1477d3fd49b2ee7e53b497d2b3e333fc30846",
       "size_bytes": 890852,
       "sha256": "ea8a9294d637be808e03abf047ecfdd88c9bc56582bab03b7191323349f0f73b"
-    },
-    "sandyviper": {
-      "personality": "self-assured, dry-witted, expressive reactions",
-      "voice": "steady low-register Hindi, crisp comic timing",
-      "language": "Natural Hindi/Hinglish; occasional story-appropriate regional comedy words",
-      "visual_profile": "Stylized muscular 3D cartoon athlete with close-cropped brown hair, raised brows and a confident crooked smile; dark flowing geometric markings on both arms and one side of the torso. Black sports trunks with red/silver angular accents and a silver S emblem, black wrist wraps and knee pads, tall black lace-up boots. Preserve the exact reference outfit and markings.",
-      "visual_profile_source": "Direct visual inspection of exact pinned PNG on main, 2026-12-16; original reference is authoritative",
-      "path": "characters/sandyviper.png",
-      "git_blob": "7c7c9238ff50be618e51ed7db0be3b119d57f4b3",
-      "size_bytes": 1489195,
-      "sha256": "253f8203585d0e97718fb37e93a5d504a0a850bdabe62b24a521a278f945248d"
     },
     "seminobren": {
       "personality": "stern, sarcastic",

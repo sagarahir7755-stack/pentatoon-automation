@@ -45,11 +45,11 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e output_production_v2
-          test "$(git hash-object PRODUCTION_RULES.md)" = "0792567cd34d908e2198ba2f3f21341dffbdbc2b"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1"
           test "$(git hash-object reels/reel_22_500_rupaye_ka_challenge.json)" = "4b632667e77dd87d3bf19ff8693a618200a22f1c"
-          test "$(git hash-object generate_reel_pro.py)" = "ef0d0237b595c2f6ee23288ca688f98d5509a528"
+          test "$(git hash-object generate_reel_pro.py)" = "cda6b533c2b1a451ed935bdfb2de164bba0ff6b5"
           test "$(git hash-object generate_reel_pro_engine.py)" = "4de89bf3a315ffa630ae48817b3d1de4c84265dd"
-          test "$(git hash-object pentatoon_v2_extensions.py)" = "b422d2aee191c8f64dcd4979fcfccb0b85a56772"
+          test "$(git hash-object pentatoon_v2_extensions.py)" = "ea1aa47aa185802146d2d8fa66ef0d3812c7e027"
           test "$(git hash-object reel_17_polish.py)" = "61b883383ae1f1d1a54da68eadc285ed74c2f21d"
           test "$(git hash-object reel_17_audio.py)" = "6dff6bb1d16533948c49fe604fd5fff5b8e50673"
           test "$(git hash-object reel_17_retention.py)" = "896049a4052d8bd1f16528d4e0d9c2de4adb0d6a"

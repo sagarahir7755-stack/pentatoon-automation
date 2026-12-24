@@ -26,7 +26,21 @@ def freeze_spans(logs, seconds):
     return spans
 
 
-def inspect_clip(path,*,expected_dimensions=(1080,1920),storyboard=False):
+def silence_edges(log, seconds):
+    """Detect only the boundaries. FFmpeg also closes a silence interval at EOF."""
+    events = re.findall(r'silence_(start|end):\s*([-+.0-9eE]+)', log)
+    first, last = 0., seconds
+    if events and events[0][0] == 'start' and float(events[0][1]) <= .02:
+        first = float(events[1][1]) if len(events) > 1 else seconds
+    if events and events[-1][0] == 'start':
+        last = float(events[-1][1])
+    elif len(events) >= 2 and float(events[-1][1]) >= seconds - .04:
+        last = float(events[-2][1])
+    return first, last
+
+
+def inspect_clip(path,*,expected_dimensions=(1080,1920),storyboard=False,
+                 target_lufs=-14,trailing_limit=.65+1/FPS):
     meta=probe(path);video=next(s for s in meta['streams'] if s['codec_type']=='video')
     audio=next((s for s in meta['streams'] if s['codec_type']=='audio'),None)
     require(audio is not None,'QA requires the mastered audio stream')
@@ -34,36 +48,40 @@ def inspect_clip(path,*,expected_dimensions=(1080,1920),storyboard=False):
     video_sec=stream_seconds(video,length);audio_sec=stream_seconds(audio,length)
     av_delta=abs(video_sec-audio_sec)
     start_delta=abs(float(video.get('start_time',0))-float(audio.get('start_time',0)))
+    measure=loudness(path)
+    integrated,peak=float(measure['input_i']),float(measure['input_tp'])
+    # A genuinely silent decode already failed the finite loudness check.
+    # Lower the edge detector floor for audible but unusually quiet material.
+    silence_db=min(-45., integrated-20.)
     # Spatial averaging prevents the final ultra-light grain from hiding a freeze.
     logs=ff('-i',path,'-vf','blackdetect=d=0.10:pix_th=0.10,scale=270:480,gblur=sigma=1.2,freezedetect=n=-50dB:d=0.70',
-            '-af','silencedetect=noise=-45dB:d=0.1','-f','null','-',report=True).stderr.decode()
+            '-af',f'silencedetect=noise={silence_db:.3f}dB:d=0.1','-f','null','-',report=True).stderr.decode()
     freezes=[float(x) for x in re.findall(r'freeze_start: ([\d.]+)',logs)]
     stalls=freeze_spans(logs,video_sec)
     black=[float(x) for x in re.findall(r'black_duration:([\d.]+)',logs)]
-    events=re.findall(r'silence_(start|end): ([\d.]+)',logs)
-    trailing=length-float(events[-1][1]) if events and events[-1][0]=='start' else 0.
+    _,last_sound=silence_edges(logs,audio_sec)
+    trailing=max(0.,audio_sec-last_sound)
     # Check actual decoded frame timestamp increments, not just an avg_frame_rate label.
     frames=json.loads(run('ffprobe','-v','error','-select_streams','v:0','-show_entries',
         'frame=best_effort_timestamp_time','-of','json',path).stdout)['frames']
     pts=[float(f['best_effort_timestamp_time']) for f in frames]
     cfr=len(pts)>1 and all(abs((b-a)-1/FPS)<.0001 for a,b in zip(pts,pts[1:]))
-    measure=loudness(path)
-    integrated,peak=float(measure['input_i']),float(measure['input_tp'])
     checks={'resolution':(video['width'],video['height'])==tuple(expected_dimensions),
             'cfr_30fps':cfr and video['avg_frame_rate']=='30/1',
             'h264_yuv420p':video['codec_name']=='h264' and video.get('pix_fmt')=='yuv420p',
             'no_black_stalls':not black,'no_frozen_stalls':True if storyboard else max(stalls,default=0)<=.70+1e-6,
             'av_sync':av_delta<=.08 and start_delta<=.08,
-            'trailing_silence':trailing<=.65+1/FPS,'integrated_loudness':-15.5<=integrated<=-12.5,
+            'trailing_silence':trailing<=trailing_limit+1e-6,'integrated_loudness':abs(integrated-target_lufs)<=1.5,
             'true_peak':peak<=-.8}
     audio_warnings=[]
-    if not (checks['integrated_loudness'] and checks['true_peak']):
-        audio_warnings.append(f'{integrated:.2f} LUFS, {peak:.2f} dBTP (target -14 LUFS, <= -0.8 dBTP)')
-        print(f'WARN {Path(path).name} mastered audio outside mobile loudness/true-peak gate: '
+    # Warn about small measured drift even inside the broader delivery tolerance.
+    if abs(integrated-target_lufs) > .5 or peak > -1.:
+        audio_warnings.append(f'{integrated:.2f} LUFS, {peak:.2f} dBTP (target {target_lufs} LUFS, -1.0 dBTP)')
+        print(f'WARN {Path(path).name} mastered audio loudness/true-peak drift: '
               f'{audio_warnings[-1]}',flush=True)
     # Loudness is advisory for valid non-silent media; other QA stays fatal.
     technical_ok=all(value for key,value in checks.items() if key not in ('integrated_loudness','true_peak'))
-    return {'path':Path(path).name,'sha256':file_hash(path),'duration_sec':length,'frames':len(pts),
+    return {'path':Path(path).name,'sha256':file_hash(path),'target_lufs':target_lufs,'duration_sec':length,'frames':len(pts),
             'shot_review':'storyboard cards: freeze detection exempt' if storyboard else 'semantic motion/identity/lip-sync requires visual review',
             'trailing_silence_sec':round(trailing,4),'LUFS':integrated,'dBTP':peak,
             'video_duration_sec':video_sec,'audio_duration_sec':audio_sec,'av_sync_delta_sec':round(av_delta,6),
@@ -130,14 +148,17 @@ def cover_frame(scenes,clips,final,dest):
             'score':round(score,3),'sha256':file_hash(dest),'dimensions':[1080,1920]}
 
 
-def run_qa(scenes,clips,final,folder,*,storyboard=False,light=None):
-    rows=[dict(inspect_clip(p,storyboard=storyboard),scene_id=s['scene_id'],shot_type=s['shot_type']) for s,p in zip(scenes,clips)]
-    master=inspect_clip(final,storyboard=storyboard)
+def run_qa(scenes,clips,final,folder,*,storyboard=False,light=None,
+           scene_lufs=-14,trailing_limit=.65+1/FPS):
+    rows=[dict(inspect_clip(p,storyboard=storyboard,target_lufs=scene_lufs,
+                           trailing_limit=trailing_limit),
+               scene_id=s['scene_id'],shot_type=s['shot_type']) for s,p in zip(scenes,clips)]
+    master=inspect_clip(final,storyboard=storyboard,trailing_limit=trailing_limit)
     report={'schema_version':2,'cinema_version':'2.1','scenes':rows,'master':master,'safe_zone_guides':SAFE_ZONE,
             'semantic_review_required':['identity/cast/prop geometry','actual lip-sync and pronunciation','comedy/contact/loop quality','faces/props inside safe zones and unobstructed mouths'],
             'pass':all(x['pass'] for x in rows) and master['pass']}
     if light:
-        report['lightweight']=inspect_clip(light,expected_dimensions=(720,1280),storyboard=storyboard)
+        report['lightweight']=inspect_clip(light,expected_dimensions=(720,1280),storyboard=storyboard,trailing_limit=trailing_limit)
         report['pass'] &= report['lightweight']['pass']
     contact_sheet(scenes,clips,folder/'qa_contact_sheet.jpg')
     report['cover_frame']=cover_frame(scenes,clips,final,folder/'cover_frame.jpg')

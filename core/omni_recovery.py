@@ -1,0 +1,95 @@
+"""Restore only known Omni outputs. A cache miss may incur spend, so fail closed."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import re
+import shutil
+import zipfile
+
+from core.cache_manager import SceneCache
+from core.omni_client import validate_clip
+from core.studio_common import ff, file_hash, input_hash, require
+
+
+class OmniCache(SceneCache):
+    def restore_omni(self, archive_path, receipt):
+        require(receipt["run"] == self.binding["resume"] and file_hash(archive_path) == receipt["sha256"],
+                "Recovery archive digest or run mismatch")
+        with zipfile.ZipFile(archive_path) as z:
+            names = z.namelist()
+            require(len(names) == len(set(names)) and z.getinfo("cache_manifest.json").file_size < 1_000_000,
+                    "Invalid recovery index")
+            old = json.loads(z.read("cache_manifest.json"))
+            b = old["binding"]
+            require(old["schema_version"] == 2 and b["engine"] == "omni" and
+                    all(b[k] == self.binding[k] for k in ("repo", "reel_id")) and
+                    b["run"] == receipt["run"] and b["commit"] == receipt["commit"] and
+                    b["mode"] in ("single_scene_test", "full_paid"), "Recovery provenance mismatch")
+            require("telegram_delivery.json" not in names or self.regenerate or b["mode"] != self.binding["mode"]
+                    or self.binding["mode"] == "single_scene_test" and b["test"] != self.binding["test"],
+                    "Delivery already attempted. Check prior run before repeating.")
+            for name, row in old["stages"].items():
+                require(re.fullmatch(r"scene_00[1-8]/raw\.mp4", name) and
+                        row["status"] in ("submitting", "failed", "done"), "Invalid recovery stage")
+                if row["status"] != "done":
+                    continue
+                info = z.getinfo(name)
+                require(0 < info.file_size < 200_000_000 and (info.external_attr >> 16) & 0o170000 != 0o120000,
+                        "Unsafe recovery media")
+                dest = self.root / name
+                dest.parent.mkdir(exist_ok=True)
+                with z.open(info) as src, dest.open("xb") as out:
+                    shutil.copyfileobj(src, out)
+                require(file_hash(dest) == row["sha256"], "Cached Omni digest mismatch")
+                validate_clip(dest)
+            self.data = dict(old, binding=self.binding, source=receipt)
+            self.flush()
+
+    def raw(self, sid):
+        return self.root / f"scene_{sid:03d}" / "raw.mp4"
+
+    def inputs(self, scene, model, resolution, previous=None):
+        refs = list(scene["references"])
+        if scene.get("continuity_from_prev"):
+            require(previous and previous.is_file(), "A validated predecessor is required for continuity")
+            anchor = previous.with_name("last.png")
+            ff("-sseof", "-1", "-i", previous, "-vf", "reverse", "-frames:v", "1", anchor)
+            refs.append(anchor)
+        key = input_hash({"model": model, "resolution": resolution, "aspect_ratio": "9:16",
+                          "seconds": scene["seconds"], "prompt": scene["prompt"],
+                          "references": [file_hash(p) for p in refs]})
+        return refs, key
+
+    def plan(self, scenes, selected, model, resolution):
+        """Resolve every cache conflict before the first charge, including linked repairs."""
+        needed = set(selected)
+        for s in reversed(scenes):
+            if s["scene_id"] in needed and s.get("continuity_from_prev"):
+                needed.add(s["scene_id"] - 1)
+        misses = set()
+        for s in scenes:
+            sid = s["scene_id"]
+            if sid not in needed:
+                continue
+            path = self.raw(sid)
+            path.parent.mkdir(exist_ok=True)
+            (path.parent / "prompt.txt").write_text(s["prompt"] + "\n", encoding="utf-8")
+            if s.get("continuity_from_prev") and sid - 1 in misses:
+                require(self.name(path) not in self.data["stages"] or sid in self.regenerate,
+                        "Select linked successor in regenerate_scenes")
+                # The real frame hash is not known until the previous shot exists.
+                if self.name(path) in self.data["stages"]:
+                    self.lookup(path, self.data["stages"][self.name(path)]["key"])
+                misses.add(sid)
+                continue
+            _, key = self.inputs(s, model, resolution, self.raw(sid-1))
+            self.scene(sid, key)
+            row = self.lookup(path, key)
+            if row is None:
+                require(sid in selected, "Single-scene anchor unavailable. Resume its predecessor first.")
+                misses.add(sid)
+            else:
+                require(row["status"] == "done", "Unresolved Omni stage")
+                validate_clip(path)
+        return misses

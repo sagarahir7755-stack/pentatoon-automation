@@ -7,7 +7,7 @@ on:
         description: Committed Seedance story JSON under reels/
         required: true
         type: string
-        default: reels/superglue_shahi_kursi.json
+        default: reels/template_seedance_reel.json
       run_mode:
         description: Offline check, free voice list, paid audio storyboard or complete reel
         type: choice
@@ -60,7 +60,7 @@ jobs:
       MANIFEST_PATH: ${{ inputs.manifest_path }}
       FAL_MODEL_ENDPOINT: ${{ vars.FAL_MODEL_ENDPOINT }}
       FAL_LIPSYNC_ENDPOINT: ${{ vars.FAL_LIPSYNC_ENDPOINT }}
-      RULES_BLOB: e10bab3ac537b4aee2b5617847a523512a7869ed
+      RULES_BLOB: 6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1
     steps:
       - uses: actions/checkout@v4
         with:

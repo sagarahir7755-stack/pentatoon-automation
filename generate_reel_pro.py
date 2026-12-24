@@ -28,7 +28,7 @@ def plan(path):
     cin.require(m['production_hold']['active'] is False and m['production_hold']['authorization']==f"new_reel{m['reel']}_r{m['revision']}_manual_only",'Manual story authorization required')
     validate_catalog()
     cast=m['cast']; bg=ROOT/m['background']
-    cin.require(len(CHARACTERS)==33 and len(cast)==len(set(cast)) and set(cast)<=set(CHARACTERS),'Roster lock')
+    cin.require(len(cast)==len(set(cast)) and set(cast)<=set(CHARACTERS),'Roster lock')
     cin.require(bg in BACKGROUNDS and m['watermark']=='assets/logo.png' and m['model']==cin.MODEL and m['fps']==24 and m['resolution']=='720p' and m['aspect_ratio']=='9:16' and m['native_dimensions']==[720,1280] and m['final_dimensions']==[1080,1920],'Format/asset lock')
     gain=m['bgm']['base_gain_db']
     cin.require(m['bgm']['path'] in ext.TRACKS and m['bgm']['speed']==1 and (-26<=gain<=-24 if m['reel']>=18 else -19<=gain<=-18),'BGM lock')

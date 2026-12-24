@@ -58,7 +58,7 @@ jobs:
             ([.scenes[7:][].seconds] | add) == 46 and
             (.scenes | length) == 15 and .native_total_seconds == 90 and .total_seconds == 88
           ' reels/reel_20_asli_king_vs_broklibadsha.json >/dev/null
-          test "$(git hash-object PRODUCTION_RULES.md)" = "8fedba575c2bad2260d6739156756ed4a847a39c"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1"
           python asset_integrity.py --check
           python telegram_delivery.py --self-test
           python -m unittest test_pentatoon_v2_extensions -v

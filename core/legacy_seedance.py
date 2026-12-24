@@ -34,14 +34,13 @@ from core.voice_registry import approved_hindi_profile, shared_voice_allowed
 
 BUILD = ROOT / "build" / "seedance"
 PREVIEW = BUILD / "audio-preview.mp3"
-LEGACY = ROOT / "characters_legacy_manifest.json"
 EXTRAS = {"lipsync_mode", "visual_beat", "chain_from_prev_last_frame", "camera_fx", "video_tier", "offscreen_only",
           "sfx_events", "bgm_freeze_drop", "voice_override", "offscreen_voice",
           "j_cut_sec", "l_cut_sec", "actor", "runner", "singing", "speed", "tts_text", "props"}
 FINAL = BUILD / "final.mp4"
 REGISTRY = ROOT / "config/voices.json"
 TEMPLATE = "reels/template_seedance_reel.json"
-RULES_BLOB = "e10bab3ac537b4aee2b5617847a523512a7869ed"
+RULES_BLOB = "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1"
 MODELS = ("bytedance/seedance-2.0/reference-to-video",
           "bytedance/seedance-2.0/fast/reference-to-video")
 SYNCS = ("fal-ai/sync-lipsync/v3", "fal-ai/sync-lipsync/v2/pro")
@@ -60,7 +59,7 @@ STYLE_LOCK = (
     "tattoos, costumes and natural relative heights within this unified style."
 )
 BAD_SLUG = "gandurollins"
-SPECIAL = {"fonchheena", "sandyviper"}
+SPECIAL = frozenset()
 RETIRED = {"bearhabu", "bombista", "edva", "roktaklu", "ortanwa", "sinabhai"}
 # The exact reference remains authoritative, including patterns and coverage.
 CHARACTER_CONTRAST_LOCKS = {
@@ -167,24 +166,15 @@ def clean_title(text):
     return text
 
 
-def legacy_rows():
-    manifest = read(LEGACY)
-    rows = manifest["characters"]
-    require(manifest["schema_version"] == 1 and len(rows) == manifest["character_count"] == 27,
-            "Unexpected legacy roster")
-    return {row["slug"]: row for row in rows}
-
-
 def character_path(key):
-    if key in catalog.CHARACTERS:
-        return catalog.character_path(key)
-    return ROOT / legacy_rows()[key]["path"]
+    require(key in catalog.CHARACTERS, "Unknown character")
+    return catalog.character_path(key)
 
 
 def slug(value):
     require(isinstance(value, str), "Unknown character")
     key = value.removesuffix(".png")
-    require(key in catalog.CHARACTERS or key in legacy_rows(), "Unknown character")
+    require(key in catalog.CHARACTERS, "Unknown character")
     return key
 
 
@@ -193,7 +183,7 @@ def inventory(pins_only):
     profiles = read(ROOT / "character_profiles.json")["characters"]
     bgs = read(ROOT / "backgrounds_manifest.json")["backgrounds"]
     tracks = read(ROOT / "bgm_manifest.json")["tracks"]
-    require(len(roster) == len(profiles) == catalog.EXPECTED_CHARACTER_COUNT == 33
+    require(len(roster) == len(profiles) == catalog.EXPECTED_CHARACTER_COUNT
             and set(profiles) == set(catalog.CHARACTERS)
             and not RETIRED.intersection(profiles)
             and all(not p.get("retired") and p.get("status") != "retired"
@@ -203,17 +193,8 @@ def inventory(pins_only):
                 all(profiles[row["name"]][k] == v for k, v in row.items() if k != "name"),
                 "Profile and canonical inventory disagree")
     entries = {row["path"]: row for row in roster + bgs + tracks}
-    require(len(entries) == 43 and len(bgs) == 7 and len(tracks) == 3,
+    require(len(entries) == len(roster) + len(bgs) + len(tracks) and len(bgs) == 7 and len(tracks) == 3,
             "Asset inventory size mismatch")
-    legacy = legacy_rows()
-    require(len(legacy) == 27 and not legacy.keys() & profiles.keys(), "Legacy slug collision")
-    hashes = {r["sha256"] for r in roster}
-    for k, row in legacy.items():
-        require(re.fullmatch(r"[a-z][a-z0-9_]*", k) and row["path"] == f"characters_legacy/{k}.png"
-                and re.fullmatch("[0-9a-f]{40}", row["source_commit"]) and row["sha256"] not in hashes,
-                "Unsafe or duplicate legacy reference")
-        hashes.add(row["sha256"])
-        entries[row["path"]] = row
     for row in entries.values():
         require(re.fullmatch("[0-9a-f]{64}", row["sha256"]) and row["size_bytes"] > 0
                 and re.fullmatch("[0-9a-f]{40}", row["git_blob"]), "Invalid asset pin")
@@ -221,7 +202,7 @@ def inventory(pins_only):
             require(row["size_bytes"] <= 30_000_000, "Image exceeds Seedance input limit")
     if pins_only:
         # Explicitly limited to a sparse, read-restricted audit. Cannot arm production.
-        lines = command("git", "ls-tree", "-r", "HEAD", "--", "characters", "characters_legacy", "backgrounds",
+        lines = command("git", "ls-tree", "-r", "HEAD", "--", "characters", "backgrounds",
                         "bgm", "assets/logo.png").stdout.decode().splitlines()
         actual = {}
         for line in lines:
@@ -233,17 +214,9 @@ def inventory(pins_only):
         expected = {name: row["git_blob"] for name, row in entries.items()}
         expected["assets/logo.png"] = "4437211c459dadf8997d754d8f80e34cef343218"
         require(actual == expected, "HEAD does not match the pinned media")
-        print("71 Git media pins match. Sparse audit only, no binary decode or paid gate.")
+        print(f"{len(expected)} Git media pins match. Sparse audit only, no binary decode or paid gate.")
     else:
         integrity.check()  # includes catalog, SHA-256, blob, PNG CRC/IEND and full decode
-        directory = ROOT / "characters_legacy"
-        require(not directory.is_symlink() and {p.name for p in directory.iterdir()} ==
-                {k + ".png" for k in legacy}, "Unexpected legacy directory contents")
-        for row in legacy.values():
-            path = integrity.verify_pin(row)
-            data = path.read_bytes()
-            require(integrity.png_end(data, row["slug"]) == len(data), "Legacy PNG trailing data")
-            integrity.decode(path, True)
     return entries
 
 
@@ -378,13 +351,16 @@ def voice_guard(m, registry, progress):
 
 def voices(registry):
     table = registry["voices"]
-    legacy = legacy_rows()
     require(registry["schema_version"] == 1 and registry["model_id"] == "eleven_multilingual_v2"
-            and set(table) == set(catalog.CHARACTERS) | set(legacy), "Incomplete voice registry")
+            and catalog.CHARACTERS.keys() <= table.keys(), "Incomplete voice registry")
+    # Voice assignments for absent assets stay in the rollback registry only.
+    table = {key: table[key] for key in catalog.CHARACTERS}
     public(registry["bgm_prompt"])
     profiles = registry.get("voice_profiles", {})
     require(isinstance(profiles, dict), "Invalid named voice profiles")
     for name, profile in profiles.items():
+        if profile.get("character_key") is not None and profile["character_key"] not in table:
+            continue
         require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) is not None
                 and approved_hindi_profile(profile)
                 and profile.get("public_name") == name and profile.get("voice_profile") == name,
@@ -398,7 +374,6 @@ def voices(registry):
     assigned = {}
     for k, row in table.items():
         name = clean_title(row["public_name"])
-        require(k not in legacy or name == legacy[k]["display_name"], "Legacy name mismatch")
         require(k != BAD_SLUG or name in ("Rollin", "Rollinwa"), "Only Rollin or Rollinwa")
         vid, settings = row["voice_id"], row["voice_settings"]
         require(valid_voice_id(vid) and row.get("voice_lock") in ("auto", "manual")
@@ -1786,7 +1761,7 @@ def telegram_rights():
 
 def identity(path):
     return {"mode": os.getenv("RUN_MODE", "dry_run"), "resume": os.getenv("RESUME_RUN_ID", ""),
-            "legacy": digest(LEGACY), "repo": os.getenv("GITHUB_REPOSITORY"), "run": os.getenv("GITHUB_RUN_ID"),
+            "roster": digest(catalog.ROSTER_MANIFEST), "repo": os.getenv("GITHUB_REPOSITORY"), "run": os.getenv("GITHUB_RUN_ID"),
             "commit": os.getenv("GITHUB_SHA"), "manifest": digest(path), "registry": digest(REGISTRY),
             "engine": digest(Path(__file__)), "rules": RULES_BLOB, "model": MODEL, "lip_sync": SYNC}
 

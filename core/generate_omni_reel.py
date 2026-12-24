@@ -1,0 +1,209 @@
+"""Manual PentaToon Omni entry point. The default path never opens a network connection."""
+from __future__ import annotations
+
+import argparse
+from decimal import Decimal, ROUND_CEILING
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+from tempfile import TemporaryDirectory
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from asset_catalog import validate_catalog
+from asset_integrity import pins
+from core import omni_client
+from core.omni_delivery import deliver, reviewed_titles
+from core.omni_master import master_reel, validate_master
+from core.omni_prompt import prepare
+from core.omni_recovery import OmniCache
+from core.omni_safety_linter import lint_scene
+from core.studio_common import ROOT, StudioError, project_path, read_json, require, save_json
+
+RULES_BLOB = "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1"
+REPO = "sagarahir7755-stack/pentatoon-automation"
+WORKFLOW = REPO + "/.github/workflows/pentatoon_omni_core.yml@refs/heads/main"
+BUILD = ROOT / "build/omni"
+SAMPLE = "reels/omni_smoke.json"
+# Standard output rates rounded up, plus a per-request input/thinking allowance.
+# https://aistudio.google.com/docs/pricing#gemini-omni-1.2-flash
+RATES = {omni_client.DEFAULT_MODEL: {"720p": Decimal(".070"), "1080p": Decimal(".105")}}
+
+
+class Budget:
+    """Reserve every missing shot up front. A retry must fit alongside that reserve."""
+    def __init__(self, cap, model, resolution, scenes):
+        require(re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,4})?", str(cap)), "Invalid max_cost_usd")
+        require(model in RATES and resolution in RATES[model], "Model or rate not verified")
+        self.cap = Decimal(str(cap))
+        self.spent = Decimal(0)
+        self.prices = {s["scene_id"]: (RATES[model][resolution] * s["seconds"] + Decimal(".04"))
+                       .quantize(Decimal(".01"), rounding=ROUND_CEILING) for s in scenes}
+        self.pending = set(self.prices)
+        self.estimate = sum(self.prices.values(), Decimal(0))
+        require(self.estimate <= self.cap, f"Estimated USD {self.estimate:.2f} exceeds cap USD {self.cap:.2f}")
+
+    def charge(self, sid):
+        reserve = sum(self.prices[k] for k in self.pending - {sid})
+        require(self.spent + self.prices[sid] + reserve <= self.cap, "Retry would exceed max_cost_usd")
+        self.pending.discard(sid)
+        self.spent += self.prices[sid]
+
+
+def verify_rules():
+    lock = read_json(ROOT / "config/studio_rules_lock.json")
+    require(lock["status"] == "READ-ONLY" and lock["git_blob"] == RULES_BLOB ==
+            pins((ROOT / "PRODUCTION_RULES.md").read_bytes())["git_blob"], "Rules pin mismatch")
+
+
+def select_ids(args, scenes):
+    all_ids = {s["scene_id"] for s in scenes}
+    single = args.run_mode == "single_scene_test"
+    if single:
+        require(re.fullmatch("[1-8]", args.test_scene_id), "Invalid test_scene_id")
+    selected = {int(args.test_scene_id)} if single else all_ids
+    require(selected <= all_ids, "Unknown test scene")
+    repairs = set()
+    if args.resume_run_id:
+        require(re.fullmatch("[1-9][0-9]{0,19}", args.resume_run_id), "Invalid resume_run_id")
+    if args.regenerate_scenes:
+        require(args.resume_run_id and re.fullmatch(r"[1-8](?:,\s*[1-8])*", args.regenerate_scenes),
+                "Specify resume_run_id and comma-separated scene IDs for repairs")
+        repairs = set(map(int, args.regenerate_scenes.split(",")))
+        require(repairs <= selected, "Unexpected regenerate_scenes selection")
+    return selected, repairs
+
+
+def authorize(args):
+    require(args.approve_paid and os.getenv("APPROVE_PAID") == "true"
+            and os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and os.getenv("GITHUB_WORKFLOW_REF") == WORKFLOW and os.getenv("GITHUB_REPOSITORY") == REPO
+            and os.getenv("GITHUB_REF") == "refs/heads/main" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
+            and os.getenv("RUN_MODE") == args.run_mode and args.run_mode in ("single_scene_test", "full_paid"),
+            "Paid mode requires explicit approval in a fresh manual main workflow")
+    require(all(os.getenv(k, "").strip() for k in ("GEMINI_API_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID")),
+            "Missing Gemini or Telegram credentials")
+
+
+def render_one(scene, m, model, resolution, cache, budget):
+    sid = scene["scene_id"]
+    path = cache.raw(sid)
+    refs, key = cache.inputs(scene, model, resolution, cache.raw(sid-1))
+    cache.scene(sid, key)
+    require(cache.lookup(path, key) is None, "Unexpected cached stage before submission")
+    attempts = 0
+
+    def before_submit():
+        nonlocal attempts
+        lint_scene(scene, m["prop_locks"])
+        budget.charge(sid)
+        attempts += 1
+        cache.mark(path, key, "submitting", attempts=attempts, estimated_run_usd=str(budget.spent))
+
+    try:
+        omni_client.generate_clip(scene_id=sid, prompt=scene["prompt"], references=refs,
+                                  seconds=scene["seconds"], model=model, resolution=resolution,
+                                  output=path, before_submit=before_submit,
+                                  max_retries_per_scene=m["max_retries_per_scene"])
+    except (omni_client.InvalidClip, omni_client.OmniError, StudioError) as exc:
+        # Transport uncertainty stays "submitting" and is never replayed by recovery.
+        if attempts and (isinstance(exc, (omni_client.InvalidClip, StudioError)) or
+                         re.search(r"HTTP 4\d\d|filtered|blocked|refused", str(exc), re.I)):
+            cache.mark(path, key, "failed", attempts=attempts, estimated_run_usd=str(budget.spent))
+        raise
+    cache.mark(path, key, "done", attempts=attempts, estimated_run_usd=str(budget.spent))
+
+
+def execute(args, folder=BUILD):
+    verify_rules()
+    paid = not args.dry_run and args.run_mode != "dry_run"
+    if paid:
+        authorize(args)
+    require(re.fullmatch(r"reels/[a-zA-Z0-9_-]+\.json", args.manifest), "Use a manifest under reels/")
+    validate_catalog()
+    m = prepare(read_json(project_path(args.manifest)))
+    validate_master(m)
+    reviewed_titles(m)
+    model = m.get("model_id") or os.getenv("OMNI_MODEL_ID") or omni_client.DEFAULT_MODEL
+    require(model in RATES, "Unsupported or unpriced Omni model")
+    selected, repairs = select_ids(args, m["scenes"])
+    if paid:
+        require(not (folder / "cache_manifest.json").exists(), "Use a clean workflow run for paid execution")
+    binding = dict(engine="omni", repo=REPO, reel_id=m["reel_id"], mode=args.run_mode,
+                   test=args.test_scene_id if args.run_mode == "single_scene_test" else None,
+                   run=os.getenv("GITHUB_RUN_ID", "local"), commit=os.getenv("GITHUB_SHA", "local"),
+                   resume=args.resume_run_id)
+    cache = OmniCache(folder, binding=binding, regenerate=repairs)
+    if args.resume_run_id:
+        cache.restore_omni(ROOT / "build/resume.zip", read_json(ROOT / "build/resume.json"))
+    misses = cache.plan(m["scenes"], selected, model, args.resolution)
+    shots = [s for s in m["scenes"] if s["scene_id"] in selected]
+    budget = Budget(args.max_cost_usd, model, args.resolution, [s for s in shots if s["scene_id"] in misses])
+    if not paid:
+        # Build the real REST image parts offline. A new anchor can be added only
+        # after its predecessor has been rendered and validated.
+        for s in shots:
+            omni_client.payload(s["references"], s["prompt"], s["seconds"], args.resolution, model)
+    seconds = sum(s["seconds"] for s in shots)
+    save_json(folder / "plan.json", {"model": model, "resolution": args.resolution, "seconds": seconds,
+              "estimated_usd": str(budget.estimate), "max_cost_usd": str(budget.cap),
+              "shots": [{"scene": s["scene_id"], "seconds": s["seconds"], "reuse": s["scene_id"] not in misses,
+                         "references": [p.name for p in s["references"]], "anchor": s.get("continuity_from_prev", False)}
+                        for s in shots]})
+    print(f"FULL PREFLIGHT PASS | {model} | {len(shots)} scenes | {seconds}s | {args.resolution} 9:16 | "
+          f"reuse {len(selected - misses)} | estimated USD {budget.estimate:.2f} | cap USD {budget.cap:.2f}", flush=True)
+    if not paid:
+        print("Paid API calls: 0 | Workflow dispatches: 0 | Deleted files: 0")
+        return
+    for s in shots:
+        if s["scene_id"] in misses:
+            render_one(s, m, model, args.resolution, cache, budget)
+    clips = [cache.raw(s["scene_id"]) for s in shots]
+    _, _, report = master_reel(dict(m, scenes=shots), clips, folder)
+    report["estimated_run_usd"] = str(budget.spent)
+    save_json(folder / "qa_report.json", report)
+    deliver(m, folder, binding["run"], budget.spent)
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", "--manifest-path", default=os.getenv("MANIFEST_PATH", SAMPLE))
+    parser.add_argument("--run-mode", choices=["dry_run", "single_scene_test", "full_paid"], default="dry_run")
+    parser.add_argument("--test-scene-id", default=os.getenv("TEST_SCENE_ID", "1"))
+    parser.add_argument("--resolution", choices=["720p", "1080p"], default=os.getenv("RESOLUTION", "720p"))
+    parser.add_argument("--resume-run-id", default=os.getenv("RESUME_RUN_ID", ""))
+    parser.add_argument("--regenerate-scenes", default=os.getenv("REGENERATE_SCENES", ""))
+    parser.add_argument("--max-cost-usd", default=os.getenv("MAX_COST_USD", "4.50"))
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--approve-paid", action="store_true")
+    return parser.parse_args(argv)
+
+
+def main():
+    args = parse_args()
+    try:
+        if args.dry_run or args.run_mode == "dry_run":
+            # Independent plans may change resolution, manifest and scope freely.
+            # Export the review evidence without persisting restored raw media twice.
+            with TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                execute(args, work)
+                for src in [work / "plan.json", work / "cache_manifest.json", *work.glob("scene_*/prompt.txt")]:
+                    dest = BUILD / "preflight" / src.relative_to(work)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(src, dest)
+        else:
+            execute(args)
+    except Exception as exc:
+        safe = str(exc) if isinstance(exc, (StudioError, omni_client.OmniError, omni_client.InvalidClip,
+                                           RuntimeError)) else type(exc).__name__
+        print("Stopped safely — " + omni_client.redact(safe), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,191 @@
+{
+  "schema_version": "omni-2.2",
+  "reel_id": "muft_samosa",
+  "brand": "@pentatoon7",
+  "mid_action_hook": true,
+  "lighting_lock": "midday",
+  "watermark": false,
+  "max_retries_per_scene": 1,
+  "telegram_titles": [
+    "मुफ्त समोसा कितना महँगा पड़ा?",
+    "थाली लौटा दी तो दाम बढ़ गए!",
+    "समोसा मुफ्त, हाथ किराये पर?"
+  ],
+  "prop_locks": {
+    "steel_plate": "Exactly one steel plate supported by Kodibhai on the RIGHT at waist height throughout. Never transfer it.",
+    "samosa": "Exactly one intact golden samosa centered on the plate for the entire exchange. No bites or duplication."
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "archetype": "hook",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "romanbhau",
+      "dialogue": "बबुआ, एक समोसे के सौ रुपये कौन लेता है?",
+      "tts_text": "बबुआ, एक समोसे के सौ रुपये कौन लेता है?",
+      "emotion": "shocked",
+      "shot_type": "medium_two_shot",
+      "visual_prompt": "Romanbhau recoils mid-reach as Kodibhai presents the steel plate at waist height. The single golden samosa barely jiggles and settles. Romanbhau points down towards it with wide questioning eyes.",
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 1.4
+        }
+      ],
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.5
+    },
+    {
+      "scene_id": 2,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "kodibhai",
+      "dialogue": "समोसा तो मुफ्त है बबुआ, पैसे थाली के हैं!",
+      "tts_text": "समोसा तो मुफ्त है बबुआ, पैसे थाली के हैं!",
+      "emotion": "smug",
+      "shot_type": "over_the_shoulder",
+      "visual_prompt": "Past the left shoulder of Romanbhau, Kodibhai holds the plate level in his wrapped hand. He indicates the shiny rim with his free hand, proudly lifting one eyebrow as sunlight catches the metal.",
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 1.4
+        }
+      ],
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3
+    },
+    {
+      "scene_id": 3,
+      "archetype": "reaction",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "romanbhau",
+      "dialogue": "तब थाली रखो बबुआ, समोसा हाथ में दे दो!",
+      "tts_text": "तब थाली रखो बबुआ, समोसा हाथ में दे दो!",
+      "emotion": "sarcastic",
+      "shot_type": "low_angle_hero",
+      "visual_prompt": "Romanbhau straightens confidently and slowly opens his empty palm below the plate without touching it. Kodibhai glances down at the palm with a calculating eyebrow lift while keeping the plate perfectly level.",
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "camera_fx": [
+        {
+          "type": "whip_cut",
+          "at_sec": 1.4
+        }
+      ],
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3
+    },
+    {
+      "scene_id": 4,
+      "archetype": "twist",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "kodibhai",
+      "dialogue": "बबुआ, हाथ में देने के दो सौ लगेंगे!",
+      "tts_text": "बबुआ, हाथ में देने के दो सौ लगेंगे!",
+      "emotion": "smug",
+      "shot_type": "tight_closeup_reaction",
+      "visual_prompt": "Kodibhai tilts his head towards the open palm and raises two fingers of his free hand beside his waist. Romanbhau retracts his palm in disbelief while the plate and pastry remain steady in frame.",
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "at_sec": 1.4
+        }
+      ],
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.5,
+      "bgm_freeze_drop": 0.8
+    },
+    {
+      "scene_id": 5,
+      "archetype": "punchline",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "romanbhau",
+      "dialogue": "काहे बबुआ, तुम्हारे हाथ भी किराये पर हैं क्या?",
+      "tts_text": "काहे बबुआ, तुम्हारे हाथ भी किराये पर हैं क्या?",
+      "emotion": "shocked",
+      "shot_type": "medium_two_shot",
+      "visual_prompt": "Romanbhau studies his own palm, then looks over at the free hand of Kodibhai with a puzzled squint. Kodibhai sheepishly withdraws those two fingers as Romanbhau repeats the opening reach for a seamless loop.",
+      "props": [
+        "samosa",
+        "steel_plate"
+      ],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 1.4
+        }
+      ],
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.5
+    }
+  ]
+}

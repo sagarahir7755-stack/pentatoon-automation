@@ -1,0 +1,143 @@
+name: PentaToon Studio v2.2 — Google Omni
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Committed Omni manifest
+        type: string
+        default: reels/omni_smoke.json
+        required: true
+      run_mode:
+        description: Offline check, one approved clip or approved reel
+        type: choice
+        options: [dry_run, single_scene_test, full_paid]
+        default: dry_run
+        required: true
+      test_scene_id:
+        description: Scene number for single_scene_test only
+        type: string
+        default: '1'
+      resolution:
+        description: Native Omni resolution
+        type: choice
+        options: [720p, 1080p]
+        default: 720p
+      resume_run_id:
+        description: Prior manual Omni run ID
+        type: string
+        required: false
+        default: ''
+      regenerate_scenes:
+        description: Comma-separated repairs and linked successors
+        type: string
+        required: false
+        default: ''
+      max_cost_usd:
+        description: Estimated spend cap including replacements
+        type: string
+        required: true
+        default: '4.50'
+      approve_paid:
+        description: Approve generation and Telegram delivery
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pentatoon-omni-core
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUNBUFFERED: '1'
+      MANIFEST_PATH: ${{ inputs.manifest_path }}
+      RUN_MODE: ${{ inputs.run_mode }}
+      TEST_SCENE_ID: ${{ inputs.test_scene_id }}
+      RESOLUTION: ${{ inputs.resolution }}
+      RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+      REGENERATE_SCENES: ${{ inputs.regenerate_scenes }}
+      MAX_COST_USD: ${{ inputs.max_cost_usd }}
+      OMNI_MODEL_ID: ${{ vars.OMNI_MODEL_ID }}
+      RULES_BLOB: 6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify locked rules and local assets without provider credentials
+        run: |
+          set -euo pipefail
+          mkdir -p build/omni
+          echo "Checking v2.2 rules and assets" > build/omni/preflight.log
+          test "$(git hash-object PRODUCTION_RULES.md)" = "$RULES_BLOB"
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install -q requests Pillow numpy PyYAML
+          python -m compileall -q core
+          python asset_integrity.py --check
+          python -m unittest discover -s tests -p 'test_omni*.py'
+      - name: Authenticate the prior Omni run and its exact backup ZIP
+        if: inputs.resume_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RESUME_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions"
+          gh api "$api/runs/$RESUME_RUN_ID" > build/source.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg run "$RESUME_RUN_ID" '
+            (.id|tostring) == $run and .event == "workflow_dispatch" and .head_branch == "main"
+            and .run_attempt == 1 and .status == "completed" and .head_repository.full_name == $repo
+            and .path == ".github/workflows/pentatoon_omni_core.yml"
+          ' build/source.json > /dev/null
+          gh api "$api/runs/$RESUME_RUN_ID/artifacts?per_page=100" |
+            jq -e '[.artifacts[] | select(.name == "raw-clips-and-logs-backup" and (.expired | not))]
+              | select(length == 1) | .[0]' > build/artifact.json
+          id=$(jq -er '.id' build/artifact.json)
+          sha=$(jq -er '.digest | select(test("^sha256:[0-9a-f]{64}$")) | split(":")[1]' build/artifact.json)
+          commit=$(jq -er '.head_sha' build/source.json)
+          gh api "$api/artifacts/$id/zip" > build/resume.zip
+          jq -n --arg run "$RESUME_RUN_ID" --arg commit "$commit" --arg sha256 "$sha" \
+            '{run:$run,commit:$commit,sha256:$sha256}' > build/resume.json
+      - name: Offline safety, recovery and budget preflight
+        run: |
+          set -euo pipefail
+          python core/generate_omni_reel.py --dry-run --run-mode "$RUN_MODE" 2>&1 | tee -a build/omni/preflight.log
+      - name: Stop unapproved paid mode
+        if: inputs.run_mode != 'dry_run' && !inputs.approve_paid
+        run: |
+          echo 'Explicit approve_paid is required.'
+          exit 1
+      - name: Approved native clips, local master, QA and four Telegram posts
+        if: inputs.approve_paid && (inputs.run_mode == 'single_scene_test' || inputs.run_mode == 'full_paid')
+        env:
+          APPROVE_PAID: ${{ inputs.approve_paid }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          python core/generate_omni_reel.py --approve-paid --run-mode "$RUN_MODE" 2>&1 | tee build/omni/run.log
+      - name: Save all available raw clips, prompts, journals, masters and QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-clips-and-logs-backup
+          path: build/omni/
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 7

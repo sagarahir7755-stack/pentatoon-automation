@@ -1,32 +1,20 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_files": [
     "character_profiles.json",
-    "characters_manifest.json",
-    "characters_legacy_manifest.json"
+    "characters_manifest.json"
   ],
   "characters": {
-    "bekli": {
-      "public_name": "Bekli",
-      "reference_path": "characters/bekli.png",
-      "reference_sha256": "9abd79ee11d4b03f40fda5131873aeb721de6a34f5883b956ae5c9351754990a",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
     "broklibadsha": {
       "public_name": "Broklibadsha",
       "reference_path": "characters/broklibadsha.png",
       "reference_sha256": "9ee2e6a5101e41664555f040dbf82490480e2a836d2cd8730089c275451282bc",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Massive broad build, square jaw, heavy brow, blond topknot and thick blond beard. Dark mountain and lightning chest design, black shorts with white angular stripes, black fingerless gloves and lace-up boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Massive broad build, square jaw, heavy brow, blond topknot and thick blond beard. Dark mountain and lightning chest design, black shorts with white angular stripes, black fingerless gloves and lace-up boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, low pitch, booming rounded bass, boastful energy, measured pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "bumbaga": {
       "public_name": "Bumbaga",
@@ -38,7 +26,9 @@
         "dark geometric markings on torso, arms and one lower leg",
         "black elbow sleeves, asymmetric white and black wrist wraps, black cropped trousers with red motifs, black open-toed foot wraps"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Stocky muscular build, angular black face paint, short goatee and black braids with red beads. Red and black necklace, geometric body markings, black elbow sleeves, contrasting wrist wraps, black cropped trousers with red motifs and black open-toed wraps. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, low pitch, round chest resonance, theatrical energy, measured with punchy pauses pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "chachacha": {
       "public_name": "Chachacha",
@@ -48,7 +38,9 @@
         "Broad muscular build, long highlighted brown hair, brown beard, stern brows",
         "black trunks with silver skull-like geometric crest, black elbow and knee pads, white hand wraps, tall black lace-up boots"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Broad muscular build, stern brows, shoulder-length highlighted brown hair and a full brown beard. Black trunks with silver crest, white hand wraps, black elbow and knee pads, tall black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, medium-low pitch, firm clipped baritone, impatient energy, brisk pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "cobralee": {
       "public_name": "Cobralee",
@@ -59,7 +51,9 @@
         "matching long open coat with raised collar, gold shoulder trim, red lining, matching trunks, knee pads and white/red/gold tall boots",
         "preserve complete mask and coat"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Lean athletic build, exposed clean-shaven jaw and mouth in a red, white and gold flame-pattern mask. Matching open high-collar coat with gold shoulders, red lining, white trunks with red trim, white knee pads and red, white and gold boots. Keep the exact mask on throughout. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, high pitch, bright clear tenor, exuberant energy, brisk with crisp consonants pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "eddie": {
       "public_name": "Eddie",
@@ -70,18 +64,20 @@
         "black stylized arm markings",
         "white elbow sleeves with red details, white long trousers with red/black graphics and maple-leaf motifs, white/red knee pads and red/black/white lace-up boots"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Muscular build, swept light brown hair, blue eyes and a thick light brown beard. Black arm markings, white elbow sleeves, white trousers with red and black maple-leaf graphics, red and white pads and red, black and white boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, low pitch, light gravel, controlled energy, steady pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "eleraat": {
       "public_name": "Eleraat",
       "reference_path": "characters/eleraat.png",
       "reference_sha256": "7dc9fe0f5e09aaceb2497f78693552a87acc16e98e9a18fb4562c420901669b4",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Athletic build, short raised brown quiff, blue eyes, angled brow and trimmed brown beard. Red trunks with black slashes, black elbow sleeve with a white stripe, red armband, black wrist wrap, white finger tape, black knee pads and red and black boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Athletic build, short raised brown quiff, blue eyes, angled brow and trimmed brown beard. Red trunks with black slashes, black elbow sleeve with a white stripe, red armband, black wrist wrap, white finger tape, black knee pads and red and black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, clear dry resonance, wry energy, conversational pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "feyrinix": {
       "public_name": "Feyrinix",
@@ -92,61 +88,53 @@
         "black geometric chest and arm markings",
         "black/silver long tights, white waistband and wrist wraps, black elbow sleeve, black/silver patterned knee pads and boots"
       ],
-      "source": "existing visual_profile"
-    },
-    "fonchheena": {
-      "public_name": "Fonchheena",
-      "reference_path": "characters/fonchheena.png",
-      "reference_sha256": "7319ac1e930e1ddf5fb6f6b4ad791815e10fd744a1e4311959008bba6bfc8170",
-      "anchor_tokens": [
-        "Stylized muscular 3D cartoon athlete with warm smile, expressive brown eyes and short dark stubble",
-        "black cap with a white geometric emblem, silver pendant on a chain, black wristbands, blue denim cargo shorts with black belt, black knee pads, black athletic shoes with lime-green laces and soles. Preserve the exact reference outfit and accessories"
-      ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Compact muscular build, dark chin detail and exposed mouth in an angular silver and black mask with lime edges and red brow detail. Black chest and arm designs, silver and black tights, white waist and wrist bands, black elbow sleeve, black and silver pads and boots. Keep the exact mask on throughout. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, medium-high pitch, ringing clear tenor, nimble energy, quick and precise pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "gandurollins": {
       "public_name": "Rollin",
       "reference_path": "characters/gandurollins.png",
       "reference_sha256": "89fe296201c27cd88a38a323891ab910b5abe4d6b715704d0b6348a0c2eebafa",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Lean athletic build, long wavy dark hair, narrow smiling face and trimmed dark beard. Charcoal and black zip-front sleeveless vest, matching fitted trousers, striped wristbands, black studded belt, grey knee pads and black and grey boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Lean athletic build, long wavy dark hair, narrow smiling face and trimmed dark beard. Charcoal and black zip-front sleeveless vest, matching fitted trousers, striped wristbands, black studded belt, grey knee pads and black and grey boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, medium pitch, bright raspy grin, mischievous energy, brisk pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "gatar": {
       "public_name": "Gatar",
       "reference_path": "characters/gatar.png",
       "reference_sha256": "62bc1ee3a1ce511465a075df68070fc2bb85f948a2018de1ef90da597847d8ad",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Powerful square build, side-parted short dark hair, stern brow and clean-shaven square jaw. Plain black trunks with glossy waistband, black knee pads and tall black lace-up boots. Unmarked torso and arms, bare hands."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Powerful square build, side-parted short dark hair, stern brow and clean-shaven square jaw. Plain black trunks with glossy waistband, black knee pads and tall black lace-up boots. Unmarked torso and arms, bare hands. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, low pitch, dry grainy bass, restrained energy, clipped pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "jakofattu": {
       "public_name": "Jakofattu",
       "reference_path": "characters/jakofattu.png",
       "reference_sha256": "0495e212c58723664add670313375c84616fe223f2a0c00562d978477583222c",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Heavy stocky build, thick dark locs with tan beads, broad face and dense black beard. Black sleeveless top with charcoal chevrons, black trousers with grey stripes, black elbow sleeve, wrist wrap, upper arm band and black boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Heavy stocky build, thick dark locs with tan beads, broad face and dense black beard. Black sleeveless top with charcoal chevrons, black trousers with grey stripes, black elbow sleeve, wrist wrap, upper arm band and black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, tremulous rounded tone, flustered energy, quick with brief catches pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "jogiuso": {
       "public_name": "Jogiuso",
       "reference_path": "characters/jogiuso.png",
       "reference_sha256": "dbff55feef80ec8e121a204cb1ad8865a5f4486e73dfb4fd06cac73e5b0ac73f",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Athletic build, dark curly mullet with shaved sides, raised chin and shaped black beard. Sweeping black chest and arm designs, white right arm sleeve, black left wristband, black joggers with blue and white lightning, white socks and sneakers."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Athletic build, dark curly mullet with shaved sides, raised chin and shaped black beard. Sweeping black chest and arm designs, white right arm sleeve, black left wristband, black joggers with blue and white lightning, white socks and sneakers. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, medium-high pitch, bright percussive tone, animated energy, brisk and syncopated pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "kejetayals": {
       "public_name": "Kejetayals",
@@ -156,29 +144,31 @@
         "Shoulder-length swept brown hair, trimmed brown beard, blue eyes",
         "blue sleeveless open vest with white/black stripes and star motif, matching blue gloves, elbow sleeves and tights, black knee pads, blue/black shin guards with white lightning marks and black lace-up boots"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Medium athletic build, blue eyes, swept shoulder-length brown hair and trimmed brown beard. Open blue sleeveless star vest with white and black stripes, blue gloves and elbow sleeves, blue and white tights, black pads, blue and black shin guards and black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, smooth warm tenor, assured energy, measured pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "kenowins": {
       "public_name": "Kenowins",
       "reference_path": "characters/kenowins.png",
       "reference_sha256": "ce68a9c9e7d20235c1f74025baf6d58ce09c60ff8176e49d3e01501dd43141d5",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Thickset muscular build, spiky dark hair, furrowed brows and a long full brown beard. Tattooed arms, sleeveless black top with a bold white chest graphic and red accents, black and red shorts, black wrist wrap, black pads and black boots with red details."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Thickset muscular build, spiky dark hair, furrowed brows and a long full brown beard. Tattooed arms, sleeveless black top with a bold white chest graphic and red accents, black and red shorts, black wrist wrap, black pads and black boots with red details. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, low pitch, rounded dark baritone, patient energy, steady pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "kodibhai": {
       "public_name": "Kodibhai",
       "reference_path": "characters/kodibhai.png",
       "reference_sha256": "7c7f1fadf50ad5a7575bb882aea6473c57671ff6202525f388eb26b4ad8093f8",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Athletic build, short platinum blond crop, blue eyes and clean-shaven smiling face. Long open white coat with red, blue and gold trim and gold epaulettes, white right hand wrap, blue tights, white belt with gold star and white boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Athletic build, short platinum blond crop, blue eyes and clean-shaven smiling face. Long open white coat with red, blue and gold trim and gold epaulettes, white right hand wrap, blue tights, white belt with gold star and white boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, rich rising and falling tenor, confident energy, animated but even pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "lofi": {
       "public_name": "Lofi",
@@ -188,94 +178,97 @@
         "Smiling dark-skinned muscular character with short black locs tipped blond, short beard, black upper-arm marking",
         "bright turquoise/pink/yellow/orange sleeveless hooded vest with one white shoulder piece, matching tropical-pattern tights, black elbow pads, white wrist tape, pink knee pads and colorful lace-up boots"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Lean muscular build, short black locs with blond tips, wide smile and short dark beard. Open turquoise, pink, yellow and orange vest with hood down and one white shoulder piece, matching tropical tights, black elbow pads, white wrist tape, pink pads and multicolour boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, medium-high pitch, light buoyant resonance, joyful energy, rhythmic pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "lokandkeys": {
       "public_name": "Lokandkeys",
       "reference_path": "characters/lokandkeys.png",
       "reference_sha256": "ce3024d1b696235e5c74dcd7b6146c00b3874499cebe5bee5499bab51b9cd7c5",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Wide muscular build, short dense black curls, square stern brow and close black beard. White singlet with teal and gold geometric panels, black and gold elbow and knee pads, white wrist tape and black boots with gold trim."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Wide muscular build, short dense black curls, square stern brow and close black beard. White singlet with teal and gold geometric panels, black and gold elbow and knee pads, white wrist tape and black boots with gold trim. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium-low pitch, clear dry baritone, understated energy, even pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "menghusen": {
       "public_name": "Menghusen",
       "reference_path": "characters/menghusen.png",
       "reference_sha256": "86dbf7b4ef8510b8673d468dca15cec10460fa0137300e8dfc0cb77b8aac742a",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Slim build, tousled brown hair, clean-shaven grin, white face paint with purple curves and black diamonds. Purple crescent and star motifs, black high-collar cape with purple lining, black wristbands, black tights with red and silver side panels and black boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Slim build, tousled brown hair, clean-shaven grin, white face paint with purple curves and black diamonds. Purple crescent and star motifs, black high-collar cape with purple lining, black wristbands, black tights with red and silver side panels and black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, warm velvet tone, playfully mysterious energy, measured with a rising finish pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "obadoba": {
       "public_name": "Obadoba",
       "reference_path": "characters/obadoba.png",
       "reference_sha256": "7834ef4bdae0ba52a5027c567acee1392eef4d40151b7cb9702ab3a94a83e30a",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Heavy muscular build, long dark locs, round smiling face and short full black beard. Red beads, blue upper arm bands, black elbow pads, white wrist tape, short black tights with red and blue stripes, black boots with white toes, blue trim and red fringe."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Heavy muscular build, long dark locs, round smiling face and short full black beard. Red beads, blue upper arm bands, black elbow pads, white wrist tape, short black tights with red and blue stripes, black boots with white toes, blue trim and red fringe. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, low pitch, deep open resonance, jovial energy, rolling conversational pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "pankwa": {
       "public_name": "Pankwa",
       "reference_path": "characters/pankwa.png",
       "reference_sha256": "352725fb4eedecfc8530a21e17b2c852ce1fc89a2a615c0f43bcf007f02da151",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Lean athletic build, swept dark hair with grey temples, raised brow and salt-and-pepper beard. Colourful arm tattoos, black trunks with pink stars, white hand wraps with blue crosses, black knee pads and pink, white and black star boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Lean athletic build, swept dark hair with grey temples, raised brow and salt-and-pepper beard. Colourful arm tattoos, black trunks with pink stars, white hand wraps with blue crosses, black knee pads and pink, white and black star boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, medium-high pitch, light nasal edge, teasing energy, brisk pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "pentabro": {
       "public_name": "PentaBro",
       "reference_path": "characters/pentabro.png",
       "reference_sha256": "454ac79b84b4995918034615820af50b9ae2bfeb2f711d15f58a1377d46389ee",
       "anchor_tokens": [
-        "Full black/white/red patterned torso-covering singlet/bodysuit",
-        "preserve reference hair, build and accessories"
+        "Broad muscular build, short dark curls, exposed eyes and mouth with dark chin hair in a white, black and red star mask with side flaps. Tattoo sleeves, black torso-covering singlet with white chevrons and red panels, red belt, black and white fingerless gloves, matching pads and boots."
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Broad muscular build, short dark curls, exposed eyes and mouth with dark chin hair in a white, black and red star mask with side flaps. Tattoo sleeves, black torso-covering singlet with white chevrons and red panels, red belt, black and white fingerless gloves, matching pads and boots. Keep the exact mask on throughout. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium-low pitch, warm close baritone, friendly energy, conversational pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "pentingpappu": {
       "public_name": "Pentingpappu",
       "reference_path": "characters/pentingpappu.png",
       "reference_sha256": "60cd4584e5694e44d49c0c2d314925aada71f7e8d1d69ef768ecf0d7113950d4",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Lean defined build, red, white and black face paint, exposed mouth and no visible beard. Black and red headpiece with long hanging strips, matching painted torso, red and black forearm wraps, white finger tape, ragged crimson waist drape with silver accents and black and red pads and boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Lean defined build, red, white and black face paint, exposed mouth and no visible beard. Black and red headpiece with long hanging strips, matching painted torso, red and black forearm wraps, white finger tape, ragged crimson waist drape with silver accents and black and red pads and boots. Keep the exact headpiece on throughout. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, high pitch, slightly reedy bright tone, lively energy, quick and springy pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "rogiuso": {
       "public_name": "Rogiuso",
       "reference_path": "characters/rogiuso.png",
       "reference_sha256": "2407c8a507a399e69a6172f189df1512dbeb0300afa6b4fed431a687c2265237",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Athletic build, long dark braids, broad grin and dense black and grey beard. Black arm designs, silver chain, bracelets, red patterned sleeveless jersey and matching shorts with white trim, white leggings and red and black sneakers."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Athletic build, long dark braids, broad grin and dense black and grey beard. Black arm designs, silver chain, bracelets, red patterned sleeveless jersey and matching shorts with white trim, white leggings and red and black sneakers. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, bright round vowels, cheerful energy, bouncy with relaxed endings pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "romanbhau": {
       "public_name": "Romanbhau",
       "reference_path": "characters/romanbhau.png",
       "reference_sha256": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Broad muscular build, square jaw, strong brows, long dark curls and full black beard. Geometric marking across right chest and arm, red fingerless right glove, black left wrist guard, black belted cargo trousers and black boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Broad muscular build, square jaw, strong brows, long dark curls and full black beard. Geometric marking across right chest and arm, red fingerless right glove, black left wrist guard, black belted cargo trousers and black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, low pitch, deep firm bass, authoritative energy, steady with deliberate stress pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "rudolph": {
       "public_name": "Rudolph",
@@ -285,50 +278,42 @@
         "Long wavy swept light-brown hair, clean-shaven smiling face, blue eyes",
         "black wrist wraps, black long tights with hot-pink and silver trim, lightning and wing-like motifs, silver side studs, black/pink lace-up boots with white laces"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Lean athletic build, swept long light brown waves, blue eyes and clean-shaven grin. Black wrist wraps, black long tights with hot pink and silver trim, lightning and wing motifs, silver studs and black and pink boots with white laces. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 20s, medium-high pitch, light airy tenor, amused energy, conversational with comic pauses pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "safedsaand": {
       "public_name": "Safedsaand",
       "reference_path": "characters/safedsaand.png",
       "reference_sha256": "ea8a9294d637be808e03abf047ecfdd88c9bc56582bab03b7191323349f0f73b",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Broad muscular build, freckled skin, spiky orange-red hair, blue eyes and red moustache joined to long sideburns with a clear chin. Red forearm wraps, navy trunks with red and white stripes, navy pads and navy, red and white boots."
       ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "sandyviper": {
-      "public_name": "Sandyviper",
-      "reference_path": "characters/sandyviper.png",
-      "reference_sha256": "253f8203585d0e97718fb37e93a5d504a0a850bdabe62b24a521a278f945248d",
-      "anchor_tokens": [
-        "Stylized muscular 3D cartoon athlete with close-cropped brown hair, raised brows and a confident crooked smile",
-        "dark flowing geometric markings on both arms and one side of the torso. Black sports trunks with red/silver angular accents and a silver S emblem, black wrist wraps and knee pads, tall black lace-up boots. Preserve the exact reference outfit and markings"
-      ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Broad muscular build, freckled skin, spiky orange-red hair, blue eyes and red moustache joined to long sideburns with a clear chin. Red forearm wraps, navy trunks with red and white stripes, navy pads and navy, red and white boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium-low pitch, resonant open vowels, earnest energy, regular and precise pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "seminobren": {
       "public_name": "Seminobren",
       "reference_path": "characters/seminobren.png",
       "reference_sha256": "f8bd7c2953d5d94ef2cec9eece2e06e369ffb2df00e4f5d6bf87e0d8d7407de6",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Medium stocky build, rounded expressive eyes, shoulder-length wavy auburn hair and a full ginger beard. White hand wraps, white belt, black trousers with white angular stripes and black boots with white laces."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Medium stocky build, rounded expressive eyes, shoulder-length wavy auburn hair and a full ginger beard. White hand wraps, white belt, black trousers with white angular stripes and black boots with white laces. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, low pitch, soft textured baritone, dry energy, measured with short pauses pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "solocholo": {
       "public_name": "Solocholo",
       "reference_path": "characters/solocholo.png",
       "reference_sha256": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205",
       "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
+        "Stocky powerful build, short blond curls, faded dark sides, broad smirk and close dark beard. Black towel around neck, right arm and chest markings, white left hand wrap, black shorts with red streaks, black pads and black boots with red accents."
       ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Stocky powerful build, short blond curls, faded dark sides, broad smirk and close dark beard. Black towel around neck, right arm and chest markings, white left hand wrap, black shorts with red streaks, black pads and black boots with red accents. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium-low pitch, muted resonant baritone, deadpan energy, compact and even pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "taklubos": {
       "public_name": "Taklubos",
@@ -338,7 +323,9 @@
         "Bald muscular character, wide emphatic expression, dark geometric marking over one shoulder/chest and small opposite upper-arm marking",
         "black trunks with silver horned motif, black elbow/knee pads, white wrist tape on one wrist and tall black lace-up boots"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Bald muscular build, emphatic raised brows and wide clean-shaven jaw. Geometric marking on left chest and shoulder and a smaller right arm marking, black trunks with silver motif, black elbow and knee supports, white left wrist tape and tall black boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, medium-high pitch, strong projecting commentator tone, excitable energy, emphatic and brisk pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "tinbambroz": {
       "public_name": "Tinbambroz",
@@ -347,7 +334,9 @@
       "anchor_tokens": [
         "Tousled brown hair, light stubble, black ribbed tank top, white hand wraps with dark edges, dark blue jeans, black eyelet belt with silver buckle, dark lace-up boots"
       ],
-      "source": "existing visual_profile"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Wiry muscular build, messy brown hair, lowered brows and light stubble. Black ribbed tank top, white hand wraps with dark edges, dark blue jeans, black eyelet belt with silver buckle and dark lace-up boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 30s, medium pitch, casual light rasp, restless energy, conversational with clipped endings pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     },
     "zombista": {
       "public_name": "Zombista",
@@ -358,304 +347,9 @@
         "extensive dark geometric arm, torso and one lower-leg markings",
         "plain black trunks, black elbow and knee pads, red/black/white lace-up boots"
       ],
-      "source": "existing visual_profile"
-    },
-    "albelenait": {
-      "public_name": "AlbelaNattu",
-      "reference_path": "characters_legacy/albelenait.png",
-      "reference_sha256": "6c5c65063ac67ac416340001576b90be06ebef5c27dde73065047df3de655fa7",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "bearhabu": {
-      "public_name": "BhaluBabu",
-      "reference_path": "characters_legacy/bearhabu.png",
-      "reference_sha256": "b4b9f59d216eb037fa64391a3843de0737dcda2ee3789f7e5f971802ed81d131",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "bhindimortan": {
-      "public_name": "BhindiChacha",
-      "reference_path": "characters_legacy/bhindimortan.png",
-      "reference_sha256": "392826a70fe868283a7d291670613c5c4f35fe8ea3e655d3f0ec4924ee5df02f",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "bombista": {
-      "public_name": "BamBhole",
-      "reference_path": "characters_legacy/bombista.png",
-      "reference_sha256": "6604547f6220e468b90735abc5b931ab36eee604623e95f08de58567b59c00f1",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "broklibadsha_old": {
-      "public_name": "HariBadshah",
-      "reference_path": "characters_legacy/broklibadsha_old.png",
-      "reference_sha256": "79ea53a354114de3c1cc315d59f7350e3d09f4a4d246b8b6908f1f64c10eeb7d",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "chachachaboss": {
-      "public_name": "ChachaSeth",
-      "reference_path": "characters_legacy/chachachaboss.png",
-      "reference_sha256": "2072f9c458e720347dbe82069a805db95c976faa9be79b0b0474cbd41b6e9e02",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "dutidutidomdom": {
-      "public_name": "DamruLal",
-      "reference_path": "characters_legacy/dutidutidomdom.png",
-      "reference_sha256": "bee03e21a401ba51cab22422a8e954cc165aa5cf1d304ebb2a61f7394e0254ee",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "dutidutidomdom_v1": {
-      "public_name": "DholuKaka",
-      "reference_path": "characters_legacy/dutidutidomdom_v1.png",
-      "reference_sha256": "6f6254daaf6843c2b54d0d01eaccba97c790c8a958af6f348c14e37cd676a813",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "edva": {
-      "public_name": "GudduBhau",
-      "reference_path": "characters_legacy/edva.png",
-      "reference_sha256": "f1868d421eefd8b7d8b76eab6a98c41e74bf732aaead7d5998033f856b634c93",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "eledin": {
-      "public_name": "ElaichiLal",
-      "reference_path": "characters_legacy/eledin.png",
-      "reference_sha256": "5e2f7c3d97bd76cb451bcb79c868fed8013e2cb66c4b4809be6621840ab0a655",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "goliguntha": {
-      "public_name": "GoluGathri",
-      "reference_path": "characters_legacy/goliguntha.png",
-      "reference_sha256": "657cd592f8a999d265ebb96bbd01be549e44af4495ee544f7c67d0953c6b261c",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "goncheena": {
-      "public_name": "GoluDada",
-      "reference_path": "characters_legacy/goncheena.png",
-      "reference_sha256": "d8cf76af4771d62e01dd0dd2ba090bfde3079d3063082a9c4ae33e15b178492a",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "goncheena_v1": {
-      "public_name": "GoluBhai",
-      "reference_path": "characters_legacy/goncheena_v1.png",
-      "reference_sha256": "c70d7786847be64bf00bc37f955711c4ec4fe4c1916d00e996000b8e2fdc9d82",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "goncheena_v2": {
-      "public_name": "GoluLala",
-      "reference_path": "characters_legacy/goncheena_v2.png",
-      "reference_sha256": "fda9cff1f32d28dd2622c9723186094bcf15f3a97bb5d66e0a5b97e1cbf9f8da",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "goncheena_v3": {
-      "public_name": "GoluUstad",
-      "reference_path": "characters_legacy/goncheena_v3.png",
-      "reference_sha256": "ce74556bace1b620c114cf7f21a50230cd2cb588263dff65d7295d5ff27d3389",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "jedister": {
-      "public_name": "JadduMiya",
-      "reference_path": "characters_legacy/jedister.png",
-      "reference_sha256": "b0a55d61db01dfbc21d83bf7bb697f87998800ed32e4d1ad4fc7ebd9b270ce6e",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "khandarmaker": {
-      "public_name": "KhandarLal",
-      "reference_path": "characters_legacy/khandarmaker.png",
-      "reference_sha256": "efabb5d507aed3d17e8002ebf9becec91d7355c4629f78e0a2e1e55c63fb88ad",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "ortanwa": {
-      "public_name": "OmiPahalwan",
-      "reference_path": "characters_legacy/ortanwa.png",
-      "reference_sha256": "e004c18beb9773e1908e9646ec3ff3a7b4732007b98e151c73d4222973ce9157",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "remistabhai": {
-      "public_name": "RamuMistri",
-      "reference_path": "characters_legacy/remistabhai.png",
-      "reference_sha256": "ad59c9cbad714e583c294ab286bce125778b64171678d507de2f61290f92b926",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "ripmami": {
-      "public_name": "RimpiMaasi",
-      "reference_path": "characters_legacy/ripmami.png",
-      "reference_sha256": "9af998d127951715be16b920b5b55e569424dd34a8c3a55a30208ea5974528da",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "roktaklu": {
-      "public_name": "RajuTakla",
-      "reference_path": "characters_legacy/roktaklu.png",
-      "reference_sha256": "0c46714ce995d1126aaecd951775c72d7cf6fa222dc214efa0aa5ef2fa7530d8",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "safedsand": {
-      "public_name": "DoodhSingh",
-      "reference_path": "characters_legacy/safedsand.png",
-      "reference_sha256": "79b4067ec942a4ca614236398dd4a492621f9b5ff21a3c4d58bc0bbe9b231840",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "sinabhai": {
-      "public_name": "SeenuBhai",
-      "reference_path": "characters_legacy/sinabhai.png",
-      "reference_sha256": "113fb3a9e34349294472771a7e94c90aecb04727b596f24ba22f431b410ed765",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "tiffinwali": {
-      "public_name": "TiffinDidi",
-      "reference_path": "characters_legacy/tiffinwali.png",
-      "reference_sha256": "3b5e62063c7ea7c8b90a0ef041888d65ec9ac31ec5c4149cc1add6145b16a5df",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "tublestayar": {
-      "public_name": "TilluTyre",
-      "reference_path": "characters_legacy/tublestayar.png",
-      "reference_sha256": "a4f7b822461df01ade23b396994e0dc025f9f658cfdf640fdfddf03642cb6b17",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "tublestayar_v1": {
-      "public_name": "TyreBabu",
-      "reference_path": "characters_legacy/tublestayar_v1.png",
-      "reference_sha256": "36724330f8ce35110e7b2c33532d619537acb25ab3d96e7ad51b9757a8bc512e",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
-    },
-    "vakuri": {
-      "public_name": "VaaniBai",
-      "reference_path": "characters_legacy/vakuri.png",
-      "reference_sha256": "79e987f70172c150f29e546fcbfe5559b911188f31c73bb8774fc6f5e9936bda",
-      "anchor_tokens": [
-        "Exact reference hair silhouette or baldness and facial hair",
-        "Identical reference outfit colors, patterns and complete costume",
-        "Same reference build, height tier and signature accessories; never invent new features"
-      ],
-      "source": "reference-only fallback; no invented visual traits"
+      "source": "Reviewed reference PNG and original performance direction",
+      "visual_dna": "Bald powerful build, stern eyes and short dark beard. Geometric markings on arms, chest, abdomen and one lower leg. Plain black trunks, black elbow and knee pads and red, black and white lace-up boots. Bareheaded. No added hats, caps, glasses or wardrobe swaps.",
+      "voice_dna": "Adult male, age 40s, very low pitch, deep coarse bass, serious energy, deliberate pace. Conversational Hindi with light Bhojpuri inflection. Keep this timbre across every cut."
     }
   }
 }

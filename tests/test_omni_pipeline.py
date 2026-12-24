@@ -1,0 +1,297 @@
+"""End-to-end offline preflight and charge/recovery invariants for the manual Omni path."""
+from contextlib import redirect_stdout
+from copy import deepcopy
+from decimal import Decimal
+from io import StringIO
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+import zipfile
+
+import yaml
+
+from core import generate_omni_reel as engine
+from core import omni_delivery
+from core.omni_prompt import DRY_AUDIO, NO_TEXT, clip_seconds, prepare
+from core.omni_recovery import OmniCache
+from core.omni_safety_linter import FRAMING, lint_text
+from core.script_validator import GRAMMAR
+from core.studio_common import ROOT, StudioError, file_hash, read_json
+
+MODEL = engine.omni_client.DEFAULT_MODEL
+SAMPLE = read_json(ROOT / engine.SAMPLE)
+
+
+class TestEditor(unittest.TestCase):
+    def test_references_lens_voice_and_native_dialogue(self):
+        m = prepare(SAMPLE)
+        dna = read_json(ROOT / "config/character_dna.json")["characters"]
+        for s in m["scenes"]:
+            text = s["prompt"]
+            self.assertEqual([p.name for p in s["references"]],
+                             ["village_bg.png", "romanbhau.png", "kodibhai.png"])
+            for token in (DRY_AUDIO, NO_TEXT, FRAMING, "EXACTLY 2 characters only", "Reference 1 = Background",
+                          "Reference 2 = Character LEFT", "Reference 3 = Character RIGHT", "22%–55%", "180-degree",
+                          "mouth firmly closed, silent reactive listening expression, zero talking", "3/4 front",
+                          "5-finger", "triangular pyramid", "midday", dna[s["speaker"]]["voice_dna"]):
+                self.assertIn(token, text)
+            for k in s["cast"]:
+                self.assertIn(dna[k]["visual_dna"], text)
+            self.assertIn("Only " + s["screen_positions"][s["speaker"]], text)
+            self.assertEqual(text.count(s["tts_text"]), 1)
+            self.assertNotIn("later lip-sync", text)
+            self.assertNotIn("in post.", text)
+
+    def test_moderation_has_word_boundaries_and_no_identity_echo(self):
+        for bad in GRAMMAR["banned_terms"] + (
+            "maarna todna phenk khoon gun weapon police bodyguard attack kill pant chaddi saala kutta "
+            "kamina gandu pagal मारना तोड़ना फेंक पुलिस हमला पागल साला").split() + [
+                "puncture karunga", "PunCtuRe-Karunga", "bad@other", "example branding", "#outside",
+                "https://example.invalid", "अरे चड्डी", "गाली\u200dगलौज"]:
+            with self.subTest(), self.assertRaises(StudioError) as caught:
+                lint_text(bad)
+            self.assertNotIn(bad.casefold(), str(caught.exception).casefold())
+        lint_text("Painted cart turns beside a patient shopkeeper holding a pumpkin.")
+
+    def test_unsafe_editor_fields_and_branding(self):
+        for key in ("dialogue", "visual_prompt", "tts_text"):
+            m = deepcopy(SAMPLE)
+            m["scenes"][0][key] += " Saala!"
+            with self.assertRaises(StudioError):
+                prepare(m)
+        for mutation in (dict(brand="@other"), dict(external_universe=True), dict(max_retries_per_scene=2),
+                         dict(prop_locks={}), dict(mid_action_hook=False), dict(telegram_titles=["@other"]*3)):
+            with self.assertRaises(StudioError):
+                prepare(dict(SAMPLE, **mutation))
+        for change in (dict(allow_fourth_wall=True), dict(speaker="absent"), dict(visual_prompt="Tiny beat"),
+                       dict(speaker=["one", "two"]), dict(shot_type="side_profile_track"),
+                       dict(visual_prompt=SAMPLE["scenes"][0]["visual_prompt"] + ' "text"'),
+                       dict(cast=["romanbhau", "kodibhai", "pentabro"]), dict(continuity_from_prev=True),
+                       dict(screen_positions={"kodibhai": "LEFT", "romanbhau": "RIGHT"})):
+            m = deepcopy(SAMPLE)
+            m["scenes"][0].update(change)
+            with self.assertRaises(StudioError):
+                prepare(m)
+
+    def test_time_of_day_cannot_be_overridden(self):
+        for bg in ("village_bg2.png", "village_bg7.png", "../other.png"):
+            m = deepcopy(SAMPLE)
+            m["scenes"][2]["background"] = bg
+            with self.assertRaisesRegex(StudioError, "lighting_lock"):
+                prepare(m)
+        m = deepcopy(SAMPLE)
+        m["scenes"][2]["background"] = "village_bg4.png"
+        self.assertIn("midday", prepare(m)["scenes"][2]["prompt"])
+
+    def test_language_and_duration(self):
+        self.assertEqual([clip_seconds(n) for n in range(6, 15)], [5,5,6,6,7,7,7,8,8])
+        self.assertEqual([clip_seconds(0, t) for t in (1, 3, 4, 9)], [3,3,4,5])
+        for words in (5, 15):
+            with self.assertRaises(StudioError):
+                clip_seconds(words)
+        for text in ("only roman hindi letters in this line", "बबुआ बहुत कम",
+                     "बबुआ काहे बबुआ तुम यह बात सोचते हो", "ये बात तुमने मुझे पहले क्यों नहीं बताई"):
+            m = deepcopy(SAMPLE)
+            m["scenes"][0].update(dialogue=text, tts_text=text)
+            with self.assertRaises(StudioError):
+                prepare(m)
+
+    def test_no_consecutive_chases(self):
+        m = deepcopy(SAMPLE)
+        chase = dict(archetype="chase", action_type="chase", shot_type="side_profile_track", runner="kodibhai",
+                     speaker=None, dialogue="", tts_text="", travel_direction="left_to_right", speed=1.2)
+        m["scenes"][1].update(chase)
+        shot = prepare(m)["scenes"][1]
+        self.assertIn("mid-stride", shot["prompt"])
+        self.assertIn("ZERO smiling", shot["prompt"])
+        self.assertEqual(shot["seconds"], 3)
+        m["scenes"][2].update(chase)
+        with self.assertRaisesRegex(StudioError, "Consecutive"):
+            prepare(m)
+
+
+class TestRun(unittest.TestCase):
+    def setUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.root = Path(folder)
+        self.enterContext(patch.dict(os.environ, {}, clear=True))
+        self.shots = prepare(SAMPLE)["scenes"]
+
+    def test_manual_workflow_and_pins(self):
+        engine.verify_rules()
+        self.assertEqual(engine.RULES_BLOB, "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1")
+        text = (ROOT / ".github/workflows/pentatoon_omni_core.yml").read_text()
+        workflow = yaml.safe_load(text)
+        events = workflow.get("on", workflow.get(True))
+        self.assertEqual(list(events), ["workflow_dispatch"])
+        inputs = events["workflow_dispatch"]["inputs"]
+        self.assertEqual({k: v.get("default") for k, v in inputs.items()},
+                         dict(manifest_path=engine.SAMPLE, run_mode="dry_run", approve_paid=False,
+                              max_cost_usd="4.50", test_scene_id="1", resolution="720p",
+                              resume_run_id="", regenerate_scenes=""))
+        job = workflow["jobs"]["production"]
+        self.assertEqual(job["env"]["RULES_BLOB"], engine.RULES_BLOB)
+        self.assertEqual(job["steps"][-1]["if"], "always()")
+        self.assertEqual(job["steps"][-1]["with"]["name"], "raw-clips-and-logs-backup")
+        for key in ("FAL_KEY", "ELEVENLABS_API_KEY"):
+            self.assertNotIn(key, text)
+            for path in (ROOT / "core").glob("*omni*.py"):
+                self.assertNotIn(key, path.read_text())
+
+    def test_full_dry_run_and_single_scope_do_not_open_network(self):
+        with patch("socket.socket.connect", side_effect=AssertionError("Network disabled")), \
+             patch.object(engine.omni_client, "generate_clip") as provider, patch.object(engine, "deliver") as send:
+            buf = StringIO()
+            with redirect_stdout(buf):
+                engine.execute(engine.parse_args(["--dry-run"]), self.root)
+            self.assertIn("FULL PREFLIGHT PASS", buf.getvalue())
+            self.assertEqual(read_json(self.root / "plan.json")["estimated_usd"], "2.30")
+            single = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "3",
+                                        "--dry-run", "--resolution", "1080p"])
+            engine.execute(single, self.root / "single")
+            self.assertEqual(read_json(self.root / "single/plan.json")["estimated_usd"], "0.67")
+            provider.assert_not_called()
+            send.assert_not_called()
+
+    def test_low_cap_and_wrong_workflow_cannot_submit(self):
+        with patch.object(engine.omni_client, "generate_clip") as provider:
+            for opts in (["--run-mode", "full_paid"], ["--approve-paid", "--run-mode", "single_scene_test"],
+                         ["--manifest", "../other.json"], ["--max-cost-usd", "1.00"],
+                         ["--max-cost-usd", "NaN"], ["--regenerate-scenes", "1"]):
+                with self.assertRaises(StudioError):
+                    engine.execute(engine.parse_args(opts), self.root)
+            with patch.dict(os.environ, {"OMNI_MODEL_ID": "unverified"}), self.assertRaises(StudioError):
+                engine.execute(engine.parse_args([]), self.root)
+            provider.assert_not_called()
+
+    def test_retry_cannot_spend_later_scenes_budget(self):
+        budget = engine.Budget("2.30", MODEL, "720p", self.shots)
+        budget.charge(1)
+        with self.assertRaises(StudioError):
+            budget.charge(1)
+        for i in range(2, 6):
+            budget.charge(i)
+        self.assertEqual(budget.spent, Decimal("2.30"))
+
+    def test_recovery_digest_reuse_and_selective_repair(self):
+        original = dict(engine="omni", repo=engine.REPO, reel_id=SAMPLE["reel_id"], run="111",
+                        mode="single_scene_test", commit="a"*40, test="1")
+        first = OmniCache(self.root/"first", original)
+        first.plan(self.shots, {1}, MODEL, "720p")
+        path = first.raw(1)
+        path.write_bytes(b"stand-in for validated bytes")
+        first.mark(path, first.data["scenes"]["1"]["generation_hash"], "done")
+        zpath = self.root / "cache.zip"
+        with zipfile.ZipFile(zpath, "w") as z:
+            z.write(first.path, first.path.name)
+            z.write(path, first.name(path))
+        target = dict(original, mode="full_paid", run="112", resume="111")
+        receipt = dict(run="111", commit="a"*40, sha256=file_hash(zpath))
+        cache = OmniCache(self.root/"next", target)
+        for bad in (dict(receipt, sha256="0"*64), dict(receipt, run="123"), dict(receipt, commit="0"*40)):
+            with self.assertRaises(StudioError):
+                cache.restore_omni(zpath, bad)
+        with patch("core.omni_recovery.validate_clip") as probe:
+            cache.restore_omni(zpath, receipt)
+            missing = cache.plan(self.shots, set(range(1,6)), MODEL, "720p")
+            self.assertEqual(missing, {2,3,4,5})
+            self.assertGreaterEqual(probe.call_count, 2)
+            with self.assertRaises(StudioError):
+                cache.plan(self.shots, {1}, MODEL, "1080p")
+            cache.regenerate = {1}
+            self.assertEqual(cache.plan(self.shots, {1}, MODEL, "1080p"), {1})
+            self.assertTrue(list(cache.raw(1).parent.glob("*.previous.*.mp4")))
+
+    def test_ambiguity_and_anchor_fail_closed(self):
+        cache = OmniCache(self.root, {})
+        self.shots[1]["continuity_from_prev"] = True
+        with self.assertRaisesRegex(StudioError, "anchor unavailable"):
+            cache.plan(self.shots, {2}, MODEL, "720p")
+        cache.mark(cache.raw(1), cache.data["scenes"]["1"]["generation_hash"], "submitting")
+        with self.assertRaisesRegex(StudioError, "Ambiguous"):
+            cache.plan(self.shots, {1,2}, MODEL, "720p")
+
+    def test_four_message_delivery_order_and_receipts(self):
+        for name in ("final.mp4", "cover_frame.jpg", "qa_contact_sheet.jpg"):
+            (self.root/name).write_bytes(b"media")
+        session = Mock()
+        session.post.return_value.status_code = 200
+        session.post.return_value.json.return_value = {"ok": True, "result": {"message_id": 12}}
+        with patch.dict(os.environ, {"TELEGRAM_TOKEN":"placeholder", "TELEGRAM_CHAT_ID":"11"}):
+            records = omni_delivery.deliver(prepare(SAMPLE), self.root, "130", Decimal("2.30"), session)
+            with self.assertRaises(StudioError):
+                omni_delivery.deliver(prepare(SAMPLE), self.root, "130", Decimal("2.30"), session)
+        self.assertEqual([r["method"] for r in records], ["sendVideo","sendDocument","sendDocument","sendMessage"])
+        self.assertEqual([r["file"] for r in records], ["final.mp4","cover_frame.jpg","qa_contact_sheet.jpg",None])
+        msg = session.post.call_args.kwargs["data"]["text"]
+        for token in ["@pentatoon7", "#pentatoon7", "resume_run_id = 130", "2.30", *SAMPLE["telegram_titles"]]:
+            self.assertIn(token, msg)
+        self.assertEqual(session.post.call_count, 4)
+
+    def test_mocked_single_scene_end_to_end(self):
+        args = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "4", "--approve-paid"])
+        env = dict(GITHUB_ACTIONS="true", GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_WORKFLOW_REF=engine.WORKFLOW,
+                   GITHUB_REPOSITORY=engine.REPO, GITHUB_REF="refs/heads/main", GITHUB_RUN_ATTEMPT="1",
+                   GITHUB_RUN_ID="111", GITHUB_SHA="a"*40, APPROVE_PAID="true", RUN_MODE="single_scene_test",
+                   GEMINI_API_KEY="offline-only", TELEGRAM_TOKEN="offline-only", TELEGRAM_CHAT_ID="11")
+        with patch.dict(os.environ, env), patch("socket.socket.connect", side_effect=AssertionError("No HTTP")), \
+             patch.object(engine.omni_client, "_download", return_value=b"mocked clip") as google, \
+             patch.object(engine.omni_client, "validate_clip") as validate, \
+             patch.object(engine, "master_reel", return_value=(None, None, {"pass": True})) as master, \
+             patch.object(engine, "deliver") as post:
+            engine.execute(args, self.root)
+        google.assert_called_once()
+        validate.assert_called_once()
+        self.assertEqual([s["scene_id"] for s in master.call_args.args[0]["scenes"]], [4])
+        self.assertEqual(post.call_args.args[-2:], ("111", Decimal("0.46")))
+        cache = read_json(self.root / "cache_manifest.json")
+        self.assertEqual(list(cache["stages"]), ["scene_004/raw.mp4"])
+        self.assertEqual(cache["stages"]["scene_004/raw.mp4"]["status"], "done")
+
+    def test_failed_scene_preserves_earlier_clip_and_blocks_resubmission(self):
+        m = prepare(SAMPLE)
+        c = OmniCache(self.root, {})
+        budget = engine.Budget("4.50", MODEL, "720p", self.shots[:2])
+        c.plan(self.shots, {1, 2}, MODEL, "720p")
+        refusal = engine.omni_client.OmniError("HTTP 400 filtered")
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "offline-only"}), \
+             patch.object(engine.omni_client, "_download", side_effect=[b"valid", refusal]) as google, \
+             patch.object(engine.omni_client, "validate_clip"), patch("core.omni_recovery.validate_clip"):
+            engine.render_one(self.shots[0], m, MODEL, "720p", c, budget)
+            with self.assertRaisesRegex(engine.omni_client.OmniError, "Scene 2"):
+                engine.render_one(self.shots[1], m, MODEL, "720p", c, budget)
+            with self.assertRaisesRegex(StudioError, "refusal"):
+                c.plan(self.shots, {1, 2}, MODEL, "720p")
+        self.assertEqual(google.call_count, 2)
+        self.assertEqual(c.raw(1).read_bytes(), b"valid")
+        self.assertFalse(c.raw(2).exists())
+        self.assertEqual(read_json(c.path)["stages"][c.name(c.raw(2))]["status"], "failed")
+
+    def test_anchor_changes_generation_hash_without_moving_slots(self):
+        from core.studio_common import ff
+        m = deepcopy(SAMPLE)
+        m["scenes"][1]["continuity_from_prev"] = True
+        shot = prepare(m)["scenes"][1]
+        self.assertIn("Reference 4 = previous final frame", shot["prompt"])
+        cache = OmniCache(self.root, {})
+        prev = self.root / "previous.mp4"
+        keys = []
+        for color in ("red", "blue"):
+            ff("-f", "lavfi", "-i", f"color={color}:s=90x160:r=30:d=1.5", "-c:v", "libx264", prev)
+            refs, key = cache.inputs(shot, MODEL, "720p", prev)
+            self.assertEqual(refs[:-1], shot["references"])
+            self.assertEqual(refs[-1].suffix, ".png")
+            keys.append(key)
+        self.assertNotEqual(*keys)
+
+    def test_replanning_different_resolutions_needs_no_paid_repair(self):
+        with patch.object(engine, "BUILD", self.root), patch.object(engine.omni_client, "generate_clip") as post:
+            for res, amount in (("720p", "2.30"), ("1080p", "3.35")):
+                with patch("sys.argv", ["omni", "--dry-run", "--resolution", res]):
+                    self.assertEqual(engine.main(), 0)
+                plan = read_json(self.root / "preflight/plan.json")
+                self.assertEqual((plan["resolution"], plan["estimated_usd"]), (res, amount))
+            post.assert_not_called()
+            self.assertFalse((self.root / "cache_manifest.json").exists())
