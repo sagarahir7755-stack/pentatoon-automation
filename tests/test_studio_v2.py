@@ -200,10 +200,10 @@ class ExtendedReelTests(unittest.TestCase):
 
     def test_five_distinct_locked_hindi_ids_and_aliases(self):
         expected={'romanbhau':('Romanbhau','qDuRKMlYmrm8trt5QyBn'),
-                  'broklibadsha_old':('Broklibadsha_old','YkAJCVEzSQvG7K2YK9kx'),
-                  'solocholo':('Solocholo','3AMu7jxQuQa3oRvRqUmb'),
-                  'ortanwa':('Ortanwa','ZUHctP985w6rpaa1NEWz'),
-                  'tublestayar':('Tublestayar','7b9mYhmnp0y2qSH1fNbL')}
+                  'broklibadsha_old':('Broklibadsha_old','YkAJCvEzSQvG7K2YK9kx'),
+                  'solocholo':('Solocholo','3AMU7jXQuQa3oRvRqUmb'),
+                  'ortanwa':('Ortanwa','zUHCtP98Sw6rpaa1NEwZ'),
+                  'tublestayar':('Tublestayar','7b9mYhmnp0y2qSH1FnBL')}
         chosen=voice_quality_gate(self.reel()['scenes'],REGISTRY,allow_auto_voices=False)
         self.assertEqual(set(chosen),set(expected))
         self.assertEqual(len({r['voice_id'] for r in chosen.values()}),5)
@@ -212,6 +212,33 @@ class ExtendedReelTests(unittest.TestCase):
                 row=resolve_voice(REGISTRY,selector)
                 self.assertEqual((row['voice_id'],row['language'],row['voice_lock']),(vid,'hi','manual'))
                 self.assertTrue(row['approved_for_hindi'])
+
+    def test_live_catalog_validates_all_reel_speakers_with_exact_case(self):
+        # IDs below are the exact case-sensitive values observed in the account's
+        # read-only /v1/voices response; no provider request occurs in this test.
+        account_ids={
+            '7b9mYhmnp0y2qSH1FnBL','fRV3NpXPa1DGVnFs6Dg5',
+            'qDuRKMlYmrm8trt5QyBn','zUHCtP98Sw6rpaa1NEwZ',
+            'YkAJCvEzSQvG7K2YK9kx','8vqXJx9Riwp7L4KLhsU3',
+            '3AMU7jXQuQa3oRvRqUmb','oHxj8sUpVpscBK7Mmroq',
+            '6MoEUz34rbRrmmyxgRm4','vn4e1QbAEOawHqqSIJvz',
+            'JG3V6gojK42M5cRu9q07','ni6cdqyS9wBvic5LPA7M',
+            'U5UXnPygDjprjuoeZRK4',
+        }
+        live=[{'voice_id':vid,'name':'Approved Hindi'} for vid in account_ids]
+        locked=[row for group in ('voices','voice_profiles')
+                for row in REGISTRY[group].values()
+                if row.get('voice_lock')=='manual' and row.get('language')=='hi']
+        self.assertTrue(all(row['voice_id'] in account_ids for row in locked))
+        reel=self.reel(); chosen=voice_quality_gate(reel['scenes'],REGISTRY,live=live)
+        self.assertEqual(len(chosen),5)
+        self.assertEqual(len({row['voice_id'] for row in chosen.values()}),5)
+        self.assertEqual(chosen['broklibadsha_old']['voice_id'],'YkAJCvEzSQvG7K2YK9kx')
+        bad=deepcopy(REGISTRY)
+        bad['voices']['broklibadsha_old']['voice_id']='YkAJCVEzSQvG7K2YK9kx'
+        with self.assertRaisesRegex(StudioError,
+                r'voices\.broklibadsha_old\.voice_id=YkAJCVEzSQvG7K2YK9kx'):
+            voice_quality_gate(reel['scenes'],bad,live=live)
 
     def test_reel_delivery_uses_existing_public_name_contract(self):
         from core.studio_runner import delivery_manifest
@@ -285,16 +312,16 @@ class VoiceTimingTests(unittest.TestCase):
 
     def test_owner_approved_hindi_profiles(self):
         expected={
-            'Cobralee':'7b9mYhmnp0y2qSH1fNbL', 'Tublestayar':'7b9mYhmnp0y2qSH1fNbL',
-            'Taklubos':'FRV3NPxPa1DGVnfs6Dg5', 'SeenuBhai':'FRV3NPxPa1DGVnfs6Dg5',
-            'Sinabhai':'FRV3NPxPa1DGVnfs6Dg5',
+            'Cobralee':'7b9mYhmnp0y2qSH1FnBL', 'Tublestayar':'7b9mYhmnp0y2qSH1FnBL',
+            'Taklubos':'fRV3NpXPa1DGVnFs6Dg5', 'SeenuBhai':'fRV3NpXPa1DGVnFs6Dg5',
+            'Sinabhai':'fRV3NpXPa1DGVnFs6Dg5',
             'Romanbhau':'qDuRKMlYmrm8trt5QyBn', 'Broklibadsha':'qDuRKMlYmrm8trt5QyBn',
             'HariBadshah':'qDuRKMlYmrm8trt5QyBn',
-            'OmiPahalwan':'ZUHctP985w6rpaa1NEWz', 'Ortanwa':'ZUHctP985w6rpaa1NEWz',
-            'Chachachaboss':'YkAJCVEzSQvG7K2YK9kx', 'Rollin':'8vqXJx9Riwp7L4KLhsU3',
-            'Kodibhai':'3AMu7jxQuQa3oRvRqUmb', 'VillageBuddy':'oHxj8sUpVpscBK7Mmroq',
-            'VillageFriend':'6MoEUz34rBRrmmyxgRm4', 'DesiStoryteller':'Vn4e1qbAEoawHqqSIJvz',
-            'Ripmami':'JG3V6gojK42W5CRu9q07', 'Tiffinwali':'ni6cdqyS9wBvic5LPA7M',
+            'OmiPahalwan':'zUHCtP98Sw6rpaa1NEwZ', 'Ortanwa':'zUHCtP98Sw6rpaa1NEwZ',
+            'Chachachaboss':'YkAJCvEzSQvG7K2YK9kx', 'Rollin':'8vqXJx9Riwp7L4KLhsU3',
+            'Kodibhai':'3AMU7jXQuQa3oRvRqUmb', 'VillageBuddy':'oHxj8sUpVpscBK7Mmroq',
+            'VillageFriend':'6MoEUz34rbRrmmyxgRm4', 'DesiStoryteller':'vn4e1QbAEOawHqqSIJvz',
+            'Ripmami':'JG3V6gojK42M5cRu9q07', 'Tiffinwali':'ni6cdqyS9wBvic5LPA7M',
             'SweetDidi':'U5UXnPygDjprjuoeZRK4',
         }
         chosen=voice_quality_gate([{'speaker':name} for name in expected],REGISTRY)
@@ -310,7 +337,7 @@ class VoiceTimingTests(unittest.TestCase):
         with patch('core.audio_engine.request',side_effect=AssertionError('Offline only')):
             chosen=voice_quality_gate(validated()['scenes'],REGISTRY,mode='full_paid',allow_auto_voices=False)
         self.assertEqual({k:row['voice_id'] for k,row in chosen.items()},
-                         {'romanbhau':'qDuRKMlYmrm8trt5QyBn','taklubos':'FRV3NPxPa1DGVnfs6Dg5'})
+                         {'romanbhau':'qDuRKMlYmrm8trt5QyBn','taklubos':'fRV3NpXPa1DGVnFs6Dg5'})
         self.assertTrue(all(row['voice_lock']=='manual' for row in chosen.values()))
 
     def test_legacy_resolver_preserves_approved_shared_ids(self):
@@ -330,7 +357,7 @@ class VoiceTimingTests(unittest.TestCase):
         scenes=[{'scene_id':1,'speaker':'cobralee'},{'scene_id':2,'speaker':'tublestayar'}]
         with self.assertRaisesRegex(StudioError,'Shared voice IDs'):voice_quality_gate(scenes,reg)
         with self.assertRaisesRegex(Invalid,'Shared voice IDs'):voices(reg)
-        live=[{'voice_id':'7b9mYhmnp0y2qSH1fNbL','name':'Approved Hindi'}]
+        live=[{'voice_id':'7b9mYhmnp0y2qSH1FnBL','name':'Approved Hindi'}]
         with self.assertRaisesRegex(Invalid,'duplicate assignment'):
             resolve_speakers({'scenes':scenes},reg,live,{'files':{}})
 

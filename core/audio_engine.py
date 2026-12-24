@@ -41,7 +41,8 @@ def voice_quality_gate(scenes,registry,mode='full_paid',allow_auto_voices=False,
         if mode=='full_paid' and not allow_auto_voices and not approved:
             missing.append(f'voices.{key}.voice_lock / voices.{key}.voice_id ({row.get("voice_name","unknown")} [auto])')
         if live is not None:
-            require(vid in catalog,f'Configured voice unavailable on account: voices.{key}.voice_id')
+            require(vid in catalog,
+                    f'Configured voice unavailable on account: voices.{key}.voice_id={vid}')
             voice=catalog[vid]; disable=(voice.get('sharing') or {}).get('disable_at_unix')
             require(not voice.get('is_legacy') and not voice.get('is_retired') and
                     (disable is None or float(disable)>time.time()),f'Retired voice: voices.{key}.voice_id')

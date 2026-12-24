@@ -77,7 +77,7 @@
     },
     "cobralee": {
       "public_name": "Cobralee",
-      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "voice_id": "7b9mYhmnp0y2qSH1FnBL",
       "direction": "upbeat hyper cartoon young male",
       "voice_settings": {
         "stability": 0.36,
@@ -270,7 +270,7 @@
     },
     "kodibhai": {
       "public_name": "Kodibhai",
-      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "voice_id": "3AMU7jXQuQa3oRvRqUmb",
       "direction": "rich confident expressive male",
       "voice_settings": {
         "stability": 0.36,
@@ -514,7 +514,7 @@
     },
     "solocholo": {
       "public_name": "Solocholo",
-      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "voice_id": "3AMU7jXQuQa3oRvRqUmb",
       "direction": "rich confident expressive male",
       "voice_settings": {
         "stability": 0.36,
@@ -534,7 +534,7 @@
     },
     "taklubos": {
       "public_name": "Taklubos",
-      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "voice_id": "fRV3NpXPa1DGVnFs6Dg5",
       "direction": "loud excited dramatic commentator male",
       "voice_settings": {
         "stability": 0.36,
@@ -656,7 +656,7 @@
     },
     "broklibadsha_old": {
       "public_name": "HariBadshah",
-      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "voice_id": "YkAJCvEzSQvG7K2YK9kx",
       "direction": "deep commanding elder boss male",
       "voice_settings": {
         "stability": 0.36,
@@ -676,7 +676,7 @@
     },
     "chachachaboss": {
       "public_name": "ChachaSeth",
-      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "voice_id": "YkAJCvEzSQvG7K2YK9kx",
       "direction": "deep commanding elder/boss male",
       "voice_settings": {
         "stability": 0.36,
@@ -883,7 +883,7 @@
     },
     "ortanwa": {
       "public_name": "OmiPahalwan",
-      "voice_id": "ZUHctP985w6rpaa1NEWz",
+      "voice_id": "zUHCtP98Sw6rpaa1NEwZ",
       "direction": "intense middle-aged male",
       "voice_settings": {
         "stability": 0.36,
@@ -920,7 +920,7 @@
     },
     "ripmami": {
       "public_name": "RimpiMaasi",
-      "voice_id": "JG3V6gojK42W5CRu9q07",
+      "voice_id": "JG3V6gojK42M5cRu9q07",
       "direction": "intense cartoon loud aunty female",
       "voice_settings": {
         "stability": 0.36,
@@ -974,7 +974,7 @@
     },
     "sinabhai": {
       "public_name": "SeenuBhai",
-      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "voice_id": "fRV3NpXPa1DGVnFs6Dg5",
       "direction": "loud excited dramatic commentator male",
       "voice_settings": {
         "stability": 0.36,
@@ -1014,7 +1014,7 @@
     },
     "tublestayar": {
       "public_name": "TilluTyre",
-      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "voice_id": "7b9mYhmnp0y2qSH1FnBL",
       "direction": "upbeat hyper cartoon young male",
       "voice_settings": {
         "stability": 0.36,
@@ -1070,7 +1070,7 @@
   "voice_profiles": {
     "Cobralee": {
       "public_name": "Cobralee",
-      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "voice_id": "7b9mYhmnp0y2qSH1FnBL",
       "direction": "upbeat hyper cartoon young male",
       "voice_settings": {
         "stability": 0.36,
@@ -1089,7 +1089,7 @@
     },
     "Tublestayar": {
       "public_name": "Tublestayar",
-      "voice_id": "7b9mYhmnp0y2qSH1fNbL",
+      "voice_id": "7b9mYhmnp0y2qSH1FnBL",
       "direction": "upbeat hyper cartoon young male",
       "voice_settings": {
         "stability": 0.36,
@@ -1108,7 +1108,7 @@
     },
     "Taklubos": {
       "public_name": "Taklubos",
-      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "voice_id": "fRV3NpXPa1DGVnFs6Dg5",
       "direction": "loud excited dramatic commentator male",
       "voice_settings": {
         "stability": 0.36,
@@ -1127,7 +1127,7 @@
     },
     "SeenuBhai": {
       "public_name": "SeenuBhai",
-      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "voice_id": "fRV3NpXPa1DGVnFs6Dg5",
       "direction": "loud excited dramatic commentator male",
       "voice_settings": {
         "stability": 0.36,
@@ -1146,7 +1146,7 @@
     },
     "Sinabhai": {
       "public_name": "Sinabhai",
-      "voice_id": "FRV3NPxPa1DGVnfs6Dg5",
+      "voice_id": "fRV3NpXPa1DGVnFs6Dg5",
       "direction": "loud excited dramatic commentator male",
       "voice_settings": {
         "stability": 0.36,
@@ -1222,7 +1222,7 @@
     },
     "OmiPahalwan": {
       "public_name": "OmiPahalwan",
-      "voice_id": "ZUHctP985w6rpaa1NEWz",
+      "voice_id": "zUHCtP98Sw6rpaa1NEwZ",
       "direction": "intense middle-aged male",
       "voice_settings": {
         "stability": 0.36,
@@ -1241,7 +1241,7 @@
     },
     "Ortanwa": {
       "public_name": "Ortanwa",
-      "voice_id": "ZUHctP985w6rpaa1NEWz",
+      "voice_id": "zUHCtP98Sw6rpaa1NEwZ",
       "direction": "intense middle-aged male",
       "voice_settings": {
         "stability": 0.36,
@@ -1260,7 +1260,7 @@
     },
     "Chachachaboss": {
       "public_name": "Chachachaboss",
-      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "voice_id": "YkAJCvEzSQvG7K2YK9kx",
       "direction": "deep commanding elder/boss male",
       "voice_settings": {
         "stability": 0.36,
@@ -1298,7 +1298,7 @@
     },
     "Kodibhai": {
       "public_name": "Kodibhai",
-      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "voice_id": "3AMU7jXQuQa3oRvRqUmb",
       "direction": "rich confident expressive male",
       "voice_settings": {
         "stability": 0.36,
@@ -1336,7 +1336,7 @@
     },
     "VillageFriend": {
       "public_name": "VillageFriend",
-      "voice_id": "6MoEUz34rBRrmmyxgRm4",
+      "voice_id": "6MoEUz34rbRrmmyxgRm4",
       "direction": "casual conversational male",
       "voice_settings": {
         "stability": 0.36,
@@ -1355,7 +1355,7 @@
     },
     "DesiStoryteller": {
       "public_name": "DesiStoryteller",
-      "voice_id": "Vn4e1qbAEoawHqqSIJvz",
+      "voice_id": "vn4e1QbAEOawHqqSIJvz",
       "direction": "friendly unfiltered male",
       "voice_settings": {
         "stability": 0.36,
@@ -1374,7 +1374,7 @@
     },
     "Ripmami": {
       "public_name": "Ripmami",
-      "voice_id": "JG3V6gojK42W5CRu9q07",
+      "voice_id": "JG3V6gojK42M5cRu9q07",
       "direction": "intense cartoon loud aunty female",
       "voice_settings": {
         "stability": 0.36,
@@ -1431,7 +1431,7 @@
     },
     "Broklibadsha_old": {
       "public_name": "Broklibadsha_old",
-      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "voice_id": "YkAJCvEzSQvG7K2YK9kx",
       "direction": "deep commanding elder boss male",
       "voice_settings": {
         "stability": 0.36,
@@ -1450,7 +1450,7 @@
     },
     "Solocholo": {
       "public_name": "Solocholo",
-      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "voice_id": "3AMU7jXQuQa3oRvRqUmb",
       "direction": "rich confident expressive male",
       "voice_settings": {
         "stability": 0.36,
