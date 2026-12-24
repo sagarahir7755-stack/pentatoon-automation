@@ -98,8 +98,8 @@ def scene_author_key(scene):
     return input_hash({**{k:scene.get(k) for k in fields}, **{k:scene[k] for k in optional if k in scene}})
 
 
-def assemble(m,registry,root,cache,*,fixture=False,preview=False):
-    engine=AudioEngine(cache,registry,fixture)
+def assemble(m,registry,root,cache,*,fixture=False,preview=False,sfx_cache_root=None):
+    engine=AudioEngine(cache,registry,fixture,sfx_cache_root=sfx_cache_root)
     fal=None if fixture or preview else FalClient(cache)
     plans=[]
     # Check author generation changes before a missing/new audio stage can incur a charge.

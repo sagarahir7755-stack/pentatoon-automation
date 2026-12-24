@@ -572,6 +572,52 @@ class FFmpegTests(unittest.TestCase):
             self.assertAlmostEqual(levels[-1],-16,delta=.6)
         self.assertLess(abs(levels[0]-levels[1]),.4)
 
+    def test_short_peak_limited_mp3_uses_atomic_loudness_recovery(self):
+        source=self.root/'dynamic_1p5.mp3';dest=self.root/'dynamic_matched.mp3'
+        ff('-f','lavfi','-i','sine=frequency=510:sample_rate=44100:duration=1.5',
+           '-af',"volume=0.08,volume=20:enable='between(t,0.7,0.74)'",
+           '-ar','44100','-c:a','libmp3lame','-b:a','128k',source)
+        info=normalize_dialogue(source,dest)
+        self.assertGreaterEqual(float(info['input_i']),-17)
+        self.assertLessEqual(float(info['input_i']),-15)
+        self.assertEqual(next(s for s in probe(dest)['streams'] if s['codec_type']=='audio')['codec_name'],'mp3')
+        self.assertTrue(dest.stat().st_size>1000)
+        self.assertFalse(list(self.root.glob('.dialogue-*')))
+
+    def test_superglue_audio_preview_real_ffmpeg_end_to_end(self):
+        """Only ElevenLabs I/O is replaced; all FFmpeg, cards, mixing and QA run."""
+        from core.studio_runner import validate,assemble
+        from core.legacy_seedance import inventory
+        import shutil
+        manifest=read_json(ROOT/'reels/superglue_shahi_kursi.json')
+        reel,_=validate(manifest,REGISTRY,inventory(False))
+        with tempfile.TemporaryDirectory(prefix='pentatoon_preview_') as tmp:
+            root=Path(tmp);cache=SceneCache(root)
+            ordinary=root/'speech_ordinary.mp3';short=root/'speech_short.mp3'
+            for path,seconds in ((ordinary,2.7),(short,1.5)):
+                ff('-f','lavfi','-i',f'sine=frequency=510:sample_rate=44100:duration={seconds}',
+                   '-af','volume=0.08','-ar','44100','-c:a','libmp3lame','-b:a','128k',path)
+            def network_only(method,url,**kwargs):
+                self.assertEqual(method,'POST')
+                target=Path(kwargs['target'])
+                if 'text-to-speech/' in url:
+                    shutil.copyfile(short if target.parent.name=='scene_013' else ordinary,target)
+                else:
+                    seconds=float(kwargs['payload']['duration_seconds'])
+                    ff('-f','lavfi','-i',f'sine=frequency=1100:sample_rate=44100:duration={seconds}',
+                       '-af','volume=0.08','-ar','44100','-c:a','libmp3lame','-b:a','128k',target)
+                return True
+            with patch.dict(os.environ,{'ELEVENLABS_API_KEY':'offline-test-only'}),\
+                 patch('core.audio_engine.request',side_effect=network_only) as provider:
+                final,report=assemble(reel,REGISTRY,root,cache,preview=True,
+                                      sfx_cache_root=root/'isolated_sfx_cache')
+            self.assertTrue(final.is_file() and final.stat().st_size>100_000)
+            self.assertTrue(report['pass'],report)
+            self.assertEqual(len(list(root.glob('scene_*/speech_matched.wav'))),14)
+            self.assertTrue((root/'audio_qa.json').is_file())
+            self.assertTrue((root/'qa_contact_sheet.jpg').is_file())
+            self.assertGreater(provider.call_count,14)
+
     def test_seamless_ambience_is_small_and_deterministic(self):
         import numpy as np
         first=ambience_bed(self.root/'amb1');second=ambience_bed(self.root/'amb2')

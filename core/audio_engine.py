@@ -3,6 +3,8 @@ from __future__ import annotations
 import os
 import re
 import time
+import math
+import tempfile
 from pathlib import Path
 from core.studio_common import ROOT,HZ,require,number,read_json,save_json,input_hash,file_hash,ff,duration,StudioError
 from core.seedance_client import request
@@ -85,22 +87,49 @@ def trim_speech(source,dest):
 
 
 def normalize_dialogue(source,dest):
-    """Keep raw MP3; match each measured speech stem to -16 LUFS in lossless PCM."""
+    """Match short dialogue to -16 LUFS without exposing a partial destination."""
     from core.ffmpeg_master import loudness
-    measured=loudness(source,target=-16)
-    norm=('loudnorm=I=-16:TP=-1.0:LRA=7:linear=true:measured_I={input_i}:measured_TP={input_tp}:'
-          'measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}').format(**measured)
+    dest=Path(dest)
+    require(dest.suffix.lower() in ('.mp3','.wav'),'Unsupported dialogue output format')
+    dest.parent.mkdir(parents=True,exist_ok=True)
     samples=round(duration(source)*HZ)
     lock=f'aresample={HZ},aformat=channel_layouts=mono,apad=whole_len={samples},atrim=end_sample={samples},asetpts=N/SR/TB'
-    ff('-i',source,'-vn','-af',norm+','+lock,'-c:a','pcm_s16le','-ar',HZ,'-ac',1,dest)
-    after=loudness(dest,target=-16)
-    require(-17<=float(after['input_i'])<=-15,'Dialogue loudness matching failed')
-    return after
+    codec=['-c:a','libmp3lame','-ar','44100','-ac','1'] if dest.suffix.lower()=='.mp3' else ['-c:a','pcm_s16le','-ar',str(HZ),'-ac','1']
+    fallback='loudnorm=I=-16:TP=-1.5:LRA=11'
+    filters=[]
+    try:
+        measured=loudness(source,target=-16)
+        require(all(math.isfinite(float(measured[k])) for k in ('input_i','input_tp','input_lra','input_thresh','target_offset')),'Nonfinite dialogue measurements')
+        filters.append(('two-pass',('loudnorm=I=-16:TP=-1.0:LRA=7:linear=true:measured_I={input_i}:measured_TP={input_tp}:'
+                     'measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}').format(**measured)))
+    except (StudioError,ValueError,KeyError) as exc:
+        print(f'Dialogue two-pass analysis failed; using single-pass: {str(exc)[-1800:]}',flush=True)
+    filters.extend([('single-pass',fallback),
+                    ('compressed single-pass','acompressor=threshold=-20dB:ratio=8:attack=0.1:release=120,'+fallback),
+                    ('short-peak recovery','acompressor=threshold=-35dB:ratio=20:attack=0.01:release=10,'+fallback)])
+    for label,graph in filters:
+        fd,name=tempfile.mkstemp(prefix='.dialogue-',suffix=dest.suffix,dir=dest.parent)
+        os.close(fd)
+        temporary=Path(name)
+        try:
+            ff('-i',source,'-vn','-af',graph+','+lock,*codec,temporary)
+            after=loudness(temporary,target=-16)
+            if -17<=float(after['input_i'])<=-15:
+                os.replace(temporary,dest)
+                return after
+            print(f'Dialogue {label} measured {after["input_i"]} LUFS; retrying target -16 LUFS',flush=True)
+        except (StudioError,ValueError,KeyError) as exc:
+            # studio_common.ff includes the sanitized final 1800 characters of FFmpeg stderr.
+            print(f'Dialogue {label} failed; FFmpeg stderr tail: {str(exc)[-1800:]}',flush=True)
+        finally:
+            temporary.unlink(missing_ok=True)
+    raise StudioError('Dialogue loudness matching failed after two-pass and single-pass recovery')
 
 
 class AudioEngine:
-    def __init__(self,cache,registry,fixture=False):
+    def __init__(self,cache,registry,fixture=False,sfx_cache_root=None):
         self.cache=cache;self.registry=registry;self.fixture=fixture
+        self.sfx_cache_root=Path(sfx_cache_root) if sfx_cache_root is not None else ROOT/'assets/sfx_cache'
 
     def synthesize(self,route,body,path,music=False):
         key=input_hash([route,body,'mp3_44100_128'])
@@ -143,7 +172,7 @@ class AudioEngine:
 
     def cached_effect(self, body, path):
         """Reuse disk foley before considering a billable sound-generation request."""
-        shared=SFXCache(ROOT/'assets/sfx_cache',self.cache.root/'sfx_cache')
+        shared=SFXCache(self.sfx_cache_root,self.cache.root/'sfx_cache')
         stage_key=input_hash(['sound-generation',body,'mp3_44100_128'])
         old=self.cache.lookup(path,stage_key)
         if old:
