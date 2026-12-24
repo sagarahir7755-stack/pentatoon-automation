@@ -44,6 +44,54 @@ on:
         required: true
         default: false
 
+  workflow_call:
+    inputs:
+      manifest_path:
+        description: Committed Omni manifest
+        type: string
+        default: reels/omni_smoke.json
+        required: true
+      run_mode:
+        description: Offline check, one approved clip or approved reel
+        type: string
+        default: dry_run
+        required: true
+      test_scene_id:
+        description: Scene number for single_scene_test only
+        type: string
+        default: '1'
+      resolution:
+        description: Native Omni resolution (720p or 1080p)
+        type: string
+        default: 720p
+      resume_run_id:
+        description: Prior manual Omni run ID
+        type: string
+        required: false
+        default: ''
+      regenerate_scenes:
+        description: Comma-separated repairs and linked successors
+        type: string
+        required: false
+        default: ''
+      max_cost_usd:
+        description: Estimated spend cap including replacements
+        type: string
+        required: true
+        default: '4.50'
+      approve_paid:
+        description: Approve generation and Telegram delivery
+        type: boolean
+        required: true
+        default: false
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+      TELEGRAM_TOKEN:
+        required: false
+      TELEGRAM_CHAT_ID:
+        required: false
+
 permissions:
   contents: read
   actions: read

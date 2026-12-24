@@ -1,0 +1,39 @@
+name: PentaToon Omni — Preflight (No Paid Calls)
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Committed Omni manifest
+        type: string
+        required: true
+        default: reels/omni_smoke.json
+      resolution:
+        description: Native Omni resolution
+        type: choice
+        options: [720p, 1080p]
+        required: true
+        default: 720p
+      max_cost_usd:
+        description: Hard estimated USD cost cap
+        type: string
+        required: true
+        default: '4.50'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    uses: ./.github/workflows/pentatoon_omni_core.yml
+    with:
+      manifest_path: ${{ inputs.manifest_path }}
+      run_mode: dry_run
+      test_scene_id: '1'
+      resolution: ${{ inputs.resolution }}
+      resume_run_id: ''
+      regenerate_scenes: ''
+      max_cost_usd: ${{ inputs.max_cost_usd }}
+      approve_paid: false
+    secrets: inherit

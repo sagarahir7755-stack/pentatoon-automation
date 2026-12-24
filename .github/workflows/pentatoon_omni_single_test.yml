@@ -1,0 +1,49 @@
+name: PentaToon Omni — Single-Scene Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Committed Omni manifest
+        type: string
+        required: true
+        default: reels/omni_smoke.json
+      resolution:
+        description: Native Omni resolution
+        type: choice
+        options: [720p, 1080p]
+        required: true
+        default: 720p
+      test_scene_id:
+        description: Scene number for paid single-scene test
+        type: string
+        required: true
+        default: '1'
+      max_cost_usd:
+        description: Hard estimated USD cost cap
+        type: string
+        required: true
+        default: '4.50'
+      approve_paid:
+        description: Explicit permission to use the paid Google API
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    uses: ./.github/workflows/pentatoon_omni_core.yml
+    with:
+      manifest_path: ${{ inputs.manifest_path }}
+      run_mode: single_scene_test
+      test_scene_id: ${{ inputs.test_scene_id }}
+      resolution: ${{ inputs.resolution }}
+      resume_run_id: ''
+      regenerate_scenes: ''
+      max_cost_usd: ${{ inputs.max_cost_usd }}
+      approve_paid: ${{ inputs.approve_paid }}
+    secrets: inherit

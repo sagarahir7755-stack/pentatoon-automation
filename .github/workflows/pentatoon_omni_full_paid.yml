@@ -1,0 +1,54 @@
+name: PentaToon Omni — Full Paid Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Committed Omni manifest
+        type: string
+        required: true
+        default: reels/omni_smoke.json
+      resolution:
+        description: Native Omni resolution
+        type: choice
+        options: [720p, 1080p]
+        required: true
+        default: 720p
+      resume_run_id:
+        description: Prior Omni workflow Run ID for recovery
+        type: string
+        required: false
+        default: ''
+      regenerate_scenes:
+        description: Comma-separated scene numbers to regenerate
+        type: string
+        required: false
+        default: ''
+      max_cost_usd:
+        description: Hard estimated USD cost cap
+        type: string
+        required: true
+        default: '4.50'
+      approve_paid:
+        description: Explicit permission to use the paid Google API
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    uses: ./.github/workflows/pentatoon_omni_core.yml
+    with:
+      manifest_path: ${{ inputs.manifest_path }}
+      run_mode: full_paid
+      test_scene_id: '1'
+      resolution: ${{ inputs.resolution }}
+      resume_run_id: ${{ inputs.resume_run_id }}
+      regenerate_scenes: ${{ inputs.regenerate_scenes }}
+      max_cost_usd: ${{ inputs.max_cost_usd }}
+      approve_paid: ${{ inputs.approve_paid }}
+    secrets: inherit

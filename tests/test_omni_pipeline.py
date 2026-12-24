@@ -125,8 +125,15 @@ class TestRun(unittest.TestCase):
         text = (ROOT / ".github/workflows/pentatoon_omni_core.yml").read_text()
         workflow = yaml.safe_load(text)
         events = workflow.get("on", workflow.get(True))
-        self.assertEqual(list(events), ["workflow_dispatch"])
+        self.assertEqual(set(events), {"workflow_dispatch", "workflow_call"})
+        reusable = events["workflow_call"]
         inputs = events["workflow_dispatch"]["inputs"]
+        self.assertEqual(set(reusable["inputs"]), set(inputs))
+        for key, item in inputs.items():
+            called = reusable["inputs"][key]
+            self.assertEqual(called["default"], item["default"])
+            self.assertEqual(called["type"], "string" if item["type"] == "choice" else item["type"])
+        self.assertEqual(set(reusable["secrets"]), {"GEMINI_API_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"})
         self.assertEqual({k: v.get("default") for k, v in inputs.items()},
                          dict(manifest_path=engine.SAMPLE, run_mode="dry_run", approve_paid=False,
                               max_cost_usd="4.50", test_scene_id="1", resolution="720p",
@@ -139,6 +146,44 @@ class TestRun(unittest.TestCase):
             self.assertNotIn(key, text)
             for path in (ROOT / "core").glob("*omni*.py"):
                 self.assertNotIn(key, path.read_text())
+
+    def test_three_manual_wrappers_are_safe_and_thin(self):
+        cases = {
+            "pentatoon_omni_preflight.yml": ("dry_run", {"manifest_path", "resolution", "max_cost_usd"}),
+            "pentatoon_omni_single_test.yml": ("single_scene_test", {"manifest_path", "test_scene_id", "resolution", "max_cost_usd", "approve_paid"}),
+            "pentatoon_omni_full_paid.yml": ("full_paid", {"manifest_path", "resolution", "resume_run_id", "regenerate_scenes", "max_cost_usd", "approve_paid"}),
+        }
+        for filename, (mode, required_inputs) in cases.items():
+            with self.subTest(filename=filename):
+                workflow = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text())
+                events = workflow.get("on", workflow.get(True))
+                self.assertEqual(list(events), ["workflow_dispatch"])
+                inputs = events["workflow_dispatch"]["inputs"]
+                self.assertEqual(set(inputs), required_inputs)
+                self.assertEqual(inputs["manifest_path"]["default"], "reels/omni_smoke.json")
+                self.assertEqual(inputs["resolution"]["default"], "720p")
+                self.assertEqual(inputs["max_cost_usd"]["default"], "4.50")
+                job = workflow["jobs"]["run"]
+                self.assertEqual(job["uses"], "./.github/workflows/pentatoon_omni_core.yml")
+                self.assertEqual(job["secrets"], "inherit")
+                self.assertEqual(job["with"]["run_mode"], mode)
+                self.assertEqual(job["with"]["manifest_path"], "${{ inputs.manifest_path }}")
+                self.assertEqual(job["with"]["resolution"], "${{ inputs.resolution }}")
+                self.assertEqual(job["with"]["max_cost_usd"], "${{ inputs.max_cost_usd }}")
+                self.assertEqual(workflow["permissions"], {"contents": "read", "actions": "read"})
+                if mode == "dry_run":
+                    self.assertIs(job["with"]["approve_paid"], False)
+                else:
+                    self.assertIs(inputs["approve_paid"]["default"], False)
+                    self.assertEqual(inputs["approve_paid"]["type"], "boolean")
+                    self.assertEqual(job["with"]["approve_paid"], "${{ inputs.approve_paid }}")
+                if mode == "single_scene_test":
+                    self.assertEqual(inputs["test_scene_id"]["default"], "1")
+                    self.assertEqual(job["with"]["test_scene_id"], "${{ inputs.test_scene_id }}")
+                if mode == "full_paid":
+                    for key in ("resume_run_id", "regenerate_scenes"):
+                        self.assertEqual(inputs[key]["default"], "")
+                        self.assertEqual(job["with"][key], "${{ inputs." + key + " }}")
 
     def test_full_dry_run_and_single_scope_do_not_open_network(self):
         with patch("socket.socket.connect", side_effect=AssertionError("Network disabled")), \
