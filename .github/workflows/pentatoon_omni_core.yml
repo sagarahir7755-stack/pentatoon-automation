@@ -102,7 +102,17 @@ concurrency:
 
 jobs:
   production:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'sagarahir7755-stack/pentatoon-automation' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' &&
+      (
+        github.workflow_ref == 'sagarahir7755-stack/pentatoon-automation/.github/workflows/pentatoon_omni_core.yml@refs/heads/main' ||
+        (github.workflow_ref == 'sagarahir7755-stack/pentatoon-automation/.github/workflows/pentatoon_omni_preflight.yml@refs/heads/main' && inputs.run_mode == 'dry_run') ||
+        (github.workflow_ref == 'sagarahir7755-stack/pentatoon-automation/.github/workflows/pentatoon_omni_single_test.yml@refs/heads/main' && inputs.run_mode == 'single_scene_test') ||
+        (github.workflow_ref == 'sagarahir7755-stack/pentatoon-automation/.github/workflows/pentatoon_omni_full_paid.yml@refs/heads/main' && inputs.run_mode == 'full_paid')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 350
     defaults:

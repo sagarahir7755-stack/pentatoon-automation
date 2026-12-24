@@ -185,6 +185,76 @@ class TestRun(unittest.TestCase):
                         self.assertEqual(inputs[key]["default"], "")
                         self.assertEqual(job["with"][key], "${{ inputs." + key + " }}")
 
+    def test_paid_workflow_caller_whitelist_and_fail_closed(self):
+        base = dict(
+            APPROVE_PAID="true", GITHUB_ACTIONS="true", GITHUB_EVENT_NAME="workflow_dispatch",
+            GITHUB_REPOSITORY=engine.REPO, GITHUB_REF="refs/heads/main",
+            GITHUB_RUN_ATTEMPT="1", GEMINI_API_KEY="offline-only",
+            TELEGRAM_TOKEN="offline-only", TELEGRAM_CHAT_ID="11")
+        refs = {
+            "core": engine.WORKFLOW,
+            "preflight": engine.REPO + "/.github/workflows/pentatoon_omni_preflight.yml@refs/heads/main",
+            "single": engine.REPO + "/.github/workflows/pentatoon_omni_single_test.yml@refs/heads/main",
+            "full": engine.REPO + "/.github/workflows/pentatoon_omni_full_paid.yml@refs/heads/main",
+        }
+        allowed = {
+            "core": ("single_scene_test", "full_paid"),
+            "preflight": (),
+            "single": ("single_scene_test",),
+            "full": ("full_paid",),
+        }
+        self.assertEqual(set(engine.PAID_WORKFLOW_MODES), set(refs.values()))
+        # Positive approvals are mocked without touching the provider.
+        with patch.object(engine.omni_client, "generate_clip") as generate:
+            for name, ref in refs.items():
+                for mode in ("single_scene_test", "full_paid"):
+                    env = dict(base, GITHUB_WORKFLOW_REF=ref, RUN_MODE=mode)
+                    args = engine.parse_args(["--run-mode", mode, "--approve-paid"])
+                    with self.subTest(workflow=name, mode=mode), patch.dict(os.environ, env, clear=True):
+                        if mode in allowed[name]:
+                            engine.authorize(args)
+                        else:
+                            with self.assertRaises(StudioError):
+                                engine.authorize(args)
+            # Reject unknown callers, non-dispatch origins and missing approval.
+            safe = dict(base, GITHUB_WORKFLOW_REF=refs["single"], RUN_MODE="single_scene_test")
+            cases = [
+                {"GITHUB_WORKFLOW_REF": engine.REPO + "/.github/workflows/unknown.yml@refs/heads/main"},
+                {"GITHUB_WORKFLOW_REF": refs["single"].replace("@refs/heads/main", "@refs/heads/other")},
+                {"GITHUB_WORKFLOW_REF": refs["single"].replace(engine.REPO, "another/repository")},
+                {"GITHUB_WORKFLOW_REF": ""},
+                *({"GITHUB_EVENT_NAME": event} for event in ("push", "schedule", "pull_request", "workflow_call")),
+                {"GITHUB_REPOSITORY": "another/repository"},
+                {"GITHUB_REF": "refs/heads/other"},
+                {"GITHUB_RUN_ATTEMPT": "2"},
+                {"GITHUB_ACTIONS": "false"},
+                {"APPROVE_PAID": "false"},
+                {"RUN_MODE": "full_paid"},
+            ]
+            args = engine.parse_args(["--run-mode", "single_scene_test", "--approve-paid"])
+            for delta in cases:
+                with self.subTest(denied=delta), patch.dict(os.environ, dict(safe, **delta), clear=True):
+                    with self.assertRaises(StudioError):
+                        engine.authorize(args)
+            with patch.dict(os.environ, safe, clear=True):
+                with self.assertRaises(StudioError):
+                    engine.authorize(engine.parse_args(["--run-mode", "single_scene_test"]))
+            generate.assert_not_called()
+
+    def test_reusable_job_guard_checks_manual_origins_and_modes(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/pentatoon_omni_core.yml").read_text())
+        condition = workflow["jobs"]["production"]["if"]
+        for required in ("github.event_name == 'workflow_dispatch'", "github.ref == 'refs/heads/main'",
+                         "github.run_attempt == '1'", "github.repository == '" + engine.REPO + "'"):
+            self.assertIn(required, condition)
+        for name in ("pentatoon_omni_core.yml", "pentatoon_omni_preflight.yml",
+                     "pentatoon_omni_single_test.yml", "pentatoon_omni_full_paid.yml"):
+            self.assertIn(engine.REPO + "/.github/workflows/" + name + "@refs/heads/main", condition)
+        for mode in ("dry_run", "single_scene_test", "full_paid"):
+            self.assertIn("inputs.run_mode == '" + mode + "'", condition)
+        self.assertIn("&&", condition)
+        self.assertNotIn("github.event_name == 'workflow_call'", condition)
+
     def test_full_dry_run_and_single_scope_do_not_open_network(self):
         with patch("socket.socket.connect", side_effect=AssertionError("Network disabled")), \
              patch.object(engine.omni_client, "generate_clip") as provider, patch.object(engine, "deliver") as send:

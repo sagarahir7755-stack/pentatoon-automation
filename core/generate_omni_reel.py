@@ -26,6 +26,13 @@ from core.studio_common import ROOT, StudioError, project_path, read_json, requi
 RULES_BLOB = "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1"
 REPO = "sagarahir7755-stack/pentatoon-automation"
 WORKFLOW = REPO + "/.github/workflows/pentatoon_omni_core.yml@refs/heads/main"
+# Exact manual caller identities. Preflight is intentionally never paid.
+PAID_WORKFLOW_MODES = {
+    WORKFLOW: ("single_scene_test", "full_paid"),
+    REPO + "/.github/workflows/pentatoon_omni_preflight.yml@refs/heads/main": (),
+    REPO + "/.github/workflows/pentatoon_omni_single_test.yml@refs/heads/main": ("single_scene_test",),
+    REPO + "/.github/workflows/pentatoon_omni_full_paid.yml@refs/heads/main": ("full_paid",),
+}
 BUILD = ROOT / "build/omni"
 SAMPLE = "reels/omni_smoke.json"
 # Standard output rates rounded up, plus a per-request input/thinking allowance.
@@ -78,11 +85,13 @@ def select_ids(args, scenes):
 
 
 def authorize(args):
+    caller = os.getenv("GITHUB_WORKFLOW_REF", "")
     require(args.approve_paid and os.getenv("APPROVE_PAID") == "true"
             and os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
-            and os.getenv("GITHUB_WORKFLOW_REF") == WORKFLOW and os.getenv("GITHUB_REPOSITORY") == REPO
+            and caller in PAID_WORKFLOW_MODES and os.getenv("GITHUB_REPOSITORY") == REPO
             and os.getenv("GITHUB_REF") == "refs/heads/main" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
-            and os.getenv("RUN_MODE") == args.run_mode and args.run_mode in ("single_scene_test", "full_paid"),
+            and os.getenv("RUN_MODE") == args.run_mode
+            and args.run_mode in PAID_WORKFLOW_MODES.get(caller, ()),
             "Paid mode requires explicit approval in a fresh manual main workflow")
     require(all(os.getenv(k, "").strip() for k in ("GEMINI_API_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID")),
             "Missing Gemini or Telegram credentials")
