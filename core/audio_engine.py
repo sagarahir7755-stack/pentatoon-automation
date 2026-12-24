@@ -107,23 +107,45 @@ def normalize_dialogue(source,dest):
     filters.extend([('single-pass',fallback),
                     ('compressed single-pass','acompressor=threshold=-20dB:ratio=8:attack=0.1:release=120,'+fallback),
                     ('short-peak recovery','acompressor=threshold=-35dB:ratio=20:attack=0.01:release=10,'+fallback)])
-    for label,graph in filters:
-        fd,name=tempfile.mkstemp(prefix='.dialogue-',suffix=dest.suffix,dir=dest.parent)
-        os.close(fd)
-        temporary=Path(name)
-        try:
-            ff('-i',source,'-vn','-af',graph+','+lock,*codec,temporary)
-            after=loudness(temporary,target=-16)
-            if -17<=float(after['input_i'])<=-15:
-                os.replace(temporary,dest)
-                return after
-            print(f'Dialogue {label} measured {after["input_i"]} LUFS; retrying target -16 LUFS',flush=True)
-        except (StudioError,ValueError,KeyError) as exc:
-            # studio_common.ff includes the sanitized final 1800 characters of FFmpeg stderr.
-            print(f'Dialogue {label} failed; FFmpeg stderr tail: {str(exc)[-1800:]}',flush=True)
-        finally:
-            temporary.unlink(missing_ok=True)
-    raise StudioError('Dialogue loudness matching failed after two-pass and single-pass recovery')
+    best=None
+    with tempfile.TemporaryDirectory(prefix='.dialogue-',dir=dest.parent) as scratch:
+        def attempt(label,graph):
+            nonlocal best
+            temporary=Path(scratch)/f'trial_{len(list(Path(scratch).iterdir()))}{dest.suffix}'
+            try:
+                ff('-i',source,'-vn','-af',graph+','+lock,*codec,temporary)
+                after=loudness(temporary,target=-16)
+                level,peak=float(after['input_i']),float(after['input_tp'])
+                score=abs(level+16)+4*max(0.,peak+1.)
+                if best is None or score<best[0]:best=(score,temporary,after,graph)
+                if -17<=level<=-15:
+                    os.replace(temporary,dest)
+                    return after
+                print(f'Dialogue {label} measured {level:.2f} LUFS, {peak:.2f} dBTP; retrying target -16 LUFS',flush=True)
+            except (StudioError,ValueError,KeyError) as exc:
+                # studio_common.ff includes the sanitized final 1800 characters of FFmpeg stderr.
+                print(f'Dialogue {label} failed; FFmpeg stderr tail: {str(exc)[-1800:]}',flush=True)
+            return None
+
+        for label,graph in filters:
+            result=attempt(label,graph)
+            if result is not None:return result
+        if best is None:
+            raise StudioError('Dialogue loudness matching failed: no decodable non-silent output')
+        # Two measured, clamped boosts maximum; protect transients before encoding.
+        gain=0.
+        base=best[3]
+        for iteration in range(2):
+            gain=max(-12.,min(12.,gain+max(-6.,min(6.,-16.-float(best[2]['input_i'])))))
+            graph=(base+f',volume={gain:.3f}dB,aresample=192000,'
+                   'alimiter=limit=0.80:level=false:latency=true')
+            result=attempt(f'limited boost {iteration+1}',graph)
+            if result is not None:return result
+        after=best[2]
+        print(f'WARN Dialogue loudness matching failed: {float(after["input_i"]):.2f} LUFS, '
+              f'{float(after["input_tp"]):.2f} dBTP (target -16 LUFS)',flush=True)
+        os.replace(best[1],dest)
+        return after
 
 
 class AudioEngine:

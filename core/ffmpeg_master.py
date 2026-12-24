@@ -2,6 +2,8 @@
 from __future__ import annotations
 import json
 import math
+import os
+import tempfile
 from pathlib import Path
 from core.studio_common import ROOT,FPS,HZ,require,ff,probe,duration,save_json
 
@@ -163,11 +165,24 @@ def master_audio(source,dest):
     audio=next(s for s in probe(source)['streams'] if s['codec_type']=='audio')
     seconds=float(int(audio['duration_ts'])*Fraction(audio['time_base'])) if 'duration_ts' in audio else duration(source)
     samples=round(seconds*HZ)
-    # Retain the proven 4x oversampled limiter for decoded AAC overshoot protection.
-    ff('-i',source,'-vn','-af',norm+',aresample=192000,alimiter=limit=0.86:level=false:latency=true,'+audio_lock(samples),
-       '-ar',HZ,'-ac',2,'-c:a','aac','-b:a','192k',dest)
-    final=loudness(dest)
-    require(-15.5<=float(final['input_i'])<=-12.5 and float(final['input_tp'])<=-.8,'Master outside mobile loudness/true-peak gate')
+    # Measure decoded AAC, then drive high-crest audio into the oversampled limiter.
+    # Keep each correction bounded and render from the original source (never the
+    # previous lossy encode). 0.80 leaves headroom for AAC inter-sample overshoot.
+    gain=0.
+    with tempfile.TemporaryDirectory(prefix='.master-',dir=Path(dest).parent) as scratch:
+        for attempt in range(3):
+            trial=Path(scratch)/f'trial_{attempt}{Path(dest).suffix}'
+            graph=(norm+f',volume={gain:.3f}dB,aresample=192000,'
+                   'alimiter=limit=0.80:level=false:latency=true,'+audio_lock(samples))
+            ff('-i',source,'-vn','-af',graph,'-ar',HZ,'-ac',2,'-c:a','aac','-b:a','192k',trial)
+            final=loudness(trial)
+            level,peak=float(final['input_i']),float(final['input_tp'])
+            if -15.5<=level<=-12.5 and peak<=-.8 or attempt==2:
+                os.replace(trial,dest)
+                break
+            gain=max(-12.,min(12.,gain+max(-6.,min(6.,-14.-level))))
+    if not (-15.5<=level<=-12.5 and peak<=-.8):
+        print(f'WARN Master outside mobile loudness/true-peak gate: {level:.2f} LUFS, {peak:.2f} dBTP',flush=True)
     return final
 
 

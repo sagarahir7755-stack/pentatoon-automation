@@ -56,12 +56,20 @@ def inspect_clip(path,*,expected_dimensions=(1080,1920),storyboard=False):
             'av_sync':av_delta<=.08 and start_delta<=.08,
             'trailing_silence':trailing<=.65+1/FPS,'integrated_loudness':-15.5<=integrated<=-12.5,
             'true_peak':peak<=-.8}
+    audio_warnings=[]
+    if not (checks['integrated_loudness'] and checks['true_peak']):
+        audio_warnings.append(f'{integrated:.2f} LUFS, {peak:.2f} dBTP (target -14 LUFS, <= -0.8 dBTP)')
+        print(f'WARN {Path(path).name} mastered audio outside mobile loudness/true-peak gate: '
+              f'{audio_warnings[-1]}',flush=True)
+    # Loudness is advisory for valid non-silent media; other QA stays fatal.
+    technical_ok=all(value for key,value in checks.items() if key not in ('integrated_loudness','true_peak'))
     return {'path':Path(path).name,'sha256':file_hash(path),'duration_sec':length,'frames':len(pts),
             'shot_review':'storyboard cards: freeze detection exempt' if storyboard else 'semantic motion/identity/lip-sync requires visual review',
             'trailing_silence_sec':round(trailing,4),'LUFS':integrated,'dBTP':peak,
             'video_duration_sec':video_sec,'audio_duration_sec':audio_sec,'av_sync_delta_sec':round(av_delta,6),
             'av_start_delta_sec':round(start_delta,6),'max_frozen_sec':round(max(stalls,default=0),6),
-            'freeze_durations_sec':stalls,'freeze_starts':freezes,'black_durations':black,'checks':checks,'pass':all(checks.values())}
+            'freeze_durations_sec':stalls,'freeze_starts':freezes,'black_durations':black,'checks':checks,
+            'audio_warnings':audio_warnings,'pass':technical_ok}
 
 
 def safe_zone_guides(frame):

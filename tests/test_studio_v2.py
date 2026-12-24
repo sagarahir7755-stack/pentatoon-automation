@@ -21,7 +21,7 @@ from core.cache_manager import SceneCache,scene_input_hash,SFXCache
 from core.seedance_client import FalClient,route,add_continuity
 from core.ffmpeg_master import (scene_audio,pace_scene,finish_scene,build_audio_graph,freeze_gain,
                                camera_filters,finish_reel,storyboard_card,storyboard_video,ambience_bed,
-                               cinema_filters,join_fades,loudness)
+                               cinema_filters,join_fades,loudness,master_audio)
 from core.qa_gate import inspect_clip,contact_sheet,run_qa,safe_zone_guides,freeze_spans
 
 REGISTRY=read_json(ROOT/'config/voices.json')
@@ -583,6 +583,41 @@ class FFmpegTests(unittest.TestCase):
         self.assertEqual(next(s for s in probe(dest)['streams'] if s['codec_type']=='audio')['codec_name'],'mp3')
         self.assertTrue(dest.stat().st_size>1000)
         self.assertFalse(list(self.root.glob('.dialogue-*')))
+
+    def test_spiky_dialogue_warns_with_measured_levels_when_recovery_is_limited(self):
+        source=self.root/'spiky_dialogue.mp3';dest=self.root/'spiky_dialogue_matched.wav'
+        ff('-f','lavfi','-i','sine=frequency=510:sample_rate=44100:duration=1.5',
+           '-af',"volume=0.01,volume=100:enable='between(t,0.7,0.72)'",
+           '-ar','44100','-c:a','libmp3lame',source)
+        with patch('builtins.print') as log:measured=normalize_dialogue(source,dest)
+        self.assertGreater(dest.stat().st_size,1000)
+        message=' '.join(str(call.args[0]) for call in log.call_args_list)
+        self.assertIn('WARN Dialogue loudness matching failed:',message)
+        self.assertIn(f'{float(measured["input_i"]):.2f} LUFS',message)
+        self.assertIn(f'{float(measured["input_tp"]):.2f} dBTP',message)
+
+    def test_quiet_peak_limited_master_boost_and_audio_only_qa_warning(self):
+        source=self.root/'quiet_master_source.wav';dest=self.root/'quiet_master.m4a'
+        ff('-f','lavfi','-i','sine=frequency=210:sample_rate=48000:duration=2.8',
+           '-af',"volume=0.04,volume=80:enable='between(t,1.0,1.04)'",'-ac',2,source)
+        self.assertLess(float(loudness(source)['input_i']),-20)
+        matched=master_audio(source,dest)
+        self.assertTrue(-15.5<=float(matched['input_i'])<=-12.5)
+        self.assertLessEqual(float(matched['input_tp']),-.8)
+        quiet_video=self.root/'quiet_audio_qa.mp4'
+        ff('-f','lavfi','-i','testsrc2=s=360x640:r=30:d=1.6',
+           '-f','lavfi','-i','sine=frequency=510:sample_rate=48000:duration=1.6',
+           '-af','volume=0.04','-c:v','libx264','-preset','ultrafast','-threads',2,
+           '-c:a','aac',quiet_video)
+        with patch('builtins.print') as log:report=inspect_clip(quiet_video,expected_dimensions=(360,640))
+        self.assertFalse(report['checks']['integrated_loudness'])
+        self.assertTrue(report['pass'])
+        self.assertTrue(all(value for key,value in report['checks'].items()
+                            if key not in ('integrated_loudness','true_peak')))
+        message=' '.join(str(call.args[0]) for call in log.call_args_list)
+        self.assertIn('WARN',message)
+        self.assertIn(f'{report["LUFS"]:.2f} LUFS',message)
+        self.assertIn(f'{report["dBTP"]:.2f} dBTP',message)
 
     def test_superglue_audio_preview_real_ffmpeg_end_to_end(self):
         """Only ElevenLabs I/O is replaced; all FFmpeg, cards, mixing and QA run."""
