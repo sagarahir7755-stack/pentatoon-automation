@@ -52,7 +52,7 @@ def compile_seedance_prompt(scene, image_urls, references, timing=None):
         slots.append(f'Reference {i} = @Image{i} = {label}.')
     require(bound == scene['cast'] and sum(r['role']=='background' for r in references) == 1, 'Missing, reordered or duplicate character/background references')
     parts = ['REFERENCE SLOT BINDING (exact submitted image_urls order):', *slots,
-             f'EXACTLY {len(bound)} 3D cartoon characters in frame; ZERO extra people, ZERO bystanders, ZERO police/guards/crowds, ZERO extra disembodied hands.',
+             f'EXACTLY {len(bound)} 3D cartoon characters in frame; ZERO extra people, ZERO bystanders/crowds, ZERO extra disembodied hands.',
              WORLD_LOCK, 'REEL-WIDE LIGHTING LOCK: '+scene.get('lighting_lock',DEFAULT_LIGHTING)+'.',
              camera_direction(scene), motion_direction(scene), scene['visual_prompt']]
     for key in bound:

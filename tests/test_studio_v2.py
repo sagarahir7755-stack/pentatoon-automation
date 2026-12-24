@@ -118,6 +118,132 @@ class GrammarTests(unittest.TestCase):
         self.assertNotIn('never-log-me',message);self.assertNotIn('https://',message);self.assertNotIn('Authorization',message)
 
 
+class ExtendedReelTests(unittest.TestCase):
+    def reel(self):
+        return read_json(ROOT/'reels/superglue_shahi_kursi.json')
+
+    def test_extended_flag_preserves_short_defaults_and_caps(self):
+        from core.script_validator import reel_limits
+        self.assertEqual(reel_limits(RAW), ([4, 8], [18, 35]))
+        self.assertEqual(reel_limits({'extended_reel': True}), ([4, 16], [18, 75]))
+        reel=self.reel()
+        result,_=validate_script(reel,NAMES)
+        self.assertEqual(len(result['scenes']),15)
+        for flag in (False, 'true', 1, None):
+            m=deepcopy(reel);m['extended_reel']=flag
+            with self.subTest(flag=flag),self.assertRaises(StudioError):validate_script(m,NAMES)
+        for mutate in (lambda m:m.update(target_duration_sec=75.01),
+                       lambda m:m.update(scenes=m['scenes']+[m['scenes'][0]]*2),
+                       lambda m:[s.update(target_duration_sec=8) for s in m['scenes'] if s['speaker']]):
+            m=deepcopy(reel);mutate(m)
+            with self.assertRaises(StudioError):validate_script(m,NAMES)
+
+    def test_extended_accepts_sixteen_scenes_and_checks_measured_limit(self):
+        from core.studio_runner import assemble
+        m=deepcopy(RAW);m['extended_reel']=True
+        m['scenes']=[deepcopy(s) for s in RAW['scenes'][:4]+[RAW['scenes'][1]]*10+RAW['scenes'][-2:]]
+        for i,s in enumerate(m['scenes'],1):
+            s.update(scene_id=i,background_crop_mode='crop_a' if i%2 else 'crop_b')
+        m['target_duration_sec']=sum(s['target_duration_sec'] for s in m['scenes'])
+        result,_=validate_script(m,NAMES)
+        self.assertEqual(len(result['scenes']),16)
+        # Abort before music/video if measured speech overruns the extended cap.
+        with tempfile.TemporaryDirectory() as tmp,patch('core.studio_runner.AudioEngine') as engine,patch('core.studio_runner.FalClient'):
+            engine.return_value.speech.return_value=(None,6.0)
+            engine.return_value.effects.return_value=[]
+            with self.assertRaisesRegex(StudioError,'Measured reel outside 18–75'):
+                assemble(validate_script(self.reel(),NAMES)[0],REGISTRY,Path(tmp),SceneCache(Path(tmp)),preview=True)
+            engine.return_value.music.assert_not_called()
+
+    def test_extended_keeps_cinema_and_language_guards(self):
+        for mutate in (lambda m:m['scenes'][0].update(allow_fourth_wall=True),
+                       lambda m:m['scenes'][0].update(visual_prompt='Too short'),
+                       lambda m:m['scenes'][0].update(tts_text='unmapped latin speech'),
+                       lambda m:m['scenes'][0].update(camera_fx=[]),
+                       lambda m:m['scenes'][0].update(shot_type='side_profile_track'),
+                       lambda m:m['scenes'][0].update(lighting_lock='changed lighting'),
+                       lambda m:m['scenes'][0].update(visual_prompt='A quoted spoken line "hello there" '+m['scenes'][0]['visual_prompt'])):
+            m=self.reel();mutate(m)
+            with self.assertRaises(StudioError):validate_script(m,NAMES)
+
+    def test_extended_chase_tag_requires_preceding_payoff(self):
+        m=self.reel();m['scenes'][-2]['archetype']='dialogue'
+        with self.assertRaisesRegex(StudioError,'payoff'):validate_script(m,NAMES)
+        m=self.reel();m['scenes'][-1]['loop_to_scene']=2
+        with self.assertRaisesRegex(StudioError,'loop_to_scene'):validate_script(m,NAMES)
+
+    def test_three_character_chase_stays_bounded(self):
+        m,_=validate_script(self.reel(),NAMES);scene=m['scenes'][-1]
+        for update in ({'pursuers':['romanbhau']},{'runner':'romanbhau'},
+                       {'speaker':'romanbhau'},{'target_duration_sec':3.3},
+                       {'shot_type':'medium_two_shot'},{'_extended_reel':False}):
+            s=deepcopy(scene);s.update(update)
+            with self.assertRaises(StudioError):validate_motion(s)
+        self.assertEqual(speed_for(scene),1.20)
+        self.assertIn('ZERO smiling',motion_direction(scene))
+
+    def test_solo_prop_slapstick_and_active_reveal_are_explicit(self):
+        for sid,field in ((9,'active_motion'),(13,'slapstick_mode'),(13,'contact_prop')):
+            m=self.reel();m['scenes'][sid-1].pop(field)
+            with self.assertRaises(StudioError):validate_script(m,NAMES)
+        m,_=validate_script(self.reel(),NAMES)
+        self.assertIn('One-character prop gag',motion_direction(m['scenes'][12]))
+        self.assertIn('CONTINUOUS ACTIVE PROP',motion_direction(m['scenes'][8]))
+
+    def test_reblocking_requires_prior_slots_and_same_camera_side(self):
+        for mutate in (lambda s:s.pop('blocking_transition'),
+                       lambda s:s['blocking_transition'].update(camera_side='opposite'),
+                       lambda s:s['blocking_transition'].update(from_positions={}),
+                       lambda s:s.update(continuity_from_prev=True)):
+            m=self.reel();mutate(m['scenes'][7])
+            with self.assertRaises(StudioError):validate_script(m,NAMES)
+
+    def test_five_distinct_locked_hindi_ids_and_aliases(self):
+        expected={'romanbhau':('Romanbhau','qDuRKMlYmrm8trt5QyBn'),
+                  'broklibadsha_old':('Broklibadsha_old','YkAJCVEzSQvG7K2YK9kx'),
+                  'solocholo':('Solocholo','3AMu7jxQuQa3oRvRqUmb'),
+                  'ortanwa':('Ortanwa','ZUHctP985w6rpaa1NEWz'),
+                  'tublestayar':('Tublestayar','7b9mYhmnp0y2qSH1fNbL')}
+        chosen=voice_quality_gate(self.reel()['scenes'],REGISTRY,allow_auto_voices=False)
+        self.assertEqual(set(chosen),set(expected))
+        self.assertEqual(len({r['voice_id'] for r in chosen.values()}),5)
+        for key,(alias,vid) in expected.items():
+            for selector in (key,alias):
+                row=resolve_voice(REGISTRY,selector)
+                self.assertEqual((row['voice_id'],row['language'],row['voice_lock']),(vid,'hi','manual'))
+                self.assertTrue(row['approved_for_hindi'])
+
+    def test_reel_delivery_uses_existing_public_name_contract(self):
+        from core.studio_runner import delivery_manifest
+        import telegram_delivery_v21 as telegram
+        m,_=validate_script(self.reel(),NAMES)
+        titles=telegram.minimal_titles(delivery_manifest(m,REGISTRY))
+        self.assertEqual(titles,m['telegram_titles'])
+        self.assertEqual(titles[0],m['title'])
+
+    def test_extended_routing_sfx_dedup_and_whip_cut(self):
+        m,_=validate_script(self.reel(),NAMES)
+        for s in m['scenes']:
+            self.assertEqual('/fast/' in route(s),s['scene_id'] in (10,15))
+        for sid in (9,12):
+            self.assertEqual(len(m['scenes'][sid-1]['resolved_sfx']),1)
+            self.assertTrue(m['scenes'][sid-1]['resolved_sfx'][0]['freeze_drop'])
+        self.assertIn({'type':'whip_cut'},m['scenes'][13]['camera_fx'])
+        s=deepcopy(m['scenes'][9]);s['video_tier']='standard'
+        with self.assertRaisesRegex(StudioError,'Conflicting'):route(s)
+
+    def test_old_resume_hashes_do_not_change_for_absent_extension_fields(self):
+        from core.studio_runner import scene_author_key
+        fields=('characters','background','background_crop_mode','screen_positions','speaker','dialogue','tts_text',
+                'visual_prompt','action_type','shot_type','emotion','voice_override','video_tier','lipsync_mode',
+                'continuity_from_prev','end_tail_sec','target_duration_sec','props','resolved_props','resolved_sfx','visual_beat','lighting_lock')
+        s=validated()['scenes'][0]
+        old=input_hash({k:s.get(k) for k in fields})
+        self.assertEqual(scene_author_key(s),old)
+        s['seedance_tier']='fast'
+        self.assertNotEqual(scene_author_key(s),old)
+
+
 class VoiceTimingTests(unittest.TestCase):
     def test_audio_locked_trim_math(self):
         s=validated()['scenes'][0];t=clip_timing(s,2.4)

@@ -2,5 +2,7 @@
   "samosa": {"aliases": ["samosa", "समोसा", "समोसे"], "geometry": "flat crispy triangular pyramid fried pastry with three crisp edges; NEVER round momo, dumpling or potli; retain its triangular silhouette after a scripted bite"},
   "laddoo": {"aliases": ["laddoo", "laddu", "लड्डू"], "geometry": "round bright orange-red sweet ball with grainy besan texture; never pastry, fruit or dumpling"},
   "steel_plate": {"aliases": ["steel plate", "steel_plate", "थाली"], "geometry": "shallow circular stainless-steel plate resting firmly in its owner's grip or solidly on dirt ground; NEVER floating or levitating; NEVER on unrequested picnic tables or stands"},
-  "jalebi": {"aliases": ["jalebi", "जलेबी"], "geometry": "flat golden-orange fried spiral with visible open loops; preserve spiral shape, never fruit or a round sweet ball"}
+  "jalebi": {"aliases": ["jalebi", "जलेबी"], "geometry": "flat golden-orange fried spiral with visible open loops; preserve spiral shape, never fruit or a round sweet ball"},
+  "shahi_kursi": {"aliases": ["shahi_kursi", "throne", "royal chair", "कुर्सी"], "geometry": "ornate solid carved golden-wood royal throne chair with bright crimson-red cushioned seat and tall backrest, consistent size across all scenes, resting solidly on flat dirt ground unless explicitly glued to character's back (never floating, never turning into a plastic stool or bench)"},
+  "superglue_dabba": {"aliases": ["superglue_dabba", "glue bottle", "glue", "ग्लू"], "geometry": "bright yellow plastic squeeze glue bottle with bold red pointed nozzle cap, held naturally in one 5-finger cartoon hand, dripping thick glossy white glue (zero readable text, zero gibberish labels)"}
 }

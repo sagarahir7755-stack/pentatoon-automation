@@ -36,14 +36,37 @@ def validate_camera(scene, previous=None, axis=None):
     require(set(sides) == set(cast) and len(set(sides.values())) == len(cast), 'Screen slots must bind each visible character once')
     allowed = {'LEFT', 'CENTER', 'RIGHT', 'FAR_LEFT', 'MID_LEFT', 'MID_RIGHT', 'FAR_RIGHT'}
     require(set(sides.values()) <= allowed, 'Unknown screen position')
+    if 'cast_order' in scene:
+        ranks = {'FAR_LEFT': 0, 'LEFT': 1, 'MID_LEFT': 2, 'CENTER': 3, 'MID_RIGHT': 4, 'RIGHT': 5, 'FAR_RIGHT': 6}
+        require(scene['cast_order'] == sorted(cast, key=lambda k: ranks[sides[k]]), 'Cast must be bound Left to Right')
     if axis is not None:
+        transition = scene.get('blocking_transition')
+        if transition:
+            changed = {k: axis[k] for k in cast if k in axis and axis[k] != sides[k]}
+            require(scene.get('_extended_reel') is True and previous and not scene.get('continuity_from_prev')
+                    and (set(cast) != set(previous['cast']) or previous.get('transition') == 'whip_cut')
+                    and isinstance(transition, dict) and changed
+                    and transition.get('from_positions') == changed
+                    and transition.get('to_positions') == {k: sides[k] for k in changed}
+                    and transition.get('camera_side') == 'same_side'
+                    and isinstance(transition.get('action'), str) and len(transition['action'].split()) >= 15,
+                    'Reblocking requires explicit prior/new slots and same-side staging across a cut')
+            from core.script_validator import assert_visual_only
+            assert_visual_only(transition['action'], scene)
+            axis.update(transition['to_positions'])
         for key, side in sides.items():
+            if scene.get('_extended_reel') is True and len(cast) == 1 and side == 'CENTER':
+                continue  # A single-person crop has no left/right partner axis.
             require(axis.setdefault(key, side) == side, '180-degree screen-axis reversal: ' + key)
     if previous:
         require(scene['background_crop_mode'] != previous['background_crop_mode'], 'Alternate crop_a / crop_b')
     require(scene['background_crop_mode'] in ('crop_a', 'crop_b'), 'Invalid background crop')
     if len(cast) > 2:
-        require(scene['action_type'] in ('dialogue', 'reaction'), 'GROUP_3_4 is dialogue/reaction only')
+        chase = (scene.get('_extended_reel') is True and len(cast) == 3
+                 and scene['action_type'] == 'chase' and not scene.get('speaker')
+                 and scene['shot_type'] == 'side_profile_track'
+                 and scene.get('chase_mode') == 'two_pursuers')
+        require(scene['action_type'] in ('dialogue', 'reaction') or chase, 'GROUP_3_4 is dialogue/reaction only outside explicit three-character chase')
     return SHOTS[scene['shot_type']]
 
 
@@ -51,6 +74,8 @@ def camera_direction(scene):
     slots = '; '.join(f'{scene["public_names"][k]} stays {v}' for k,v in scene['screen_positions'].items())
     text = SHOTS[scene['shot_type']] + ' ' + LENSES[scene['shot_type']] + '. ' + SAFE_FRAMING
     text += ' Keep the 180-degree axis. ' + slots + '. '
+    if scene.get('blocking_transition'):
+        text += 'EXPLICIT BLOCKING CHANGE BEFORE THIS CUT, camera remains on the same side: ' + scene['blocking_transition']['action'] + '. No identity swap or teleport inside the shot. '
     text += ('Crop A: wider road framing. ' if scene['background_crop_mode'] == 'crop_a' else 'Crop B: tighter tree-side framing. ')
     if len(scene['cast']) > 2:
         text += 'GROUP_3_4: staggered 9:16, no overlap, max-1 active speaker; equal adult crown-to-boot scale on the same dirt baseline. '

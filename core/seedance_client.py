@@ -16,7 +16,9 @@ MAX_IMAGES = 9
 
 
 def route(scene):
-    tier=scene.get('video_tier') or ('fast' if scene['action_type'] in ('chase','run','slapstick','reaction') else 'standard')
+    require(not (scene.get('seedance_tier') and scene.get('video_tier')) or
+            scene['seedance_tier'] == scene['video_tier'], 'Conflicting Seedance tiers')
+    tier=scene.get('seedance_tier') or scene.get('video_tier') or ('fast' if scene['action_type'] in ('chase','run','slapstick','reaction') else 'standard')
     require(tier in MODELS,'Invalid Seedance tier')
     configured=os.getenv('FAL_MODEL_ENDPOINT')
     require(not configured or configured in MODELS.values(),'Unverified FAL_MODEL_ENDPOINT')

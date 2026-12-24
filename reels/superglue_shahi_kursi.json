@@ -1,0 +1,809 @@
+{
+  "schema_version": 2,
+  "reel_id": "superglue_shahi_kursi",
+  "title": "Asli Don Kaun? Super-Glue Wali Shahi Kursi!",
+  "brand": "PentaToon",
+  "social_handle": "@pentatoon7",
+  "extended_reel": true,
+  "require_distinct_hindi_voices": true,
+  "mid_action_hook": true,
+  "target_duration_sec": 61.6,
+  "allow_fourth_wall": false,
+  "cinema_texture": true,
+  "cinema_finish": true,
+  "watermark": true,
+  "captions": false,
+  "lighting_lock": "warm vibrant late-afternoon Indian village golden sunlight, consistent soft directional shadows, cohesive Pixar-grade 3D color palette across all shots",
+  "hook_stinger_sfx": {
+    "sfx_prompt": "bright punchy comic brass pop stinger",
+    "duration_sec": 0.5,
+    "at_sec": 0.0
+  },
+  "bgm_config": {
+    "source": "repository",
+    "fallback": "bgm/cartoon_comedy_1.mp3"
+  },
+  "telegram_titles": [
+    "Asli Don Kaun? Super-Glue Wali Shahi Kursi!",
+    "Shahi Kursi Ka Chipku Badshah",
+    "Super Glue Ne Sabka Khel Palat Diya"
+  ],
+  "prop_locks": {
+    "shahi_kursi": "Exactly ONE ornate golden-wood throne with crimson seat and tall backrest. It rests on dirt through Scene 8; from Scene 9 onward the same entire chair is glued to Broklibadsha_old pants and moves only with his supported body. Never duplicate or morph. Show only when scripted.",
+    "superglue_dabba": "Exactly ONE yellow bottle with red pointed cap, held only by Tublestayar when explicitly visible. Thick white glue moves from this bottle to the red seat in Scene 5 and to Ortanwa shoes offscreen before Scene 12. Empty in Scenes 11 and 12; absent from other frames unless scripted. No labels."
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "archetype": "hook",
+      "shot_type": "establishing_wide",
+      "action_type": "dialogue",
+      "speaker": "broklibadsha_old",
+      "emotion": "angry",
+      "characters": [
+        "broklibadsha_old.png",
+        "romanbhau.png"
+      ],
+      "cast_order": [
+        "broklibadsha_old",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "broklibadsha_old": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Ai Romanbhau! Is gaon ka asli badshah main hoon, kursi chhod!",
+      "tts_text": "ऐ रोमनभाऊ! इस गाँव का असली बादशाह मैं हूँ, कुर्सी छोड़!",
+      "visual_prompt": "Wide 35mm establishing shot in a sunny Indian village chaupal with living gently swaying neem trees and earthen huts. Centered solidly on flat dirt ground stands an ornate carved golden-wood throne chair with a bright crimson-red cushion. On the left, Broklibadsha_old slams one heavy hand onto the throne armrest with a fierce glaring expression at 3/4 front angle while challenging Romanbhau on the right. Romanbhau stands firmly grounded with arms poised, glaring back with his mouth firmly closed. Faces framed cleanly in the upper-middle safe zone.",
+      "props": [
+        "shahi_kursi"
+      ],
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.3,
+      "mid_action_hook": true,
+      "hook_at_sec": 0.15
+    },
+    {
+      "scene_id": 2,
+      "archetype": "dialogue",
+      "shot_type": "over_the_shoulder",
+      "action_type": "dialogue",
+      "speaker": "romanbhau",
+      "emotion": "smug",
+      "characters": [
+        "broklibadsha_old.png",
+        "romanbhau.png"
+      ],
+      "cast_order": [
+        "broklibadsha_old",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "broklibadsha_old": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Sapna dekhna band kar Brokli! Is kursi pe mera naam likha hai!",
+      "tts_text": "सपना देखना बंद कर ब्रोकली! इस कुर्सी पे मेरा नाम लिखा है!",
+      "visual_prompt": "Medium 50mm over-the-shoulder shot past Broklibadsha_old on the left looking toward Romanbhau on the right beside the ornate golden-wood crimson throne chair. Romanbhau faces 3/4 front with a cocky smug smirk, narrowing his eyes while brushing his shirt collar proudly and pointing one finger down toward the red throne seat. Broklibadsha_old stays visible in foreground left with his mouth firmly closed and jaw clenched, swaying village trees softly blurred behind them.",
+      "props": [
+        "shahi_kursi"
+      ],
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.3,
+      "story_beat": "escalation"
+    },
+    {
+      "scene_id": 3,
+      "archetype": "dialogue",
+      "shot_type": "low_angle_hero",
+      "action_type": "dialogue",
+      "speaker": "solocholo",
+      "emotion": "angry",
+      "characters": [
+        "solocholo.png",
+        "romanbhau.png"
+      ],
+      "cast_order": [
+        "solocholo",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "solocholo": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Bhau, bas ek ishara karo... iska papad yahin sek doon!",
+      "tts_text": "भाऊ, बस एक इशारा करो... इसका पापड़ यहीं सेक दूँ!",
+      "visual_prompt": "Dramatic 85mm low-angle portrait shot with creamy village bokeh background. On the left, Solocholo steps slightly forward at a clean 3/4 front angle, stone-serious intense expression, sharply furrowed eyebrows, cracking his knuckles dramatically while looking sideways toward Romanbhau. On the right, Romanbhau stands tall with arms crossed and a confident silent nod, mouth firmly closed, golden afternoon sunlight highlighting both characters cleanly in the upper-middle safe zone.",
+      "props": [],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.3,
+      "story_beat": "escalation"
+    },
+    {
+      "scene_id": 4,
+      "archetype": "dialogue",
+      "shot_type": "medium_two_shot",
+      "action_type": "dialogue",
+      "speaker": "ortanwa",
+      "emotion": "sarcastic",
+      "characters": [
+        "ortanwa.png",
+        "romanbhau.png"
+      ],
+      "cast_order": [
+        "ortanwa",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "ortanwa": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Are ladai chhodo! Jo kursi par paanch second bina hile baitha, wahi don!",
+      "tts_text": "अरे लड़ाई छोड़ो! जो कुर्सी पर पाँच सेकंड बिना हिले बैठा, वही डॉन!",
+      "visual_prompt": "Crisp 50mm medium two-shot in the sunlit village courtyard with the ornate golden-wood red throne chair visible behind them. On the left, Ortanwa leans playfully forward at a clear 3/4 front angle with a sly mischievous grin, raised eyebrows, holding up five spread fingers in a sneaky challenge gesture. On the right, Romanbhau listens skeptically with furrowed brows and his mouth firmly closed, grounded naturally on dusty village earth.",
+      "props": [
+        "shahi_kursi"
+      ],
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.35,
+      "story_beat": "escalation"
+    },
+    {
+      "scene_id": 5,
+      "archetype": "dialogue",
+      "shot_type": "tight_closeup_reaction",
+      "action_type": "dialogue",
+      "speaker": "tublestayar",
+      "emotion": "celebrating",
+      "characters": [
+        "tublestayar.png"
+      ],
+      "cast_order": [
+        "tublestayar"
+      ],
+      "screen_positions": {
+        "tublestayar": "CENTER"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Hehe! Aaj dono badshah ka band bajega re baba!",
+      "tts_text": "हेहे! आज दोनों बादशाह का बैंड बजेगा रे बाबा!",
+      "visual_prompt": "Tight 85mm shallow-bokeh close-up beside the ornate golden-wood royal throne chair resting solidly on the village ground. Tublestayar crouches playfully right next to the crimson-red cushioned seat at a clear 3/4 front angle, grinning with wild mischievous eyes while gripping a bright yellow plastic squeeze glue bottle with a red nozzle cap in one natural 5-finger hand, squeezing thick glossy white glue generously across the red seat cushion.",
+      "props": [
+        "shahi_kursi",
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.4,
+      "story_beat": "escalation",
+      "sfx_prompt": "cartoon wet thick glue squish squeeze sound effect",
+      "sfx_timing": 1.0
+    },
+    {
+      "scene_id": 6,
+      "archetype": "dialogue",
+      "shot_type": "low_angle_hero",
+      "action_type": "dialogue",
+      "speaker": "broklibadsha_old",
+      "emotion": "smug",
+      "characters": [
+        "ortanwa.png",
+        "broklibadsha_old.png"
+      ],
+      "cast_order": [
+        "ortanwa",
+        "broklibadsha_old"
+      ],
+      "screen_positions": {
+        "ortanwa": "LEFT",
+        "broklibadsha_old": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Dekh liya? Ab hilakar dikhao mujhe, kaun hai gaon ka sher!",
+      "tts_text": "देख लिया? अब हिलाकर दिखाओ मुझे, कौन है गाँव का शेर!",
+      "visual_prompt": "Heroic 85mm low-angle shot in the sunlit village square. Seated firmly on the ornate golden-wood crimson throne chair on the right, Broklibadsha_old puffs his chest out proudly at a clean 3/4 front angle, flinging both muscular arms wide in overconfident boastful swagger, completely unaware of the glossy white glue under him. On the left, Ortanwa watches with a sly suppressed smirk and his mouth firmly closed.",
+      "props": [
+        "shahi_kursi",
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.35,
+      "story_beat": "escalation",
+      "sfx_prompt": "heavy comic wooden chair sit thud",
+      "sfx_timing": 1.0,
+      "blocking_transition": {
+        "from_positions": {
+          "broklibadsha_old": "LEFT"
+        },
+        "to_positions": {
+          "broklibadsha_old": "RIGHT"
+        },
+        "camera_side": "same_side",
+        "action": "During the preceding bottle close-up, Broklibadsha_old sits at the right side of the fixed throne area while Ortanwa remains left; the camera stays on the original village-road side."
+      }
+    },
+    {
+      "scene_id": 7,
+      "archetype": "dialogue",
+      "shot_type": "medium_two_shot",
+      "action_type": "dialogue",
+      "speaker": "ortanwa",
+      "emotion": "sarcastic",
+      "characters": [
+        "ortanwa.png",
+        "romanbhau.png"
+      ],
+      "cast_order": [
+        "ortanwa",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "ortanwa": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Lo Romanbhau, izzat to mitti mein mil gayi! Solocholo, taali bajao!",
+      "tts_text": "लो रोमनभाऊ, इज़्ज़त तो मिट्टी में मिल गई! सोलोचोलो, ताली बजाओ!",
+      "visual_prompt": "Snappy 50mm medium two-shot in the warm sunlit village chaupal with gently swaying foliage behind them. On the left, Ortanwa leans mockingly toward Romanbhau at a crisp 3/4 front angle, clapping his hands lightly with a teasing sarcastic smirk and raised eyebrows. On the right, Romanbhau's face turns red with silent anger, brows knit tight, eyes glaring sideways and mouth firmly closed.",
+      "props": [],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.3,
+      "story_beat": "escalation"
+    },
+    {
+      "scene_id": 8,
+      "archetype": "dialogue",
+      "shot_type": "tight_closeup_reaction",
+      "action_type": "dialogue",
+      "speaker": "romanbhau",
+      "emotion": "angry",
+      "characters": [
+        "romanbhau.png",
+        "solocholo.png"
+      ],
+      "cast_order": [
+        "romanbhau",
+        "solocholo"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "solocholo": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Solocholo! Isko kursi samet utha ke gaon ke bahar rakh aa!",
+      "tts_text": "सोलोचोलो! इसको कुर्सी समेत उठा के गाँव के बाहर रख आ!",
+      "visual_prompt": "Intense 85mm close-up two-shot with soft village bokeh. On the left, Romanbhau leans forward fiercely at a clear 3/4 front angle, veins tense, pointing one finger sharply off to the right while barking an angry command. On the right, Solocholo stares intensely ahead with a deadpan serious scowl, giving one sharp determined nod while keeping his mouth firmly closed.",
+      "props": [
+        "shahi_kursi"
+      ],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.3,
+      "story_beat": "escalation",
+      "blocking_transition": {
+        "from_positions": {
+          "romanbhau": "RIGHT",
+          "solocholo": "LEFT"
+        },
+        "to_positions": {
+          "romanbhau": "LEFT",
+          "solocholo": "RIGHT"
+        },
+        "camera_side": "same_side",
+        "action": "During the cut from Ortanwa, Solocholo joins Romanbhau on his right and Romanbhau shifts left to address him; the camera remains on the same road-side bank of the action."
+      }
+    },
+    {
+      "scene_id": 9,
+      "archetype": "twist",
+      "shot_type": "medium_two_shot",
+      "action_type": "reaction",
+      "speaker": "broklibadsha_old",
+      "emotion": "shocked",
+      "characters": [
+        "broklibadsha_old.png",
+        "solocholo.png"
+      ],
+      "cast_order": [
+        "broklibadsha_old",
+        "solocholo"
+      ],
+      "screen_positions": {
+        "broklibadsha_old": "LEFT",
+        "solocholo": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Are maiya re! Ye kursi meri pant se kahe chipak gayi?!",
+      "tts_text": "अरे मैया रे! ये कुर्सी मेरी पैंट से काहे चिपक गई?!",
+      "visual_prompt": "Hilarious 50mm medium two-shot in the sunlit village courtyard. On the left, Broklibadsha_old stands straight up forcefully, and the ENTIRE ornate golden-wood crimson throne chair stays glued solidly to his backside, lifting off the dirt ground stuck directly to his pants as he twists his torso in wild wide-eyed panic at a clear 3/4 front angle. On the right, Solocholo freezes mid-step staring at the stuck throne chair with wide stunned eyes and his mouth firmly closed.",
+      "props": [
+        "shahi_kursi",
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "at_sec": 1.0
+        }
+      ],
+      "end_tail_sec": 0.5,
+      "story_beat": "escalation",
+      "sfx_prompt": "comedy vinyl record scratch followed by stretchy sticky glue pull",
+      "sfx_timing": 1.0,
+      "bgm_freeze_drop": {
+        "at_sec": 1.0,
+        "sfx_prompt": "comedy vinyl record scratch followed by stretchy sticky glue pull"
+      },
+      "active_motion": {
+        "type": "continuous_prop_reveal",
+        "actor": "broklibadsha_old",
+        "prop": "shahi_kursi",
+        "action": "Broklibadsha_old keeps rising, turning and shifting his supported weight throughout the line and tail while the entire stuck throne follows his waist; feet contact dirt and hands stay below his unobstructed face."
+      },
+      "visual_beat": {
+        "at_sec": 1.0,
+        "action": "The glued throne lifts with Broklibadsha_old and tugs visibly against his pants; the same chair remains attached throughout his continuous turning reaction."
+      },
+      "blocking_transition": {
+        "from_positions": {
+          "broklibadsha_old": "RIGHT"
+        },
+        "to_positions": {
+          "broklibadsha_old": "LEFT"
+        },
+        "camera_side": "same_side",
+        "action": "During the command close-up, Broklibadsha_old steps with the stuck chair into the left foreground as Solocholo approaches from the right; the camera remains on the same village-road side."
+      }
+    },
+    {
+      "scene_id": 10,
+      "archetype": "slapstick",
+      "shot_type": "establishing_wide",
+      "action_type": "slapstick",
+      "speaker": "solocholo",
+      "emotion": "panicked",
+      "characters": [
+        "broklibadsha_old.png",
+        "solocholo.png"
+      ],
+      "cast_order": [
+        "broklibadsha_old",
+        "solocholo"
+      ],
+      "screen_positions": {
+        "broklibadsha_old": "LEFT",
+        "solocholo": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "fast",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Bhau! Ye kursi to jadui hai, chhod hi nahin rahi!",
+      "tts_text": "भाऊ! ये कुर्सी तो जादुई है, छोड़ ही नहीं रही!",
+      "visual_prompt": "Wide 35mm slapstick comedy shot on the dusty sunlit village ground. On the left, Broklibadsha_old braces forward awkwardly with the ornate golden-wood red throne chair still glued tightly to his backside, mouth firmly closed in panic. On the right, Solocholo tugs with both hands on the chair backrest, suddenly loses his grip, slips backward with kicking dust puffs and tumbles comically onto his back on the dirt, looking up wide-eyed at a clear 3/4 front angle.",
+      "props": [
+        "shahi_kursi",
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "at_sec": 1.0
+        }
+      ],
+      "end_tail_sec": 0.4,
+      "story_beat": "escalation",
+      "sfx_prompt": "cartoon rubber slip tumble dirt thud and springy boing",
+      "sfx_timing": 1.0,
+      "actor": "solocholo",
+      "visual_beat": {
+        "at_sec": 1.0,
+        "action": "Solocholo releases the backrest and lands comically on the dusty ground, then keeps his face unobstructed for the rest of the line."
+      }
+    },
+    {
+      "scene_id": 11,
+      "archetype": "dialogue",
+      "shot_type": "medium_two_shot",
+      "action_type": "dialogue",
+      "speaker": "ortanwa",
+      "emotion": "smug",
+      "characters": [
+        "ortanwa.png",
+        "tublestayar.png"
+      ],
+      "cast_order": [
+        "ortanwa",
+        "tublestayar"
+      ],
+      "screen_positions": {
+        "ortanwa": "LEFT",
+        "tublestayar": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Kamaal kar diya Tublestayar! Ek teer se dono don fans gaye!",
+      "tts_text": "कमाल कर दिया ट्यूबलेसटायर! एक तीर से दोनों डॉन फंस गए!",
+      "visual_prompt": "Bright 50mm medium two-shot in the sunlit village square with swaying trees behind them. On the left, Ortanwa bends slightly holding his belly laughing smugly at a clean 3/4 front angle while raising one open palm for a celebratory high-five. On the right, Tublestayar stands casually with his mouth firmly closed and a cheeky innocent smirk, holding the empty yellow plastic glue bottle with red cap in one hand.",
+      "props": [
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "dramatic_zoom",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.35,
+      "story_beat": "escalation"
+    },
+    {
+      "scene_id": 12,
+      "archetype": "twist",
+      "shot_type": "tight_closeup_reaction",
+      "action_type": "reaction",
+      "speaker": "tublestayar",
+      "emotion": "celebrating",
+      "characters": [
+        "ortanwa.png",
+        "tublestayar.png"
+      ],
+      "cast_order": [
+        "ortanwa",
+        "tublestayar"
+      ],
+      "screen_positions": {
+        "ortanwa": "LEFT",
+        "tublestayar": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Bhaiya, bacha hua glue maine tumhare jooton pe bhi laga diya!",
+      "tts_text": "भैया, बचा हुआ ग्लू मैंने तुम्हारे जूतों पे भी लगा दिया!",
+      "visual_prompt": "Tight 85mm close-up two-shot with rich shallow depth-of-field bokeh. On the right, Tublestayar leans in at a crisp 3/4 front angle with an ultra-innocent wide cheeky grin, happily shaking the upside-down empty yellow plastic glue bottle with red cap in his hand. On the left, Ortanwa's proud smile instantly drains into horrified wide-eyed shock, eyebrows shooting up and mouth firmly closed.",
+      "props": [
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.45,
+      "story_beat": "escalation",
+      "sfx_prompt": "funny cartoon pop sting twist sound",
+      "sfx_timing": 1.0,
+      "bgm_freeze_drop": {
+        "at_sec": 1.0,
+        "sfx_prompt": "funny cartoon pop sting twist sound"
+      }
+    },
+    {
+      "scene_id": 13,
+      "archetype": "reaction",
+      "shot_type": "establishing_wide",
+      "action_type": "slapstick",
+      "speaker": "ortanwa",
+      "emotion": "angry",
+      "characters": [
+        "ortanwa.png"
+      ],
+      "cast_order": [
+        "ortanwa"
+      ],
+      "screen_positions": {
+        "ortanwa": "CENTER"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Ai Tublestayar! Tu sach mein sabse bada namoona hai!",
+      "tts_text": "ऐ ट्यूबलेसटायर! तू सच में सबसे बड़ा नमूना है!",
+      "visual_prompt": "Wide 35mm comedic shot centered on Ortanwa alone on the sunlit village dirt ground. Ortanwa tries desperately to lift his legs one after another, but both of his shoes are stuck fast to the dirt in glossy white glue puddles, trapping him firmly in place. Wobbling forward and back while waving his fists furiously toward the right side of frame at a clear 3/4 front angle, face red with comic rage.",
+      "props": [
+        "superglue_dabba"
+      ],
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "at_sec": 1.0
+        }
+      ],
+      "end_tail_sec": 0.4,
+      "story_beat": "escalation",
+      "sfx_prompt": "thick sticky rubber stretch sound and cartoon shoe tug",
+      "sfx_timing": 1.0,
+      "actor": "ortanwa",
+      "slapstick_mode": "solo_prop",
+      "contact_prop": "superglue_dabba",
+      "visual_beat": {
+        "at_sec": 1.0,
+        "action": "The thick white glue from the locked bottle stretches between Ortanwa shoes and the dirt as his attempted step recoils; bottle remains offscreen."
+      },
+      "prop_locks": {
+        "superglue_dabba": "Only previously dispensed thick white glue is visible, fixing both existing shoes to dirt. The empty yellow bottle remains offscreen with Tublestayar; do not spawn a bottle or another character."
+      }
+    },
+    {
+      "scene_id": 14,
+      "archetype": "punchline",
+      "shot_type": "low_angle_hero",
+      "action_type": "dialogue",
+      "speaker": "romanbhau",
+      "emotion": "angry",
+      "characters": [
+        "romanbhau.png",
+        "broklibadsha_old.png"
+      ],
+      "cast_order": [
+        "romanbhau",
+        "broklibadsha_old"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "broklibadsha_old": "RIGHT"
+      },
+      "background": "village_bg2.png",
+      "location_id": "village_chaupal",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "v3",
+      "target_duration_sec": 4.2,
+      "seedance_tier": "standard",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "Ruk ja Tublestayar! Aaj tera bhi tyre puncture karoonga!",
+      "tts_text": "रुक जा ट्यूबलेसटायर! आज तेरा भी टायर पंक्चर करूँगा!",
+      "visual_prompt": "Dynamic 85mm low-angle comedy shot in golden village sunlight. On the left, Romanbhau leans forward furiously at a clear 3/4 front angle, pointing aggressively ahead with flaring anger and comic determination. Right beside him on the right stands Broklibadsha_old glaring fiercely ahead with his mouth firmly closed and the ornate golden-wood crimson throne chair still hilariously stuck upright behind his waist.",
+      "props": [
+        "shahi_kursi"
+      ],
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "at_sec": 0.15
+        }
+      ],
+      "end_tail_sec": 0.35,
+      "transition": "whip_cut",
+      "blocking_transition": {
+        "from_positions": {
+          "broklibadsha_old": "LEFT"
+        },
+        "to_positions": {
+          "broklibadsha_old": "RIGHT"
+        },
+        "camera_side": "same_side",
+        "action": "While Ortanwa struggles in the preceding solo cut, Broklibadsha_old moves alongside Romanbhau on his right with the chair attached; the camera remains on the original road side."
+      }
+    },
+    {
+      "scene_id": 15,
+      "archetype": "chase",
+      "shot_type": "side_profile_track",
+      "action_type": "chase",
+      "speaker": null,
+      "emotion": "panicked",
+      "characters": [
+        "broklibadsha_old.png",
+        "romanbhau.png",
+        "tublestayar.png"
+      ],
+      "cast_order": [
+        "broklibadsha_old",
+        "romanbhau",
+        "tublestayar"
+      ],
+      "screen_positions": {
+        "broklibadsha_old": "LEFT",
+        "romanbhau": "CENTER",
+        "tublestayar": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "location_id": "village_road",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "lipsync_mode": "off",
+      "target_duration_sec": 2.8,
+      "seedance_tier": "fast",
+      "continuity_from_prev": false,
+      "j_cut_sec": 0.0,
+      "l_cut_sec": 0.0,
+      "dialogue": "",
+      "tts_text": "",
+      "visual_prompt": "Pure 90-degree lateral 35mm waist-up and three-quarter dynamic tracking chase shot from 0.0s full-speed mid-stride moving Left to Right across the sunlit village road with heavy horizontal background motion blur and swirling dust clouds. On the left, furious scowling Broklibadsha_old sprints relentlessly with the ornate golden-wood crimson throne chair bouncing comically stuck to his back, right beside angry sprinting Romanbhau, chasing terrified panicked Tublestayar on the right pumping his arms wildly. ZERO smiling, high-energy loop-ready cartoon chase.",
+      "props": [
+        "shahi_kursi"
+      ],
+      "camera_fx": [],
+      "sfx_prompt": "fast comic bongo chase footsteps dust whoosh",
+      "sfx_timing": 0.0,
+      "speed": 1.2,
+      "runner": "tublestayar",
+      "actor": "tublestayar",
+      "pursuers": [
+        "broklibadsha_old",
+        "romanbhau"
+      ],
+      "chase_mode": "two_pursuers",
+      "travel_direction": "left_to_right",
+      "loop_to_scene": 1,
+      "blocking_transition": {
+        "from_positions": {
+          "broklibadsha_old": "RIGHT",
+          "romanbhau": "LEFT"
+        },
+        "to_positions": {
+          "broklibadsha_old": "LEFT",
+          "romanbhau": "CENTER"
+        },
+        "camera_side": "same_side",
+        "action": "Across the declared whip cut, Romanbhau accelerates ahead to center as Broklibadsha_old trails left with the chair and Tublestayar leads right; all travel left to right on the same camera-side road."
+      }
+    }
+  ],
+  "asset_pins": {
+    "backgrounds/village_bg.png": "56322cf1bbf65bc6d1ed363d4cdf6d63427c3ac8f72427ae0e1c001c3aea37a8",
+    "backgrounds/village_bg2.png": "90b3a697cd903d2604241046ec4bab81dfe1065dc029bb493f297c3b0d421100",
+    "bgm/cartoon_comedy_1.mp3": "ff98c7ccf9257c5c219f03f13eeb1481eeaf69bda56284c9ce7e870ac79f1bf8",
+    "characters/romanbhau.png": "4f3786a313dbbcb9b7f5cff775f915c875f200908de7903cc1be5ee53c4e154a",
+    "characters/solocholo.png": "45771acc78e41648c79532197930eeeb5d4db660ab746ce8859483b63ce39205",
+    "characters_legacy/broklibadsha_old.png": "79ea53a354114de3c1cc315d59f7350e3d09f4a4d246b8b6908f1f64c10eeb7d",
+    "characters_legacy/ortanwa.png": "e004c18beb9773e1908e9646ec3ff3a7b4732007b98e151c73d4222973ce9157",
+    "characters_legacy/tublestayar.png": "a4f7b822461df01ade23b396994e0dc025f9f658cfdf640fdfddf03642cb6b17"
+  }
+}

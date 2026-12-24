@@ -514,20 +514,23 @@
     },
     "solocholo": {
       "public_name": "Solocholo",
-      "voice_id": "FcdNCa372eKyUhVenTHS",
-      "direction": "compact, deadpan Hindi",
+      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "direction": "rich confident expressive male",
       "voice_settings": {
-        "stability": 0.68,
-        "similarity_boost": 0.83,
-        "style": 0.13,
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "The Bureaucratic Automaton",
-      "voice_lock": "auto",
+      "voice_name": "Solocholo Hindi",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "dry_deadpan",
-      "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/deadpan"
+      "voice_source": "owner_verified",
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Solocholo"
     },
     "taklubos": {
       "public_name": "Taklubos",
@@ -653,15 +656,15 @@
     },
     "broklibadsha_old": {
       "public_name": "HariBadshah",
-      "voice_id": "qDuRKMlYmrm8trt5QyBn",
-      "direction": "deep heavy boss male",
+      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "direction": "deep commanding elder boss male",
       "voice_settings": {
         "stability": 0.36,
         "similarity_boost": 0.78,
         "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "HariBadshah Hindi",
+      "voice_name": "Broklibadsha_old Hindi",
       "voice_lock": "manual",
       "gender": "male",
       "archetype": "boastful_bass",
@@ -669,7 +672,7 @@
       "catalog_url": "https://api.elevenlabs.io/v1/voices",
       "language": "hi",
       "approved_for_hindi": true,
-      "voice_profile": "HariBadshah"
+      "voice_profile": "Broklibadsha_old"
     },
     "chachachaboss": {
       "public_name": "ChachaSeth",
@@ -888,7 +891,7 @@
         "style": 0.74,
         "use_speaker_boost": true
       },
-      "voice_name": "OmiPahalwan Hindi",
+      "voice_name": "Ortanwa Hindi",
       "voice_lock": "manual",
       "gender": "male",
       "archetype": "sly_skeptic",
@@ -896,7 +899,7 @@
       "catalog_url": "https://api.elevenlabs.io/v1/voices",
       "language": "hi",
       "approved_for_hindi": true,
-      "voice_profile": "OmiPahalwan"
+      "voice_profile": "Ortanwa"
     },
     "remistabhai": {
       "public_name": "RamuMistri",
@@ -1215,7 +1218,7 @@
       "language": "hi",
       "approved_for_hindi": true,
       "voice_profile": "HariBadshah",
-      "character_key": "broklibadsha_old"
+      "character_key": null
     },
     "OmiPahalwan": {
       "public_name": "OmiPahalwan",
@@ -1425,6 +1428,44 @@
       "approved_for_hindi": true,
       "voice_profile": "SweetDidi",
       "character_key": null
+    },
+    "Broklibadsha_old": {
+      "public_name": "Broklibadsha_old",
+      "voice_id": "YkAJCVEzSQvG7K2YK9kx",
+      "direction": "deep commanding elder boss male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Broklibadsha_old Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Broklibadsha_old",
+      "character_key": "broklibadsha_old"
+    },
+    "Solocholo": {
+      "public_name": "Solocholo",
+      "voice_id": "3AMu7jxQuQa3oRvRqUmb",
+      "direction": "rich confident expressive male",
+      "voice_settings": {
+        "stability": 0.36,
+        "similarity_boost": 0.78,
+        "style": 0.74,
+        "use_speaker_boost": true
+      },
+      "voice_name": "Solocholo Hindi",
+      "voice_lock": "manual",
+      "gender": "male",
+      "voice_source": "owner_verified",
+      "language": "hi",
+      "approved_for_hindi": true,
+      "voice_profile": "Solocholo",
+      "character_key": "solocholo"
     }
   }
 }

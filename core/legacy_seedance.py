@@ -385,7 +385,7 @@ def voices(registry):
     profiles = registry.get("voice_profiles", {})
     require(isinstance(profiles, dict), "Invalid named voice profiles")
     for name, profile in profiles.items():
-        require(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", name) is not None
+        require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) is not None
                 and approved_hindi_profile(profile)
                 and profile.get("public_name") == name and profile.get("voice_profile") == name,
                 "Invalid approved Hindi voice profile")

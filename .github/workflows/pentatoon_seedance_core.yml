@@ -7,7 +7,7 @@ on:
         description: Committed Seedance story JSON under reels/
         required: true
         type: string
-        default: reels/template_seedance_reel.json
+        default: reels/superglue_shahi_kursi.json
       run_mode:
         description: Offline check, free voice list, paid audio storyboard or complete reel
         type: choice

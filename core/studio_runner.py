@@ -11,7 +11,7 @@ import shutil
 import tempfile
 from core import legacy_seedance as legacy
 from core.studio_common import *
-from core.script_validator import validate_script,validate_retention
+from core.script_validator import validate_script,validate_retention,reel_limits
 from core.camera_director import SHOTS
 from core.motion_rules import speed_for
 from core.prompt_compiler import compile_seedance_prompt
@@ -27,7 +27,13 @@ TEMPLATE='reels/template_seedance_reel.json'
 
 def validate(manifest,registry,entries):
     table=legacy.voices(registry)
-    m,warnings=validate_script(manifest,{k:v['public_name'] for k,v in table.items()})
+    m,warnings=validate_script(manifest,{k:v.get('voice_profile', v['public_name']) for k,v in table.items()})
+    if m.get('require_distinct_hindi_voices'):
+        chosen = voice_quality_gate(m['scenes'], registry, mode='full_paid', allow_auto_voices=False)
+        from core.voice_registry import approved_hindi_profile
+        require(all(approved_hindi_profile(row) for row in chosen.values())
+                and len({row['voice_id'] for row in chosen.values()}) == len(chosen),
+                'Every reel speaker requires a distinct manually locked Hindi voice')
     for title in m.get('telegram_titles',[]): legacy.clean_title(title)
     require(len(m.get('telegram_titles',[]))==3,'Exactly three clean titles required')
     music=m['bgm_config'];fallback=music.get('fallback',registry['fallback_bgm'])
@@ -83,16 +89,22 @@ def delivery_manifest(m,registry):
     return payload
 
 
+def scene_author_key(scene):
+    """Keep old resume hashes stable when no extended directing fields are used."""
+    fields=('characters','background','background_crop_mode','screen_positions','speaker','dialogue','tts_text',
+            'visual_prompt','action_type','shot_type','emotion','voice_override','video_tier','lipsync_mode',
+            'continuity_from_prev','end_tail_sec','target_duration_sec','props','resolved_props','resolved_sfx','visual_beat','lighting_lock')
+    optional=('seedance_tier','blocking_transition','active_motion','chase_mode','pursuers','runner','slapstick_mode','contact_prop')
+    return input_hash({**{k:scene.get(k) for k in fields}, **{k:scene[k] for k in optional if k in scene}})
+
+
 def assemble(m,registry,root,cache,*,fixture=False,preview=False):
     engine=AudioEngine(cache,registry,fixture)
     fal=None if fixture or preview else FalClient(cache)
     plans=[]
     # Check author generation changes before a missing/new audio stage can incur a charge.
     for scene in m['scenes']:
-        fields=('characters','background','background_crop_mode','screen_positions','speaker','dialogue','tts_text',
-                'visual_prompt','action_type','shot_type','emotion','voice_override','video_tier','lipsync_mode',
-                'continuity_from_prev','end_tail_sec','target_duration_sec','props','resolved_props','resolved_sfx','visual_beat','lighting_lock')
-        author_key=input_hash({k:scene.get(k) for k in fields})
+        author_key=scene_author_key(scene)
         old=cache.data.get('author_inputs',{}).get(str(scene['scene_id']))
         require(not old or old==author_key or scene['scene_id'] in cache.regenerate,
                 f'Scene {scene["scene_id"]} generation inputs changed; select regenerate_scenes before spending')
@@ -107,7 +119,8 @@ def assemble(m,registry,root,cache,*,fixture=False,preview=False):
         effects=engine.effects(scene,folder,timing)
         plans.append((scene,folder,voice,timing,effects))
     total=sum(p[3].rendered_sec for p in plans)
-    require(18<=total<=35,'Measured reel outside 18–35 seconds; revise lines/scene targets before Seedance')
+    low, high = reel_limits(m)[1]
+    require(low<=total<=high,f'Measured reel outside {low}–{high} seconds; revise lines/scene targets before Seedance')
     music=engine.music(m,root,total)
     clips=[];previous=None
     for scene,folder,voice,timing,effects in plans:
@@ -153,7 +166,7 @@ def assemble(m,registry,root,cache,*,fixture=False,preview=False):
                 sync_key=input_hash([endpoint,file_hash(source),file_hash(padded),scene['cast'],scene['speaker']])
                 raw=source
                 source=fal.job(endpoint,lambda:lipsync_payload(scene,fal.upload(raw),fal.upload(padded)),folder/'synced.mp4',sync_key)
-        if not fixture and not preview and scene['action_type']=='slapstick':
+        if not fixture and not preview and (scene['action_type']=='slapstick' or scene.get('active_motion')):
             from types import SimpleNamespace
             at=scene.get('visual_beat',{}).get('at_sec')
             require(number(at,0,timing.native_trim_sec),'Slapstick needs a declared contact timestamp')
