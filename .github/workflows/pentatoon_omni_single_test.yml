@@ -7,7 +7,7 @@ on:
         description: Committed Omni manifest
         type: string
         required: true
-        default: reels/jadooi_ghanti_aam.json
+        default: reels/steel_thaali_kushti.json
       resolution:
         description: Native Omni resolution
         type: choice

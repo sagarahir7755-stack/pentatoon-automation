@@ -1,0 +1,635 @@
+{
+  "schema_version": "omni-2.2",
+  "reel_id": "steel_thaali_kushti",
+  "brand": "@pentatoon7",
+  "mid_action_hook": true,
+  "lighting_lock": "midday",
+  "watermark": false,
+  "max_retries_per_scene": 1,
+  "telegram_titles": [
+    "Romanbhau Ki Steel Thaali Belt Aur Gatar Ka Tap Out Twist",
+    "Steel Ki Thaali Ne Khol Di Gatar Ki Pol Dekho Kejetayals Ka Twist",
+    "Asli Belt Chori Hui Toh Romanbhau Ne Kamar Pe Thaali Baandh Li"
+  ],
+  "prop_locks": {
+    "steel_thaali_belt": "shiny round silver stainless-steel Indian dinner plate tied securely around Romanbhau's waist with a simple rope like a makeshift wrestling championship belt, featuring a tiny dried yellow lentil smudge on the rim, constant size and metallic shine",
+    "smartphone_camera": "modern black smartphone held vertically in two hands to snap a photo, constant size",
+    "golden_haystack": "large fluffy golden Indian village haystack pile of dry soft straw beside the sunny mud courtyard, bouncy soft cushion landing",
+    "village_handpump": "classic cast-iron green Indian village handpump splashing fresh clear water in bright midday sunlight"
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "archetype": "hook",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "bumbaga"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "bumbaga": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "romanbhau",
+      "dialogue": "Ae Bumbaga, asli belt lag rahi hai na?",
+      "tts_text": "Ae Bumbaga, asli belt lag rahi hai na?",
+      "emotion": "boastful_proud",
+      "shot_type": "85mm Hero Hook",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the LEFT, Romanbhau puffs his chest out flexing both arms proudly with a shiny round silver steel dinner plate tied securely on the front of his waist like a championship belt, speaking in a proud boastful show-off tone while grinning confidently. On the RIGHT, Bumbaga holds up a black smartphone vertically with natural five-finger hands, squinting closely at the plate with a skeptical raised eyebrow and mouth firmly closed, zero talking. Upper-middle vertical safe framing, consistent lower-body outfits, exactly two characters only, zero bystanders, zero subtitles or floating text.",
+      "props": [
+        "steel_thaali_belt",
+        "smartphone_camera"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 2,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "bumbaga"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "bumbaga": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "bumbaga",
+      "dialogue": "Haan, bas ee sukhi daal khurach le!",
+      "tts_text": "Haan, bas ee sukhi daal khurach le!",
+      "emotion": "deadpan_teasing",
+      "shot_type": "85mm Comedy Punch",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight matching the courtyard. On the RIGHT, Bumbaga lowers the smartphone slightly and points playfully toward a tiny dried yellow lentil smudge on the rim of the steel dinner plate, taking a crisp comic micro-pause before speaking in a dry deadpan teasing voice. On the LEFT, Romanbhau's proud grin instantly collapses into startled embarrassment as he glances down at the waist plate with wide eyes and mouth firmly closed, zero talking, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt",
+        "smartphone_camera"
+      ],
+      "camera_fx": "dramatic_zoom",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": true
+    },
+    {
+      "scene_id": 3,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "obadoba",
+      "dialogue": "Chal champion, kushti ho jaaye!",
+      "tts_text": "Chal champion, kushti ho jaaye!",
+      "emotion": "booming_challenger",
+      "shot_type": "35mm Dynamic Entry",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the RIGHT, massive muscular Obadoba strides energetically into the sunlit courtyard from the right side, rolling his shoulders playfully and speaking in a deep booming intimidatingly confident challenger tone. On the LEFT, Romanbhau with the round steel dinner plate tied around his waist freezes stiffly, gulps nervously with wide panicked eyes and beads of sweat on his brow, mouth firmly closed, zero talking, strictly zero smiling through the final frame. Consistent outfits, exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt"
+      ],
+      "camera_fx": "whip_cut",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 3,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 4,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "romanbhau",
+      "dialogue": "Arey hamri asli belt toh chori ho gayi hai!",
+      "tts_text": "Arey hamri asli belt toh chori ho gayi hai!",
+      "emotion": "nervous_panic",
+      "shot_type": "85mm Panic Excuse",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the LEFT, Romanbhau waves both five-finger hands defensively in frantic comedic panic, speaking fast in a nervous stuttering excuse tone while awkwardly shielding the round steel dinner plate tied at his waist, strictly zero smiling through the final frame. On the RIGHT, Obadoba stands towering with folded arms and a deeply unimpressed narrowed stern glare, slowly shaking his head with mouth firmly closed, zero talking, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [
+        "steel_thaali_belt"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 5,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "obadoba",
+      "dialogue": "Arey tujhse kushti ladni hai, belt se byaah thodi karna hai!",
+      "tts_text": "Arey tujhse kushti ladni hai, belt se byaah thodi karna hai!",
+      "emotion": "sarcastic_booming",
+      "shot_type": "50mm Deadpan Retort",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the RIGHT, Obadoba leans forward pointing directly toward Romanbhau with exaggerated expressive hand gestures, delivering his hilarious sarcastic line in a loud booming annoyed voice. On the LEFT, Romanbhau's eyes bulge wide in pure cartoon dread as he begins nervously tiptoeing backward ready to bolt, mouth firmly closed, zero talking, strictly zero smiling through the final frame. Faces in upper-middle safe zone, consistent outfits, exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt"
+      ],
+      "camera_fx": "dramatic_zoom",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 6,
+      "archetype": "chase",
+      "action_type": "chase",
+      "cast": [
+        "obadoba",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "obadoba": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg3.png",
+      "background_crop_mode": "crop_b",
+      "speaker": null,
+      "dialogue": "",
+      "tts_text": "",
+      "emotion": "panicked_chase",
+      "shot_type": "35mm Side-Tracking Chase",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village slapstick comedy chase in bright midday sunlight starting at zero seconds mid-stride. Fast side-tracking camera racing rapidly rightward along a dusty village lane as mud huts, neem trees, and wooden fences rush backward in strong motion parallax with lively dust puffs kicking up under running feet. On the RIGHT, Romanbhau sprints wildly forward while the tied round silver steel dinner plate slips around to his lower back waist, panicked wide-eyed face, strictly zero smiling through the final frame. On the LEFT right behind him, Obadoba sprints hard in determined cartoon pursuit with a stern furrowed scowl, strictly zero smiling through the final frame, fast footsteps and subtle metallic plate rattle foley only, zero talking, completely harmless cartoon comedy, exactly two characters only, zero bystanders.",
+      "props": [
+        "steel_thaali_belt"
+      ],
+      "camera_fx": "impact_shake",
+      "runner": "romanbhau",
+      "travel_direction": "left_to_right",
+      "action_seconds": 3,
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 3,
+      "speed_multiplier": 1.15,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 7,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "feyrinix",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "feyrinix": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg3.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "feyrinix",
+      "dialogue": "Ae Romanva, tohar thaali peeche kamar pe pahunch gayi!",
+      "tts_text": "Ae Romanva, tohar thaali peeche kamar pe pahunch gayi!",
+      "emotion": "playful_teasing",
+      "shot_type": "35mm Wall-Hop Running Shot",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy moving tracking shot in bright midday sunlight along a sunlit village lane with low mud walls and trees rushing steadily backward in parallax. On the LEFT, nimble Feyrinix hops smoothly down from a low mud wall straight into an easy jog beside Romanbhau, pointing amusedly at Romanbhau's lower back waist and calling out in an energetic playful loud teasing tone. On the RIGHT, Romanbhau jogs rapidly forward glancing awkwardly back over his shoulder at the shiny silver steel dinner plate now sitting squarely over his lower back waist, wide alarmed eyes, mouth firmly closed, zero talking, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt"
+      ],
+      "camera_fx": "whip_cut",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 8,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "feyrinix",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "feyrinix": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg3.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "romanbhau",
+      "dialogue": "Rehne de! Khatra bhi udhar se hi hai!",
+      "tts_text": "Rehne de! Khatra bhi udhar se hi hai!",
+      "emotion": "breathless_panic",
+      "shot_type": "50mm Running Retort",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy side-tracking shot in bright midday sunlight as village fences stream backward behind the joggers. On the RIGHT, Romanbhau keeps jogging briskly while patting the shiny round steel dinner plate strapped over his lower back waist with one hand and shouting over his shoulder in a fast breathless hilariously frantic voice, strictly zero smiling through the final frame. On the LEFT, Feyrinix jogs effortlessly beside him suppressing an amused cheeky grin with raised eyebrows and mouth firmly closed, zero talking. Consistent outfits, exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [
+        "steel_thaali_belt"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 9,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "gatar",
+        "bumbaga"
+      ],
+      "screen_positions": {
+        "gatar": "LEFT",
+        "bumbaga": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "gatar",
+      "dialogue": "Aaj teri bhi kushti chhudwa doonga!",
+      "tts_text": "Aaj teri bhi kushti chhudwa doonga!",
+      "emotion": "cocky_then_spinning",
+      "shot_type": "85mm Theatrical Cartoon Cheek-Swat Spin",
+      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight beside sunlit mud huts and a big fluffy golden haystack. On the LEFT, Gatar steps forward puffing out his chest and boasting in a loud cocky swaggering voice. Immediately after Gatar finishes his line, Bumbaga steps neatly from the RIGHT behind him with a cheeky playful grin and mouth firmly closed, zero talking, delivering an exaggerated staged theatrical cartoon cheek-swat with a crisp loud comic CHATAAK sound effect that sends Gatar spinning round and round sideways like a dizzy cartoon top with goofy wide startled eyes. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "golden_haystack"
+      ],
+      "camera_fx": "impact_shake",
+      "post_speech_action": true,
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 10,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "gatar"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "gatar": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "gatar",
+      "dialogue": "Ae Romanva... pyaar se utaarna re!",
+      "tts_text": "Ae Romanva... pyaar se utaarna re!",
+      "emotion": "terrified_pleading",
+      "shot_type": "50mm Spin Into Romanbhau Arms",
+      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight beside a large fluffy golden haystack. Dizzy from spinning, Gatar lands squarely into Romanbhau's outstretched muscular arms like a startled cartoon baby being cradled sideways while the shiny silver steel dinner plate stays tied on Romanbhau's lower back waist. Looking up with huge panicked pleading cartoon eyes and trembling lips, Gatar begs in a hilarious high-pitched nervous shaky voice with a crisp scared micro-pause mid-sentence, strictly zero smiling through the final frame. Standing firmly, Romanbhau looks down at Gatar with a mischievous raised eyebrow and slow sly smirk, mouth firmly closed, zero talking. Exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 11,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "gatar"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "gatar": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "romanbhau",
+      "dialogue": "Haan babua!",
+      "tts_text": "Haan babua!",
+      "emotion": "cheeky_deadpan",
+      "shot_type": "35mm Haystack Landing Gag",
+      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight beside a big fluffy golden haystack. On the LEFT, Romanbhau wearing the round steel dinner plate on his lower back waist gives a cheeky deadpan smirk, delivers his short playful line in a calm sarcastic bass tone, and comically toss-plops Gatar straight into the soft fluffy golden haystack on the RIGHT with a loud cartoon DHADAAAM cushion thud and a joyful cloud of golden straw bursting upward. Startled dizzy Gatar instantly pops his head out of the soft fluffy straw pile spitting tiny wisps of dry straw from his mouth with goofy wide eyes, zero talking. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "impact_shake",
+      "post_speech_action": true,
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 12,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "gatar"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "gatar": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "romanbhau",
+      "dialogue": "Haar maanta hai?",
+      "tts_text": "Haar maanta hai?",
+      "emotion": "triumphant_smug",
+      "shot_type": "50mm Goofy Wrestling Hold",
+      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight on the soft golden straw beside the haystack. Seated proudly in a goofy theatrical cartoon wrestling pose holding Gatar's boot playfully with the shiny round silver steel dinner plate clearly tied across his lower back waist, Romanbhau delivers his line in a deep smug triumphant boss tone. On the RIGHT nestled in the soft golden hay, Gatar scowls stubbornly with puffed cheeks, dramatic overacting brows, and mouth firmly closed, zero talking, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 3,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 13,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "gatar"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "gatar": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "gatar",
+      "dialogue": "Gatar kabhi haar nahi maanta!",
+      "tts_text": "Gatar kabhi haar nahi maanta!",
+      "emotion": "stubborn_then_sneaky",
+      "shot_type": "85mm Stubborn Boast & Direct Plate Tap",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy close-up in bright midday sunlight on soft golden straw. On the RIGHT, Gatar lifts his chin proudly and declares his line in a stubborn overdramatic boastful voice. Immediately after finishing his line, Gatar slyly reaches one natural five-finger hand behind Romanbhau and taps directly on the shiny round silver steel dinner plate tied on Romanbhau's back waist three distinct times, producing three loud clear metallic steel-plate ringing clangs (TANNN TANNN TANNN foley). On the LEFT, Romanbhau's smug face freezes instantly into wide-eyed comical shock as he whips his head around at the loud ringing, mouth firmly closed, zero talking. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "dramatic_zoom",
+      "post_speech_action": true,
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": true
+    },
+    {
+      "scene_id": 14,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "gatar"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "gatar": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "gatar",
+      "dialogue": "Humne nahi bajaya!",
+      "tts_text": "Humne nahi bajaya!",
+      "emotion": "guilty_panic",
+      "shot_type": "85mm Guilty Panic Denial",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy tight close-up in bright midday sunlight. On the RIGHT, Gatar snatches his hand away fast and shakes his head frantically with wide guilty cartoon eyes and sweat drops, blurting out his quick denial in a fast nervous high-pitched panicked voice, strictly zero smiling through the final frame. On the LEFT, Romanbhau stares down at Gatar with a deeply unconvinced narrowed stern glare and raised eyebrow, mouth firmly closed, zero talking, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 3,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 15,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "bumbaga",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "bumbaga": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "bumbaga",
+      "dialogue": "Ae Romanva, ek baar aur ghumaa, dekhein thaali kaise bajti hai!",
+      "tts_text": "Ae Romanva, ek baar aur ghumaa, dekhein thaali kaise bajti hai!",
+      "emotion": "mischievous_tease",
+      "shot_type": "50mm Mischievous Instigator",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight beside the golden haystack. On the LEFT, Bumbaga leans forward eagerly with hands on his knees and a wildly mischievous grin, speaking in a playful cheeky instigator tone with a crisp comic micro-pause mid-sentence while gesturing playfully toward the wrestling hold. On the RIGHT, Romanbhau wearing the round steel dinner plate on his lower back waist flashes a slow sly knowing smirk and gives a confident nod with mouth firmly closed, zero talking. Upper-middle safe framing, consistent outfits, exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "none",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 16,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "gatar"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "gatar": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "gatar",
+      "dialogue": "Areeee chhod de babuaaa!",
+      "tts_text": "Areeee chhod de babuaaa!",
+      "emotion": "hilarious_surrender",
+      "shot_type": "85mm Rapid Direct Plate Tap-Out",
+      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight on soft golden straw. On the LEFT, Romanbhau playfully raises Gatar's boot slightly higher in the silly theatrical cartoon wrestling pose with a smug triumphant grin and mouth firmly closed, zero talking. On the RIGHT, Gatar overacts dramatically, wailing his comical drawn-out surrender cry in a loud frantic panicky voice while rapidly drumming his open palm six fast times directly against the shiny round steel dinner plate tied on Romanbhau's lower back waist, creating rapid loud metallic ringing foley (TAN TAN TAN TAN TAN TAN), wide comical cartoon eyes, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [
+        "steel_thaali_belt",
+        "golden_haystack"
+      ],
+      "camera_fx": "impact_shake",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 17,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "kejetayals",
+        "pentabro"
+      ],
+      "screen_positions": {
+        "kejetayals": "LEFT",
+        "pentabro": "RIGHT"
+      },
+      "background": "village_bg5.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "kejetayals",
+      "dialogue": "Ee Gatarva hai na?",
+      "tts_text": "Ee Gatarva hai na?",
+      "emotion": "deadpan_realization",
+      "shot_type": "50mm Handpump Cutaway",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight beside a classic green cast-iron village handpump with splashing water droplets. On the LEFT, Kejetayals pauses mid-splash while rinsing his face at the handpump, freezes as distant metallic ringing echoes faintly, and casually asks in a calm deadpan instantly-recognizing tone without even turning around. On the RIGHT, Pentabro stands nearby looking bewildered with a tilted head, puzzled raised eyebrows, and mouth firmly closed, zero talking. Consistent outfits, exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "village_handpump"
+      ],
+      "camera_fx": "whip_cut",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 3,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 18,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "kejetayals",
+        "pentabro"
+      ],
+      "screen_positions": {
+        "kejetayals": "LEFT",
+        "pentabro": "RIGHT"
+      },
+      "background": "village_bg5.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "pentabro",
+      "dialogue": "Bina dekhe kaise pehchaan liya?",
+      "tts_text": "Bina dekhe kaise pehchaan liya?",
+      "emotion": "amazed_curious",
+      "shot_type": "85mm Surprised Question",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy close-up in bright midday sunlight beside the village handpump. On the RIGHT, Pentabro leans in with wide amazed eyes and open gesturing palms, asking in a genuinely stunned curious tone. On the LEFT, Kejetayals slowly wipes water off his face with one hand and lets out a heavy dramatic silent sigh, placing his other hand gently on his own lower back with a nostalgic dramatic wince and mouth firmly closed, zero talking, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "village_handpump"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 4,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 19,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "kejetayals",
+        "pentabro"
+      ],
+      "screen_positions": {
+        "kejetayals": "LEFT",
+        "pentabro": "RIGHT"
+      },
+      "background": "village_bg5.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "kejetayals",
+      "dialogue": "Hamri kamar pe bhi aise teen thaap bajayi thi, kisi ne dekha hi nahi!",
+      "tts_text": "Hamri kamar pe bhi aise teen thaap bajayi thi, kisi ne dekha hi nahi!",
+      "emotion": "dramatic_regret",
+      "shot_type": "50mm Flashback Reveal & Silent Laugh",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight beside the village handpump. On the LEFT, Kejetayals gently rubs his own lower back while speaking in a heavy, nostalgic, hilariously tragic deadpan tone with a crisp comic pause mid-sentence, strictly zero smiling through the final frame. On the RIGHT, Pentabro glances off-screen toward the steel dinner plate comedy happening in the distance and instantly doubles over holding his stomach in silent uncontrollable cartoon laughter with crinkling eyes and mouth closed, zero talking. Consistent outfits, exactly two characters only, zero bystanders, zero text.",
+      "props": [
+        "village_handpump"
+      ],
+      "camera_fx": "none",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 6,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 20,
+      "archetype": "punchline",
+      "action_type": "dialogue",
+      "cast": [
+        "kejetayals"
+      ],
+      "screen_positions": {
+        "kejetayals": "CENTER"
+      },
+      "background": "village_bg5.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "kejetayals",
+      "dialogue": "Arey dhatt teri ki! Itne saal dono ghutnon pe gaddiyaan baandh ke ladta raha, ek din peeche kamar pe thaali baandh ke chala gaya hota toh aaj bhi kushti lad raha hota re!",
+      "tts_text": "Arey dhatt teri ki! Itne saal dono ghutnon pe gaddiyaan baandh ke ladta raha, ek din peeche kamar pe thaali baandh ke chala gaya hota toh aaj bhi kushti lad raha hota re!",
+      "emotion": "hilarious_crying_regret",
+      "shot_type": "85mm Solo Complete Twist Breakdown",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy twist ending in bright midday sunlight with creamy bokeh village courtyard behind the green handpump. Solo dramatic close-up of Kejetayals centered cleanly in the upper-middle vertical safe zone. Kejetayals dramatically rests his open palm against his forehead with a hilarious exaggerated tearful cartoon regret expression, starting with an exasperated burst then taking a brief comedic dramatic pause before wailing the complete final punchline in an emotional trembling comedy-tragedy voice, strictly zero smiling through the final frame, looking slightly off-camera toward Pentabro (not at lens). Exactly one solo character only, zero bystanders, zero subtitles or floating text.",
+      "props": [
+        "village_handpump"
+      ],
+      "camera_fx": "dramatic_zoom",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "duration_sec": 13,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": true
+    }
+  ]
+}
