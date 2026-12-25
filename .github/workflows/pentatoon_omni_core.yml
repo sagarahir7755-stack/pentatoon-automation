@@ -147,7 +147,7 @@ jobs:
           python -m pip install -q requests Pillow numpy PyYAML
           python -m compileall -q core
           python asset_integrity.py --check
-          python -m unittest discover -s tests -p 'test_omni*.py'
+          env -u REGENERATE_SCENES -u RESUME_RUN_ID python -m unittest discover -s tests -p 'test_omni*.py'
       - name: Authenticate the prior Omni run and its exact backup ZIP
         if: inputs.resume_run_id != ''
         env:

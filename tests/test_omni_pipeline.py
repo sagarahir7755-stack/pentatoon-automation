@@ -24,6 +24,12 @@ MODEL = engine.omni_client.DEFAULT_MODEL
 SAMPLE = read_json(ROOT / engine.SAMPLE)
 
 
+def _test_args(argv):
+    # Only explicit CLI options may request recovery in offline tests.
+    with patch.dict(os.environ, {"REGENERATE_SCENES": "", "RESUME_RUN_ID": ""}, clear=True):
+        return engine.parse_args(argv)
+
+
 class TestEditor(unittest.TestCase):
     def test_jadooi_manifest_story_and_dry_run(self):
         path = "reels/jadooi_ghanti_aam.json"
@@ -43,7 +49,7 @@ class TestEditor(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {}, clear=True), \
              patch("socket.socket.connect", side_effect=AssertionError("Network disabled")), \
              patch.object(engine.omni_client, "generate_clip") as provider:
-            engine.execute(engine.parse_args(["--manifest", path, "--max-cost-usd", "8.00", "--dry-run"]), Path(folder))
+            engine.execute(_test_args(["--manifest", path, "--max-cost-usd", "8.00", "--dry-run"]), Path(folder))
             plan = read_json(Path(folder) / "plan.json")
             self.assertEqual(plan["seconds"], 48)
             self.assertEqual(plan["estimated_usd"], "3.72")
@@ -60,9 +66,22 @@ class TestEditor(unittest.TestCase):
             m = deepcopy(manifest)
             m["scenes"][0]["duration_sec"] = duration
             self.assertEqual(prepare(m)["scenes"][0]["seconds"], duration)
-        args = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "9"])
-        selected, _ = engine.select_ids(args, prepare(manifest)["scenes"])
+        args = _test_args(["--run-mode", "single_scene_test", "--test-scene-id", "9"])
+        selected, repairs = engine.select_ids(args, prepare(manifest)["scenes"])
         self.assertEqual(selected, {9})
+        self.assertEqual(repairs, set())
+
+    def test_single_scene_selection_ignores_workflow_recovery_inputs(self):
+        leaked = {"REGENERATE_SCENES": "13,15,16", "RESUME_RUN_ID": "51820676192",
+                  "TEST_SCENE_ID": "13", "RUN_MODE": "full_paid",
+                  "MANIFEST_PATH": "reels/steel_thaali_kushti.json"}
+        with patch.dict(os.environ, leaked):
+            args = _test_args(["--run-mode", "single_scene_test", "--test-scene-id", "9"])
+            self.assertEqual((args.regenerate_scenes, args.resume_run_id), ("", ""))
+            self.assertEqual(args.manifest, engine.SAMPLE)
+            manifest = read_json(ROOT / "reels/jadooi_ghanti_aam.json")
+            self.assertEqual(engine.select_ids(args, prepare(manifest)["scenes"]), ({9}, set()))
+            self.assertEqual({key: os.environ[key] for key in leaked}, leaked)
 
     def test_flexible_count_trio_and_custom_metadata(self):
         m = deepcopy(SAMPLE)
@@ -308,7 +327,7 @@ class TestRun(unittest.TestCase):
             for name, ref in refs.items():
                 for mode in ("single_scene_test", "full_paid"):
                     env = dict(base, GITHUB_WORKFLOW_REF=ref, RUN_MODE=mode)
-                    args = engine.parse_args(["--run-mode", mode, "--approve-paid"])
+                    args = _test_args(["--run-mode", mode, "--approve-paid"])
                     with self.subTest(workflow=name, mode=mode), patch.dict(os.environ, env, clear=True):
                         if mode in allowed[name]:
                             engine.authorize(args)
@@ -330,14 +349,14 @@ class TestRun(unittest.TestCase):
                 {"APPROVE_PAID": "false"},
                 {"RUN_MODE": "full_paid"},
             ]
-            args = engine.parse_args(["--run-mode", "single_scene_test", "--approve-paid"])
+            args = _test_args(["--run-mode", "single_scene_test", "--approve-paid"])
             for delta in cases:
                 with self.subTest(denied=delta), patch.dict(os.environ, dict(safe, **delta), clear=True):
                     with self.assertRaises(StudioError):
                         engine.authorize(args)
             with patch.dict(os.environ, safe, clear=True):
                 with self.assertRaises(StudioError):
-                    engine.authorize(engine.parse_args(["--run-mode", "single_scene_test"]))
+                    engine.authorize(_test_args(["--run-mode", "single_scene_test"]))
             generate.assert_not_called()
 
     def test_reusable_job_guard_checks_manual_origins_and_modes(self):
@@ -359,10 +378,10 @@ class TestRun(unittest.TestCase):
              patch.object(engine.omni_client, "generate_clip") as provider, patch.object(engine, "deliver") as send:
             buf = StringIO()
             with redirect_stdout(buf):
-                engine.execute(engine.parse_args(["--dry-run"]), self.root)
+                engine.execute(_test_args(["--dry-run"]), self.root)
             self.assertIn("FULL PREFLIGHT PASS", buf.getvalue())
             self.assertEqual(read_json(self.root / "plan.json")["estimated_usd"], "2.30")
-            single = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "3",
+            single = _test_args(["--run-mode", "single_scene_test", "--test-scene-id", "3",
                                         "--dry-run", "--resolution", "1080p"])
             engine.execute(single, self.root / "single")
             self.assertEqual(read_json(self.root / "single/plan.json")["estimated_usd"], "0.67")
@@ -375,9 +394,9 @@ class TestRun(unittest.TestCase):
                          ["--manifest", "../other.json"], ["--max-cost-usd", "1.00"],
                          ["--max-cost-usd", "NaN"], ["--regenerate-scenes", "1"]):
                 with self.assertRaises(StudioError):
-                    engine.execute(engine.parse_args(opts), self.root)
+                    engine.execute(_test_args(opts), self.root)
             with patch.dict(os.environ, {"OMNI_MODEL_ID": "unverified"}), self.assertRaises(StudioError):
-                engine.execute(engine.parse_args([]), self.root)
+                engine.execute(_test_args([]), self.root)
             provider.assert_not_called()
 
     def test_retry_cannot_spend_later_scenes_budget(self):
@@ -455,7 +474,7 @@ class TestRun(unittest.TestCase):
             omni_delivery.reviewed_titles(dict(prepare(SAMPLE), telegram_titles=altered["telegram_titles"]))
 
     def test_mocked_single_scene_end_to_end(self):
-        args = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "4", "--approve-paid"])
+        args = _test_args(["--run-mode", "single_scene_test", "--test-scene-id", "4", "--approve-paid"])
         env = dict(GITHUB_ACTIONS="true", GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_WORKFLOW_REF=engine.WORKFLOW,
                    GITHUB_REPOSITORY=engine.REPO, GITHUB_REF="refs/heads/main", GITHUB_RUN_ATTEMPT="1",
                    GITHUB_RUN_ID="111", GITHUB_SHA="a"*40, APPROVE_PAID="true", RUN_MODE="single_scene_test",
