@@ -160,7 +160,7 @@ jobs:
           jq -e --arg repo "$GITHUB_REPOSITORY" --arg run "$RESUME_RUN_ID" '
             (.id|tostring) == $run and .event == "workflow_dispatch" and .head_branch == "main"
             and .run_attempt == 1 and .status == "completed" and .head_repository.full_name == $repo
-            and .path == ".github/workflows/pentatoon_omni_core.yml"
+            and (.path == ".github/workflows/pentatoon_omni_core.yml" or .path == ".github/workflows/pentatoon_omni_full_paid.yml" or .path == ".github/workflows/pentatoon_omni_single_test.yml" or .path == ".github/workflows/pentatoon_omni_preflight.yml")
           ' build/source.json > /dev/null
           gh api "$api/runs/$RESUME_RUN_ID/artifacts?per_page=100" |
             jq -e '[.artifacts[] | select(.name == "raw-clips-and-logs-backup" and (.expired | not))]
