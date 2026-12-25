@@ -79,9 +79,9 @@ def validate_clip(path):
 def payload(references, prompt, seconds, resolution, model):
     """Background, left, optional right, optional prior anchor, then text."""
     refs = tuple(Path(p) for p in references)
-    if not (2 <= len(refs) <= 4 and len(set(refs)) == len(refs)):
-        raise ValueError("Expected 2–4 distinct Omni references")
-    if type(seconds) is not int or not 3 <= seconds <= 8 or resolution not in ("720p", "1080p"):
+    if not (2 <= len(refs) <= 5 and len(set(refs)) == len(refs)):
+        raise ValueError("Expected 2–5 distinct Omni references")
+    if type(seconds) is not int or not 3 <= seconds <= 15 or resolution not in ("720p", "1080p"):
         raise ValueError("Unsupported Omni duration or resolution")
     if not re.fullmatch(r"gemini-omni-[a-zA-Z0-9.-]+", model) or not prompt.strip():
         raise ValueError("Missing prompt or invalid Omni model")

@@ -30,7 +30,7 @@ class OmniCache(SceneCache):
                     or self.binding["mode"] == "single_scene_test" and b["test"] != self.binding["test"],
                     "Delivery already attempted. Check prior run before repeating.")
             for name, row in old["stages"].items():
-                require(re.fullmatch(r"scene_00[1-8]/raw\.mp4", name) and
+                require(re.fullmatch(r"scene_0(?:0[1-9]|[12][0-9]|30)/raw\.mp4", name) and
                         row["status"] in ("submitting", "failed", "done"), "Invalid recovery stage")
                 if row["status"] != "done":
                     continue

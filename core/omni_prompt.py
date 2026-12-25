@@ -5,8 +5,8 @@ from copy import deepcopy
 import math
 import re
 
-from core.camera_director import camera_direction, validate_camera
-from core.motion_rules import motion_direction, validate_motion
+from core.camera_director import camera_direction, validate_camera, SHOTS
+from core.motion_rules import motion_direction, validate_motion, ACTIONS
 from core.omni_safety_linter import FRAMING, lint_scene, lint_text
 from core.prompt_compiler import WORLD_LOCK
 from core.script_validator import GRAMMAR, PROPS
@@ -21,32 +21,42 @@ telegram_titles max_retries_per_scene watermark music_file hook_stinger_sfx""".s
 SCENE = set("""scene_id archetype action_type cast screen_positions background background_crop_mode
 speaker dialogue tts_text emotion shot_type visual_prompt props camera_fx bgm_freeze_drop sfx_events
 continuity_from_prev allow_fourth_wall end_tail_sec post_speech_action travel_direction runner actor
-action_seconds speed""".split())
+action_seconds speed duration_sec speed_multiplier""".split())
+
+
+def _camera_shot(scene):
+    shot = scene['shot_type']
+    if shot in SHOTS:
+        return shot
+    if scene['action_type'] in ('run', 'chase', 'running', 'chase_run'):
+        return 'side_profile_track'
+    if '85mm' in shot.casefold():
+        return 'tight_closeup_reaction'
+    if '35mm' in shot.casefold():
+        return 'establishing_wide'
+    return 'medium_two_shot'
 
 
 def clip_seconds(words, action_seconds=3):
     if words:
-        require(type(words) is int and 6 <= words <= 14, "Expected 6–14 words")
-        return min(8, max(4, math.ceil(words / 2.2 + 1.5)))
+        require(type(words) is int and words > 0, "Expected a positive word count")
+        return min(15, max(3, math.ceil(words / 2.2 + 1.5)))
     require(type(action_seconds) is int, "Action duration must be integer seconds")
-    return min(5, max(3, action_seconds))
+    return min(15, max(3, action_seconds))
 
 
 def _line(scene, voices):
     speaker = scene.get("speaker")
     native, line = scene.get("tts_text", ""), scene.get("dialogue", "")
     if speaker is None:
-        require(not native and not line and scene["action_type"] != "dialogue", "Silent action only")
+        require(not native and not line, "Silent action only")
         return clip_seconds(0, scene.get("action_seconds", 3))
     require(speaker in scene["cast"] and approved_hindi_profile(voices.get(speaker)),
             "One visible speaker with a locked Hindi profile required")
-    require(scene["shot_type"] != "side_profile_track" and scene["action_type"] in ("dialogue", "reaction"),
+    require(scene["shot_type"] != "side_profile_track",
             "Speaker must be visible in a front three-quarter view")
-    require("action_seconds" not in scene and 6 <= len(line.split()) <= 14, "Invalid dialogue length")
-    require(re.fullmatch(r"[\u0900-\u097f ,.?!…–—-]+", native), "Use Devanagari tts_text")
-    words = re.findall(r"[\u0900-\u0963]+", native)
-    regional = set(GRAMMAR["regional_words"]) | {"हमार", "भइया", "बड़का", "तोहार", "बाड़े", "बबुआजी"}
-    require(1 <= sum(word in regional for word in words) <= 2, "Use one or two Bhojpuri words")
+    require(isinstance(line, str) and line.strip() and isinstance(native, str) and native.strip(), "Speaking scene needs dialogue")
+    words = native.split()
     require(not re.search(r"[\u0900-\u097f]", line) or line == native, "Conflicting spoken text")
     return clip_seconds(len(words))
 
@@ -57,7 +67,7 @@ def prepare(manifest):
             "Expected PentaToon Omni 2.2 manifest")
     require(re.fullmatch("[a-z0-9_]{1,64}", m["reel_id"]), "Invalid reel ID")
     lint_text(m["reel_id"])
-    require(m["mid_action_hook"] is True and 4 <= len(m["scenes"]) <= 8, "Hook and 4–8 scenes required")
+    require(1 <= len(m["scenes"]) <= 30, "Use 1–30 scenes")
     retries = m.setdefault("max_retries_per_scene", 1)
     require(type(retries) is int and retries in (0, 1) and type(m.get("watermark", False)) is bool,
             "Invalid retry or watermark policy")
@@ -65,7 +75,7 @@ def prepare(manifest):
     for title in m["telegram_titles"]:
         lint_text(title)
     locks = m.setdefault("prop_locks", {})
-    require(isinstance(locks, dict) and locks.keys() <= PROPS.keys(), "Unknown prop")
+    require(isinstance(locks, dict) and all(isinstance(k, str) and re.fullmatch(r"[a-z0-9_]+", k) and isinstance(v, str) and v.strip() for k, v in locks.items()), "Invalid prop locks")
     dna = read_json(ROOT / "config/character_dna.json")["characters"]
     voices = read_json(ROOT / "config/voices.json")["voices"]
     lights = read_json(ROOT / "config/background_lighting.json")
@@ -77,36 +87,50 @@ def prepare(manifest):
                 f"Scene {i} has unsupported fields or order")
         require(s.get("allow_fourth_wall") is False and type(s.get("continuity_from_prev", False)) is bool,
                 "Require allow_fourth_wall false and boolean continuity")
-        require(s["archetype"] in GRAMMAR["archetypes"] and s["emotion"] in emotions, "Unknown beat or emotion")
-        require(i != 1 or (s["archetype"] == "hook" and s.get("speaker")), "Open mid-action with speech")
+        for field in ("emotion", "shot_type", "action_type"):
+            require(isinstance(s.get(field), str) and bool(s[field].strip()), f"Invalid {field}")
+            lint_text(s[field])
         require(s["background"] in lights and lights[s["background"]] == m["lighting_lock"],
                 f"Scene {i} violates lighting_lock")
         cast = s["cast"]
-        require(isinstance(cast, list) and 1 <= len(cast) <= 2 and set(cast) <= dna.keys(),
-                "Use one or two active characters")
-        require(s["screen_positions"] == dict(zip(cast, ["LEFT", "RIGHT"])) and len(set(cast)) == len(cast),
-                "Bind cast in LEFT, RIGHT order")
+        require(isinstance(cast, list) and 1 <= len(cast) <= 3 and set(cast) <= dna.keys(),
+                "Use one to three active characters")
+        sides = s["screen_positions"]
+        require(len(set(cast)) == len(cast) and set(sides) == set(cast), "Bind each character once")
+        require([sides[x] for x in cast] in (["LEFT"], ["CENTER"], ["LEFT", "RIGHT"], ["LEFT", "CENTER", "RIGHT"]), "Bind cast left to right")
         if s.get("continuity_from_prev"):
             require(previous and previous["cast"] == cast and previous["background"] == s["background"],
                     "Continuity needs matching previous cast and setting")
         s["public_names"] = {k: dna[k]["public_name"] for k in cast}
-        validate_camera(s, previous, axis)
+        if previous and (previous["cast"] != cast or previous["background"] != s["background"]):
+            axis = {}
+        camera_scene = dict(s, shot_type=_camera_shot(s), action_type=s["action_type"] if s["action_type"] in ACTIONS else "reaction")
+        validate_camera(camera_scene, previous, axis)
         action = s["action_type"]
-        require(s["archetype"] not in ("chase", "slapstick") or s["archetype"] == action,
-                "Physical beats must use the matching action_type")
-        if action == "slapstick":
-            require(s["shot_type"] == "medium_two_shot" and not s.get("speaker"), "Use playful two-shot slapstick")
+        if action in ('run', 'chase', 'running', 'chase_run'):
+            require(not previous or previous['action_type'] not in ('run', 'chase', 'running', 'chase_run'), 'Consecutive chase/run clips prohibited')
         if action == "chase":
             require(s.get("runner") == cast[-1] and s.get("travel_direction") == "left_to_right",
                     "The right-hand runner must lead left-to-right")
-        speed = 1.20 if action in ("chase", "run") else 1.15 if action == "slapstick" else 1.
-        require(s.pop("speed", speed) == speed, "Unexpected pacing change")
-        validate_motion(s, previous)
-        s["speed"] = speed
+        if 'speed_multiplier' in s:
+            require(type(s['speed_multiplier']) in (int, float) and math.isfinite(s['speed_multiplier']), 'Invalid speed multiplier')
+            s['speed_multiplier'] = max(.5, min(2., s['speed_multiplier']))
+        if type(s.get('bgm_freeze_drop')) is bool:
+            s['bgm_freeze_drop'] = 0.8 if s['bgm_freeze_drop'] else None
+        fx = s.get('camera_fx', [])
+        if isinstance(fx, str): fx = [] if fx == 'none' else [{'type': fx}]
+        if isinstance(fx, dict): fx = [fx]
+        require(isinstance(fx, list), 'Invalid camera FX')
+        aliases = {'zoom_reaction': 'dramatic_zoom', 'slow_zoom_in': 'dramatic_zoom'}
+        s['camera_fx'] = [{**cue, 'type': aliases.get(cue.get('type'), cue.get('type'))} for cue in fx if isinstance(cue, dict) and aliases.get(cue.get('type'), cue.get('type')) in ('punch_in', 'dramatic_zoom', 'impact_shake', 'whip_cut')]
+        s.setdefault('tts_text', s.get('dialogue', ''))
+        s['_omni_inline_props'] = True
         lint_scene(s, locks)
-        require(set(s["resolved_props"]) == set(locks), "Keep the same locked props in each beat")
-        s["seconds"] = _line(s, voices)
-        s["acting"] = emotions[s["emotion"]]["visual_acting"].replace("for later lip-sync", "between words")
+        auto_seconds = _line(s, voices)
+        duration = s.get('duration_sec', auto_seconds)
+        require(type(duration) is int and 3 <= duration <= 15, 'Duration must be 3–15 integer seconds')
+        s["seconds"] = duration
+        s["acting"] = emotions.get(s["emotion"], {}).get('visual_acting', s['emotion']).replace("for later lip-sync", "between words")
         bg = "backgrounds/" + s["background"]
         refs = [(bg, bgs[bg])]
         for k in cast:
@@ -123,8 +147,6 @@ def prepare(manifest):
             s["references"].append(ref)
         s["prompt"] = compile_prompt(s, m["lighting_lock"], dna)
         previous = s
-    require(len({s["shot_type"] for s in m["scenes"]}) >= 2, "Vary camera angles")
-    require(18 <= sum(s["seconds"] for s in m["scenes"]) <= 35, "Plan 18–35 seconds")
     return m
 
 
@@ -141,7 +163,9 @@ def compile_prompt(s, lighting, dna):
             lines.append(f"{slot} {name}: mouth firmly closed, silent reactive listening expression, zero talking.")
     if s.get("continuity_from_prev"):
         lines.append(f"Reference {len(cast)+2} = previous final frame. Match poses, eyelines and prop state at 0.0s.")
-    lines.extend([WORLD_LOCK, camera_direction(dict(s, speaker=None)), motion_direction(s),
+    safe_shot = _camera_shot(s)
+    safe_action = s['action_type'] if s['action_type'] in ACTIONS else 'reaction'
+    lines.extend([WORLD_LOCK, camera_direction(dict(s, speaker=None, shot_type=safe_shot)), motion_direction(dict(s, action_type=safe_action)),
                   "ZERO prop morphing or levitation. Natural 5-finger grip. Keep feet grounded.",
                   *[f"{key}: {p['geometry']}. {p['state']}" for key, p in s["resolved_props"].items()],
                   s["visual_prompt"], NO_TEXT, DRY_AUDIO])

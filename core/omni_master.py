@@ -53,7 +53,7 @@ def _effects(manifest, scene):
         require(isinstance(event, dict), 'Local SFX cue required')
         path = _audio_asset('sfx', event.get('file'))
         at, length = event.get('at_sec', 0), event.get('duration_sec', .5)
-        require((at == 'post_speech' and scene.get('speaker')) or number(at, 0, 8), 'Invalid SFX timestamp')
+        require((at == 'post_speech' and scene.get('speaker')) or number(at, 0, 15), 'Invalid SFX timestamp')
         require(number(length, .03, 5), 'Invalid SFX duration')
         yield path, at, length
 
@@ -78,7 +78,7 @@ def _camera(scene, seconds=0):
     for cue in cues:
         require(isinstance(cue, dict) and cue.get('type') in
                 ('dramatic_zoom', 'punch_in', 'impact_shake', 'whip_cut')
-                and number(cue.get('at_sec', 0), 0, 8), 'Invalid camera cue')
+                and number(cue.get('at_sec', 0), 0, 15), 'Invalid camera cue')
     # A late shake or whip alone cannot cover a long static setup.
     if seconds > 3.5 and not any(c['type'] == 'dramatic_zoom' and c.get('at_sec', 0) <= 3.5 for c in cues):
         cues = [{'type': 'dramatic_zoom'}, *cues]
@@ -92,7 +92,7 @@ def _drop(scene, seconds, speed=1.):
     length = cue.get('duration_sec', .8) if isinstance(cue, dict) else cue
     require(number(length, .6, 1.2), 'BGM freeze must last 0.6–1.2 seconds')
     at = cue.get('at_sec') if isinstance(cue, dict) else None
-    require(at is None or number(at, 0, 8), 'Invalid BGM freeze timestamp')
+    require(at is None or number(at, 0, 15), 'Invalid BGM freeze timestamp')
     latest = max(0, seconds - length)
     return min(latest, at / speed) if at is not None else latest, min(seconds, length)
 
@@ -146,7 +146,7 @@ def _cut(scene, path):
             speech_end = last - start
         else:
             speech_end = end
-    elif action in ('chase', 'running', 'run', 'chase_run'):
+    elif action in ('chase', 'running', 'run', 'chase_run') and 'duration_sec' not in scene:
         end = min(end, 3.2 * speed)
     frames = math.ceil((end - start) / speed * FPS - 1e-8)
     require(frames > 0, 'Empty scene cut')

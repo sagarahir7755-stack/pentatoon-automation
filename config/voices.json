@@ -52,11 +52,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Pompous Baron",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "heavy_bass",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/cartoon-villian"
+      "catalog_url": "https://elevenlabs.io/voice-library/cartoon-villian",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "chachacha": {
       "public_name": "Chachacha",
@@ -69,11 +71,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Military Commander",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "stern_boss",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/commanding"
+      "catalog_url": "https://elevenlabs.io/voice-library/commanding",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "cobralee": {
       "public_name": "Cobralee",
@@ -106,11 +110,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Young Gravel Voice",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "gravelly_skeptic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/gravelly"
+      "catalog_url": "https://elevenlabs.io/voice-library/gravelly",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "eleraat": {
       "public_name": "Eleraat",
@@ -123,11 +129,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Eddie",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "smooth_hero",
       "voice_source": "infinity",
-      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "feyrinix": {
       "public_name": "Feyrinix",
@@ -140,11 +148,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Plucky Hero",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "quick_hero",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/animated"
+      "catalog_url": "https://elevenlabs.io/voice-library/animated",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "fonchheena": {
       "public_name": "Fonchheena",
@@ -194,11 +204,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Hardened Foreman",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "gruff_skeptic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/tough"
+      "catalog_url": "https://elevenlabs.io/voice-library/tough",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "jakofattu": {
       "public_name": "Jakofattu",
@@ -211,11 +223,13 @@
         "use_speaker_boost": false
       },
       "voice_name": "The Anxious Public Speaker",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "nervous_comic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/nervous"
+      "catalog_url": "https://elevenlabs.io/voice-library/nervous",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "jogiuso": {
       "public_name": "Jogiuso",
@@ -228,11 +242,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Fed-Up Brooklyn Guy",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "argumentative_comic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/annoyed"
+      "catalog_url": "https://elevenlabs.io/voice-library/annoyed",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "kejetayals": {
       "public_name": "Kejetayals",
@@ -245,11 +261,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Caleb",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "smooth_hero",
       "voice_source": "infinity",
-      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "kenowins": {
       "public_name": "Kenowins",
@@ -262,11 +280,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Baxter",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "dry_skeptic",
       "voice_source": "infinity",
-      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "kodibhai": {
       "public_name": "Kodibhai",
@@ -299,11 +319,13 @@
         "use_speaker_boost": false
       },
       "voice_name": "The Enthusiastic College Kid",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "upbeat_comic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/cheerful"
+      "catalog_url": "https://elevenlabs.io/voice-library/cheerful",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "lokandkeys": {
       "public_name": "Lokandkeys",
@@ -316,11 +338,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Finley",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "tactical_hero",
       "voice_source": "infinity",
-      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "menghusen": {
       "public_name": "Menghusen",
@@ -333,11 +357,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Bill",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "wise_comic",
       "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "obadoba": {
       "public_name": "Obadoba",
@@ -350,11 +376,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Furious Drill Sergeant",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "deep_boss",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/aggressive"
+      "catalog_url": "https://elevenlabs.io/voice-library/aggressive",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "pankwa": {
       "public_name": "Pankwa",
@@ -367,11 +395,13 @@
         "use_speaker_boost": false
       },
       "voice_name": "The Hotshot Entrepreneur",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "boastful_comic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/cocky"
+      "catalog_url": "https://elevenlabs.io/voice-library/cocky",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "pentabro": {
       "public_name": "PentaBro",
@@ -384,11 +414,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Daniel",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "steady_hero",
       "voice_source": "premade",
-      "catalog_url": "https://api.elevenlabs.io/v1/voices"
+      "catalog_url": "https://api.elevenlabs.io/v1/voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "pentingpappu": {
       "public_name": "Pentingpappu",
@@ -401,11 +433,13 @@
         "use_speaker_boost": false
       },
       "voice_name": "The Mad Inventor",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "manic_comic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/animated"
+      "catalog_url": "https://elevenlabs.io/voice-library/animated",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "rogiuso": {
       "public_name": "Rogiuso",
@@ -418,11 +452,13 @@
         "use_speaker_boost": false
       },
       "voice_name": "The Cheeky Trickster",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "playful_comic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/mischievous"
+      "catalog_url": "https://elevenlabs.io/voice-library/mischievous",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "romanbhau": {
       "public_name": "Romanbhau",
@@ -455,11 +491,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Charming Con Artist",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "sly_fast",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/trickster"
+      "catalog_url": "https://elevenlabs.io/voice-library/trickster",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "safedsaand": {
       "public_name": "Safedsaand",
@@ -472,11 +510,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Warren",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "easygoing_hero",
       "voice_source": "infinity",
-      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "sandyviper": {
       "public_name": "Sandyviper",
@@ -506,11 +546,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Weary Professor",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "dry_skeptic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/sarcastic"
+      "catalog_url": "https://elevenlabs.io/voice-library/sarcastic",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "solocholo": {
       "public_name": "Solocholo",
@@ -563,11 +605,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "The Reluctant Guardian",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "gravelly_skeptic",
       "voice_source": "library_preset",
-      "catalog_url": "https://elevenlabs.io/voice-library/heroic"
+      "catalog_url": "https://elevenlabs.io/voice-library/heroic",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "zombista": {
       "public_name": "Zombista",
@@ -580,11 +624,13 @@
         "use_speaker_boost": true
       },
       "voice_name": "Sawyer",
-      "voice_lock": "auto",
+      "voice_lock": "manual",
       "gender": "male",
       "archetype": "heavy_bass",
       "voice_source": "infinity",
-      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices"
+      "catalog_url": "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices",
+      "approved_for_hindi": true,
+      "language": "hi"
     },
     "albelenait": {
       "public_name": "AlbelaNattu",

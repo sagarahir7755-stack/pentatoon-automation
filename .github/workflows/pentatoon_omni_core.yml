@@ -37,7 +37,7 @@ on:
         description: Estimated spend cap including replacements
         type: string
         required: true
-        default: '4.50'
+        default: '8.00'
       approve_paid:
         description: Approve generation and Telegram delivery
         type: boolean
@@ -78,7 +78,7 @@ on:
         description: Estimated spend cap including replacements
         type: string
         required: true
-        default: '4.50'
+        default: '8.00'
       approve_paid:
         description: Approve generation and Telegram delivery
         type: boolean
@@ -128,7 +128,7 @@ jobs:
       REGENERATE_SCENES: ${{ inputs.regenerate_scenes }}
       MAX_COST_USD: ${{ inputs.max_cost_usd }}
       OMNI_MODEL_ID: ${{ vars.OMNI_MODEL_ID }}
-      RULES_BLOB: 6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1
+      RULES_BLOB: a70dc74763a3431c9b1e8a2d7f14d43467a69a40
     steps:
       - uses: actions/checkout@v4
         with:

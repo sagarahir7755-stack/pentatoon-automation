@@ -23,7 +23,7 @@ from core.omni_recovery import OmniCache
 from core.omni_safety_linter import lint_scene
 from core.studio_common import ROOT, StudioError, project_path, read_json, require, save_json
 
-RULES_BLOB = "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1"
+RULES_BLOB = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
 REPO = "sagarahir7755-stack/pentatoon-automation"
 WORKFLOW = REPO + "/.github/workflows/pentatoon_omni_core.yml@refs/heads/main"
 # Exact manual caller identities. Preflight is intentionally never paid.
@@ -70,14 +70,14 @@ def select_ids(args, scenes):
     all_ids = {s["scene_id"] for s in scenes}
     single = args.run_mode == "single_scene_test"
     if single:
-        require(re.fullmatch("[1-8]", args.test_scene_id), "Invalid test_scene_id")
+        require(re.fullmatch(r"(?:[1-9]|[12][0-9]|30)", args.test_scene_id), "Invalid test_scene_id")
     selected = {int(args.test_scene_id)} if single else all_ids
     require(selected <= all_ids, "Unknown test scene")
     repairs = set()
     if args.resume_run_id:
         require(re.fullmatch("[1-9][0-9]{0,19}", args.resume_run_id), "Invalid resume_run_id")
     if args.regenerate_scenes:
-        require(args.resume_run_id and re.fullmatch(r"[1-8](?:,\s*[1-8])*", args.regenerate_scenes),
+        require(args.resume_run_id and re.fullmatch(r"(?:[1-9]|[12][0-9]|30)(?:,\s*(?:[1-9]|[12][0-9]|30))*", args.regenerate_scenes),
                 "Specify resume_run_id and comma-separated scene IDs for repairs")
         repairs = set(map(int, args.regenerate_scenes.split(",")))
         require(repairs <= selected, "Unexpected regenerate_scenes selection")
@@ -185,7 +185,7 @@ def parse_args(argv=None):
     parser.add_argument("--resolution", choices=["720p", "1080p"], default=os.getenv("RESOLUTION", "720p"))
     parser.add_argument("--resume-run-id", default=os.getenv("RESUME_RUN_ID", ""))
     parser.add_argument("--regenerate-scenes", default=os.getenv("REGENERATE_SCENES", ""))
-    parser.add_argument("--max-cost-usd", default=os.getenv("MAX_COST_USD", "4.50"))
+    parser.add_argument("--max-cost-usd", default=os.getenv("MAX_COST_USD", "8.00"))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--approve-paid", action="store_true")
     return parser.parse_args(argv)

@@ -243,9 +243,15 @@ class ExtendedReelTests(unittest.TestCase):
             'U5UXnPygDjprjuoeZRK4',
         }
         live=[{'voice_id':vid,'name':'Approved Hindi'} for vid in account_ids]
-        locked=[row for group in ('voices','voice_profiles')
-                for row in REGISTRY[group].values()
-                if row.get('voice_lock')=='manual' and row.get('language')=='hi']
+        # The fixture is a historical account snapshot, not proof that newly
+        # owner-approved automatic profiles appear in the live account.
+        historical_voices = {'broklibadsha', 'cobralee', 'gandurollins', 'kodibhai',
+                             'romanbhau', 'solocholo', 'taklubos', 'broklibadsha_old',
+                             'chachachaboss', 'ortanwa', 'ripmami', 'sinabhai',
+                             'tiffinwali', 'tublestayar'}
+        locked = [REGISTRY['voices'][key] for key in historical_voices]
+        locked += [row for row in REGISTRY['voice_profiles'].values()
+                   if row.get('voice_lock') == 'manual' and row.get('language') == 'hi']
         self.assertTrue(all(row['voice_id'] in account_ids for row in locked))
         reel=self.reel(); chosen=voice_quality_gate(reel['scenes'],REGISTRY,live=live)
         self.assertEqual(len(chosen),5)

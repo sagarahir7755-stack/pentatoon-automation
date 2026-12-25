@@ -80,7 +80,7 @@ class OmniTransportTest(unittest.TestCase):
         self.assertEqual(body["response_format"]["duration"], "3s")
 
     def test_disallowed_shape_before_submit(self):
-        for change in (dict(seconds=9), dict(seconds=5.5), dict(resolution="4k"),
+        for change in (dict(seconds=16), dict(seconds=5.5), dict(resolution="4k"),
                        dict(references=self.refs[:1]), dict(max_retries_per_scene=2)):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 omni.generate_clip(**{**self.opts, **change})

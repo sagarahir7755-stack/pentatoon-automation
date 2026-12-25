@@ -87,10 +87,10 @@ def lint_prompt(scene, prop_locks):
             require(key in locks, 'Unlocked recurring food/prop: ' + key)
             selected.add(key)
     for key in selected:
-        require(key in PROPS, 'Add a reviewed geometry definition to config/prop_library.json: ' + key)
+        require(key in PROPS or scene.get('_omni_inline_props') is True, 'Add a reviewed geometry definition to config/prop_library.json: ' + key)
         require(isinstance(locks[key], str) and 8 <= len(locks[key]) <= 600, 'Prop needs count/state/ownership lock')
         require(not re.search(r'(?i)gandu|@image|https?://', locks[key]), 'Unsafe prop lock')
-    scene['resolved_props'] = {key: {'geometry': PROPS[key]['geometry'], 'state': locks[key]} for key in sorted(selected)}
+    scene['resolved_props'] = {key: {'geometry': PROPS[key]['geometry'] if key in PROPS else locks[key], 'state': locks[key]} for key in sorted(selected)}
 
 
 def validate_script(manifest, names):

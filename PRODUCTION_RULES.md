@@ -524,3 +524,17 @@ The owner re-authorizes Direct Google Gemini API as the primary PentaToon engine
 6. Deliver the warm 30 fps H.264 1080x1920 master, 720x1280 backup, JSON report, guided contact sheet and cover. The Omni Telegram adapter uses the protected v2.1 title checks and sends four messages in order after QA, namely the reel, cover, contact sheet and reviewed titles with studio tags, recovery run ID and estimated spend. The optional logo is the pinned PentaToon mark. Offline checks cannot certify generated performances or the final provider bill.
 
 The additive authorization closes here. PRODUCTION_RULES.md returns to READ-ONLY. Its Git blob is pinned in the external lock, code, tests and workflows.
+
+## Studio Engine v2.2.1 Addendum — Zero-Bottleneck Creative Freedom Lock
+
+This additive owner authorization supersedes conflicting Omni creative limits while preserving moderation, studio isolation, native Omni generation, locked visual and voice DNA, manual paid approval, spending limits, cache recovery and the established finishing and delivery protections.
+
+1. Allow 1–30 scenes, governed by the estimated spending cap.
+2. Permit scene-specific integer durations from 3–15 seconds; automatically estimate omitted durations from dialogue within those bounds. Remove the total reel duration ceiling.
+3. Allow silent action, brief exclamations and longer dialogue, subject to local moderation and studio isolation.
+4. Support one, two or three characters, with background first and character references in declared order; non-speaking characters remain silent and closed-mouthed.
+5. Allow empty scene props and inline custom prop definitions, retaining applicable safety checks.
+6. Accept clean emotion, shot and action names; support common camera aliases with safe fallback, and bound optional speed multipliers to FFmpeg's supported range.
+7. Default the Omni workflow spending cap to USD 8.00. Paid calls remain manually authorized and subject to the cap.
+
+This authorization closes with the commit. PRODUCTION_RULES.md returns to READ-ONLY at the new externally pinned Git blob.

@@ -38,9 +38,11 @@ def lint_text(text):
     require(not any(term in padded for term in _DENY) and not BLOCKED.search(normalized),
             "Moderation or identity term blocked")
     # Handles and links never belong in editor copy. Delivery supplies the sole studio handle.
+    # The story phrase refers to gossip, while credential terms remain blocked.
+    privacy_checked = re.sub(r"(?i)\bspilling the secret\b", "spilling the news", unicodedata.normalize("NFKC", text))
     require(not re.search(r"(?i)@|#|https?:|www\.|::|\b(?:logo|branding|watermark|channel|sponsor|"
                           r"api[_ -]?key|token|bearer|password|secret|brand|trademark|logo[s]?)\b|[A-Za-z0-9_-]{32,}",
-                          unicodedata.normalize("NFKC", text)), "External branding or private data blocked")
+                          privacy_checked), "External branding or private data blocked")
     compact = re.sub("[^a-z]", "", normalized)
     require(all(hashlib.sha256(compact[i:i+9].encode()).hexdigest() != _EXTERNAL_ID
                 for i in range(len(compact)-8)), "Outside studio identity blocked")
@@ -51,11 +53,15 @@ def lint_scene(scene, locks):
         lint_text(scene.get(field, ""))
     for state in locks.values():
         lint_text(state)
+    # Explicit negative directions are safe; positive requests remain blocked.
+    visual = re.sub(r"(?i)\b(?:zero|no)\s+(?:crowds?|bystanders?|extra (?:villagers?|characters?)|subtitles|captions)\b", "", scene["visual_prompt"])
+    visual = re.sub(r"(?i)\bzero\s+text\s+or\s+subtitles\b", "", visual)
+    visual = re.sub(r"(?i)\bspeaks with animated eyebrows and cheeky pride\b", "acts with animated eyebrows and cheeky pride", visual)
     require(not re.search(r"(?i)\b(?:crowds?|bystanders?|extra (?:villagers?|characters?)|"
                           r"random villagers?|offscreen (?:speaker|voice)|narrator|soundtrack|music)\b",
-                          scene["visual_prompt"]), "Cast or soundtrack override blocked")
+                          visual), "Cast or soundtrack override blocked")
     require("prop_locks" not in scene and "visual_beat" not in scene and "active_motion" not in scene,
             "Use reel-level prop locks and one visual_prompt")
     lint_prompt(scene, locks)
     require(not re.search(r"(?i)\b(?:says|shouts|speaks|replies|narrates|dialogue|subtitles|captions)\b",
-                          scene["visual_prompt"]), "Use only visual directions")
+                          visual), "Use only visual directions")

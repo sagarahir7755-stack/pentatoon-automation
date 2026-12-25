@@ -7,7 +7,7 @@ on:
         description: Committed Omni manifest
         type: string
         required: true
-        default: reels/omni_smoke.json
+        default: reels/jadooi_ghanti_aam.json
       resolution:
         description: Native Omni resolution
         type: choice
@@ -23,7 +23,7 @@ on:
         description: Hard estimated USD cost cap
         type: string
         required: true
-        default: '4.50'
+        default: '8.00'
       approve_paid:
         description: Explicit permission to use the paid Google API
         type: boolean

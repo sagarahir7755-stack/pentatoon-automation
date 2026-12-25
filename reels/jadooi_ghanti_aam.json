@@ -1,0 +1,290 @@
+{
+  "schema_version": "omni-2.2",
+  "reel_id": "jadooi_ghanti_aam",
+  "brand": "@pentatoon7",
+  "mid_action_hook": true,
+  "lighting_lock": "midday",
+  "watermark": false,
+  "max_retries_per_scene": 1,
+  "telegram_titles": [
+    "Jhoot Pakadne Wali Jadooi Ghanti Aur Aam Ka Raaz",
+    "Pentabro Ki Jadooi Ghanti Ne Khol Di Kodibhai Ki Pol",
+    "Romanbhau Ke Aam Kisne Khaye Dekho Twist"
+  ],
+  "prop_locks": {
+    "golden_handbell": "small shiny golden brass handbell with a smooth wooden handle, constant size and color",
+    "ripe_mango": "single intact bright ripe yellow Indian mango, never morphs"
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "archetype": "hook",
+      "action_type": "dialogue",
+      "cast": [
+        "pentabro",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "pentabro": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "pentabro",
+      "dialogue": "Romanbhau, ee jadooi ghanti jhoot bolte hi turant bajti hai!",
+      "tts_text": "रोमनभाऊ, ई जादुई घंटी झूठ बोलते ही तुरंत बजती है!",
+      "emotion": "mischievous_confident",
+      "shot_type": "85mm hero hook closeup",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the LEFT, Pentabro leans enthusiastically toward Romanbhau on the RIGHT, holding up a small shiny golden brass handbell with a natural five-finger grip in the clear center safe zone. Pentabro speaks with animated eyebrows and cheeky pride. On the RIGHT, Romanbhau looks at Pentabro skeptically with arms crossed and mouth firmly closed, silent reactive expression, zero talking. Exactly two characters only, zero bystanders, zero text or subtitles, characters looking at each other.",
+      "props": [
+        "golden_handbell"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 6,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 2,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "pentabro",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "pentabro": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "romanbhau",
+      "dialogue": "Hatt babua! Phir naya nautanki leke aaya hai kya?",
+      "tts_text": "हट बबुआ! फिर नया नौटंकी लेके आया है क्या?",
+      "emotion": "skeptical_smug",
+      "shot_type": "50mm two-shot",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight matching the previous courtyard angle. On the RIGHT, Romanbhau waves one hand dismissively toward Pentabro with a skeptical smug smirk while speaking confidently. On the LEFT, Pentabro stands calmly holding the small shiny golden brass handbell still at chest height, wearing a quiet sly grin with mouth firmly closed and zero talking. Faces framed in upper-middle vertical safe zone, exactly two characters only, zero bystanders, zero floating text.",
+      "props": [
+        "golden_handbell"
+      ],
+      "camera_fx": "none",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 3,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "kodibhai",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "kodibhai": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg3.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "kodibhai",
+      "dialogue": "Bhau, ham try karte! Ham kabhi udhaar nahi rakhte!",
+      "tts_text": "भाऊ, हम ट्राई करते! हम कभी उधार नहीं रखते!",
+      "emotion": "overconfident",
+      "shot_type": "35mm dynamic entry",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in crisp midday sunlight on a sunlit village path. On the LEFT, Kodibhai strides energetically into frame from the left side with smooth parallax movement, puffing out his chest proudly and tapping it with one hand while speaking boastfully to Romanbhau. On the RIGHT, Romanbhau stands listening with folded arms, raised eyebrow, and mouth firmly closed, zero talking. Natural five-finger hands, exactly two characters only, zero extra villagers, zero text.",
+      "props": [],
+      "camera_fx": "none",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 4,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "pentabro",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "pentabro": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg3.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "pentabro",
+      "dialogue": "Tunn-tunn! Dekha Bhau, Kodibhai ka seedha jhoot pakda gaya!",
+      "tts_text": "टुन टुन! देखा भाऊ, कोडीभाई का सीधा झूठ पकड़ा गया!",
+      "emotion": "playful_triumph",
+      "shot_type": "85mm reaction shock",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the LEFT, Pentabro vigorously rings the small shiny golden brass handbell right near Kodibhai with a bright metallic bell ring foley while speaking excitedly and pointing toward Kodibhai. On the RIGHT, Kodibhai freezes instantly in comic guilty shock with wide bulging eyes, stiff raised shoulders, and mouth firmly closed, zero talking. Crisp bokeh background, upper-middle safe framing, exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [
+        "golden_handbell"
+      ],
+      "camera_fx": "dramatic_zoom",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 6,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": true
+    },
+    {
+      "scene_id": 5,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "pankwa",
+      "dialogue": "Haan Bhau! Kal aapke khet se chaar aam yahi laaye the!",
+      "tts_text": "हाँ भाऊ! कल आपके खेत से चार आम यही लाए थे!",
+      "emotion": "excited_gossip",
+      "shot_type": "50mm two-shot",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight beside sunlit village mud houses. On the LEFT, Pankwa leans eagerly toward Romanbhau holding up four fingers in an animated gossip gesture while excitedly spilling the secret. On the RIGHT, Romanbhau reacts in wide-eyed comedic disbelief, eyebrows shooting upward and jaw tensed with mouth firmly closed, silent reactive expression, zero talking. Faces centered in upper-middle vertical safe zone, exactly two characters only, zero crowds, zero text.",
+      "props": [],
+      "camera_fx": "whip_cut",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 6,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 6,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "speaker": "kodibhai",
+      "dialogue": "Arre chup ho ja Pankwa! Sabke saamne pol kholega kya?",
+      "tts_text": "अरे चुप हो जा पनकवा! सबके सामने पोल खोलेगा क्या?",
+      "emotion": "comic_panic",
+      "shot_type": "85mm comedy panic",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. On the RIGHT, Kodibhai waves both hands wildly in hilarious frantic panic toward Pankwa, eyes wide and eyebrows furrowed while speaking urgently. On the LEFT, Pankwa suddenly realizes his blunder and slaps both open palms firmly over his own mouth with wide sheepish eyes, completely silent with mouth firmly closed and zero talking. Natural five-finger hands, exactly two characters only, zero bystanders, zero subtitles.",
+      "props": [],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    },
+    {
+      "scene_id": 7,
+      "archetype": "dialogue",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT"
+      },
+      "background": "village_bg5.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "romanbhau",
+      "dialogue": "Achha! Toh hamare bagiche ke aam tum dono chaba gaye?",
+      "tts_text": "अच्छा! तो हमारे बगीचे के आम तुम दोनों चबा गए?",
+      "emotion": "stern_comedy_anger",
+      "shot_type": "85mm solo dramatic zoom",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight. Solo dramatic close-up of Romanbhau centered cleanly in the upper-middle vertical safe zone with creamy bokeh village courtyard behind him. Romanbhau leans forward with an exaggerated stern cartoon scowl, narrowed intense eyes, and furrowed brows, looking slightly off-camera toward the guilty boys while speaking in a booming comedic boss voice. Exactly one solo character only, zero bystanders, zero violence, zero subtitles or floating text.",
+      "props": [],
+      "camera_fx": "dramatic_zoom",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 5,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": true
+    },
+    {
+      "scene_id": 8,
+      "archetype": "chase",
+      "action_type": "chase",
+      "cast": [
+        "romanbhau",
+        "kodibhai"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "kodibhai": "RIGHT"
+      },
+      "background": "village_bg6.png",
+      "background_crop_mode": "crop_b",
+      "speaker": null,
+      "dialogue": "",
+      "tts_text": "",
+      "emotion": "panicked_chase",
+      "shot_type": "35mm side-tracking chase",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village slapstick comedy chase in bright midday sunlight starting at zero seconds mid-stride. Fast side-tracking camera racing rapidly rightward along a dusty village lane as mud huts, neem trees, and wooden fences rush backward in strong motion parallax with lively dust puffs kicking up under running feet. On the RIGHT, Kodibhai sprints forward frantically with a comically panicked wide-eyed face, strictly zero smiling. On the LEFT right behind him, Romanbhau sprints hard in pursuit with an exaggerated stern scowl, strictly zero smiling, zero talking, fast footsteps and dust foley only, zero violence, exactly two characters only, zero bystanders.",
+      "props": [],
+      "camera_fx": "impact_shake",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.3,
+      "duration_sec": 4,
+      "speed_multiplier": 1.15,
+      "bgm_freeze_drop": false,
+      "runner": "kodibhai",
+      "travel_direction": "left_to_right"
+    },
+    {
+      "scene_id": 9,
+      "archetype": "punchline",
+      "action_type": "dialogue",
+      "cast": [
+        "pentabro",
+        "pankwa"
+      ],
+      "screen_positions": {
+        "pentabro": "LEFT",
+        "pankwa": "RIGHT"
+      },
+      "background": "village_bg5.png",
+      "background_crop_mode": "crop_a",
+      "speaker": "pentabro",
+      "dialogue": "Heh! Ghanti nakli thi, asli aam toh ham kha gaye!",
+      "tts_text": "हेह! घंटी नकली थी, असली आम तो हम खा गए!",
+      "emotion": "mischievous_laugh",
+      "shot_type": "50mm twist loop",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy twist ending in bright midday sunlight. On the LEFT, Pentabro chuckles mischievously while casually dangling the small shiny golden brass handbell in one hand and holding up a single intact bright ripe yellow mango in his other hand with natural five-finger grip in the clear middle safe zone. On the RIGHT, Pankwa stands close beside Pentabro grinning slyly and nodding happily with mouth firmly closed, zero talking. Characters look toward each other with playful energy, exactly two characters only, zero extra villagers, zero floating text.",
+      "props": [
+        "golden_handbell",
+        "ripe_mango"
+      ],
+      "camera_fx": "punch_in",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": false,
+      "end_tail_sec": 0.5,
+      "duration_sec": 6,
+      "speed_multiplier": 1.05,
+      "bgm_freeze_drop": false
+    }
+  ]
+}

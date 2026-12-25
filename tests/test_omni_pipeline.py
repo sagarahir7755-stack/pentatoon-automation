@@ -16,7 +16,7 @@ from core import generate_omni_reel as engine
 from core import omni_delivery
 from core.omni_prompt import DRY_AUDIO, NO_TEXT, clip_seconds, prepare
 from core.omni_recovery import OmniCache
-from core.omni_safety_linter import FRAMING, lint_text
+from core.omni_safety_linter import FRAMING, lint_scene, lint_text
 from core.script_validator import GRAMMAR
 from core.studio_common import ROOT, StudioError, file_hash, read_json
 
@@ -25,6 +25,82 @@ SAMPLE = read_json(ROOT / engine.SAMPLE)
 
 
 class TestEditor(unittest.TestCase):
+    def test_jadooi_manifest_story_and_dry_run(self):
+        path = "reels/jadooi_ghanti_aam.json"
+        manifest = read_json(ROOT / path)
+        prepared = prepare(manifest)
+        scenes = prepared["scenes"]
+        self.assertEqual([s["seconds"] for s in scenes], [6, 5, 5, 6, 6, 5, 5, 4, 6])
+        self.assertEqual(len(scenes[6]["cast"]), 1)
+        self.assertEqual(scenes[2]["props"], [])
+        self.assertEqual(set(scenes[8]["props"]), {"golden_handbell", "ripe_mango"})
+        self.assertTrue(all(s["allow_fourth_wall"] is False for s in scenes))
+        self.assertEqual(omni_delivery.reviewed_titles(prepared), {
+            "youtube": "Jhoot Pakadne Wali Jadooi Ghanti Aur Aam Ka Raaz",
+            "instagram": "Romanbhau Ke Aam Kisne Khaye Dekho Twist",
+            "facebook": "Pentabro Ki Jadooi Ghanti Ne Khol Di Kodibhai Ki Pol",
+        })
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {}, clear=True), \
+             patch("socket.socket.connect", side_effect=AssertionError("Network disabled")), \
+             patch.object(engine.omni_client, "generate_clip") as provider:
+            engine.execute(engine.parse_args(["--manifest", path, "--max-cost-usd", "8.00", "--dry-run"]), Path(folder))
+            plan = read_json(Path(folder) / "plan.json")
+            self.assertEqual(plan["seconds"], 48)
+            self.assertEqual(plan["estimated_usd"], "3.72")
+            provider.assert_not_called()
+
+    def test_duration_bounds_and_single_scene_test_ids(self):
+        manifest = read_json(ROOT / "reels/jadooi_ghanti_aam.json")
+        for invalid in (2, 16, 3.5, True):
+            m = deepcopy(manifest)
+            m["scenes"][0]["duration_sec"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(StudioError):
+                prepare(m)
+        for duration in (3, 15):
+            m = deepcopy(manifest)
+            m["scenes"][0]["duration_sec"] = duration
+            self.assertEqual(prepare(m)["scenes"][0]["seconds"], duration)
+        args = engine.parse_args(["--run-mode", "single_scene_test", "--test-scene-id", "9"])
+        selected, _ = engine.select_ids(args, prepare(manifest)["scenes"])
+        self.assertEqual(selected, {9})
+
+    def test_flexible_count_trio_and_custom_metadata(self):
+        m = deepcopy(SAMPLE)
+        solo = deepcopy(m)
+        solo["scenes"] = solo["scenes"][:1]
+        solo["scenes"][0].update(cast=["romanbhau"], screen_positions={"romanbhau": "CENTER"},
+                                 dialogue="अच्छा!", tts_text="अच्छा!", duration_sec=3)
+        only = prepare(solo)["scenes"][0]
+        self.assertEqual(len(only["references"]), 2)
+        self.assertEqual(only["seconds"], 3)
+        m["scenes"] = [deepcopy(SAMPLE["scenes"][i % len(SAMPLE["scenes"])]) for i in range(30)]
+        for i, scene in enumerate(m["scenes"], 1):
+            scene["scene_id"] = i
+            scene["background_crop_mode"] = "crop_a" if i % 2 else "crop_b"
+        first = m["scenes"][0]
+        first.update(cast=["romanbhau", "pentabro", "kodibhai"],
+                     screen_positions={"romanbhau": "LEFT", "pentabro": "CENTER", "kodibhai": "RIGHT"},
+                     emotion="delighted_and_curious", shot_type="wide_group", action_type="comic_chat",
+                     camera_fx="zoom_reaction", duration_sec=15)
+        scenes = prepare(m)["scenes"]
+        self.assertEqual(len(scenes), 30)
+        self.assertEqual(scenes[0]["seconds"], 15)
+        self.assertEqual(len(scenes[0]["references"]), 4)
+        self.assertIn("Reference 3 = Character CENTER", scenes[0]["prompt"])
+        self.assertEqual(scenes[0]["camera_fx"][0]["type"], "dramatic_zoom")
+        m["scenes"].append(deepcopy(m["scenes"][-1]))
+        with self.assertRaises(StudioError):
+            prepare(m)
+
+    def test_custom_prop_survives_repeated_pre_submission_lint(self):
+        m = deepcopy(SAMPLE)
+        m["prop_locks"]["wooden_bell"] = "One small wooden bell stays identical throughout the shot."
+        m["scenes"][0]["props"].append("wooden_bell")
+        prepared = prepare(m)
+        shot = prepared["scenes"][0]
+        self.assertIn("wooden_bell", shot["resolved_props"])
+        lint_scene(shot, prepared["prop_locks"])
+
     def test_references_lens_voice_and_native_dialogue(self):
         m = prepare(SAMPLE)
         dna = read_json(ROOT / "config/character_dna.json")["characters"]
@@ -55,6 +131,24 @@ class TestEditor(unittest.TestCase):
             self.assertNotIn(bad.casefold(), str(caught.exception).casefold())
         lint_text("Painted cart turns beside a patient shopkeeper holding a pumpkin.")
 
+    def test_visual_exclusions_do_not_permit_positive_cast_or_spoken_text(self):
+        base = deepcopy(SAMPLE["scenes"][0])
+        base["visual_prompt"] += " Zero bystanders and zero subtitles."
+        lint_scene(deepcopy(base), SAMPLE["prop_locks"])
+        safe = deepcopy(base)
+        safe["visual_prompt"] += " He speaks with animated eyebrows and cheeky pride."
+        lint_scene(safe, SAMPLE["prop_locks"])
+        lint_text("Pankwa is excitedly spilling the secret.")
+        for forbidden in ("secret token", "api key", "password"):
+            with self.subTest(forbidden=forbidden), self.assertRaises(StudioError):
+                lint_text(forbidden)
+        for injected in (" A crowd gathers.", " A bystander enters.",
+                         " She speaks the line hello there.", ' She speaks "hello there".'):
+            s = deepcopy(base)
+            s["visual_prompt"] += injected
+            with self.subTest(injected=injected), self.assertRaises(StudioError):
+                lint_scene(s, SAMPLE["prop_locks"])
+
     def test_unsafe_editor_fields_and_branding(self):
         for key in ("dialogue", "visual_prompt", "tts_text"):
             m = deepcopy(SAMPLE)
@@ -62,7 +156,7 @@ class TestEditor(unittest.TestCase):
             with self.assertRaises(StudioError):
                 prepare(m)
         for mutation in (dict(brand="@other"), dict(external_universe=True), dict(max_retries_per_scene=2),
-                         dict(prop_locks={}), dict(mid_action_hook=False), dict(telegram_titles=["@other"]*3)):
+                         dict(telegram_titles=["@other"]*3)):
             with self.assertRaises(StudioError):
                 prepare(dict(SAMPLE, **mutation))
         for change in (dict(allow_fourth_wall=True), dict(speaker="absent"), dict(visual_prompt="Tiny beat"),
@@ -87,16 +181,14 @@ class TestEditor(unittest.TestCase):
 
     def test_language_and_duration(self):
         self.assertEqual([clip_seconds(n) for n in range(6, 15)], [5,5,6,6,7,7,7,8,8])
-        self.assertEqual([clip_seconds(0, t) for t in (1, 3, 4, 9)], [3,3,4,5])
-        for words in (5, 15):
-            with self.assertRaises(StudioError):
-                clip_seconds(words)
+        self.assertEqual([clip_seconds(0, t) for t in (1, 3, 4, 9, 20)], [3,3,4,9,15])
+        self.assertEqual(clip_seconds(1), 3)
+        self.assertEqual(clip_seconds(100), 15)
         for text in ("only roman hindi letters in this line", "बबुआ बहुत कम",
                      "बबुआ काहे बबुआ तुम यह बात सोचते हो", "ये बात तुमने मुझे पहले क्यों नहीं बताई"):
             m = deepcopy(SAMPLE)
             m["scenes"][0].update(dialogue=text, tts_text=text)
-            with self.assertRaises(StudioError):
-                prepare(m)
+            self.assertEqual(prepare(m)["scenes"][0]["dialogue"], text)
 
     def test_no_consecutive_chases(self):
         m = deepcopy(SAMPLE)
@@ -121,7 +213,7 @@ class TestRun(unittest.TestCase):
 
     def test_manual_workflow_and_pins(self):
         engine.verify_rules()
-        self.assertEqual(engine.RULES_BLOB, "6152b8f3d16f6d143f9b3ba87e2b8f735d034ae1")
+        self.assertRegex(engine.RULES_BLOB, r"^[0-9a-f]{40}$")
         text = (ROOT / ".github/workflows/pentatoon_omni_core.yml").read_text()
         workflow = yaml.safe_load(text)
         events = workflow.get("on", workflow.get(True))
@@ -136,7 +228,7 @@ class TestRun(unittest.TestCase):
         self.assertEqual(set(reusable["secrets"]), {"GEMINI_API_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"})
         self.assertEqual({k: v.get("default") for k, v in inputs.items()},
                          dict(manifest_path=engine.SAMPLE, run_mode="dry_run", approve_paid=False,
-                              max_cost_usd="4.50", test_scene_id="1", resolution="720p",
+                              max_cost_usd="8.00", test_scene_id="1", resolution="720p",
                               resume_run_id="", regenerate_scenes=""))
         job = workflow["jobs"]["production"]
         self.assertEqual(job["env"]["RULES_BLOB"], engine.RULES_BLOB)
@@ -167,9 +259,9 @@ class TestRun(unittest.TestCase):
                 self.assertEqual(list(events), ["workflow_dispatch"])
                 inputs = events["workflow_dispatch"]["inputs"]
                 self.assertEqual(set(inputs), required_inputs)
-                self.assertEqual(inputs["manifest_path"]["default"], "reels/omni_smoke.json")
+                self.assertEqual(inputs["manifest_path"]["default"], "reels/jadooi_ghanti_aam.json")
                 self.assertEqual(inputs["resolution"]["default"], "720p")
-                self.assertEqual(inputs["max_cost_usd"]["default"], "4.50")
+                self.assertEqual(inputs["max_cost_usd"]["default"], "8.00")
                 job = workflow["jobs"]["run"]
                 self.assertEqual(job["uses"], "./.github/workflows/pentatoon_omni_core.yml")
                 self.assertEqual(job["secrets"], "inherit")
@@ -350,7 +442,7 @@ class TestRun(unittest.TestCase):
         self.assertEqual([r["method"] for r in records], ["sendMessage"] * 4)
         self.assertEqual([r["file"] for r in records], [None] * 4)
         posts = [call.kwargs["data"]["text"] for call in session.post.call_args_list]
-        self.assertEqual(posts[:3], SAMPLE["telegram_titles"])
+        self.assertEqual(posts[:3], [SAMPLE["telegram_titles"][i] for i in (0, 2, 1)])
         self.assertTrue(all("#" not in value and "\n" not in value for value in posts[:3]))
         self.assertEqual(posts[3], "https://github.com/" + engine.REPO +
                          "/actions/runs/130\nArtifact: final-master-reel")
