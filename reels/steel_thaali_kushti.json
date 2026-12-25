@@ -405,9 +405,9 @@
       "speaker": "gatar",
       "dialogue": "Gatar kabhi haar nahi maanta!",
       "tts_text": "Gatar kabhi haar nahi maanta!",
-      "emotion": "stubborn_then_sneaky",
+      "emotion": "stubborn_boastful",
       "shot_type": "85mm Stubborn Boast & Direct Plate Tap",
-      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy close-up in bright midday sunlight on soft golden straw. On the RIGHT, Gatar lifts his chin proudly and declares his line in a stubborn overdramatic boastful voice. Immediately after finishing his line, Gatar slyly reaches one natural five-finger hand behind Romanbhau and taps directly on the shiny round silver steel dinner plate tied on Romanbhau's back waist three distinct times, producing three loud clear metallic steel-plate ringing clangs (TANNN TANNN TANNN foley). On the LEFT, Romanbhau's smug face freezes instantly into wide-eyed comical shock as he whips his head around at the loud ringing, mouth firmly closed, zero talking. Exactly two characters only, zero bystanders, zero text.",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy close-up in bright midday sunlight on soft golden straw. On the RIGHT, Gatar lifts his chin proudly and declares his line in a stubborn overdramatic boastful voice. Immediately after finishing his line, Gatar playfully taps his knuckles three clear times right onto the shiny silver metal edge of the round steel dinner plate hanging at Romanbhau's side belt like a ringing brass bell, producing three loud clear metallic steel-plate ringing clangs (TANNN TANNN TANNN foley). On the LEFT, Romanbhau's smug face freezes instantly into wide-eyed comical shock as he turns his head sharply toward the loud ringing steel dinner plate, mouth firmly closed, zero talking. Exactly two characters only, zero bystanders, zero text.",
       "props": [
         "steel_thaali_belt",
         "golden_haystack"
@@ -470,7 +470,7 @@
       "tts_text": "Ae Romanva, ek baar aur ghumaa, dekhein thaali kaise bajti hai!",
       "emotion": "mischievous_tease",
       "shot_type": "50mm Mischievous Instigator",
-      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight beside the golden haystack. On the LEFT, Bumbaga leans forward eagerly with hands on his knees and a wildly mischievous grin, speaking in a playful cheeky instigator tone with a crisp comic micro-pause mid-sentence while gesturing playfully toward the wrestling hold. On the RIGHT, Romanbhau wearing the round steel dinner plate on his lower back waist flashes a slow sly knowing smirk and gives a confident nod with mouth firmly closed, zero talking. Upper-middle safe framing, consistent outfits, exactly two characters only, zero bystanders, zero text.",
+      "visual_prompt": "Lighthearted 3D Pixar-style Indian village comedy in bright midday sunlight beside the golden haystack. On the LEFT, Bumbaga leans forward eagerly with hands on his knees and a wildly mischievous grin, speaking in a playful cheeky instigator tone with a crisp comic micro-pause mid-sentence while gesturing playfully toward the wrestling hold. On the RIGHT, Romanbhau wearing the round silver steel dinner plate tied at his waist flashes a slow sly knowing smirk and gives a confident nod with mouth firmly closed, zero talking. Upper-middle safe framing, consistent outfits, exactly two characters only, zero bystanders, zero text.",
       "props": [
         "steel_thaali_belt",
         "golden_haystack"
@@ -501,7 +501,7 @@
       "tts_text": "Areeee chhod de babuaaa!",
       "emotion": "hilarious_surrender",
       "shot_type": "85mm Rapid Direct Plate Tap-Out",
-      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight on soft golden straw. On the LEFT, Romanbhau playfully raises Gatar's boot slightly higher in the silly theatrical cartoon wrestling pose with a smug triumphant grin and mouth firmly closed, zero talking. On the RIGHT, Gatar overacts dramatically, wailing his comical drawn-out surrender cry in a loud frantic panicky voice while rapidly drumming his open palm six fast times directly against the shiny round steel dinner plate tied on Romanbhau's lower back waist, creating rapid loud metallic ringing foley (TAN TAN TAN TAN TAN TAN), wide comical cartoon eyes, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero subtitles.",
+      "visual_prompt": "Completely harmless family-friendly 3D Pixar-style Indian village slapstick comedy in bright midday sunlight on soft golden straw. On the LEFT, Romanbhau playfully raises Gatar's boot slightly higher in the silly theatrical cartoon wrestling pose with a smug triumphant grin and mouth firmly closed, zero talking. On the RIGHT, Gatar overacts dramatically, wailing his comical drawn-out surrender cry in a loud frantic panicky voice while rapidly tapping his knuckles six fast playful times right onto the shiny silver metal surface of the round steel dinner plate hanging at Romanbhau's side belt like a ringing gong, creating rapid loud metallic ringing foley (TAN TAN TAN TAN TAN TAN), wide comical cartoon eyes, strictly zero smiling through the final frame. Exactly two characters only, zero bystanders, zero subtitles.",
       "props": [
         "steel_thaali_belt",
         "golden_haystack"
