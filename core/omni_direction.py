@@ -61,12 +61,53 @@ def staging(s, previous, shot, warnings):
     return shot
 
 
-def _acting(s, dna):
+_EXPRESSIVE_STYLES = {"argument", "emotional", "breathless", "reveal"}
+_HIGH_ENERGY = re.compile(
+    r"\b(?:high[\W_]*energy|fast|loud(?:ly)?|frantic(?:ally)?|panic\w*|urgent(?:ly)?|"
+    r"excit\w*|energetic\w*|angry|angrily|furious\w*|intense\w*|yell\w*|shout\w*|scream\w*|"
+    r"argument\w*|emotional\w*|reveal|breathless\w*|booming|roar\w*|startled|shocked|explosive\w*|dramatic\w*|"
+    r"wail\w*|overact\w*|melodramatic\w*|wild(?:ly)?|squeal\w*|squeak\w*|stunned|bellow\w*|"
+    r"rapid\w*|thunderous|exclaim\w*|brisk\w*|terrified|trembling|desperate\w*|exaggerated|punchy)\b", re.I)
+_UNWANTED = re.compile(r"\b(?:zero[\s_-]+violence|physical[\s_-]+contact)\b", re.I)
+_FLAT = re.compile(r"\b(?:steady pace|measured with short pauses pace|"
+                   r"natural at about 2\.2 words per second)\b", re.I)
+
+
+def forbidden_boilerplate(text):
+    return bool(_UNWANTED.search(text))
+
+
+def is_energetic(s, turn):
+    default = "breathless" if s.get("action_type") == "running_dialogue" else "natural"
+    style = turn.get("delivery_style", s.get("delivery_style", default))
+    direction = turn.get("vocal_direction", s.get("vocal_direction", ""))
+    return style in _EXPRESSIVE_STYLES or bool(_HIGH_ENERGY.search(direction.replace("_", " ")))
+
+
+def acting_direction(s, turn):
+    value = turn.get("vocal_direction", s.get("vocal_direction", ""))
+    if is_energetic(s, turn) and _FLAT.search(value):
+        return _FLAT.sub("", value).strip(" ,.;")
+    return value
+
+
+def voice_identity(s, turn, voice_dna):
+    """Separate the mutable performance clause from the locked register and timbre."""
+    if not is_energetic(s, turn):
+        return voice_dna
+    # This exact clause is common to all pinned voices. Never split pitch or timbre
+    # by character count, and never edit the underlying character registry.
+    return re.sub(r", [^,.]+ energy, [^,.]+ pace(?=\.)", "", voice_dna, count=1)
+
+
+def _acting(s, dna, *, frozen):
     result = []
     speech = lines(s)
     timing = s["_timing"]
     if not speech:
-        return ["Silent action only. Closed mouths. No dialogue or vocalization. " + s["acting"]]
+        silence = ("Silent action only. Closed mouths. No dialogue or vocalization. " if frozen
+                   else "No dialogue or vocalization. Closed mouths. ")
+        return [silence + s["acting"]]
     finish = s["seconds"] - timing["hold_sec"] * timing["speed"]
     result += [
         "Only one voice at a time. Keep mouths clear in front three-quarter view. Synchronize only "
@@ -75,7 +116,17 @@ def _acting(s, dna):
         "breath and cadence to the turn. Turn directions override the scene mood and pace. "
         "Never read instructions aloud.",
         f"Allow 0.15s opening. Finish by {finish:.3f}s. Leave the remaining time for a silent, moving reaction.",
+    ] if frozen else [
+        "Speak each line exactly once in order, without overlap, extra words or reading directions. "
+        "Keep the speaker's mouth visible in three-quarter view. Sync only the active mouth. "
+        "Each turn directs expression, breath and cadence over the baseline. Listeners react silently on cue.",
+        f"Allow 0.15s opening. Finish by {finish:.3f}s, then react silently.",
     ]
+    directions = [turn.get("vocal_direction", s.get("vocal_direction", "")) if frozen
+                  else acting_direction(s, turn) for turn in speech]
+    if not frozen and len(speech) == 2 and directions[0] and directions[0] == directions[1]:
+        result.append("Both voices: " + directions[0])
+        directions = ["", ""]
     names = {k: f"{s['screen_positions'][k]} {s['public_names'][k]}" for k in s["cast"]}
     for i, (turn, plan) in enumerate(zip(speech, timing["turns"]), 1):
         who = turn["speaker"]
@@ -83,18 +134,32 @@ def _acting(s, dna):
         start = "After the opening" if i == 1 else "After the previous voice stops"
         wait = f"pause {delay:g}s with mouths closed" if delay else "begin immediately"
         result.append(f"Turn {i}. {start}, {wait}. Only {names[who]} speaks.")
-        result.append(f"Voice identity: {dna[who]['voice_dna']}")
-        result.append(f"Delivery: {plan['profile']} at about {plan['wps']:g} words per second. " +
-                      turn.get("vocal_direction", s.get("vocal_direction", "")))
-        details = [f"{k.replace('_',' ')} {turn[k]}" for k in
-                   ("emotion_from", "emotion_to", "emotion_intensity", "breathing_style") if k in turn]
-        if details:
-            result.append("Turn overrides baseline: " + ", ".join(details))
+        voice = dna[who]["voice_dna"]
+        direction = directions[i - 1]
+        if frozen:
+            result.append("Voice identity: " + voice)
+            result.append(f"Delivery: {plan['profile']} at about {plan['wps']:g} words per second. " + direction)
+            details = [f"{k.replace('_',' ')} {turn[k]}" for k in
+                       ("emotion_from", "emotion_to", "emotion_intensity", "breathing_style") if k in turn]
+            if details:
+                result.append("Turn overrides baseline: " + ", ".join(details))
+        else:
+            # The state tracker already includes each actor's emotional arc and breathing.
+            # Numerical speech budgets still govern validation, not expressive performances.
+            result.append("Voice identity: " + voice_identity(s, turn, voice))
+            style = plan["profile"]
+            if is_energetic(s, turn):
+                delivery = "" if style == "natural" else style + ". "
+            else:
+                delivery = f"{style} at about {plan['wps']:g} words per second. "
+            if delivery or direction:
+                result.append(("Delivery: " + delivery + direction).rstrip())
         if plan["emphasis_positions"]:
             result.append("Stress spoken word numbers " + ", ".join(map(str, plan["emphasis_positions"])))
         for listener in (k for k in names if k != who):
-            result.append(f"{names[listener]} keeps mouth firmly closed during this turn, listening "
-                          "with eyes and posture. Do not anticipate the reveal.")
+            suffix = (" during this turn, listening with eyes and posture. Do not anticipate the reveal."
+                      if frozen else ".")
+            result.append(f"{names[listener]} keeps mouth firmly closed" + suffix)
         for cue in s.get("reaction_cues", []):
             index, first, end = word_span(s, cue)
             if index == i - 1:
@@ -105,10 +170,12 @@ def _acting(s, dna):
     return result
 
 
-def _camera(s):
+def _camera(s, *, frozen):
     # Crop describes the field of view. The reference and acting establish the location.
     shot, count = s["_shot"], len(s["cast"])
     framing = SHOTS[shot]
+    if not frozen and shot == "medium_two_shot":
+        framing = "Crisp medium two-shot with readable hands, both figures in frame for broad movements."
     if shot == "medium_two_shot" and count != 2:
         framing = ("Medium three-shot, all three faces visible in separate lanes, one active "
                    "speaker at most." if count == 3 else "Medium single, face and hands visible.")
@@ -121,9 +188,10 @@ def _camera(s):
     return f"{framing} {LENSES[shot]}. {SAFE_FRAMING} Keep the 180-degree axis. {slots}. {crop}"
 
 
-def compile_directed(s, lighting, dna, dry_audio, no_text, *, previous_format=False):
+def compile_directed(s, lighting, dna, dry_audio, no_text, *, previous_format=False, frozen=False):
     cast = s["cast"]
-    # Reconstruct the earlier format only to verify completed clips on resume.
+    # Both historical formats reconstruct exact cache keys only for completed clips.
+    frozen = frozen or previous_format
     framing = FRAMING if previous_format else (
         "Original family-friendly 3D village cartoon comedy with fictional adult characters. "
         "Expressive, rounded features, warm material shading and playful staged acting.")
@@ -144,7 +212,7 @@ def compile_directed(s, lighting, dna, dry_audio, no_text, *, previous_format=Fa
     for key in ("entry_continuity", "prop_state", "emotional_state"):
         if s.get(key):
             result.append(f"{key}: {s[key]}")
-    result.extend(s["_state_lines"])
+    result.extend(s["_state_lines"] if frozen else dict.fromkeys(s["_state_lines"]))
     if s["scene_id"] == 1:
         result.append("Start mid-action at 0.0s with a clear visual hook within two seconds.")
     result.append(s["visual_prompt"])
@@ -158,12 +226,19 @@ def compile_directed(s, lighting, dna, dry_audio, no_text, *, previous_format=Fa
     else:
         kind = "run" if action in ("running", "chase_run") else (action if action in ACTIONS else "reaction")
         if kind == "slapstick":
-            result.append(s["public_names"][s["actor"]] +
-                          " leads: prepare, playful action, contact, visible recoil, safe recovery.")
-        if kind in ("walk", "run", "chase", "slapstick"):
+            lead = s["public_names"][s["actor"]]
+            result.append(lead + (" leads: prepare, playful action, contact, visible recoil, safe recovery."
+                                  if frozen else " leads the gag."))
+        if not frozen and kind in ("run", "chase"):
+            runner = s["public_names"].get(s.get("runner"), "runner")
+            result.append(f"At 0.0s already mid-stride, {runner} travels {s['travel_direction']}. "
+                          "Grounded push-off, alternating strides, cloth swing and tiny footfall dust. "
+                          "Scowling pursuer, panicked runner, ZERO smiling. Keep moving throughout.")
+        elif kind in ("walk", "run", "chase", "slapstick"):
             result.append(motion_direction(dict(s, action_type=kind)))
-    result.append("Subtle breathing, blinks and purposeful eye movement. Never freeze or bob mechanically.")
-    result.extend(_acting(s, dna))
+    result.append("Subtle breathing, blinks and purposeful eye movement. Never freeze or bob mechanically."
+                  if frozen else "Natural breaths, blinks and eye movement.")
+    result.extend(_acting(s, dna, frozen=frozen))
     if s.get("reaction_action"):
         result.append("After speech: " + s["reaction_action"])
     if s.get("exit_state"):
@@ -172,10 +247,18 @@ def compile_directed(s, lighting, dna, dry_audio, no_text, *, previous_format=Fa
         result.append("Action marks in native seconds: " +
                       ", ".join(f"{k} {v:g}" for k, v in sorted(s["event_times"].items())))
     result.append(camera_direction(dict(s, speaker=None, shot_type=s["_shot"]))
-                  if previous_format else _camera(s))
+                  if previous_format else _camera(s, frozen=frozen))
     if s.get("stable_camera"):
         result.append("Keep camera locked off with stable composition.")
     if s.get("prop_focus"):
         result.append("Keep the prop, contact point and reacting face together within the safe zone.")
     result.extend([dry_audio, no_text])
+    if not frozen:
+        # Do not silently rewrite dialogue, pinned references or voice identities.
+        for i, row in enumerate(result):
+            if forbidden_boilerplate(row):
+                require(not row.startswith(("Say exactly in Hindi:", "Reference ", "Voice identity:")),
+                        "Review conflicting wording in locked dialogue or reference")
+                result[i] = _UNWANTED.sub(lambda m: "gentle staged comedy" if m[0].lower().startswith("zero")
+                                          else "touch", row)
     return "\n".join(result)

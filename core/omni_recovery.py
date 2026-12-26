@@ -1,11 +1,14 @@
 """Restore only known Omni outputs. A cache miss may incur spend, so fail closed."""
 from __future__ import annotations
 
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 import shutil
 import zipfile
+
+from PIL import Image
 
 from core.cache_manager import SceneCache
 from core.omni_client import validate_clip
@@ -44,17 +47,39 @@ class OmniCache(SceneCache):
                 require(file_hash(dest) == row["sha256"], "Cached Omni digest mismatch")
                 validate_clip(dest)
             self.data = dict(old, binding=self.binding, source=receipt)
+            self._archive = archive_path
             self.flush()
 
     def raw(self, sid):
         return self.root / f"scene_{sid:03d}" / "raw.mp4"
+
+    def _match_saved_frame(self, anchor):
+        """FFmpeg versions can encode identical frames with different PNG compression.
+
+        Restore the exact original encoding only for completed clips. The subsequent
+        full key check still requires the historical file digest, prompt and all refs.
+        """
+        if not hasattr(self, "_archive"):
+            return
+        name = self.name(anchor)
+        with zipfile.ZipFile(self._archive) as z:
+            if name not in z.namelist() or not 0 < z.getinfo(name).file_size <= 16_000_000:
+                return
+            original = z.read(name)
+        if original == anchor.read_bytes():
+            return
+        with Image.open(anchor, formats=["PNG"]) as new, Image.open(BytesIO(original), formats=["PNG"]) as old:
+            if (new.size != old.size or old.mode != new.mode or old.mode not in ("RGB", "RGBA")
+                    or old.is_animated or old.info != new.info or old.tobytes() != new.tobytes()):
+                return
+        anchor.write_bytes(original)
 
     def inputs(self, scene, model, resolution, previous=None):
         refs = list(scene["references"])
         if scene.get("continuity_from_prev"):
             require(previous and previous.is_file(), "A validated predecessor is required for continuity")
             anchor = previous.with_name("last.png")
-            if scene.get("_v231"):
+            if scene.get("_v231") or scene.get("_viral_engaging"):
                 from core.omni_master import _cut
                 from core.omni_edit import write_anchor
                 sid = scene["scene_id"] - 1
@@ -87,6 +112,11 @@ class OmniCache(SceneCache):
             sid = s["scene_id"]
             if sid not in needed:
                 continue
+            # A second planning pass (for example an explicit repair) always
+            # starts with the new compiler, never an archival prompt.
+            if "_fresh_prompt" in s:
+                s["prompt"] = s.pop("_fresh_prompt")
+                s.pop("_input_review", None)
             path = self.raw(sid)
             path.parent.mkdir(exist_ok=True)
             prompt_file = path.parent / "prompt.txt"
@@ -101,15 +131,22 @@ class OmniCache(SceneCache):
                 continue
             refs, key = self.inputs(s, model, resolution, self.raw(sid-1))
             saved = self.data["stages"].get(self.name(path))
-            old_prompt = s.get("_previous_prompt")
-            # Only reuse a verified completed clip with an exact prior compiler key.
-            # Never use a previous prompt for a new submission or explicit repair.
-            if (old_prompt and saved and saved["status"] == "done" and sid not in self.regenerate
-                    and key != saved["key"] and
-                    self._key(s, refs, model, resolution, old_prompt) == saved["key"]):
-                key = saved["key"]
-                s["prompt"] = old_prompt
-                prompt_file.write_text(old_prompt + "\n", encoding="utf-8")
+            if (s.get("continuity_from_prev") and saved and saved["status"] == "done"
+                    and sid not in self.regenerate and key != saved["key"]):
+                self._match_saved_frame(refs[-1])
+                if "_anchor" in s:
+                    s["_anchor"]["sha256"] = file_hash(refs[-1])
+                key = self._key(s, refs, model, resolution, s["prompt"])
+            # Reconstruct each historical input, including the actual retained frame.
+            # An exact match is evidence for an already completed RAW only.
+            if saved and saved["status"] == "done" and sid not in self.regenerate and key != saved["key"]:
+                for fmt in ("_frozen_prompt", "_previous_prompt"):
+                    old = s.get(fmt)
+                    if old and self._key(s, refs, model, resolution, old) == saved["key"]:
+                        key = saved["key"]
+                        s["_fresh_prompt"], s["prompt"] = s["prompt"], old
+                        prompt_file.write_text(old + "\n", encoding="utf-8")
+                        break
             self.scene(sid, key)
             row = self.lookup(path, key)
             if row is None:

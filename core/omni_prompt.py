@@ -7,8 +7,10 @@ import re
 
 from core.camera_director import camera_direction, validate_camera, SHOTS
 from core.motion_rules import motion_direction, ACTIONS
-from core.omni_direction import SCENE_FIELDS, TURN_FIELDS, compile_directed, staging
-from core.omni_events import FX, validate_events
+from core.omni_compliance import review_terms
+from core.omni_direction import (SCENE_FIELDS, TURN_FIELDS, compile_directed, is_energetic,
+                                 staging, voice_identity)
+from core.omni_events import FX, lines, validate_events
 from core.omni_state import StateTracker
 from core.omni_plan import ContinuityError
 from core.omni_timing import plan_timing, validate_profiles, comedy_review
@@ -22,7 +24,8 @@ DRY_AUDIO = ("CLEAN DRY HINDI DIALOGUE + SUBTLE NATURAL FOLEY ONLY — STRICTLY 
              "ZERO SOUNDTRACK, ZERO LAUGH TRACK, ZERO CROWD CHATTER")
 NO_TEXT = "ZERO subtitles, captions, speech bubbles, floating text, gibberish letters, logos, or stickers"
 TOP = set("""schema_version reel_id brand model_id lighting_lock prop_locks mid_action_hook scenes
-telegram_titles max_retries_per_scene watermark music_file hook_stinger_sfx allow_location_changes""".split())
+telegram_titles max_retries_per_scene watermark music_file hook_stinger_sfx allow_location_changes
+pacing_profile""".split())
 CONTINUITY = ("entry_continuity", "prop_state", "emotional_state", "exit_state")
 TURN = {"speaker", "dialogue", "vocal_direction", "pause_before_sec"}
 SCENE = set("""scene_id archetype action_type cast screen_positions background background_crop_mode
@@ -103,12 +106,32 @@ def _speech(scene, voices):
     return len(native.split()), 0.
 
 
+def _engaging_pace(m, scene):
+    """Adjust playback only. Native speech budgets are never divided by this speed."""
+    scene["_viral_engaging"] = True
+    hook = m.get("hook_stinger_sfx")
+    if hook and scene["scene_id"] == 1:
+        scene["_hook_stinger_sec"] = hook.get("duration_sec", .5) if isinstance(hook, dict) else .5
+    speech = lines(scene)
+    if not speech:
+        return
+    target = 1.10 if any(is_energetic(scene, t) for t in speech) else 1.08
+    speed = scene.get("speed_multiplier", target)
+    require(number(speed, .5, 1.2 if scene.get("_v231") else 2.), "Invalid speech speed_multiplier")
+    scene["speed_multiplier"] = min(1.12, max(1.06, speed))
+    if speed != scene["speed_multiplier"]:
+        m["warnings"].append(f"Scene {scene['scene_id']}: viral_engaging adjusted speech playback "
+                             f"from {speed:g}x to {scene['speed_multiplier']:g}x")
+
+
 def prepare(manifest, *, recovering=False):
     m = deepcopy(manifest)
     strict = m.get("schema_version") == "omni-2.3.1"
     require(set(m) <= (TOP | {"delivery_rates"} if strict else TOP)
             and (strict or m["schema_version"] in ("omni-2.2", "omni-2.3")) and m["brand"] == "@pentatoon7",
             "Expected PentaToon Omni 2.2, 2.3 or 2.3.1 manifest")
+    require("pacing_profile" not in m or m["pacing_profile"] == "viral_engaging",
+            "Omit pacing_profile for legacy playback or use viral_engaging")
     tracker = StateTracker()
     profiles = validate_profiles(m.get("delivery_rates", {}))
     require(type(m.setdefault("allow_location_changes", False)) is bool, "allow_location_changes must be boolean")
@@ -169,7 +192,8 @@ def prepare(manifest, *, recovering=False):
             axis = {}
         shot = _camera_shot(s)
         if strict:
-            shot = s["_shot"] = staging(s, previous, shot, m["warnings"])
+            shot = staging(s, previous, shot, m["warnings"])
+        s["_shot"] = shot
         camera_scene = dict(s, shot_type=shot, action_type=s["action_type"] if s["action_type"] in ACTIONS else "reaction")
         validate_camera(camera_scene, previous, axis)
         action = s["action_type"]
@@ -199,6 +223,8 @@ def prepare(manifest, *, recovering=False):
             lint_scene(s, locks)
         except StudioError as exc:
             raise StudioError(f"Scene {i}: {exc}") from exc
+        if m.get("pacing_profile") == "viral_engaging":
+            _engaging_pace(m, s)
         if strict:
             plan_timing(s, profiles, m["warnings"])
             validate_events(s, m["warnings"])
@@ -235,8 +261,13 @@ def prepare(manifest, *, recovering=False):
             s["references"].append(ref)
         s["_directed"] = (strict or m["schema_version"] == "omni-2.3" or "dialogue_turns" in s
                           or "vocal_direction" in s or any(field in s for field in CONTINUITY))
+        terms = review_terms(manifest["scenes"][i - 1])
+        terms.update(review_terms([locks[k] for k in s["resolved_props"]]))
+        s["_review_terms"] = sorted(terms)
         s["prompt"] = compile_prompt(s, m["lighting_lock"], dna)
         if strict and recovering:
+            s["_frozen_prompt"] = compile_directed(s, m["lighting_lock"], dna, DRY_AUDIO,
+                                                  NO_TEXT, frozen=True)
             s["_previous_prompt"] = compile_directed(s, m["lighting_lock"], dna, DRY_AUDIO,
                                                     NO_TEXT, previous_format=True)
         previous = s
@@ -273,7 +304,10 @@ def _performance(s, dna):
         if pause:
             cue = f"Pause {pause:g}s before speaking. All mouths stay closed during the pause."
         lines.append(f"Turn {index}. Only {names[speaker]} speaks. {cue}")
-        lines.append(f"{names[speaker]} voice DNA: {dna[speaker]['voice_dna']}")
+        voice = dna[speaker]["voice_dna"]
+        if s.get("_viral_engaging"):
+            voice = voice_identity(s, turn, voice)
+        lines.append(f"{names[speaker]} voice DNA: {voice}")
         if "vocal_direction" in turn:
             lines.append("Turn vocal direction takes priority: " + turn["vocal_direction"])
         elif "vocal_direction" in s:

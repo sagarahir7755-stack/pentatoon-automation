@@ -53,7 +53,8 @@ def _style(turn, scene, spoken, profiles):
 
 
 def _hold(scene, speed, role):
-    default = HOLDS.get(role, .7 if scene["emotion"] in ("shocked", "shock") else .4)
+    ordinary = .35 if scene.get("_viral_engaging") and lines(scene) else .4
+    default = HOLDS.get(role, .7 if scene["emotion"] in ("shocked", "shock") else ordinary)
     require(not ("end_tail_sec" in scene and "reaction_hold_sec" in scene),
             "Use either reaction_hold_sec or end_tail_sec")
     hold = scene.get("reaction_hold_sec", scene.get("end_tail_sec", default))

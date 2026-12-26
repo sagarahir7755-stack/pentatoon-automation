@@ -154,3 +154,37 @@ If generation stops, open the run's `raw-clips-and-logs-backup` and inspect `sce
 - For `content_review`, review the original reference images, exact spoken turns and visual directions together. A generic refusal does not identify a particular word or image. There is no automatic rewrite, resubmission or model switch.
 - For `submitting`, an earlier request may have succeeded. Check provider status and billing before taking action. A failed poll or download does not grant permission to repeat the request.
 - For `failed`, review the cause before selecting repairs. Use a verified backup to retain completed clips. Only a downloaded clip that fails local media checks can receive the existing single budgeted replacement.
+
+## Reading the scene checks
+
+The dry-run summary and `build/omni/preflight/plan.json` report the same eleven checks for each selected shot. Read `shots[].rule_compliance` alongside `shots[].rule_notes`. Even a single-scene test considers preceding shots in the manifest.
+
+- `APPLIED` means the local input or planned edit passed that check.
+- `WARN` calls for review. Each warning has a reason. Budget, asset, timing and other hard failures still block generation.
+- `N/A` means the rule has no applicable input for this shot. For example, a silent action has no vocal performance to direct.
+
+| Rule | What to check |
+| --- | --- |
+| `single_bg` | A locked location matches the opening background. Deliberate location changes can opt out. |
+| `continuity_lock` | The link or entry pose is present in the instructions. A real retained frame is checked once the predecessor exists. |
+| `prop_memory` | Selected geometry, placement and handoffs are represented in the shot. |
+| `vocal_energy` | Review `input_review.energetic_turns` for the one-based turn numbers. A historical clip can retain its old cadence. |
+| `shot_variety` | Three consecutive effective medium two-shots raise an advisory. Change the framing only where lips, props and continuity allow it. |
+| `reaction_cue` | The listener response and phrase-bound event are present. |
+| `dead_air_guard` | Check tight word budgets, scripted pauses of two seconds or more and surplus footage after the planned hold. Only rendered sound can establish quiet edges. |
+| `bgm_shift` | A mood change or freeze is scheduled. A drop inside a fully muted shot is redundant. |
+| `sfx_events` | Local sounds, including a first-shot stinger, must resolve and have an audio stream. An empty list adds no effects. |
+| `anti_400_clean` | Fresh 2.3.1 prompts exclude conflicting English boilerplate. Review flagged language in manifest fields and inherited directions. |
+| `safe_zone` | The prompt contains the mobile framing limits. Verify actual composition on the review sheet. |
+
+Fresh 2.3.1 directions remove fixed energy and cadence cues for expressive delivery, including `argument`, `emotional`, `breathless` and `reveal`. Pitch, timbre, dialect, speaker identity, approved speech and timing budgets remain locked. Legacy 2.2 and 2.3 defaults remain unchanged. The two previous 2.3.1 formats can match verified completed clips during recovery. A matching retained frame in a different PNG encoding must have identical pixels, dimensions, color metadata and the original complete generation key. Historical prompts cannot be resubmitted.
+
+## Optional pacing
+
+Add `"pacing_profile": "viral_engaging"` at the top level to opt in. Omit it for the original playback and mix. The profile can affect a native instruction or retained frame, so keep the original profile when resuming a production.
+
+- Speech plays at 1.08× by default or 1.10× for an expressive shot. The profile bounds explicit speech multipliers to 1.06–1.12× and reports adjustments. Silent movement keeps its own speed. The native dialogue budget still has to fit in full.
+- Ordinary 2.3.1 dialogue uses a 0.35-second default reaction. Authored holds, dramatic defaults, linked openings and timed events remain protected. The editor checks quiet edges across channels at −65 dBFS. It preserves audible tails and internal pauses. Inspect `qa_report.json` under `scenes[].dead_air_guard` for measured edges, trimmed source time and uncertain holds.
+- Adjacent tension shots share a continuous rise. Music changes and freeze boundaries use 60 ms ramps. Local effects require real files under `assets/sfx/`. Native foley stays on the original audio track.
+
+The matrix covers offline inputs and edit decisions. Provider moderation, actual delivery, performance, lip-sync and comic timing still require separate evidence.

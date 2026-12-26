@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import re
 
+from core.omni_direction import forbidden_boilerplate, is_energetic, voice_identity
 from core.omni_events import lines
 from core.omni_safety_linter import lint_text
 from core.studio_common import ROOT, StudioError, file_hash, read_json, require
@@ -21,15 +22,23 @@ def _check_prompt(scene, dna):
     actual = [line.removeprefix("Say exactly in Hindi: ") for line in text.split("\n")
               if line.startswith("Say exactly in Hindi: ")]
     require(expected == actual, "Compiled dialogue differs from approved turns")
-    for turn in turns:
+    archival = "_fresh_prompt" in scene
+    directed = (scene.get("_v231") or scene.get("_viral_engaging")) and not archival
+    voices, energetic = [], []
+    for index, turn in enumerate(turns, 1):
         lint_text(turn["dialogue"])
         voice = dna[turn["speaker"]]["voice_dna"]
         lint_text(voice)
+        if is_energetic(scene, turn):
+            energetic.append(index)
+        if directed:
+            voice = voice_identity(scene, turn, voice)
+        voices.append(voice)
         require(voice in text, "Missing locked voice direction")
     if scene.get("_v231"):
+        require(archival or not forbidden_boilerplate(text), "Unexpected English boilerplate in Omni prompt")
         require([line.removeprefix("Voice identity: ") for line in text.splitlines()
-                 if line.startswith("Voice identity: ")] ==
-                [dna[t["speaker"]]["voice_dna"] for t in turns], "Compiled voice order mismatch")
+                 if line.startswith("Voice identity: ")] == voices, "Compiled voice order mismatch")
         speakers = [f"{scene['screen_positions'][t['speaker']]} {scene['public_names'][t['speaker']]}"
                     for t in turns]
         require(re.findall(r"(?m)^Turn \d+\. [^\n]*? Only ([^\n]+) speaks\.$", text) == speakers,
@@ -49,6 +58,7 @@ def _check_prompt(scene, dna):
         require(re.findall(r"(?m)^Reference (\d+):", text) == [str(i) for i in range(1, count + 1)],
                 "Compiled image bindings are incomplete or out of order")
     return {"prompt_sha256": _sha(text), "prompt_chars": len(text),
+            "historical_cache_only": archival, "energetic_turns": energetic,
             "speakers": [t["speaker"] for t in turns],
             "dialogue_sha256": [_sha(line) for line in expected]}
 
@@ -66,7 +76,7 @@ def check_references(scene, refs, *, submitting=False):
         anchor = refs[-1]
         require(anchor.is_file() and not anchor.is_symlink() and anchor.name == "last.png",
                 "Missing retained frame")
-        if scene.get("_v231"):
+        if scene.get("_v231") or scene.get("_viral_engaging"):
             require(file_hash(anchor) == scene["_anchor"]["sha256"], "Retained frame digest mismatch")
 
 
@@ -88,12 +98,14 @@ def audit_inputs(shots, warnings):
         for actor in state.get("reentries", []):
             explicit = scene.get("character_state", {}).get(actor, {})
             if {"left_hand", "right_hand"}.intersection(state["inherited"][actor]).difference(explicit):
+                review["pose_review"] = True
                 warnings.append(f"Scene {sid}: review inherited hand pose for returning {actor}")
         if re.search(r"(?i)\b(?:real[ -]life likeness|photorealistic replica|impersonate)\b", scene["prompt"]):
             warnings.append(f"Scene {sid}: review identity direction against approved cartoon references")
 
 
 def check_submission(scene, refs):
+    require("_fresh_prompt" not in scene, "An archival prompt cannot be submitted")
     check_references(scene, refs, submitting=True)
     require(_sha(scene["prompt"]) == scene["_input_review"]["prompt_sha256"],
             "Compiled prompt changed after preflight")

@@ -185,8 +185,6 @@ def _preflight(args, folder):
     misses = cache.plan(m["scenes"], selected, model, args.resolution)
     shots = [s for s in m["scenes"] if s["scene_id"] in selected]
     audit_inputs(m["scenes"], m["warnings"])
-    for warning in m["warnings"]:
-        print("WARN " + warning, flush=True)
     print(f"Local prompt, speech and reference checks passed for {len(m['scenes'])} scenes. "
           "Provider moderation is not tested offline.", flush=True)
     budget = Budget(args.max_cost_usd, model, args.resolution, [s for s in shots if s["scene_id"] in misses])
@@ -194,10 +192,18 @@ def _preflight(args, folder):
         # Build the real REST image parts offline. A new anchor can be added only
         # after its predecessor has been rendered and validated.
         for s in shots:
+            if s["scene_id"] not in misses:
+                continue
             omni_client.payload(s["references"], s["prompt"], s["seconds"], args.resolution, model)
     seconds = sum(s["seconds"] for s in shots)
     plan = describe(m, shots, misses, model, args.resolution, budget)
     save_json(folder / "plan.json", plan)
+    for warning in plan["warnings"]:
+        print("WARN " + warning, flush=True)
+    print(f"Per-scene rule compliance | {plan['pacing_profile']} | offline inputs and edit plan only")
+    for item in plan["shots"]:
+        matrix = " | ".join(f"{name}={status}" for name, status in item["rule_compliance"].items())
+        print(f"Scene {item['scene']} | {matrix}", flush=True)
     if m["schema_version"] == "omni-2.3.1":
         for item in plan["shots"]:
             t = item["timing"]

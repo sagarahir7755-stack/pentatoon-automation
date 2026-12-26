@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import groupby
 import math
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
 from core import ffmpeg_master as cinema, omni_edit, qa_gate
+from core.omni_events import resolve_event
 from core.studio_common import FPS, HZ, ROOT, ff, number, probe, project_path, require, save_json
 
 FREEZE_SECONDS = 1.2
@@ -128,10 +130,31 @@ def _drop(scene, seconds, speed=1., *, cut=None):
     return (0., seconds) if mood == 'twist_silence' else window
 
 
-def _music_gain(start, stop, gain='0'):
-    """Apply a sample-indexed gain, ramping over 15 ms outside the target window."""
-    ramp = f'clip(max({start}-n,n-{stop})/{round(.015 * HZ)},0,1)'
+def _music_gain(start, stop, gain='0', *, ramp_sec=.015):
+    """Apply a sample-indexed gain, ramping outside the target window."""
+    ramp = f'clip(max({start}-n,n-{stop})/{round(ramp_sec * HZ)},0,1)'
     return f",aeval='val(ch)*(1-(1-({gain}))*(1-{ramp}))':c=stereo"
+
+
+def _mood_envelope(scenes, cuts):
+    """One gain per sample. Continue a tension build through adjacent linked shots."""
+    pieces = []
+    offset, previous = 0, 1.
+    low = 10 ** (-12 / 20)
+    for mood, group in groupby(zip(scenes, cuts), key=lambda pair: pair[0].get('bgm_mood', 'normal')):
+        length = sum(c.samples for _, c in group)
+        level = low if mood in ('tense', 'emotional_drop') else 1.
+        # Cross the mood boundary once, without multiplying two overlapping fades.
+        ramp = min(round(.06 * HZ), length // 2) if offset and previous != level else 0
+        gain = f'{level:.8f}'
+        if ramp:
+            gain += f'+({previous-level:.8f})*clip(1-(n-{offset})/{ramp},0,1)'
+        if mood == 'tense':
+            gain += f'+{1-low:.8f}*clip((n-{offset+ramp})/{length-ramp},0,1)'
+        pieces.append(f'between(n,{offset},{offset+length-1})*({gain})')
+        previous = low if mood == 'emotional_drop' else 1.
+        offset += length
+    return ",aeval='val(ch)*(" + '+'.join(pieces) + ")':c=stereo"
 
 
 def validate_master(manifest):
@@ -154,9 +177,13 @@ def validate_master(manifest):
         require(any(s['codec_type'] == 'audio' for s in probe(path)['streams']), 'Missing local audio stream')
 
 
-def _boundaries(path, seconds):
+def _boundaries(path, seconds, *, guard=None):
     # Quiet consonants can fall well below -38 dB. Filter only the detector.
     detector = 'highpass=f=85,lowpass=f=8000,silencedetect=n=-50dB:d=0.15'
+    if guard is not None:
+        # A louder middle can mask a quiet last consonant. Inspect all channels
+        # and frequencies at a lower threshold before trimming either boundary.
+        detector = 'silencedetect=n=-65dB:d=0.15'
     log = ff('-i', path, '-vn', '-af', detector, '-f', 'null', '-', report=True).stderr.decode()
     first, last = qa_gate.silence_edges(log, seconds)
     # QA tolerates a few tens of milliseconds near an edge. For a destructive
@@ -166,7 +193,48 @@ def _boundaries(path, seconds):
         first = 0.
     if events and events[-1][0] == 'end' and float(events[-1][1]) < seconds - .001:
         last = seconds
+    if guard is not None:
+        guard['internal_pauses_sec'] = [
+            [float(a), float(b)] for (left, a), (right, b) in zip(events, events[1:])
+            if left == 'start' and right == 'end' and float(a) > .001
+            and float(b) < seconds - .001 and float(b) - float(a) >= 2
+        ]
     return first, last
+
+
+def _protect_cues(scene, start, end, boundary, speed, duration):
+    """Protect authored source events before mapping them onto the edited timebase."""
+    strict = scene.get('_v231')
+    windows = [(at, .35) for at in scene.get('event_times', {}).values()]
+    groups = [(scene.get('reaction_cues', []), .35), (scene.get('camera_fx', []), .32),
+              (scene.get('sfx_events', []), .5)]
+    drop = scene.get('bgm_freeze_drop')
+    # Untimed audio is relative to the retained shot. Reserve its full span.
+    intro = scene.get('_hook_stinger_sec', 0.)
+    for sound in scene.get('sfx_events', []):
+        if not {'at_sec', 'trigger'} & sound.keys():
+            intro = max(intro, sound.get('duration_sec', .5))
+    if isinstance(drop, dict) and {'at_sec', 'trigger'} & drop.keys():
+        groups.append(([drop], .8))
+    elif drop:
+        intro = max(intro, drop.get('duration_sec', .8) if isinstance(drop, dict) else drop)
+    for cues, default in groups:
+        for cue in cues:
+            if not isinstance(cue, dict) or not {'at_sec', 'trigger', 'trigger_phrase'} & cue.keys():
+                continue
+            if strict:
+                at, _ = resolve_event(scene, cue, speech_end=boundary)
+            elif cue.get('at_sec') == 'post_speech':
+                at = boundary
+            else:
+                # Older effects use an untrimmed source clock.
+                start, at = 0., cue.get('at_sec', 0.)
+            length = cue.get('duration_sec', default)
+            windows.append((at, length if number(length, 0, 15) else default))
+    for at, length in windows:
+        start = min(start, at)
+        end = max(end, min(duration, at + length * speed))
+    return start, max(end, min(duration, start + intro * speed))
 
 
 def _cut(scene, path):
@@ -185,6 +253,9 @@ def _cut(scene, path):
     if 'speed_multiplier' in scene:
         speed = scene['speed_multiplier']
     strict = scene.get('_v231')
+    profile = scene.get('_viral_engaging')
+    if profile:
+        guard = scene['_dead_air_guard'] = dict(status='N/A', notes=[])
     if strict:
         speed = scene['_timing']['speed']
         if '_alignment' not in scene:
@@ -193,12 +264,20 @@ def _cut(scene, path):
     require(number(speed, .5, 2.), 'Invalid clip speed_multiplier')
     if _has_speech(scene):
         audio_seconds = qa_gate.stream_seconds(audio, duration)
-        first, last = _boundaries(path, audio_seconds)
+        if profile:
+            first, last = _boundaries(path, audio_seconds, guard=guard)
+            guard.update(status='APPLIED', first_sound_sec=first, last_sound_sec=last)
+            if guard.get('internal_pauses_sec'):
+                guard['notes'].append('Review long internal pause. Continuous action retained.')
+            if not 0 <= first < last:
+                guard['notes'].append('No reliable sound edges. Retained complete clip.')
+        else:
+            first, last = _boundaries(path, audio_seconds)
         if not 0 <= first < last:
             # A valid but quiet clip below detector threshold is safer untrimmed.
             first, last = 0., max(duration, audio_seconds)
         turns = scene.get('dialogue_turns')
-        head = .35 if _directed(scene) else .25
+        head = .15 * speed if profile else (.35 if _directed(scene) else .25)
         if turns:
             head += turns[0].get('pause_before_sec', 0.)
         tail = _tail(scene)
@@ -219,16 +298,35 @@ def _cut(scene, path):
             else:
                 scene['_speech_evidence'] = 'estimated_from_sound'
             tail *= speed  # The planned hold is in final playback seconds.
-        start = 0. if strict and scene.get('continuity_from_prev') else max(0., first - head)
+        elif profile:
+            scene['_speech_evidence'] = 'estimated_from_sound'
+            if last >= audio_seconds - .001:
+                guard['notes'].append('No confirmed speech ending. Preserved audible tail.')
+            if not scene.get('post_speech_action') and 'end_tail_sec' not in scene:
+                shock = (scene.get('archetype') in ('punchline', 'shock', 'twist')
+                         or scene.get('emotion') in ('shock', 'shocked'))
+                tail = .5 if shock else .35
+            tail *= speed
+        start = 0. if (strict or profile) and scene.get('continuity_from_prev') else max(0., first - head)
         # Keep the opening/closing syllables outside the 15 ms fades even
         # when the provider leaves no room at all. Pad picture and audio together.
-        lead_frames = max(0, math.ceil(2 - (first - start) * FPS / speed))
         end = max(min(duration, boundary + tail), last + 2 * speed / FPS)
+        if profile:
+            start, end = _protect_cues(scene, start, end, boundary, speed, duration)
+            if end - boundary - tail >= 2. * speed or first - start - head >= 2. * speed:
+                guard['notes'].append('Review retained time for action, sound or continuity.')
+            if scene['_speech_evidence'] == 'estimated_from_plan':
+                guard['notes'].append('No confirmed speech ending. Preserved audible tail.')
+            if guard['notes']:
+                guard['status'] = 'WARN'
+        lead_frames = max(0, math.ceil(2 - (first - start) * FPS / speed))
         speech_end = boundary - start
     elif not strict and action in ('chase', 'running', 'run', 'chase_run') and 'duration_sec' not in scene:
         end = min(end, 3.2 * speed)
     frames = math.ceil((end - start) / speed * FPS - 1e-8)
     require(frames > 0, 'Empty scene cut')
+    if profile and _has_speech(scene):
+        guard['trim_tail_sec'] = round(max(0., duration - start - frames * speed / FPS), 6)
     return Cut(start, frames + lead_frames, speed, speech_end / speed + lead_frames / FPS, lead_frames, duration)
 
 
@@ -249,10 +347,13 @@ def _pace(scene, path, cut, directory):
     gain = min(12., -16. - float(measured['input_i']))
     af = (f'volume={gain:.4f}dB,aresample=192000,alimiter=limit=0.84:level=false:latency=true,'
           f'{cinema.audio_lock(cut.samples)},{cinema.join_fades(cut.rendered_sec)}')
-    if scene.get('_v231'):
+    if scene.get('_v231') or scene.get('_viral_engaging'):
         vf = omni_edit.picture_timeline(cut)
-        cues = omni_edit.camera_cues(scene, cut)
-        fx = cinema.camera_filters({'camera_fx': cues, '_v231': True}, cut)
+        if scene.get('_v231'):
+            cues = omni_edit.camera_cues(scene, cut)
+            fx = cinema.camera_filters({'camera_fx': cues, '_v231': True}, cut)
+        else:
+            fx = cinema.camera_filters({'camera_fx': _camera(scene, cut.rendered_sec)}, cut)
     else:
         vf = [f'trim={span}', 'setpts=PTS-STARTPTS', f'setpts=PTS/{cut.speed}', f'fps={FPS}']
         fx = cinema.camera_filters({'camera_fx': _camera(scene, cut.rendered_sec)}, cut)
@@ -278,6 +379,9 @@ def _program(manifest, paced, cuts, work):
     graph = ['[0:a]asplit[program][detector]',
              f'[1:a]aresample={HZ},aformat=channel_layouts=stereo,asetpts=N/SR/TB,volume=-14dB[music]']
     duck = '[music][key]' + cinema.sidechain()
+    profile = manifest.get('pacing_profile') == 'viral_engaging'
+    if profile:
+        duck += _mood_envelope(manifest['scenes'], cuts)
     labels = ['[program]', '[ducked]']
     offset = 0
     for scene, cut in zip(manifest['scenes'], cuts):
@@ -287,7 +391,7 @@ def _program(manifest, paced, cuts, work):
                 end = offset + cut.samples  # Keep ducking through an uncertain last word.
             speech_ranges.append(f'between(n,{offset},{end - 1})')
         mood = scene.get('bgm_mood', 'normal')
-        if mood in ('tense', 'emotional_drop'):
+        if not profile and mood in ('tense', 'emotional_drop'):
             # Start 12 dB below the normal bed. Tension builds back to the
             # original level over the shot. Both still duck under every voice.
             low = 10 ** (-12 / 20)
@@ -300,7 +404,7 @@ def _program(manifest, paced, cuts, work):
         if drop:
             start = offset + round(drop[0] * HZ)
             stop = start + round(drop[1] * HZ)
-            duck += _music_gain(start, stop)
+            duck += _music_gain(start, stop, ramp_sec=.06 if profile else .015)
         for path, at, length in _effects(manifest, scene):
             if scene.get('_v231'):
                 when = omni_edit.event_time(scene, cut, at, 'sfx')
@@ -370,6 +474,9 @@ def master_reel(manifest, clips, folder):
             row.update(trim_start_sec=cut.start, speech_end_sec=cut.speech_end, speed=cut.speed,
                        lead_frames=cut.lead_frames, bgm_mood=scene.get('bgm_mood', 'normal'),
                        bgm_mute_window_sec=scene['_mute_window'])
+            if scene.get('_viral_engaging'):
+                row.update(dead_air_guard=scene['_dead_air_guard'],
+                           speech_end_evidence=scene.get('_speech_evidence'))
             if scene.get('_v231'):
                 row.update(events=scene.get('_edit_cues', []), edit_warnings=scene.get('_edit_warnings', []),
                            continuity_anchor=scene.get('_anchor'), speech_end_evidence=scene.get('_speech_evidence'))
