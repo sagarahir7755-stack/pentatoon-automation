@@ -23,7 +23,7 @@ from core.omni_recovery import OmniCache
 from core.omni_safety_linter import lint_scene
 from core.studio_common import ROOT, StudioError, project_path, read_json, require, save_json
 
-RULES_BLOB = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
+RULES_BLOB = "c23a7cae087e613a2e107b150f65e879f8c9a586"
 REPO = "sagarahir7755-stack/pentatoon-automation"
 WORKFLOW = REPO + "/.github/workflows/pentatoon_omni_core.yml@refs/heads/main"
 # Exact manual caller identities. Preflight is intentionally never paid.
@@ -134,6 +134,8 @@ def execute(args, folder=BUILD):
     require(re.fullmatch(r"reels/[a-zA-Z0-9_-]+\.json", args.manifest), "Use a manifest under reels/")
     validate_catalog()
     m = prepare(read_json(project_path(args.manifest)))
+    for warning in m["warnings"]:
+        print("WARN " + warning, flush=True)
     validate_master(m)
     reviewed_titles(m)
     model = m.get("model_id") or os.getenv("OMNI_MODEL_ID") or omni_client.DEFAULT_MODEL
@@ -158,6 +160,7 @@ def execute(args, folder=BUILD):
             omni_client.payload(s["references"], s["prompt"], s["seconds"], args.resolution, model)
     seconds = sum(s["seconds"] for s in shots)
     save_json(folder / "plan.json", {"model": model, "resolution": args.resolution, "seconds": seconds,
+              "warnings": m["warnings"],
               "estimated_usd": str(budget.estimate), "max_cost_usd": str(budget.cap),
               "shots": [{"scene": s["scene_id"], "seconds": s["seconds"], "reuse": s["scene_id"] not in misses,
                          "references": [p.name for p in s["references"]], "anchor": s.get("continuity_from_prev", False)}

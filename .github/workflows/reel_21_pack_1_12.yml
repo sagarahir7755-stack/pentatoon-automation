@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - name: Verify current production lock
         working-directory: dispatch_rules
-        run: test "$(git hash-object PRODUCTION_RULES.md)" = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
+        run: test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"
       - uses: actions/checkout@v4
         with:
           ref: 6f338ef3455d46a4100d6694c004f8dcc02e52df

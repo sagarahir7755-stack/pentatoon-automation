@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e output_production_v2
-          test "$(git hash-object PRODUCTION_RULES.md)" = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"
           test "$(git hash-object reels/reel_21_cobralee_ki_double_chugli.json)" = "cc6cc91de5dac35111555a0c68c097654a702589"
           python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
           python asset_integrity.py --check
@@ -63,7 +63,7 @@ jobs:
           import generate_reel_pro as pro
           require = pro.cin.require
           path = Path('reels/reel_21_cobralee_ki_double_chugli.json')
-          require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == 'a70dc74763a3431c9b1e8a2d7f14d43467a69a40', 'Rules changed')
+          require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == 'c23a7cae087e613a2e107b150f65e879f8c9a586', 'Rules changed')
           require(pro.cin.git_blob(path) == 'cc6cc91de5dac35111555a0c68c097654a702589', 'Reel 21 R3 manifest changed')
           story = json.loads(path.read_text(encoding='utf-8'))
           require(story['reel'] == 21 and story['revision'] == 3 and story['build_id'] == 'reel_21_cobralee_ki_double_chugli_r3' and len(story['scenes']) == 13, 'Wrong R3 manifest')

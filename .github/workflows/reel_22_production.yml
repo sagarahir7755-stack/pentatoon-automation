@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e output_production_v2
-          test "$(git hash-object PRODUCTION_RULES.md)" = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"
           test "$(git hash-object reels/reel_22_500_rupaye_ka_challenge.json)" = "4b632667e77dd87d3bf19ff8693a618200a22f1c"
           test "$(git hash-object generate_reel_pro.py)" = "cda6b533c2b1a451ed935bdfb2de164bba0ff6b5"
           test "$(git hash-object generate_reel_pro_engine.py)" = "4de89bf3a315ffa630ae48817b3d1de4c84265dd"

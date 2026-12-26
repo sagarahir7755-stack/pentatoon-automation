@@ -17,7 +17,7 @@ jobs:
           python -m pip install pillow "requests>=2.32.4,<3"
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Locked rules integrity
-        run: test "$(git hash-object PRODUCTION_RULES.md)" = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
+        run: test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"
       - name: Python syntax
         run: python -m py_compile pentatoon_v2_extensions.py test_pentatoon_v2_extensions.py generate_reel_pro.py generate_reel_pro_engine.py cinematic_continuity.py reel_16_speed.py reel_17_polish.py reel_17_audio.py pentatoon_vision_qa.py telegram_delivery_v21.py reel_17_retention.py
       - name: Offline unit tests
@@ -36,4 +36,4 @@ jobs:
               print(mode, 'PASS')
           PY
       - name: Final locked rules integrity
-        run: test "$(git hash-object PRODUCTION_RULES.md)" = "a70dc74763a3431c9b1e8a2d7f14d43467a69a40"
+        run: test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"

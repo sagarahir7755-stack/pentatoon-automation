@@ -10,6 +10,17 @@ from tempfile import TemporaryDirectory
 from core import ffmpeg_master as cinema, qa_gate
 from core.studio_common import FPS, HZ, ROOT, ff, number, probe, project_path, require, save_json
 
+FREEZE_SECONDS = 1.2
+BGM_MOODS = ('normal', 'tense', 'twist_silence', 'emotional_drop')
+
+
+def _has_speech(scene):
+    return bool(scene.get('speaker') or scene.get('dialogue_turns'))
+
+
+def _directed(scene):
+    return bool(scene.get('_directed') or scene.get('dialogue_turns') or scene.get('vocal_direction'))
+
 
 @dataclass(frozen=True)
 class Cut:
@@ -17,6 +28,7 @@ class Cut:
     frames: int
     speed: float
     speech_end: float
+    lead_frames: int = 0
 
     @property
     def rendered_sec(self):
@@ -53,7 +65,7 @@ def _effects(manifest, scene):
         require(isinstance(event, dict), 'Local SFX cue required')
         path = _audio_asset('sfx', event.get('file'))
         at, length = event.get('at_sec', 0), event.get('duration_sec', .5)
-        require((at == 'post_speech' and scene.get('speaker')) or number(at, 0, 15), 'Invalid SFX timestamp')
+        require((at == 'post_speech' and _has_speech(scene)) or number(at, 0, 15), 'Invalid SFX timestamp')
         require(number(length, .03, 5), 'Invalid SFX duration')
         yield path, at, length
 
@@ -65,8 +77,9 @@ def _tail(scene):
     post = scene.get('post_speech_action') is True or any(
         e.get('at_sec') == 'post_speech' for e in scene.get('sfx_events', []))
     tail = scene.get('end_tail_sec', 1. if post else default)
-    require(number(tail, default, 1. if post else default), 'Invalid post-speech tail')
-    return tail
+    minimum = .5 if _directed(scene) else default
+    require(number(tail, default, 1. if post else minimum), 'Invalid post-speech tail')
+    return max(tail, minimum)
 
 
 def _camera(scene, seconds=0):
@@ -87,14 +100,25 @@ def _camera(scene, seconds=0):
 
 def _drop(scene, seconds, speed=1.):
     cue = scene.get('bgm_freeze_drop')
-    if cue is None or cue is False:
-        return None
-    length = cue.get('duration_sec', .8) if isinstance(cue, dict) else cue
-    require(number(length, .6, 1.2), 'BGM freeze must last 0.6–1.2 seconds')
-    at = cue.get('at_sec') if isinstance(cue, dict) else None
-    require(at is None or number(at, 0, 15), 'Invalid BGM freeze timestamp')
-    latest = max(0, seconds - length)
-    return min(latest, at / speed) if at is not None else latest, min(seconds, length)
+    mood = scene.get('bgm_mood', 'normal')
+    require(mood in BGM_MOODS, 'Invalid BGM mood')
+    window = None
+    if cue is not None and cue is not False:
+        if cue is True:
+            cue = FREEZE_SECONDS
+        length = cue.get('duration_sec', .8) if isinstance(cue, dict) else cue
+        require(number(length, .6, FREEZE_SECONDS), 'BGM freeze must last 0.6–1.2 seconds')
+        at = cue.get('at_sec') if isinstance(cue, dict) else None
+        require(at is None or number(at, 0, 15), 'Invalid BGM freeze timestamp')
+        latest = max(0, seconds - length)
+        window = (min(latest, at / speed) if at is not None else latest, min(seconds, length))
+    return (0., seconds) if mood == 'twist_silence' else window
+
+
+def _music_gain(start, stop, gain='0'):
+    """Apply a sample-indexed gain, ramping over 15 ms outside the target window."""
+    ramp = f'clip(max({start}-n,n-{stop})/{round(.015 * HZ)},0,1)'
+    return f",aeval='val(ch)*(1-(1-({gain}))*(1-{ramp}))':c=stereo"
 
 
 def validate_master(manifest):
@@ -107,20 +131,29 @@ def validate_master(manifest):
         _camera(scene)
         if 'speed_multiplier' in scene:
             require(number(scene['speed_multiplier'], .5, 2.), 'Invalid clip speed_multiplier')
+        require(scene.get('bgm_freeze_drop') is not True, 'Normalize boolean freeze through prepare first')
         _drop(scene, 8)
         assets.update(path for path, _, _ in _effects(manifest, scene))
         require(type(scene.get('post_speech_action', False)) is bool, 'Use a boolean post-speech flag')
-        if scene.get('speaker'):
+        if _has_speech(scene):
             _tail(scene)
     for path in assets:
         require(any(s['codec_type'] == 'audio' for s in probe(path)['streams']), 'Missing local audio stream')
 
 
 def _boundaries(path, seconds):
-    # Band-limit only the detector so low-frequency foley cannot mask an edge.
-    detector = 'highpass=f=120,lowpass=f=6000,silencedetect=n=-38dB:d=0.10'
+    # Quiet consonants can fall well below -38 dB. Filter only the detector.
+    detector = 'highpass=f=85,lowpass=f=8000,silencedetect=n=-50dB:d=0.15'
     log = ff('-i', path, '-vn', '-af', detector, '-f', 'null', '-', report=True).stderr.decode()
-    return qa_gate.silence_edges(log, seconds)
+    first, last = qa_gate.silence_edges(log, seconds)
+    # QA tolerates a few tens of milliseconds near an edge. For a destructive
+    # trim, even a brief onset or release outside a pause must be retained.
+    events = re.findall(r'silence_(start|end):\s*([-+.0-9eE]+)', log)
+    if events and float(events[0][1]) > .001:
+        first = 0.
+    if events and events[-1][0] == 'end' and float(events[-1][1]) < seconds - .001:
+        last = seconds
+    return first, last
 
 
 def _cut(scene, path):
@@ -130,6 +163,7 @@ def _cut(scene, path):
     duration = qa_gate.stream_seconds(video)
     require(duration > 0, 'Missing video duration')
     start, end, speech_end = 0., duration, 0.
+    lead_frames = 0
     action = scene.get('action_type')
     speed = 1.15 if action in ('chase', 'running', 'run', 'chase_run') else 1.05
     if action == 'slapstick':
@@ -138,30 +172,42 @@ def _cut(scene, path):
     if 'speed_multiplier' in scene:
         speed = scene['speed_multiplier']
     require(number(speed, .5, 2.), 'Invalid clip speed_multiplier')
-    if scene.get('speaker'):
-        first, last = _boundaries(path, qa_gate.stream_seconds(audio, duration))
-        # A valid but quiet clip below detector threshold is safer untrimmed.
-        if last > first:
-            start, end = max(0., first - .25), min(duration, last + _tail(scene))
-            speech_end = last - start
-        else:
-            speech_end = end
+    if _has_speech(scene):
+        audio_seconds = qa_gate.stream_seconds(audio, duration)
+        first, last = _boundaries(path, audio_seconds)
+        if not 0 <= first < last:
+            # A valid but quiet clip below detector threshold is safer untrimmed.
+            first, last = 0., max(duration, audio_seconds)
+        turns = scene.get('dialogue_turns')
+        head = .35 if _directed(scene) else .25
+        if turns:
+            head += turns[0].get('pause_before_sec', 0.)
+        tail = _tail(scene)
+        start = max(0., first - head)
+        # Keep the opening/closing syllables outside the 15 ms fades even
+        # when the provider leaves no room at all. Pad picture and audio together.
+        lead_frames = max(0, math.ceil(2 - (first - start) * FPS / speed))
+        end = max(min(duration, last + tail), last + 2 * speed / FPS)
+        speech_end = last - start
     elif action in ('chase', 'running', 'run', 'chase_run') and 'duration_sec' not in scene:
         end = min(end, 3.2 * speed)
     frames = math.ceil((end - start) / speed * FPS - 1e-8)
     require(frames > 0, 'Empty scene cut')
-    return Cut(start, frames, speed, speech_end / speed)
+    return Cut(start, frames + lead_frames, speed, speech_end / speed + lead_frames / FPS, lead_frames)
 
 
 def _pace(scene, path, cut, directory):
     """Polish native sound before measuring gain. Never stretch speech for pacing."""
     directory.mkdir()
     polished, output = directory / 'polished.wav', directory / 'paced.mov'
-    span = f'start={cut.start:.9f}:duration={cut.rendered_sec * cut.speed:.9f}'
+    span = f'start={cut.start:.9f}:duration={(cut.frames - cut.lead_frames) / FPS * cut.speed:.9f}'
+    delay = cut.lead_frames * HZ // FPS
+    # Flush the denoiser and tempo filter with silence before locking to the
+    # frame count. The paired video trim takes only the needed cloned frames.
     chain = (f'atrim={span},asetpts=PTS-STARTPTS,aresample={HZ},aformat=channel_layouts=stereo,'
-             'highpass=f=85,afftdn=nr=5:nf=-45,equalizer=f=2800:t=q:w=1:g=2.5,'
+             'apad=pad_dur=0.15,highpass=f=85,afftdn=nr=5:nf=-45,equalizer=f=2800:t=q:w=1:g=2.5,'
              'acompressor=threshold=0.18:ratio=2:attack=10:release=100,'
-             f'atempo={cut.speed},{cinema.audio_lock(cut.samples)}')
+             f'atempo={cut.speed},adelay={delay}S:all=1,{cinema.audio_lock(cut.samples)}')
     ff('-i', path, '-vn', '-af', chain, '-c:a', 'pcm_f32le', polished)
     measured = cinema.loudness(polished, target=-16)
     gain = min(12., -16. - float(measured['input_i']))
@@ -170,7 +216,8 @@ def _pace(scene, path, cut, directory):
     fx = cinema.camera_filters({'camera_fx': _camera(scene, cut.rendered_sec)}, cut)
     vf = [f'trim={span}', 'setpts=PTS-STARTPTS', f'setpts=PTS/{cut.speed}', f'fps={FPS}',
           'scale=1080:1920:flags=lanczos', 'setsar=1', 'colorbalance=rs=0.008:bs=-0.008:pl=1',
-          *fx, 'tpad=stop_mode=clone:stop=2', f'trim=end_frame={cut.frames}',
+          *fx, f'tpad=stop_mode=clone:stop={cut.frames}:start_mode=clone:start={cut.lead_frames}',
+          f'trim=end_frame={cut.frames}',
           f'settb=1/{FPS}', 'setpts=N', 'format=yuv420p']
     ff('-i', path, '-i', polished, '-map', '0:v:0', '-map', '1:a:0',
        '-vf', ','.join(vf), '-af', af, '-c:v', 'libx264', '-preset', 'veryfast',
@@ -193,15 +240,23 @@ def _program(manifest, paced, cuts, work):
     labels = ['[program]', '[ducked]']
     offset = 0
     for scene, cut in zip(manifest['scenes'], cuts):
-        if scene.get('speaker'):
+        if _has_speech(scene):
             end = offset + min(cut.samples, round(cut.speech_end * HZ))
             speech_ranges.append(f'between(n,{offset},{end - 1})')
+        mood = scene.get('bgm_mood', 'normal')
+        if mood in ('tense', 'emotional_drop'):
+            # Start 12 dB below the normal bed. Tension builds back to the
+            # original level over the shot. Both still duck under every voice.
+            low = 10 ** (-12 / 20)
+            gain = f'{low:.8f}'
+            if mood == 'tense':
+                gain += f'+{1-low:.8f}*clip((n-{offset})/{cut.samples},0,1)'
+            duck += _music_gain(offset, offset + cut.samples, gain)
         drop = _drop(scene, cut.rendered_sec, cut.speed)
         if drop:
             start = offset + round(drop[0] * HZ)
             stop = start + round(drop[1] * HZ)
-            # 15 ms ramps outside the declared full-mute interval.
-            duck += (f",aeval='val(ch)*clip(max({start}-n,n-{stop})/{round(.015 * HZ)},0,1)':c=stereo")
+            duck += _music_gain(start, stop)
         for path, at, length in _effects(manifest, scene):
             when = cut.speech_end if at == 'post_speech' else float(at) / cut.speed
             length = min(length, cut.rendered_sec - when)
@@ -249,8 +304,12 @@ def master_reel(manifest, clips, folder):
                                           programs=[program], voice_keys=[key])
         report = qa_gate.run_qa(scenes, paced, final, folder, light=light,
                                 scene_lufs=-16, trailing_limit=.65)
-        report['cinema_version'] = '2.2'
-        for row, cut in zip(report['scenes'], cuts):
-            row.update(trim_start_sec=cut.start, speech_end_sec=cut.speech_end, speed=cut.speed)
+        upgraded = manifest.get('schema_version') == 'omni-2.3' or any(
+            _directed(s) or 'bgm_mood' in s for s in scenes)
+        report['cinema_version'] = '2.3' if upgraded else '2.2'
+        for row, cut, scene in zip(report['scenes'], cuts, scenes):
+            row.update(trim_start_sec=cut.start, speech_end_sec=cut.speech_end, speed=cut.speed,
+                       lead_frames=cut.lead_frames, bgm_mood=scene.get('bgm_mood', 'normal'),
+                       bgm_mute_window_sec=_drop(scene, cut.rendered_sec, cut.speed))
         save_json(folder / 'qa_report.json', report)
     return final, light, report

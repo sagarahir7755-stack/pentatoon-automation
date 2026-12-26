@@ -6,26 +6,31 @@ import math
 import re
 
 from core.camera_director import camera_direction, validate_camera, SHOTS
-from core.motion_rules import motion_direction, validate_motion, ACTIONS
+from core.motion_rules import motion_direction, ACTIONS
+from core.omni_master import BGM_MOODS, FREEZE_SECONDS
 from core.omni_safety_linter import FRAMING, lint_scene, lint_text
 from core.prompt_compiler import WORLD_LOCK
-from core.script_validator import GRAMMAR, PROPS
-from core.studio_common import ROOT, file_hash, project_path, read_json, require
+from core.studio_common import ROOT, file_hash, number, project_path, read_json, require
 from core.voice_registry import approved_hindi_profile
 
 DRY_AUDIO = ("CLEAN DRY HINDI DIALOGUE + SUBTLE NATURAL FOLEY ONLY — STRICTLY ZERO BACKGROUND MUSIC, "
              "ZERO SOUNDTRACK, ZERO LAUGH TRACK, ZERO CROWD CHATTER")
 NO_TEXT = "ZERO subtitles, captions, speech bubbles, floating text, gibberish letters, logos, or stickers"
 TOP = set("""schema_version reel_id brand model_id lighting_lock prop_locks mid_action_hook scenes
-telegram_titles max_retries_per_scene watermark music_file hook_stinger_sfx""".split())
+telegram_titles max_retries_per_scene watermark music_file hook_stinger_sfx allow_location_changes""".split())
+CONTINUITY = ("entry_continuity", "prop_state", "emotional_state", "exit_state")
+TURN = {"speaker", "dialogue", "vocal_direction", "pause_before_sec"}
 SCENE = set("""scene_id archetype action_type cast screen_positions background background_crop_mode
 speaker dialogue tts_text emotion shot_type visual_prompt props camera_fx bgm_freeze_drop sfx_events
 continuity_from_prev allow_fourth_wall end_tail_sec post_speech_action travel_direction runner actor
-action_seconds speed duration_sec speed_multiplier""".split())
+action_seconds speed duration_sec speed_multiplier dialogue_turns vocal_direction bgm_mood""".split()).union(CONTINUITY)
 
 
 def _camera_shot(scene):
     shot = scene['shot_type']
+    # Keep the replier's face visible when the speaking role switches.
+    if len(scene.get("dialogue_turns", [])) == 2 and shot == "over_the_shoulder":
+        return "medium_two_shot"
     if shot in SHOTS:
         return shot
     if scene['action_type'] in ('run', 'chase', 'running', 'chase_run'):
@@ -37,34 +42,69 @@ def _camera_shot(scene):
     return 'medium_two_shot'
 
 
-def clip_seconds(words, action_seconds=3):
+def _speech_seconds(words, pauses):
+    return math.ceil(words / 2.2 + 1.5 + pauses)
+
+
+def clip_seconds(words, action_seconds=3, *, pauses=0):
     if words:
         require(type(words) is int and words > 0, "Expected a positive word count")
-        return min(15, max(3, math.ceil(words / 2.2 + 1.5)))
+        return min(15, max(3, _speech_seconds(words, pauses)))
     require(type(action_seconds) is int, "Action duration must be integer seconds")
     return min(15, max(3, action_seconds))
 
 
-def _line(scene, voices):
+def _voice(scene, speaker, voices):
+    require(isinstance(speaker, str) and speaker in scene["cast"] and approved_hindi_profile(voices.get(speaker)),
+            "One visible speaker with a locked Hindi profile required")
+
+
+def _speech(scene, voices):
+    """Validate one unambiguous source of speech and return spoken words and pauses."""
+    if "dialogue_turns" in scene:
+        turns = scene["dialogue_turns"]
+        require(isinstance(turns, list) and 1 <= len(turns) <= 2, "Use one or two dialogue_turns")
+        for key in ("speaker", "dialogue", "tts_text"):
+            require(scene.pop(key, None) in (None, ""), "Do not mix dialogue_turns with legacy speech")
+        words, pauses = 0, 0.
+        for turn in turns:
+            require(isinstance(turn, dict) and turn.keys() <= TURN, "Invalid dialogue turn fields")
+            _voice(scene, turn.get("speaker"), voices)
+            line = turn.get("dialogue")
+            require(isinstance(line, str) and line.strip(), "Each turn needs spoken dialogue")
+            pause = turn.get("pause_before_sec", 0)
+            require(number(pause, 0, 15), "Invalid pause_before_sec")
+            words += len(line.split())
+            pauses += pause
+        if len(turns) == 2:
+            require(len(scene["cast"]) == 2 and turns[0]["speaker"] != turns[1]["speaker"],
+                    "Two turns need two different visible LEFT and RIGHT speakers")
+        require(_camera_shot(scene) != "side_profile_track" and scene["action_type"] not in
+                ("run", "chase", "running", "chase_run"), "Keep speaking faces in front three-quarter view")
+        return words, pauses
+
+    scene.setdefault("tts_text", scene.get("dialogue", ""))
     speaker = scene.get("speaker")
     native, line = scene.get("tts_text", ""), scene.get("dialogue", "")
     if speaker is None:
         require(not native and not line, "Silent action only")
-        return clip_seconds(0, scene.get("action_seconds", 3))
-    require(speaker in scene["cast"] and approved_hindi_profile(voices.get(speaker)),
-            "One visible speaker with a locked Hindi profile required")
+        require("vocal_direction" not in scene, "Vocal direction needs speech")
+        return 0, 0.
+    _voice(scene, speaker, voices)
     require(scene["shot_type"] != "side_profile_track",
             "Speaker must be visible in a front three-quarter view")
     require(isinstance(line, str) and line.strip() and isinstance(native, str) and native.strip(), "Speaking scene needs dialogue")
-    words = native.split()
     require(not re.search(r"[\u0900-\u097f]", line) or line == native, "Conflicting spoken text")
-    return clip_seconds(len(words))
+    return len(native.split()), 0.
 
 
 def prepare(manifest):
     m = deepcopy(manifest)
-    require(set(m) <= TOP and m["schema_version"] == "omni-2.2" and m["brand"] == "@pentatoon7",
-            "Expected PentaToon Omni 2.2 manifest")
+    require(set(m) <= TOP and m["schema_version"] in ("omni-2.2", "omni-2.3") and m["brand"] == "@pentatoon7",
+            "Expected PentaToon Omni 2.2 or 2.3 manifest")
+    require(type(m.setdefault("allow_location_changes", False)) is bool, "allow_location_changes must be boolean")
+    m["warnings"] = []
+    location_changes = []
     require(re.fullmatch("[a-z0-9_]{1,64}", m["reel_id"]), "Invalid reel ID")
     lint_text(m["reel_id"])
     require(1 <= len(m["scenes"]) <= 30, "Use 1–30 scenes")
@@ -92,6 +132,8 @@ def prepare(manifest):
             lint_text(s[field])
         require(s["background"] in lights and lights[s["background"]] == m["lighting_lock"],
                 f"Scene {i} violates lighting_lock")
+        if previous and previous["background"] != s["background"] and not m["allow_location_changes"]:
+            location_changes.append(str(i))
         cast = s["cast"]
         require(isinstance(cast, list) and 1 <= len(cast) <= 3 and set(cast) <= dna.keys(),
                 "Use one to three active characters")
@@ -101,9 +143,13 @@ def prepare(manifest):
         if s.get("continuity_from_prev"):
             require(previous and previous["cast"] == cast and previous["background"] == s["background"],
                     "Continuity needs matching previous cast and setting")
+        if (previous and previous.get("exit_state") and previous["background"] == s["background"]
+                and previous["screen_positions"] == sides):
+            s.setdefault("entry_continuity", previous["exit_state"])
         s["public_names"] = {k: dna[k]["public_name"] for k in cast}
         if previous and (previous["cast"] != cast or previous["background"] != s["background"]):
             axis = {}
+        words, pauses = _speech(s, voices)
         camera_scene = dict(s, shot_type=_camera_shot(s), action_type=s["action_type"] if s["action_type"] in ACTIONS else "reaction")
         validate_camera(camera_scene, previous, axis)
         action = s["action_type"]
@@ -116,19 +162,28 @@ def prepare(manifest):
             require(type(s['speed_multiplier']) in (int, float) and math.isfinite(s['speed_multiplier']), 'Invalid speed multiplier')
             s['speed_multiplier'] = max(.5, min(2., s['speed_multiplier']))
         if type(s.get('bgm_freeze_drop')) is bool:
-            s['bgm_freeze_drop'] = 0.8 if s['bgm_freeze_drop'] else None
+            s['bgm_freeze_drop'] = FREEZE_SECONDS if s['bgm_freeze_drop'] else None
+        require(s.get("bgm_mood", "normal") in BGM_MOODS, "Invalid bgm_mood")
         fx = s.get('camera_fx', [])
         if isinstance(fx, str): fx = [] if fx == 'none' else [{'type': fx}]
         if isinstance(fx, dict): fx = [fx]
         require(isinstance(fx, list), 'Invalid camera FX')
         aliases = {'zoom_reaction': 'dramatic_zoom', 'slow_zoom_in': 'dramatic_zoom'}
         s['camera_fx'] = [{**cue, 'type': aliases.get(cue.get('type'), cue.get('type'))} for cue in fx if isinstance(cue, dict) and aliases.get(cue.get('type'), cue.get('type')) in ('punch_in', 'dramatic_zoom', 'impact_shake', 'whip_cut')]
-        s.setdefault('tts_text', s.get('dialogue', ''))
         s['_omni_inline_props'] = True
         lint_scene(s, locks)
-        auto_seconds = _line(s, voices)
+        auto_seconds = clip_seconds(words, s.get("action_seconds", 3), pauses=pauses)
+        if len(s.get("dialogue_turns", [])) == 2:
+            auto_seconds = max(8, auto_seconds)
         duration = s.get('duration_sec', auto_seconds)
         require(type(duration) is int and 3 <= duration <= 15, 'Duration must be 3–15 integer seconds')
+        require(pauses + .15 + .75 < duration, "Turn pauses leave no time for speech")
+        recommended = _speech_seconds(words, pauses)
+        if words and recommended > duration:
+            advice = (f"Allow about {recommended}s or shorten the dialogue." if recommended <= 15
+                      else "Shorten the dialogue or move part of it to the next shot.")
+            m["warnings"].append(
+                f"Scene {i} word budget is tight ({words} words, {pauses:g}s pauses in {duration}s). {advice}")
         s["seconds"] = duration
         s["acting"] = emotions.get(s["emotion"], {}).get('visual_acting', s['emotion']).replace("for later lip-sync", "between words")
         bg = "backgrounds/" + s["background"]
@@ -145,13 +200,63 @@ def prepare(manifest):
                 require(file_hash(ref) == digest, "Reference hash mismatch")
                 checked.add(path)
             s["references"].append(ref)
+        s["_directed"] = (m["schema_version"] == "omni-2.3" or "dialogue_turns" in s
+                          or "vocal_direction" in s or any(field in s for field in CONTINUITY))
         s["prompt"] = compile_prompt(s, m["lighting_lock"], dna)
         previous = s
+    if location_changes:
+        m["warnings"].append("Background changes at scenes " + ", ".join(location_changes)
+                             + ". Keep one location or set allow_location_changes to true for deliberate cuts.")
     return m
+
+
+def _performance(s, dna):
+    """Keep voice identity fixed while giving each beat its own delivery."""
+    turns = s.get("dialogue_turns") or [{"speaker": s["speaker"], "dialogue": s["tts_text"]}]
+    names = {k: f"{s['screen_positions'][k]} {s['public_names'][k]}" for k in s["cast"]}
+    lines = [
+        "One visible speaker at a time. No overlap or voice swaps. Keep mouths unobstructed at 3/4 front, "
+        "hands and props below chin. Synchronize Hindi lip movement only to the active voice.",
+        f"Scene emotion: {s['emotion']}. Facial baseline: {s['acting']}",
+        "Preserve each voice's timbre and natural Hindi with light Bhojpuri inflection. "
+        "Keep Hindi conversational in word choice. Acting direction overrides baseline pace, intensity and cadence. "
+        "Match the face, tone, volume, emphasis and dramatic pauses to each turn.",
+    ]
+    if "vocal_direction" in s and len(turns) == 2:
+        lines.append("Scene vocal direction: " + s["vocal_direction"])
+    lines.append(
+        f"Allow a 0.15s opening before any scripted pause. Finish the last syllable by {s['seconds'] - .75:g}s. "
+        "Leave the final 0.75s for a closed-mouth reaction. Say each line exactly once in order, "
+        "without rushing, cutting off, repeating or adding words. Never read directions aloud.")
+    for index, turn in enumerate(turns, 1):
+        speaker = turn["speaker"]
+        pause = turn.get("pause_before_sec", 0)
+        cue = "Reply immediately after the previous line ends." if index > 1 else "Begin after the opening."
+        if pause:
+            cue = f"Pause {pause:g}s before speaking. All mouths stay closed during the pause."
+        lines.append(f"Turn {index}. Only {names[speaker]} speaks. {cue}")
+        lines.append(f"{names[speaker]} voice DNA: {dna[speaker]['voice_dna']}")
+        if "vocal_direction" in turn:
+            lines.append("Turn vocal direction takes priority: " + turn["vocal_direction"])
+        elif "vocal_direction" in s:
+            lines.append("Scene vocal direction: " + s["vocal_direction"] if len(turns) == 1
+                         else "Perform the scene vocal direction above with this voice.")
+        else:
+            lines.append(f"Deliver the line with {s['emotion'].replace('_', ' ')} in the voice.")
+        for k in s["cast"]:
+            if k != speaker:
+                lines.append(f"{names[k]}: mouth firmly closed, zero talking throughout this turn. "
+                             "React with eyes, brows and posture in sync with the speaker's changing tone and key words.")
+        lines.append("Say exactly in Hindi: " + turn["dialogue"])
+    return lines
 
 
 def compile_prompt(s, lighting, dna):
     cast, speaker = s["cast"], s.get("speaker")
+    turns = s.get("dialogue_turns")
+    state = [f"{key}: {s[key]}" for key in CONTINUITY if key in s]
+    directed = s["_directed"]
+    directed_speech = directed and bool(speaker or turns)
     lines = [FRAMING, f"One continuous {s['seconds']}s vertical 9:16 shot. No internal cuts.",
              f"Reference 1 = Background. Preserve {lighting} light, palette and shadow direction.",
              f"EXACTLY {len(cast)} characters only — ZERO bystanders, crowds, random villagers, police, bodyguards, or disembodied hands"]
@@ -159,7 +264,7 @@ def compile_prompt(s, lighting, dna):
         name = s["public_names"][k]
         slot = s["screen_positions"][k]
         lines.append(f"Reference {index} = Character {slot}, {name}. {dna[k]['visual_dna']}")
-        if k != speaker:
+        if k != speaker and not directed_speech:
             lines.append(f"{slot} {name}: mouth firmly closed, silent reactive listening expression, zero talking.")
     if s.get("continuity_from_prev"):
         lines.append(f"Reference {len(cast)+2} = previous final frame. Match poses, eyelines and prop state at 0.0s.")
@@ -168,10 +273,21 @@ def compile_prompt(s, lighting, dna):
     lines.extend([WORLD_LOCK, camera_direction(dict(s, speaker=None, shot_type=safe_shot)), motion_direction(dict(s, action_type=safe_action)),
                   "ZERO prop morphing or levitation. Natural 5-finger grip. Keep feet grounded.",
                   *[f"{key}: {p['geometry']}. {p['state']}" for key, p in s["resolved_props"].items()],
-                  s["visual_prompt"], NO_TEXT, DRY_AUDIO])
+                  s["visual_prompt"]])
+    if state:
+        lines.extend(["CONTINUITY — match the opening pose at 0.0s and carry the action through the final frame.",
+                      *state])
+    lines.extend([NO_TEXT, DRY_AUDIO])
     if s["scene_id"] == 1:
-        lines.append("Start mid-action at 0.0s with the visual and verbal hook inside the first two seconds.")
-    if speaker:
+        delayed = turns and turns[0].get("pause_before_sec", 0) >= 1.85
+        if directed and (not directed_speech or delayed):
+            lines.append("Start mid-action at 0.0s with an immediate visual hook.")
+        else:
+            lines.append("Start mid-action at 0.0s with the visual and verbal hook inside the first two seconds.")
+    if directed_speech:
+        lines.extend(_performance(s, dna))
+    elif speaker:
+        # Untouched 2.2 shots must keep byte-identical prompts for saved raw clip recovery.
         lines.extend([f"Only {s['screen_positions'][speaker]} {s['public_names'][speaker]} speaks. "
                       "Unobstructed mouth at 3/4 front. Hands and props below chin. Natural synchronized Hindi lips.",
                       dna[speaker]["voice_dna"], f"Voice and face {s['emotion']}. {s['acting']}",
