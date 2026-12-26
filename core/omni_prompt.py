@@ -103,7 +103,7 @@ def _speech(scene, voices):
     return len(native.split()), 0.
 
 
-def prepare(manifest):
+def prepare(manifest, *, recovering=False):
     m = deepcopy(manifest)
     strict = m.get("schema_version") == "omni-2.3.1"
     require(set(m) <= (TOP | {"delivery_rates"} if strict else TOP)
@@ -195,7 +195,10 @@ def prepare(manifest):
                     "Unsupported camera effect")
         s['camera_fx'] = [{**cue, 'type': aliases.get(cue.get('type'), cue.get('type'))} for cue in fx if isinstance(cue, dict) and aliases.get(cue.get('type'), cue.get('type')) in ('punch_in', 'dramatic_zoom', 'impact_shake', 'whip_cut')]
         s['_omni_inline_props'] = True
-        lint_scene(s, locks)
+        try:
+            lint_scene(s, locks)
+        except StudioError as exc:
+            raise StudioError(f"Scene {i}: {exc}") from exc
         if strict:
             plan_timing(s, profiles, m["warnings"])
             validate_events(s, m["warnings"])
@@ -223,6 +226,7 @@ def prepare(manifest):
                     "Character DNA incomplete")
             refs.append((row["reference_path"], row["reference_sha256"]))
         s["references"] = []
+        s["_reference_pins"] = dict(refs)
         for path, digest in refs:
             ref = project_path(path)
             if path not in checked:
@@ -232,6 +236,9 @@ def prepare(manifest):
         s["_directed"] = (strict or m["schema_version"] == "omni-2.3" or "dialogue_turns" in s
                           or "vocal_direction" in s or any(field in s for field in CONTINUITY))
         s["prompt"] = compile_prompt(s, m["lighting_lock"], dna)
+        if strict and recovering:
+            s["_previous_prompt"] = compile_directed(s, m["lighting_lock"], dna, DRY_AUDIO,
+                                                    NO_TEXT, previous_format=True)
         previous = s
     if strict:
         m["comedy_review"] = comedy_review(m["scenes"], m["warnings"])

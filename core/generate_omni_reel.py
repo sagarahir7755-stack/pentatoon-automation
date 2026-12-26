@@ -16,6 +16,7 @@ if __package__ in (None, ""):
 from asset_catalog import validate_catalog
 from asset_integrity import pins
 from core import omni_client
+from core.omni_audit import audit_inputs, check_submission
 from core.omni_delivery import deliver, reviewed_titles
 from core.omni_master import master_reel, validate_master
 from core.omni_prompt import prepare
@@ -108,6 +109,8 @@ def authorize(args):
 
 def render_one(scene, m, model, resolution, cache, budget):
     sid = scene["scene_id"]
+    if "_input_review" not in scene:
+        audit_inputs([scene], [])
     path = cache.raw(sid)
     refs, key = cache.inputs(scene, model, resolution, cache.raw(sid-1))
     cache.scene(sid, key)
@@ -117,6 +120,7 @@ def render_one(scene, m, model, resolution, cache, budget):
     def before_submit():
         nonlocal attempts
         lint_scene(scene, m["prop_locks"])
+        check_submission(scene, refs)
         budget.charge(sid)
         attempts += 1
         cache.mark(path, key, "submitting", attempts=attempts, estimated_run_usd=str(budget.spent))
@@ -127,10 +131,31 @@ def render_one(scene, m, model, resolution, cache, budget):
                                   output=path, before_submit=before_submit,
                                   max_retries_per_scene=m["max_retries_per_scene"])
     except (omni_client.InvalidClip, omni_client.OmniError, StudioError) as exc:
-        # Transport uncertainty stays "submitting" and is never replayed by recovery.
-        if attempts and (isinstance(exc, (omni_client.InvalidClip, StudioError)) or
-                         re.search(r"HTTP 4\d\d|filtered|blocked|refused", str(exc), re.I)):
-            cache.mark(path, key, "failed", attempts=attempts, estimated_run_usd=str(budget.spent))
+        # A failed GET or a timeout may follow a successful POST. Keep its charge locked.
+        if attempts:
+            provider = isinstance(exc, omni_client.OmniError)
+            pending = provider and not exc.definite_rejection
+            status = "submitting" if pending else "failed"
+            category = exc.category if provider else ("invalid_clip" if isinstance(
+                exc, omni_client.InvalidClip) else "local_check")
+            cache.mark(path, key, status, attempts=attempts, estimated_run_usd=str(budget.spent),
+                       category=category)
+            review = scene["_input_review"]
+            advice = ("Check provider status and billing before any repair." if pending else
+                      "Review the scene directions, dialogue and reference images before manual repair."
+                      if category == "content_review" else "Review the failure before manual repair.")
+            save_json(path.parent / "failure.json", {
+                "scene_id": sid, "category": category, "phase": exc.phase if provider else "local",
+                "http_status": exc.status if provider else None, "attempts": attempts,
+                "automatic_retry": False, "billing": "UNVERIFIED", "cache_status": status,
+                "generation_hash": key, "prompt_sha256": review["prompt_sha256"],
+                "references": [p.name for p in refs], "speakers": review["speakers"],
+                "completed_scenes": sorted(int(name.split("/")[0].split("_")[1])
+                                           for name, row in cache.data["stages"].items()
+                                           if row["status"] == "done"),
+                "next_step": advice,
+            })
+            print(f"Scene {sid}: {category}. {advice} See {path.parent.name}/failure.json.", flush=True)
         raise
     cache.mark(path, key, "done", attempts=attempts, estimated_run_usd=str(budget.spent))
 
@@ -142,9 +167,7 @@ def _preflight(args, folder):
         authorize(args)
     require(re.fullmatch(r"reels/[a-zA-Z0-9_-]+\.json", args.manifest), "Use a manifest under reels/")
     validate_catalog()
-    m = prepare(read_json(project_path(args.manifest)))
-    for warning in m["warnings"]:
-        print("WARN " + warning, flush=True)
+    m = prepare(read_json(project_path(args.manifest)), recovering=bool(args.resume_run_id))
     validate_master(m)
     reviewed_titles(m)
     model = m.get("model_id") or os.getenv("OMNI_MODEL_ID") or omni_client.DEFAULT_MODEL
@@ -161,6 +184,11 @@ def _preflight(args, folder):
         cache.restore_omni(ROOT / "build/resume.zip", read_json(ROOT / "build/resume.json"))
     misses = cache.plan(m["scenes"], selected, model, args.resolution)
     shots = [s for s in m["scenes"] if s["scene_id"] in selected]
+    audit_inputs(m["scenes"], m["warnings"])
+    for warning in m["warnings"]:
+        print("WARN " + warning, flush=True)
+    print(f"Local prompt, speech and reference checks passed for {len(m['scenes'])} scenes. "
+          "Provider moderation is not tested offline.", flush=True)
     budget = Budget(args.max_cost_usd, model, args.resolution, [s for s in shots if s["scene_id"] in misses])
     if not paid:
         # Build the real REST image parts offline. A new anchor can be added only

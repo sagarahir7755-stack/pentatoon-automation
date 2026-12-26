@@ -100,7 +100,7 @@ class OmniTransportTest(unittest.TestCase):
     def test_filtered_completion_reports_text_and_scene_with_no_replacement(self):
         self.conn.getresponse.return_value = response({"status": "completed", "steps": [
             {"type": "model_output", "content": [{"type": "text", "text": "Safety block"}]}]})
-        with self.assertRaisesRegex(omni.OmniError, "Scene 3: .*Safety block.*Ready"):
+        with self.assertRaisesRegex(omni.OmniError, "Scene 3: .*Safety block.*result/content_review"):
             omni.generate_clip(**self.opts)
         self.conn.request.assert_called_once()
         self.guard.assert_not_called()
@@ -115,7 +115,8 @@ class OmniTransportTest(unittest.TestCase):
                 omni.generate_clip(**self.opts)
             message = str(caught.exception)
             self.assertIn(f"Scene 3: HTTP {code} safety denied", message)
-            self.assertIn("Prompt: Ready?", message)
+            self.assertNotIn("Ready?", message)
+            self.assertNotIn("Prompt:", message)
             for hidden in (self.secret, "private", "example.invalid", "\n", "::"):
                 self.assertNotIn(hidden, message)
             self.conn.request.assert_called_once()

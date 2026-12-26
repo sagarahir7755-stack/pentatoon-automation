@@ -28,6 +28,36 @@ _PENDING = {"queued", "in_progress", "pending", "running"}
 class OmniError(RuntimeError):
     """Terminal transport or provider error. Never retry a submission on this."""
 
+    def __init__(self, message, *, phase="submit", status=None, category=None):
+        super().__init__(message)
+        self.phase = phase
+        http = re.match(r"HTTP (\d{3})\b", message)
+        self.status = status if status is not None else (int(http[1]) if http else None)
+        if category:
+            self.category = category
+        elif self.status in (401, 403):
+            self.category = "access_denied"
+        elif self.status == 429:
+            self.category = "rate_limit"
+        elif self.status == 408:
+            self.category = "unconfirmed"
+        elif self.status and self.status >= 500:
+            self.category = "provider_error"
+        elif re.search(r"(?i)\b(?:prohibited content|filtered|safety block|content policy|"
+                       r"content guidelines|blocked due to|refusal)\b", message):
+            self.category = "content_review"
+        elif self.status and 400 <= self.status < 500:
+            self.category = "request_error"
+        else:
+            self.category = "unconfirmed"
+
+    @property
+    def definite_rejection(self):
+        # A read error after submission says nothing about the original charge.
+        if self.phase == "submit" and self.status is not None:
+            return 400 <= self.status < 500 and self.status != 408
+        return self.phase == "result" and self.category == "content_review"
+
 
 class InvalidClip(RuntimeError):
     """A completed download that fails local video or native audio validation."""
@@ -65,7 +95,7 @@ def validate_clip(path):
         result = subprocess.run(args, capture_output=True, timeout=120,
                                 env={"PATH": os.getenv("PATH", os.defpath)})
     except (OSError, subprocess.TimeoutExpired):
-        raise OmniError("Local FFmpeg validator unavailable or timed out") from None
+        raise OmniError("Local FFmpeg validator unavailable or timed out", phase="local") from None
     frames = re.findall(rb"(?m)^frame=\s*(\d+)", result.stdout)
     if result.returncode or not frames or int(frames[-1]) < 2:
         raise InvalidClip("Corrupt media or missing video/audio stream")
@@ -105,13 +135,15 @@ def _reason(data):
         return "Unrecognized provider response"
     error = data.get("error") or data
     if isinstance(error, dict):
-        fields = ("message", "reason", "block_reason", "failure_reason", "finish_reason",
+        fields = ("message", "reason", "block_reason", "blockReason", "failure_reason", "finish_reason", "finishReason",
                   "text", "status", "code", "type", "state")
         error = next((error[k] for k in fields if error.get(k)), None)
     return redact(error)[:400] if isinstance(error, (str, int)) else "Provider declined request"
 
 
 def _request(key, path, *, body=None, media=False, timeout=60):
+    phase = ("submit" if body is not None else "poll" if path.startswith("/interactions/")
+             else "download" if media else "file_status")
     # Fixed destination, a single request per connection, no automatic retry or redirect.
     headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
     try:
@@ -121,49 +153,61 @@ def _request(key, path, *, body=None, media=False, timeout=60):
             raw = response.read()
             status = response.status
     except (OSError, ValueError, http.client.HTTPException):
-        raise OmniError("Google transport failed. Submission status unknown, stopping.") from None
+        raise OmniError("Google transport failed. Submission status unknown, stopping.", phase=phase) from None
     if not 200 <= status < 300:
         try:
             reason = _reason(json.loads(raw))
         except ValueError:
             reason = "Non-JSON response"
-        raise OmniError(f"HTTP {status} {reason}")
+        raise OmniError(f"HTTP {status} {reason}", phase=phase, status=status)
     if media and not raw.lstrip().startswith((b"{", b"<", b"[")):
         return raw
     try:
         data = json.loads(raw)
     except ValueError:
-        raise OmniError("Malformed Google response") from None
+        raise OmniError("Malformed Google response", phase=phase) from None
     if media or not isinstance(data, dict) or data.get("error"):
-        raise OmniError(_reason(data))
+        raise OmniError(_reason(data), phase=phase)
     return data
 
 
 def _guard_filtered(obj):
-    if (obj.get("blocked") or obj.get("filtered") or obj.get("block_reason")
-            or obj.get("type") in ("refusal", "blocked", "filtered", "error")
-            or str(obj.get("finish_reason", "")).lower() in ("safety", "blocked", "filtered")):
-        raise OmniError("Filtered output: " + _reason(obj))
+    if not isinstance(obj, dict):
+        raise OmniError("Malformed provider result", phase="result")
+    reasons = {"safety", "blocked", "filtered", "refusal", "prohibited_content", "blocklist"}
+    if (obj.get("blocked") or obj.get("filtered") or obj.get("block_reason") or obj.get("blockReason")
+            or any(str(obj.get(k, "")).lower() in reasons
+                   for k in ("status", "type", "finish_reason", "finishReason"))):
+        raise OmniError("Filtered output: " + _reason(obj), phase="result", category="content_review")
+    if obj.get("type") == "error":
+        raise OmniError(_reason(obj), phase="result")
 
 
 def _video_part(data):
     _guard_filtered(data)
+    for field in ("promptFeedback", "prompt_feedback"):
+        if data.get(field):
+            _guard_filtered(data[field])
     if data.get("status") not in (None, "completed"):
-        raise OmniError(_reason(data))
+        raise OmniError(_reason(data), phase="result")
     reason = _reason(data)
+    video = None
     for step in reversed(data.get("steps", [])):
         _guard_filtered(step)
         if step.get("type") == "model_output":
             for part in step.get("content", []):
                 _guard_filtered(part)
-                if part.get("type") == "video":
-                    return part
+                if part.get("type") == "video" and video is None:
+                    video = part
                 if part.get("type") == "text":
                     reason = _reason(part)
     if data.get("output_video"):
         _guard_filtered(data["output_video"])
+    if video is not None:
+        return video
+    if data.get("output_video"):
         return data["output_video"]
-    raise OmniError("Filtered or missing video: " + reason)
+    raise OmniError("Missing video: " + reason, phase="result")
 
 
 def _download(key, body):
@@ -173,9 +217,9 @@ def _download(key, body):
     while data.get("status") in _PENDING:
         _guard_filtered(data)
         if not iid or not re.fullmatch(r"[A-Za-z0-9_-]+={0,2}", iid):
-            raise OmniError("Missing or malformed interaction ID")
+            raise OmniError("Missing or malformed interaction ID", phase="poll")
         if time.monotonic() >= deadline:
-            raise OmniError("Interaction polling timed out")
+            raise OmniError("Interaction polling timed out", phase="poll")
         time.sleep(10)
         data = _request(key, "/interactions/" + iid)
 
@@ -184,13 +228,13 @@ def _download(key, body):
         try:
             return base64.b64decode(part["data"], validate=True)
         except (binascii.Error, ValueError):
-            raise OmniError("Malformed inline video response") from None
+            raise OmniError("Malformed inline video response", phase="result") from None
 
     # Never forward headers to a returned URL. Extract only a permitted file ID.
     uri = urlsplit(part.get("uri", ""))
     match = re.fullmatch(r"/?(?:v1beta/)?files/([A-Za-z0-9_-]+)(?::download)?", uri.path)
     if not match or ((uri.scheme or uri.netloc) and (uri.scheme != "https" or uri.netloc != HOST)):
-        raise OmniError("Missing or untrusted Google file URI")
+        raise OmniError("Missing or untrusted Google file URI", phase="result")
     path = "/files/" + match[1]
     deadline = time.monotonic() + 600
     while True:
@@ -199,7 +243,7 @@ def _download(key, body):
         if meta.get("state") == "ACTIVE":
             return _request(key, path + ":download?alt=media", media=True, timeout=300)
         if meta.get("state") != "PROCESSING" or time.monotonic() >= deadline:
-            raise OmniError("File failed or timed out: " + _reason(meta))
+            raise OmniError("File failed or timed out: " + _reason(meta), phase="file_status")
         time.sleep(5)
 
 
@@ -223,9 +267,16 @@ def generate_clip(*, scene_id, prompt, references, seconds, resolution, model,
         try:
             video = _download(key, body)
         except OmniError as exc:
-            raise OmniError(f"Scene {scene_id}: {redact(exc)} | Prompt: {redact(prompt)}") from None
+            reason = redact(exc)
+            # The provider may echo a truncated prompt. Keep its instructions out of logs.
+            prefix = redact(prompt)[:40]
+            if prefix and prefix in reason:
+                reason = reason.split(prefix, 1)[0] + "[prompt omitted]"
+            reason = reason[:400]
+            raise OmniError(f"Scene {scene_id}: {reason} [{exc.phase}/{exc.category}]",
+                            phase=exc.phase, status=exc.status, category=exc.category) from None
         except (TypeError, ValueError, AttributeError, KeyError):
-            raise OmniError(f"Scene {scene_id}: malformed response | Prompt: {redact(prompt)}") from None
+            raise OmniError(f"Scene {scene_id}: malformed response", phase="result") from None
         # Never replace a previous successful result with an unchecked download.
         candidate = output.with_suffix(f".attempt{attempt + 1}.part")
         candidate.write_bytes(video)

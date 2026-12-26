@@ -140,3 +140,17 @@ Recovery still requires a verified prior run and matching input hashes. Changes 
 Technical QA checks decoded media. Creative QA uses separate evidence in `qa_report.json` and `review_scene_NNN.jpg` alongside the original contact sheet. Check the first spoken word, role handoff, listener lips, prop contact, last word and both sides of each cut. Guides stay out of the final video.
 
 By default, speech recognition and mouth tracking are unavailable. On a runner with locally installed optional packages, `PENTATOON_VOSK_MODEL` selects a local Hindi Vosk directory and `PENTATOON_FACE_LANDMARKER` selects a local MediaPipe Face Landmarker task file. No workflow installs or downloads these models. Only confident matching transcripts supply word boundaries. Cross-script differences, weak face coverage and stylized anatomy may require manual review. Slot motion does not establish identity. Listen for swapped voices and overlapping words. Inspect actual expressions, object stability and framing. No creative result triggers a paid retry.
+
+### Local checks and provider rejections
+
+The offline plan checks every compiled shot before generation, including when a single shot is selected. Each selected shot has an `input_review` in `plan.json`. Compare the ordered speakers, dialogue hashes, prompt hash and reference hashes with the version under review. A linked shot also needs its retained frame at render time. The engine verifies that frame against the generated anchor before submission. Review inherited hand poses when an actor returns to the frame.
+
+For new 2.3.1 shots, describe the intended setting and original cartoon acting directly. Crops change framing within that setting. A medium shot follows the actual cast size. The earlier 2.3.1 prompt format is considered only to match an existing completed clip during recovery. A change in native direction, script, image, anchor, duration, resolution or model still requires explicit repair for affected cached inputs.
+
+A local pass leaves `provider_moderation` at `NOT_CHECKED`. It cannot certify acceptance, likeness, generated acting or billing. No external check runs during preflight.
+
+If generation stops, open the run's `raw-clips-and-logs-backup` and inspect `scene_NNN/failure.json` alongside the plan and that scene's `prompt.txt`. The diagnostic records the phase, HTTP status when known, category, actual attempt count, completed scenes and cache state. The console no longer appends the complete prompt to provider errors.
+
+- For `content_review`, review the original reference images, exact spoken turns and visual directions together. A generic refusal does not identify a particular word or image. There is no automatic rewrite, resubmission or model switch.
+- For `submitting`, an earlier request may have succeeded. Check provider status and billing before taking action. A failed poll or download does not grant permission to repeat the request.
+- For `failed`, review the cause before selecting repairs. Use a verified backup to retain completed clips. Only a downloaded clip that fails local media checks can receive the existing single budgeted replacement.

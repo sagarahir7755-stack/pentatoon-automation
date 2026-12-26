@@ -45,6 +45,7 @@ def describe(m, shots, misses, model, resolution, budget):
                           estimated_edited_sec=round(s["seconds"] / speed, 3),
                           status="WARNING" if s["_recommended"] > s["seconds"] else "PASS")
         rows.append(dict(scene=sid, seconds=s["seconds"], timing=timing, reuse=sid not in misses,
+                         input_review=s["_input_review"],
                          references=[p.name for p in s["references"]], anchor=anchor,
                          depends_on=sid-1 if anchor else None, continuity=s.get("_state", {}),
                          action=s["action_type"], shot=s.get("_shot", s["shot_type"]),
@@ -59,7 +60,8 @@ def describe(m, shots, misses, model, resolution, budget):
                 estimated_edited_sec_before_trim=round(sum(r["timing"]["estimated_edited_sec"]
                                                           for r in rows), 3),
                 status="WARNING" if m["warnings"] else "PASS", warnings=m["warnings"], errors=[],
-                checks=dict(technical="PASS", dialogue_timing="WARNING" if warning else "PASS",
+                checks=dict(technical="PASS", provider_moderation="NOT_CHECKED",
+                            dialogue_timing="WARNING" if warning else "PASS",
                             continuity="WARNING" if state_warning else "PASS", budget="PASS",
                             creative_review="REVIEW_REQUIRED", optional_semantic_qa=capabilities()),
                 comedy_review=m.get("comedy_review", []), estimated_usd=str(budget.estimate),

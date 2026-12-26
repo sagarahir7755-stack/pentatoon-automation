@@ -67,10 +67,13 @@ class OmniCache(SceneCache):
             else:
                 ff("-sseof", "-1", "-i", previous, "-vf", "reverse", "-frames:v", "1", anchor)
             refs.append(anchor)
-        key = input_hash({"model": model, "resolution": resolution, "aspect_ratio": "9:16",
-                          "seconds": scene["seconds"], "prompt": scene["prompt"],
-                          "references": [file_hash(p) for p in refs]})
-        return refs, key
+        return refs, self._key(scene, refs, model, resolution, scene["prompt"])
+
+    @staticmethod
+    def _key(scene, refs, model, resolution, prompt):
+        return input_hash({"model": model, "resolution": resolution, "aspect_ratio": "9:16",
+                           "seconds": scene["seconds"], "prompt": prompt,
+                           "references": [file_hash(p) for p in refs]})
 
     def plan(self, scenes, selected, model, resolution):
         """Resolve every cache conflict before the first charge, including linked repairs."""
@@ -86,7 +89,8 @@ class OmniCache(SceneCache):
                 continue
             path = self.raw(sid)
             path.parent.mkdir(exist_ok=True)
-            (path.parent / "prompt.txt").write_text(s["prompt"] + "\n", encoding="utf-8")
+            prompt_file = path.parent / "prompt.txt"
+            prompt_file.write_text(s["prompt"] + "\n", encoding="utf-8")
             if s.get("continuity_from_prev") and sid - 1 in misses:
                 require(self.name(path) not in self.data["stages"] or sid in self.regenerate,
                         f"Select linked successor in regenerate_scenes (scene {sid}, follows {sid-1})")
@@ -95,7 +99,17 @@ class OmniCache(SceneCache):
                     self.lookup(path, self.data["stages"][self.name(path)]["key"])
                 misses.add(sid)
                 continue
-            _, key = self.inputs(s, model, resolution, self.raw(sid-1))
+            refs, key = self.inputs(s, model, resolution, self.raw(sid-1))
+            saved = self.data["stages"].get(self.name(path))
+            old_prompt = s.get("_previous_prompt")
+            # Only reuse a verified completed clip with an exact prior compiler key.
+            # Never use a previous prompt for a new submission or explicit repair.
+            if (old_prompt and saved and saved["status"] == "done" and sid not in self.regenerate
+                    and key != saved["key"] and
+                    self._key(s, refs, model, resolution, old_prompt) == saved["key"]):
+                key = saved["key"]
+                s["prompt"] = old_prompt
+                prompt_file.write_text(old_prompt + "\n", encoding="utf-8")
             self.scene(sid, key)
             row = self.lookup(path, key)
             if row is None:

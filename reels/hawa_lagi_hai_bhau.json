@@ -40,7 +40,7 @@
         {"speaker": "gatar", "dialogue": "पहले हम गिरे हैं!", "delivery_style": "argument", "pause_before_sec": 0.25, "vocal_direction": "Stubborn indignant protest, insisting he lost first.", "emotion_from": "panicked", "emotion_to": "annoyed"}
       ],
       "duration_sec": 7,
-      "visual_prompt": "Mid-action 3D Pixar-style Indian village comedy on a sunny mud courtyard flanked by two fluffy golden haystack piles. From frame one, Kodibhai on the LEFT and Gatar on the RIGHT kneel face to face on the dirt, each comically grabbing the other's wrist to hoist his rival's arm skyward like a champion while pulling his own arm down. Immediately after Gatar finishes, both huff angrily, turn slightly grumpy, and fold their arms tightly across their chests, strictly zero smiling through the final frame.",
+      "visual_prompt": "Mid-action at a playful village sports day in a sunny mud courtyard between two golden haystacks. Kodibhai on the LEFT and Gatar on the RIGHT kneel face to face. Each gently takes the other's wrist and tries to raise the other's hand in a victory pose while keeping his own down. After Gatar finishes, they release both hands, huff together and fold their arms tightly with grumpy cheeks. No smiles.",
       "exit_state": "Kodibhai on LEFT and Gatar on RIGHT kneel angrily facing each other with arms tightly folded across their chests and stern grumpy scowls.",
       "reaction_action": "Both rivals huff in tandem and cross their arms stubbornly with puffed grumpy cheeks.",
       "stable_camera": true,
@@ -63,15 +63,15 @@
         "seminobren": {"gaze_target": "kenowins", "posture": "peeking slyly beside the wooden door", "emotion": "mischievous"}
       },
       "dialogue_turns": [
-        {"speaker": "kenowins", "dialogue": "गटरवा को भी वही बताया?", "delivery_style": "natural", "vocal_direction": "Hushed cheeky conspiratorial whisper with amused curiosity."},
-        {"speaker": "seminobren", "dialogue": "हाँ! जो जीतेगा, वो रोमनवा से भिड़ेगा!", "delivery_style": "natural", "pause_before_sec": 0.3, "emphasis_words": ["रोमनवा"], "vocal_direction": "Playful wicked pride, stressing the boss's name with a sly grin."}
+        {"speaker": "kenowins", "dialogue": "गटरवा को भी वही बताया?", "delivery_style": "natural", "vocal_direction": "A hushed, cheeky whisper with amused curiosity, as one friend sharing a prank with another."},
+        {"speaker": "seminobren", "dialogue": "हाँ! जो जीतेगा, वो रोमनवा से भिड़ेगा!", "delivery_style": "natural", "pause_before_sec": 0.3, "emphasis_words": ["रोमनवा"], "vocal_direction": "Playfully proud whisper with a sly grin, stressing the name in the reply."}
       ],
       "reaction_cues": [
-        {"character": "kenowins", "speaker": "seminobren", "trigger_phrase": "रोमनवा", "delay_sec": 0.15, "reaction": "He clamps a hand near his mouth suppressing a shaking mischievous giggle while his eyes crinkle.", "intensity": 0.85}
+        {"character": "kenowins", "speaker": "seminobren", "trigger_phrase": "रोमनवा", "delay_sec": 0.15, "reaction": "His eyes crinkle, his shoulders shake and a hand rises beside his cheek as he suppresses a giggle with lips closed.", "intensity": 0.85}
       ],
       "duration_sec": 8,
-      "visual_prompt": "Beside the wooden doorway of the mud house along the same sunny village courtyard, Kenowins on the LEFT and Seminobren on the RIGHT peek out slyly watching the courtyard off-screen. Kenowins leans in with raised eyebrows asking his whispered question while Seminobren flashes a wickedly proud grin and leans close to answer. At the mention of the boss's name, Kenowins stifles a hilarious silent laugh with shoulders shaking, mouth firmly closed while Seminobren finishes.",
-      "exit_state": "Kenowins on LEFT stifles a grin leaning toward Seminobren on RIGHT beside the wooden doorway.",
+      "visual_prompt": "In the same sunny courtyard, Kenowins on the LEFT and Seminobren on the RIGHT peek around the wooden doorway of the mud house. They exchange a knowing glance about their village team game. Kenowins raises his eyebrows and leans toward Seminobren, who leans closer with a proud mischievous grin. Only after the name in the reply, Kenowins lifts a hand beside his cheek and silently stifles a giggle, shoulders shaking. Keep both faces clear.",
+      "exit_state": "Kenowins on LEFT stifles a grin with his hand beside his cheek, leaning toward a smug Seminobren on RIGHT at the wooden doorway.",
       "camera_fx": "none"
     },
     {
@@ -96,7 +96,7 @@
         {"speaker": "seminobren", "dialogue": "बुडबक! दोनों हटेंगे तभी तो फाइनल हम मुफ्त में जीतेंगे!", "delivery_style": "natural", "pause_before_sec": 0.3, "emphasis_words": ["मुफ्त"], "vocal_direction": "Clever hushed schemer tone, grinning smugly on the payoff."}
       ],
       "duration_sec": 9,
-      "visual_prompt": "Continuing seamlessly beside the same wooden doorway, Kenowins on the LEFT lowers his hand and leans in inquisitively. Seminobren on the RIGHT waves one finger playfully as he whispers his master plan with a triumphant scheming smirk. Right after Seminobren finishes, both pranksters bump fists cleanly in the center of the frame and chuckle smugly together.",
+      "visual_prompt": "Continuing at the wooden doorway, Kenowins on the LEFT lowers his hand from his cheek, tilts his head and leans in. Seminobren on the RIGHT lifts one finger, grinning smugly at their plan to win the village game. Once the reply ends, the two friends share one light fist bump in the center and chuckle together.",
       "exit_state": "Kenowins on LEFT and Seminobren on RIGHT bump fists proudly beside the wooden doorway with wide smug grins.",
       "reaction_action": "Both friends tap fists together and snicker gleefully.",
       "camera_fx": "none"
@@ -117,8 +117,8 @@
         "golden_haystack": {"owner": null, "position": "left and right edges of the mud courtyard", "orientation": "upright", "condition": "fluffy dry straw", "visible": true}
       },
       "character_state": {
-        "kodibhai": {"gaze_target": "gatar", "posture": "standing upright on the mud courtyard", "right_hand": "extends forward for a handshake at the end"},
-        "gatar": {"gaze_target": "kodibhai", "posture": "standing upright beside the right haystack", "emotion": "scheming"}
+        "kodibhai": {"gaze_target": "gatar", "posture": "unfolds arms, rises and stands upright", "right_hand": "extends forward for a handshake at the end", "left_hand": "brushes dust away then rests at his side"},
+        "gatar": {"gaze_target": "kodibhai", "posture": "unfolds arms and stands beside the right haystack", "emotion": "scheming", "left_hand": "opens palm in a friendly offer", "right_hand": "opens palm, still apart from Kodibhai"}
       },
       "dialogue_turns": [
         {"speaker": "gatar", "dialogue": "कोडी भइया... चलो बराबरी कर लेते हैं।", "delivery_style": "natural", "vocal_direction": "Suddenly sugary sweet, polite, and overly innocent to bait Kodibhai.", "emotion_from": "annoyed", "emotion_to": "sweet_fake"},
@@ -131,6 +131,7 @@
       "visual_prompt": "Back on the sunny mud courtyard between the two golden haystack piles, grumpy Kodibhai on the LEFT and Gatar on the RIGHT slowly rise to their feet dusting off their hands. Gatar suddenly flips to a sugary-sweet innocent smile, palms open playfully. Kodibhai narrows his eyes in suspicion, pauses briefly, then reluctantly extends his right hand straight forward toward Gatar for a handshake.",
       "exit_state": "Kodibhai on LEFT stands with his right hand extended forward waiting for a handshake; Gatar on RIGHT stands just across from him beside the right haystack with a sneaky glint.",
       "stable_camera": true,
+      "entry_continuity": "Back between the piles, Kodibhai on LEFT and Gatar on RIGHT are still kneeling face to face with folded arms and matching scowls.",
       "camera_fx": "none"
     },
     {
@@ -143,7 +144,7 @@
       "background_crop_mode": "crop_a",
       "allow_fourth_wall": false,
       "continuity_from_prev": true,
-      "shot_type": "medium_two_shot",
+      "shot_type": "establishing_wide",
       "emotion": "dramatic",
       "speaker": "gatar",
       "dialogue": "हाय दइया! कोडी जीत गया!",
@@ -155,10 +156,10 @@
       },
       "character_state": {
         "kodibhai": {"gaze_target": "gatar", "posture": "standing frozen", "right_hand": "still extended empty in mid-air", "emotion": "bewildered"},
-        "gatar": {"gaze_target": "kodibhai", "posture": "sprawled dramatically in the right golden haystack", "emotion": "dramatic"}
+        "gatar": {"gaze_target": "kodibhai", "posture": "sprawled dramatically in the right golden haystack", "emotion": "dramatic", "left_hand": "spreads outward on landing", "right_hand": "spreads outward on landing"}
       },
       "duration_sec": 6,
-      "visual_prompt": "Continuing seamlessly with Kodibhai's right hand outstretched in mid-air on the LEFT: before their fingers even come close, Gatar on the RIGHT gasps in fake theatrical drama, whips himself into three fast harmless cartoon twirls backward, and plops softly into the fluffy golden haystack pile on the right in a cheerful puff of straw, flinging his arms wide as he delivers his dramatic surrender line. Kodibhai remains completely frozen with his right hand still hanging empty in the air, blinking in utter confusion, mouth firmly closed.",
+      "visual_prompt": "Start on the same offered handshake and ease wide to show the right pile. Kodibhai stays on the LEFT with his empty right hand extended. Before the hands meet, Gatar on the RIGHT gives a theatrical gasp, does exactly three quick backward cartoon twirls on his own, then plops softly into the right haystack in a puff of straw. His arms spread wide for his dramatic surrender. Kodibhai stays still, blinking in disbelief with lips shut.",
       "exit_state": "Kodibhai on LEFT stands frozen with his right hand extended in empty air staring in disbelief; Gatar on RIGHT lies sprawled dramatically inside the fluffy right golden haystack.",
       "camera_fx": "none",
       "state_transitions": {
@@ -183,7 +184,7 @@
       },
       "character_state": {
         "kodibhai": {"gaze_target": "gatar", "posture": "standing bewildered", "right_hand": "lifts palm near his nose to sniff it at the end"},
-        "gatar": {"gaze_target": "kodibhai", "posture": "sprawled in the right haystack clutching his waist melodramatically"}
+        "gatar": {"gaze_target": "kodibhai", "posture": "sprawled in the right haystack clutching his waist melodramatically", "left_hand": "rests on his own waist", "right_hand": "waves limply during his excuse"}
       },
       "dialogue_turns": [
         {"speaker": "kodibhai", "dialogue": "अबे! हम तो तुमको छुए भी नहीं!", "delivery_style": "natural", "vocal_direction": "Genuine loud comic disbelief while staring at his own empty hand."},
@@ -195,7 +196,7 @@
       "duration_sec": 8,
       "visual_prompt": "Continuing directly on the sunny mud courtyard, Kodibhai on the LEFT turns his outstretched right palm toward his face and protests in pure bewilderment. Sprawled comfortably inside the right golden haystack, Gatar clutches his side waist with exaggerated theatrical moaning and waves a limp hand while delivering his ridiculous excuse. Hearing it, Kodibhai raises his open palm right up to his nose, gives it a puzzled sniff, and stares at his hand in comic confusion.",
       "exit_state": "Kodibhai on LEFT stands baffled lowering his hand; Gatar on RIGHT stays sprawled comfortably inside the right golden haystack.",
-      "reaction_action": "Kodibhai sniffs his own palm and blinks in total confusion.",
+      "reaction_action": "Kodibhai finishes the single puzzled sniff, blinks and starts to lower his palm.",
       "camera_fx": "none",
       "state_transitions": {
         "golden_haystack": "Loose straw settles around Gatar as he stays sprawled in the same right pile."
@@ -219,17 +220,17 @@
       "character_state": {
         "kodibhai": {"gaze_target": "pentabro", "posture": "standing with right arm raised by Pentabro", "emotion_from": "worried", "emotion_to": "joyful", "right_hand": "raised by Pentabro at the wrist"},
         "pentabro": {"gaze_target": "kodibhai", "posture": "standing proudly in center like a referee", "left_hand": "holds Kodibhai's wrist high"},
-        "gatar": {"gaze_target": "pentabro", "posture": "popping head upright out of the right haystack", "emotion_from": "smug", "emotion_to": "shocked"}
+        "gatar": {"gaze_target": "pentabro", "posture": "popping head upright out of the right haystack", "emotion_from": "smug", "emotion_to": "shocked", "left_hand": "braces against the straw", "right_hand": "rests on the right pile"}
       },
       "dialogue_turns": [
         {"speaker": "pentabro", "dialogue": "कोडी जीत गया! अब कोडी और रोमनवा... एक ही टीम में खेलेंगे!", "delivery_style": "reveal", "emphasis_words": ["एक", "टीम"], "vocal_direction": "Booming cheerful referee announcement; pause dramatically for a full beat after रोमनवा before landing the joyful twist clearly."}
       ],
       "reaction_cues": [
-        {"character": "gatar", "speaker": "pentabro", "trigger_phrase": "एक ही टीम", "delay_sec": 0.15, "reaction": "Gatar bolts upright out of the golden haystack with jaw dropped and eyes popping huge.", "intensity": 0.95},
+        {"character": "gatar", "speaker": "pentabro", "trigger_phrase": "एक ही टीम", "delay_sec": 0.15, "reaction": "Gatar sits bolt upright in the right haystack, eyes wide and eyebrows high, lips shut until his next turn.", "intensity": 0.95},
         {"character": "kodibhai", "speaker": "pentabro", "trigger_phrase": "एक ही टीम", "delay_sec": 0.2, "reaction": "Kodibhai's nervous dread flips instantly into a huge relieved beaming grin.", "intensity": 0.9}
       ],
       "duration_sec": 8,
-      "visual_prompt": "On the same sunny mud courtyard, Pentabro steps briskly into the CENTER between standing worried Kodibhai on the LEFT and haystack-sprawled Gatar on the RIGHT, hoisting Kodibhai's arm high like a wrestling referee. Pentabro pauses dramatically mid-announcement as suspense hangs in the air, then beams proudly delivering the twist. Gatar snaps straight up out of the right haystack in wide-eyed shock with his mouth closed while Kodibhai's anxious face melts into pure delighted triumph.",
+      "visual_prompt": "Pentabro steps briskly into the CENTER as referee of the same village game, between worried Kodibhai on the LEFT and reclining Gatar on the RIGHT. He takes Kodibhai's offered wrist and raises the arm in a victory pose. He holds a suspenseful beat before the team reveal. Only then does Gatar sit bolt upright in the right haystack with enormous startled eyes while Kodibhai breaks into a relieved grin.",
       "exit_state": "Pentabro in CENTER holds Kodibhai's arm high. Kodibhai grins on LEFT while Gatar sits bolt upright in the right haystack with huge startled eyes.",
       "bgm_mood": "tense",
       "bgm_freeze_drop": {"trigger": "dialogue_phrase", "turn": 1, "phrase": "एक ही टीम", "duration_sec": 1.1},
@@ -267,7 +268,7 @@
       ],
       "duration_sec": 4,
       "visual_prompt": "Continuing from the raised arm, Gatar on the RIGHT sits bolt upright in the golden haystack, eyes wide, squeaking his stunned question at Pentabro. Pentabro in CENTER proudly lowers Kodibhai's arm and lets go while Kodibhai on the LEFT beams in relief. Both listeners keep their mouths closed.",
-      "exit_state": "Pentabro stands proudly in CENTER lowering Kodibhai's arm; Kodibhai grins on LEFT; Gatar sits frozen in shock inside the right haystack.",
+      "exit_state": "Pentabro stands proudly in CENTER after releasing the lowered wrist. Kodibhai grins on LEFT with both arms down. Gatar sits stunned inside the right haystack.",
       "bgm_mood": "tense",
       "camera_fx": "none",
       "continuity_from_prev": true
@@ -299,7 +300,7 @@
         {"character": "seminobren", "speaker": "pentabro", "trigger_phrase": "केनो और सेमिन", "delay_sec": 0.15, "reaction": "His cheeky smile collapses into stiff sweating terror with mouth firmly shut.", "intensity": 0.9}
       ],
       "duration_sec": 5,
-      "visual_prompt": "Turning toward the wooden house doorway on the same sunny courtyard, Pentabro on the LEFT points playfully toward Kenowins in the CENTER and Seminobren on the RIGHT. Both pranksters start with smug confident smiles that evaporate instantaneously into wide-eyed frozen horror the moment their names are called, mouths firmly closed, strictly zero smiling through the final frame.",
+      "visual_prompt": "Beside the same wooden door, Pentabro on the LEFT points playfully to Kenowins in the CENTER and Seminobren on the RIGHT, the other team in the village game. The two friends exchange smug smiles until their names are announced. Their smiles disappear together. Eyes widen, shoulders stiffen and both gulp with mouths firmly closed. Hold their alarmed expressions through the cut.",
       "exit_state": "Kenowins and Seminobren stand stiff and terrified beside the wooden doorway as their smiles vanish completely.",
       "reaction_action": "Both pranksters gulp silently with wide frightened eyes.",
       "camera_fx": "none"
@@ -318,18 +319,18 @@
       "speaker": "romanbhau",
       "dialogue": "आओ बेटा... पहले हाथ मिला लो।",
       "delivery_style": "serious",
-      "vocal_direction": "Deep, slow, heavy calm boss bass voice — eerily polite and towering.",
+      "vocal_direction": "Deep, measured bass with comically formal politeness, calm and imposing.",
       "props": ["golden_haystack"],
       "prop_state": {
         "golden_haystack": {"owner": null, "position": "left and right edges behind Kenowins and Seminobren", "orientation": "upright", "condition": "fluffy dry straw", "visible": true}
       },
       "character_state": {
         "kenowins": {"gaze_target": "romanbhau", "posture": "shrinking nervously on the left", "emotion": "terrified"},
-        "romanbhau": {"gaze_target": "kenowins", "posture": "stepping forward imposingly in the center from the doorway", "emotion": "calm_stern"},
+        "romanbhau": {"gaze_target": "kenowins", "posture": "standing tall in the center after stepping through the doorway", "emotion": "calm_stern"},
         "seminobren": {"gaze_target": "romanbhau", "posture": "shrinking nervously on the right", "emotion": "terrified"}
       },
       "duration_sec": 5,
-      "visual_prompt": "From the wooden house doorway into the sunny village courtyard flanked by the two golden haystack piles, towering muscular Romanbhau steps calmly into the CENTER right between frozen Kenowins on the LEFT and Seminobren on the RIGHT. Speaking in a deep measured bass, Romanbhau looks coolly from one to the other while both pranksters crane their necks upward trembling in comedic dread, mouths firmly closed, strictly zero smiling through the final frame.",
+      "visual_prompt": "At the wooden doorway, Kenowins shifts to the LEFT as Romanbhau calmly steps into the CENTER. Seminobren stays on the RIGHT. The two golden haystacks are visible at the courtyard edges behind them. Romanbhau looks from one friend to the other with exaggerated, perfectly polite composure. The pair crane their necks upward, shrinking and trembling with closed lips and absolutely no smiles.",
       "exit_state": "Towering Romanbhau stands calmly in CENTER between trembling Kenowins on LEFT and Seminobren on RIGHT, with fluffy golden haystacks right behind each side.",
       "bgm_mood": "tense",
       "stable_camera": true,
@@ -362,7 +363,7 @@
       "action_seconds": 4,
       "duration_sec": 4,
       "event_times": {"action_peak": 2.4},
-      "visual_prompt": "Continuing seamlessly from the doorway courtyard, Romanbhau in the CENTER slowly extends both big hands outward to left and right for a friendly handshake. Without letting his hands come anywhere near them, Kenowins on the LEFT and Seminobren on the RIGHT simultaneously mimic the same three-twirl cartoon gag — spinning rapidly in opposite directions with comic whoosh foley and plopping softly into the left and right golden haystack piles with twin straw puffs and soft thumps. Romanbhau stands in center holding both empty hands out, blinking in pure surprise.",
+      "visual_prompt": "Continuing the same pose, Romanbhau in CENTER slowly extends both open hands to offer a friendly handshake. Before any contact, Kenowins on LEFT and Seminobren on RIGHT each perform three quick cartoon twirls in opposite directions on their own. With a synchronized whoosh they plop softly into their respective golden haystacks at the action peak, with two straw puffs and two soft thumps. Romanbhau blinks at his two empty outstretched hands.",
       "exit_state": "Romanbhau stands in CENTER with both empty hands outstretched looking puzzled; Kenowins lies sprawled in the left golden haystack and Seminobren lies sprawled in the right golden haystack.",
       "camera_fx": [
         {"type": "impact_shake", "trigger": "action_peak", "intensity": 0.06}
@@ -389,7 +390,7 @@
       },
       "character_state": {
         "kenowins": {"gaze_target": "romanbhau", "posture": "trembling inside the left golden haystack", "emotion": "scared"},
-        "romanbhau": {"gaze_target": "kenowins", "posture": "standing center looking at his empty hands", "emotion": "confused"},
+        "romanbhau": {"gaze_target": "kenowins", "posture": "standing center looking at his empty hands", "emotion": "confused", "left_hand": "turns empty palm up in front of him", "right_hand": "turns empty palm up in front of him"},
         "seminobren": {"gaze_target": "romanbhau", "posture": "peeking nervously from the right golden haystack", "emotion": "scared"}
       },
       "dialogue_turns": [
@@ -413,7 +414,7 @@
       "background_crop_mode": "crop_b",
       "allow_fourth_wall": false,
       "continuity_from_prev": true,
-      "shot_type": "medium_two_shot",
+      "shot_type": "establishing_wide",
       "emotion": "confused",
       "props": ["golden_haystack"],
       "prop_state": {
@@ -428,7 +429,7 @@
         {"speaker": "kenowins", "dialogue": "हवा लगी है भाऊ... हवा!", "delivery_style": "emotional", "pause_before_sec": 0.3, "emphasis_words": ["हवा"], "vocal_direction": "Shivery quavering comic terror, teeth practically chattering."}
       ],
       "duration_sec": 5,
-      "visual_prompt": "Romanbhau in the CENTER keeps looking at his empty palms, mouth closed. From the left golden haystack, Kenowins trembles dramatically while delivering his quavering excuse as Seminobren peeks nervously from the right haystack, mouth firmly closed. Immediately after Kenowins finishes, tiny floating golden straw dust drifts past Romanbhau's face and he wrinkles his nose sharply as a sneeze tickle starts building.",
+      "visual_prompt": "From the same opening pose, ease wide enough to see both piles and keep all faces clear. Romanbhau in CENTER looks down at his palms with lips closed. Kenowins trembles in the left pile throughout his quavering excuse. Seminobren peeks nervously above the right pile, lips closed. Only after the last word, a fine cloud of straw dust tickles Romanbhau's nose and he scrunches it sharply.",
       "exit_state": "Romanbhau stands in CENTER wrinkling his nose as a big sneeze builds; Kenowins trembles in the left haystack and Seminobren watches wide-eyed from the right haystack.",
       "reaction_action": "Romanbhau scrunches his nose sharply as straw dust tickles him.",
       "camera_fx": "none"
@@ -451,7 +452,7 @@
       },
       "character_state": {
         "kenowins": {"gaze_target": "romanbhau", "posture": "covering ears tightly in the left haystack", "emotion": "terrified"},
-        "romanbhau": {"gaze_target": "ahead", "posture": "tilting his head back with eyes tightly squinted for two deep inhales in center", "emotion": "startled", "breathing_style": "deep building inhale"},
+        "romanbhau": {"gaze_target": "ahead", "posture": "tilting his head back with eyes tightly squinted for two deep inhales in center", "emotion": "startled", "breathing_style": "deep building inhale", "left_hand": "relaxes at his side", "right_hand": "relaxes at his side"},
         "seminobren": {"gaze_target": "romanbhau", "posture": "scrambling to his knees in the right haystack with palms joined pleading", "emotion": "terrified"}
       },
       "dialogue_turns": [
@@ -461,7 +462,7 @@
         {"character": "seminobren", "speaker": "romanbhau", "trigger_phrase": "आआ", "turn": 1, "occurrence": 1, "delay_sec": 0.15, "reaction": "Seminobren's eyes pop huge in sheer terror as he scrambles upright with both palms clasped together.", "intensity": 0.95}
       ],
       "duration_sec": 3,
-      "visual_prompt": "Continuing seamlessly from the courtyard in front of the mud house, Romanbhau in the CENTER tilts his head back, squints tightly, and inhales dramatically for a massive cartoon sneeze. On the RIGHT, Seminobren's eyes widen in comic terror as he scrambles onto his knees inside the haystack with both palms clasped frantically together, mouth firmly closed, while Kenowins on the LEFT clamps both hands over his ears in silent panic. Romanbhau takes exactly two deep comic inhales without sneezing.",
+      "visual_prompt": "In the same courtyard, Romanbhau in CENTER tilts his head back, squints and takes exactly two deep comic inhales as a sneeze builds. At the first inhale Seminobren on RIGHT opens his eyes wide, scrambles onto his knees in the straw and clasps both palms together in alarm. Kenowins on LEFT covers both ears. Both listeners keep lips shut. Hold the breath after the second inhale without sneezing.",
       "bgm_mood": "twist_silence",
       "bgm_freeze_drop": {"trigger": "turn_end", "turn": 1, "duration_sec": 1.2},
       "camera_fx": "none",
@@ -499,6 +500,7 @@
       "visual_prompt": "Continuing from the second inhale, Seminobren on the RIGHT pleads frantically on his knees in the haystack with both palms clasped. Kenowins on the LEFT keeps both hands over his ears, mouth firmly closed. Romanbhau in the CENTER freezes hilariously mid-sneeze holding his breath with puffed cheeks and wide eyes right in front of the mud house, strictly zero smiling through the final frame.",
       "reaction_action": "Romanbhau holds his sneeze frozen with puffed cheeks as Kenowins peeks nervously over his hands and Seminobren stays clasped in prayer.",
       "bgm_mood": "twist_silence",
+      "exit_state": "Romanbhau holds his breath with puffed cheeks in CENTER. Kenowins on LEFT peeks over his hands and Seminobren on RIGHT kneels with clasped palms. No sneeze, no smiles.",
       "camera_fx": [
         {"type": "punch_in", "trigger": "dialogue_phrase", "turn": 1, "phrase": "कच्चा है", "intensity": 0.08}
       ]

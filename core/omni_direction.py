@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from core.camera_director import camera_direction
+from core.camera_director import LENSES, SAFE_FRAMING, SHOTS, camera_direction
 from core.motion_rules import ACTIONS, motion_direction
 from core.omni_events import lines, word_span
 from core.omni_safety_linter import FRAMING
@@ -105,9 +105,29 @@ def _acting(s, dna):
     return result
 
 
-def compile_directed(s, lighting, dna, dry_audio, no_text):
+def _camera(s):
+    # Crop describes the field of view. The reference and acting establish the location.
+    shot, count = s["_shot"], len(s["cast"])
+    framing = SHOTS[shot]
+    if shot == "medium_two_shot" and count != 2:
+        framing = ("Medium three-shot, all three faces visible in separate lanes, one active "
+                   "speaker at most." if count == 3 else "Medium single, face and hands visible.")
+    slots = ", ".join(f"{s['public_names'][k]} stays {s['screen_positions'][k]}" for k in s["cast"])
+    if s.get("continuity_from_prev"):
+        crop = "Match the retained composition first. Preserve the camera side throughout."
+    else:
+        crop = ("Crop A: wider view of this setting." if s["background_crop_mode"] == "crop_a"
+                else "Crop B: tighter view of this setting.")
+    return f"{framing} {LENSES[shot]}. {SAFE_FRAMING} Keep the 180-degree axis. {slots}. {crop}"
+
+
+def compile_directed(s, lighting, dna, dry_audio, no_text, *, previous_format=False):
     cast = s["cast"]
-    result = [FRAMING, f"One continuous {s['seconds']}s vertical shot, no internal cuts.",
+    # Reconstruct the earlier format only to verify completed clips on resume.
+    framing = FRAMING if previous_format else (
+        "Original family-friendly 3D village cartoon comedy with fictional adult characters. "
+        "Expressive, rounded features, warm material shading and playful staged acting.")
+    result = [framing, f"One continuous {s['seconds']}s vertical shot, no internal cuts.",
               f"Reference 1: background. Preserve {lighting} lighting and shadows.",
               f"Exactly {len(cast)} visible characters. No bystanders or extra hands."]
     for i, k in enumerate(cast, 2):
@@ -151,7 +171,8 @@ def compile_directed(s, lighting, dna, dry_audio, no_text):
     if s.get("event_times"):
         result.append("Action marks in native seconds: " +
                       ", ".join(f"{k} {v:g}" for k, v in sorted(s["event_times"].items())))
-    result.append(camera_direction(dict(s, speaker=None, shot_type=s["_shot"])))
+    result.append(camera_direction(dict(s, speaker=None, shot_type=s["_shot"]))
+                  if previous_format else _camera(s))
     if s.get("stable_camera"):
         result.append("Keep camera locked off with stable composition.")
     if s.get("prop_focus"):
