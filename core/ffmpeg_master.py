@@ -113,24 +113,35 @@ def camera_filters(scene,timing,width=1080,height=1920):
     filters=[];n=timing.frames
     for cue in scene.get('camera_fx',[]):
         kind=cue['type'];start=round(cue.get('at_sec',0)/timing.speed*FPS)
+        timed=scene.get('_v231',False)
+        if timed:
+            start=cue['frame']
         if kind=='whip_cut':
-            begin=max(0,timing.rendered_sec-.08)
-            filters.append(f"gblur=sigma=12:sigmaV=0.1:enable='gte(t,{begin:.9f})'")
+            if timed:
+                filters.append(f"gblur=sigma={cue['intensity']*100}:sigmaV=0.1:enable='between(n,{start},{start+2})'")
+            else:
+                begin=max(0,timing.rendered_sec-.08)
+                filters.append(f"gblur=sigma=12:sigmaV=0.1:enable='gte(t,{begin:.9f})'")
             continue
         if kind=='punch_in':
-            start=round(n*.62);z=f'if(gte(on,{start}),1.15,1)';dx=dy='0'
+            if not timed:start=round(n*.62)
+            amount=1+cue['intensity'] if timed else 1.15
+            z=f'if(gte(on,{start}),{amount},1)';dx=dy='0'
         elif kind=='dramatic_zoom':
             p=f'clip((on-{start})/{max(1,n-1-start)},0,1)'
-            z=f'1+0.12*({p})*({p})*(3-2*({p}))';dx=dy='0'
+            amount=cue['intensity'] if timed else .12
+            z=f'1+{amount}*({p})*({p})*(3-2*({p}))';dx=dy='0'
         else:
             count=max(1,round(.32*FPS));gate=f'between(on,{start},{start+count-1})'
             p=f'clip((on-{start})/{count},0,1)'
-            z=f'1+0.025*{gate}'
-            dx=f'8*{gate}*(1-({p}))*cos((on-{start})*2.7)'
-            dy=f'5*{gate}*(1-({p}))*sin((on-{start})*1.9)'
+            amplitude=min(.04,cue['intensity']) if timed else .025
+            z=f'1+{amplitude}*{gate}'
+            dx=f'{320*amplitude:g}*{gate}*(1-({p}))*cos((on-{start})*2.7)'
+            dy=f'{200*amplitude:g}*{gate}*(1-({p}))*sin((on-{start})*1.9)'
         # Supersample crop coordinates, then downsample; avoids integer-crop jitter.
+        focus=f"*{cue['focus']}" if timed else '/2'
         filters.extend([f'scale={width*2}:{height*2}:flags=lanczos',
-            f"zoompan=z='{z}':x='(iw-iw/zoom)/2+{dx}':y='(ih-ih/zoom)/2+{dy}':d=1:s={width}x{height}:fps={FPS}"])
+            f"zoompan=z='{z}':x='(iw-iw/zoom){focus}+{dx}':y='(ih-ih/zoom)/2+{dy}':d=1:s={width}x{height}:fps={FPS}"])
     return filters
 
 

@@ -19,11 +19,12 @@ from core import omni_client
 from core.omni_delivery import deliver, reviewed_titles
 from core.omni_master import master_reel, validate_master
 from core.omni_prompt import prepare
+from core.omni_plan import blocked, describe, BudgetError
 from core.omni_recovery import OmniCache
 from core.omni_safety_linter import lint_scene
 from core.studio_common import ROOT, StudioError, project_path, read_json, require, save_json
 
-RULES_BLOB = "c23a7cae087e613a2e107b150f65e879f8c9a586"
+RULES_BLOB = "e97b8ded197138b8f4b9b3efa47ebc48dd1e4588"
 REPO = "sagarahir7755-stack/pentatoon-automation"
 WORKFLOW = REPO + "/.github/workflows/pentatoon_omni_core.yml@refs/heads/main"
 # Exact manual caller identities. Preflight is intentionally never paid.
@@ -47,11 +48,19 @@ class Budget:
         require(model in RATES and resolution in RATES[model], "Model or rate not verified")
         self.cap = Decimal(str(cap))
         self.spent = Decimal(0)
-        self.prices = {s["scene_id"]: (RATES[model][resolution] * s["seconds"] + Decimal(".04"))
-                       .quantize(Decimal(".01"), rounding=ROUND_CEILING) for s in scenes}
+        def price(seconds):
+            subtotal = RATES[model][resolution] * seconds + Decimal(".04")
+            return subtotal.quantize(Decimal(".01"), rounding=ROUND_CEILING)
+
+        self.prices = {s["scene_id"]: price(s["seconds"]) for s in scenes}
+        self.timing_delta = sum((self.prices[s["scene_id"]] -
+                                 price(s.get("_timing", {}).get("baseline_sec", s["seconds"]))
+                                 for s in scenes), Decimal("0.00"))
         self.pending = set(self.prices)
         self.estimate = sum(self.prices.values(), Decimal(0))
-        require(self.estimate <= self.cap, f"Estimated USD {self.estimate:.2f} exceeds cap USD {self.cap:.2f}")
+        if self.estimate > self.cap:
+            raise BudgetError(f"Estimated USD {self.estimate:.2f} exceeds cap USD {self.cap:.2f} "
+                              f"(auto timing difference USD {self.timing_delta:+.2f})")
 
     def charge(self, sid):
         reserve = sum(self.prices[k] for k in self.pending - {sid})
@@ -126,7 +135,7 @@ def render_one(scene, m, model, resolution, cache, budget):
     cache.mark(path, key, "done", attempts=attempts, estimated_run_usd=str(budget.spent))
 
 
-def execute(args, folder=BUILD):
+def _preflight(args, folder):
     verify_rules()
     paid = not args.dry_run and args.run_mode != "dry_run"
     if paid:
@@ -159,14 +168,27 @@ def execute(args, folder=BUILD):
         for s in shots:
             omni_client.payload(s["references"], s["prompt"], s["seconds"], args.resolution, model)
     seconds = sum(s["seconds"] for s in shots)
-    save_json(folder / "plan.json", {"model": model, "resolution": args.resolution, "seconds": seconds,
-              "warnings": m["warnings"],
-              "estimated_usd": str(budget.estimate), "max_cost_usd": str(budget.cap),
-              "shots": [{"scene": s["scene_id"], "seconds": s["seconds"], "reuse": s["scene_id"] not in misses,
-                         "references": [p.name for p in s["references"]], "anchor": s.get("continuity_from_prev", False)}
-                        for s in shots]})
+    plan = describe(m, shots, misses, model, args.resolution, budget)
+    save_json(folder / "plan.json", plan)
+    if m["schema_version"] == "omni-2.3.1":
+        for item in plan["shots"]:
+            t = item["timing"]
+            print(f"Scene {item['scene']}: {t['words']} words | minimum {t['minimum_sec']}s | "
+                  f"assigned {t['assigned_sec']}s | hold {t['hold_sec']:.2f}s | "
+                  f"anchor {item['depends_on']} | {t['status']}")
+    print("Preflight checks", plan["checks"], flush=True)
     print(f"FULL PREFLIGHT PASS | {model} | {len(shots)} scenes | {seconds}s | {args.resolution} 9:16 | "
           f"reuse {len(selected - misses)} | estimated USD {budget.estimate:.2f} | cap USD {budget.cap:.2f}", flush=True)
+    return paid, shots, misses, m, model, cache, budget, binding
+
+
+def execute(args, folder=BUILD):
+    try:
+        paid, shots, misses, m, model, cache, budget, binding = _preflight(args, folder)
+    except StudioError as exc:
+        if args.dry_run or args.run_mode == "dry_run":
+            save_json(folder / "plan.json", blocked(exc, omni_client.redact(str(exc))))
+        raise
     if not paid:
         print("Paid API calls: 0 | Workflow dispatches: 0 | Deleted files: 0")
         return
@@ -202,11 +224,14 @@ def main():
             # Export the review evidence without persisting restored raw media twice.
             with TemporaryDirectory() as tmp:
                 work = Path(tmp)
-                execute(args, work)
-                for src in [work / "plan.json", work / "cache_manifest.json", *work.glob("scene_*/prompt.txt")]:
-                    dest = BUILD / "preflight" / src.relative_to(work)
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(src, dest)
+                try:
+                    execute(args, work)
+                finally:
+                    for src in [work / "plan.json", work / "cache_manifest.json", *work.glob("scene_*/prompt.txt")]:
+                        if src.is_file():
+                            dest = BUILD / "preflight" / src.relative_to(work)
+                            dest.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copyfile(src, dest)
         else:
             execute(args)
     except Exception as exc:

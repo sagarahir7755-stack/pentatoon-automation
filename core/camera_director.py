@@ -58,7 +58,7 @@ def validate_camera(scene, previous=None, axis=None):
             if scene.get('_extended_reel') is True and len(cast) == 1 and side == 'CENTER':
                 continue  # A single-person crop has no left/right partner axis.
             require(axis.setdefault(key, side) == side, '180-degree screen-axis reversal: ' + key)
-    if previous:
+    if previous and not (scene.get('_v231') and scene.get('continuity_from_prev')):
         require(scene['background_crop_mode'] != previous['background_crop_mode'], 'Alternate crop_a / crop_b')
     require(scene['background_crop_mode'] in ('crop_a', 'crop_b'), 'Invalid background crop')
     if len(cast) > 2:
@@ -76,7 +76,10 @@ def camera_direction(scene):
     text += ' Keep the 180-degree axis. ' + slots + '. '
     if scene.get('blocking_transition'):
         text += 'EXPLICIT BLOCKING CHANGE BEFORE THIS CUT, camera remains on the same side: ' + scene['blocking_transition']['action'] + '. No identity swap or teleport inside the shot. '
-    text += ('Crop A: wider road framing. ' if scene['background_crop_mode'] == 'crop_a' else 'Crop B: tighter tree-side framing. ')
+    if scene.get('_v231') and scene.get('continuity_from_prev'):
+        text += 'Match the retained composition first. Preserve the camera side throughout. '
+    else:
+        text += ('Crop A: wider road framing. ' if scene['background_crop_mode'] == 'crop_a' else 'Crop B: tighter tree-side framing. ')
     if len(scene['cast']) > 2:
         text += 'GROUP_3_4: staggered 9:16, no overlap, max-1 active speaker; equal adult crown-to-boot scale on the same dirt baseline. '
     if scene.get('speaker'):

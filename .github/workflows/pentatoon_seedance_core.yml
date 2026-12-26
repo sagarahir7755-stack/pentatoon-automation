@@ -60,7 +60,7 @@ jobs:
       MANIFEST_PATH: ${{ inputs.manifest_path }}
       FAL_MODEL_ENDPOINT: ${{ vars.FAL_MODEL_ENDPOINT }}
       FAL_LIPSYNC_ENDPOINT: ${{ vars.FAL_LIPSYNC_ENDPOINT }}
-      RULES_BLOB: c23a7cae087e613a2e107b150f65e879f8c9a586
+      RULES_BLOB: e97b8ded197138b8f4b9b3efa47ebc48dd1e4588
     steps:
       - uses: actions/checkout@v4
         with:

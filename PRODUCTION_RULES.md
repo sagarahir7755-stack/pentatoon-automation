@@ -550,3 +550,20 @@ This owner-authorized addition applies to the Direct Google Omni path. Keep all 
 5. Trim only boundary silence. Protect quiet syllables, internal pauses and the final reply. Preserve head and tail padding and keep fades outside speech. Local `bgm_freeze_drop: true` fully mutes the music for the final 1.2 seconds or the available shot length. Keep explicit timed freezes. The optional `bgm_mood` selects `normal`, a rising `tense` bed, full-shot `twist_silence` or a 12 dB `emotional_drop`. Keep native voices, foley, local cues and ambience independent of music cuts.
 
 This additive authorization closes with the commit. PRODUCTION_RULES.md returns to READ-ONLY at the new externally pinned Git blob.
+
+## Studio Engine v2.3.1 Addendum — Performance, continuity and review (2026-12-26 IST)
+
+This one-time owner authorization applies to the Direct Omni engine. For new `omni-2.3.1` reels the following rules supersede conflicting creative and editing defaults above. Existing 2.2 and 2.3 manifests retain their generation prompts, timing advisories and RAW recovery keys. The 1–30 shot range, 3–15 native seconds per shot, manual authorization, moderation, @pentatoon7 identity, asset integrity, 720p default, optional 1080p, approval off and USD 8.00 default estimated cap remain in effect. Preserve all delivery and retry safeguards.
+
+1. Count actual spoken text per turn. Reserve opening, profile-based delivery, pauses, breath, action and final reaction before spending. Stop on insufficient time, impossible durations or cap violations. Never truncate or accelerate an approved line to fit.
+2. For an explicit matching previous-frame reference, use the last retained clean frame on the same trim and speed timeline as the final edit. Preserve the incoming pose and hash the actual anchor. Require explicit repairs for affected cached successors.
+3. Inherit structured character, emotion and prop state across cuts and re-entry. Keep absent actors out of the shot. Explain changes in ownership, geography or placement. Use a deliberate unanchored reset when appropriate.
+4. Bind listener reactions to an unambiguous phrase and turn. React only after the cause. Keep one unobstructed speaking mouth and closed silent listeners. Preserve the exact approved line.
+5. Retain the silent lateral chase. Use running_dialogue for breathless sequential dialogue with moving three-quarter faces, consistent direction and grounded motion. No smiling during panic or pursuit.
+6. Reserve natural reaction footage and room for prop sounds. Protect speech edges, preserve movement and report shortfalls. A planned silent reaction may extend the technical silence allowance. Actual freezes and broken audio still fail QA.
+7. Time camera, sound and music cues against the retained edit. Honor stable framing, keep important props visible and distinguish measured, authored and estimated times.
+8. Preserve visual and voice identity. Turn direction takes priority over scene direction, emotional progression and baseline delivery. Identity and expression remain generation instructions subject to review.
+9. Keep technical QA separate from creative review. Local optional speech and mouth analysis must report missing capabilities, weak evidence and suspected errors honestly. Review edited frames for identity, contact, props, eyelines, reactions and pronunciation. No automatic paid creative retry.
+10. Protect the visual hook, setup, payoff and silent final reaction. Review long punchlines, dense action and repetitive staging without rewriting approved lines. Keep dialogue clear during music changes and local effects.
+
+See docs/OMNI_V231_MANIFEST_GUIDE.md and reels/template_omni_v231.json for the tested authoring contract. This authorization closes upon commit. PRODUCTION_RULES.md returns to READ-ONLY at its new externally pinned Git blob.

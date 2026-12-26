@@ -7,10 +7,15 @@ import re
 
 from core.camera_director import camera_direction, validate_camera, SHOTS
 from core.motion_rules import motion_direction, ACTIONS
+from core.omni_direction import SCENE_FIELDS, TURN_FIELDS, compile_directed, staging
+from core.omni_events import FX, validate_events
+from core.omni_state import StateTracker
+from core.omni_plan import ContinuityError
+from core.omni_timing import plan_timing, validate_profiles, comedy_review
 from core.omni_master import BGM_MOODS, FREEZE_SECONDS
 from core.omni_safety_linter import FRAMING, lint_scene, lint_text
 from core.prompt_compiler import WORLD_LOCK
-from core.studio_common import ROOT, file_hash, number, project_path, read_json, require
+from core.studio_common import ROOT, StudioError, file_hash, number, project_path, read_json, require
 from core.voice_registry import approved_hindi_profile
 
 DRY_AUDIO = ("CLEAN DRY HINDI DIALOGUE + SUBTLE NATURAL FOLEY ONLY — STRICTLY ZERO BACKGROUND MUSIC, "
@@ -68,7 +73,7 @@ def _speech(scene, voices):
             require(scene.pop(key, None) in (None, ""), "Do not mix dialogue_turns with legacy speech")
         words, pauses = 0, 0.
         for turn in turns:
-            require(isinstance(turn, dict) and turn.keys() <= TURN, "Invalid dialogue turn fields")
+            require(isinstance(turn, dict) and turn.keys() <= (TURN | TURN_FIELDS if scene.get("_v231") else TURN), "Invalid dialogue turn fields")
             _voice(scene, turn.get("speaker"), voices)
             line = turn.get("dialogue")
             require(isinstance(line, str) and line.strip(), "Each turn needs spoken dialogue")
@@ -100,8 +105,12 @@ def _speech(scene, voices):
 
 def prepare(manifest):
     m = deepcopy(manifest)
-    require(set(m) <= TOP and m["schema_version"] in ("omni-2.2", "omni-2.3") and m["brand"] == "@pentatoon7",
-            "Expected PentaToon Omni 2.2 or 2.3 manifest")
+    strict = m.get("schema_version") == "omni-2.3.1"
+    require(set(m) <= (TOP | {"delivery_rates"} if strict else TOP)
+            and (strict or m["schema_version"] in ("omni-2.2", "omni-2.3")) and m["brand"] == "@pentatoon7",
+            "Expected PentaToon Omni 2.2, 2.3 or 2.3.1 manifest")
+    tracker = StateTracker()
+    profiles = validate_profiles(m.get("delivery_rates", {}))
     require(type(m.setdefault("allow_location_changes", False)) is bool, "allow_location_changes must be boolean")
     m["warnings"] = []
     location_changes = []
@@ -123,7 +132,7 @@ def prepare(manifest):
     emotions = read_json(ROOT / "config/emotion_presets.json")["presets"]
     axis, previous, checked = {}, None, set()
     for i, s in enumerate(m["scenes"], 1):
-        require(set(s) <= SCENE and type(s["scene_id"]) is int and s["scene_id"] == i,
+        require(set(s) <= (SCENE | SCENE_FIELDS if strict else SCENE) and type(s["scene_id"]) is int and s["scene_id"] == i,
                 f"Scene {i} has unsupported fields or order")
         require(s.get("allow_fourth_wall") is False and type(s.get("continuity_from_prev", False)) is bool,
                 "Require allow_fourth_wall false and boolean continuity")
@@ -141,24 +150,35 @@ def prepare(manifest):
         require(len(set(cast)) == len(cast) and set(sides) == set(cast), "Bind each character once")
         require([sides[x] for x in cast] in (["LEFT"], ["CENTER"], ["LEFT", "RIGHT"], ["LEFT", "CENTER", "RIGHT"]), "Bind cast left to right")
         if s.get("continuity_from_prev"):
-            require(previous and previous["cast"] == cast and previous["background"] == s["background"],
-                    "Continuity needs matching previous cast and setting")
-        if (previous and previous.get("exit_state") and previous["background"] == s["background"]
+            if not previous or previous["cast"] != cast or previous["background"] != s["background"]:
+                raise ContinuityError("Continuity needs matching previous cast and setting")
+        s["public_names"] = {k: dna[k]["public_name"] for k in cast}
+        if strict:
+            s["_v231"] = True
+        words, pauses = _speech(s, voices)
+        if strict:
+            try:
+                tracker.apply(s, previous, m["warnings"])
+            except StudioError as exc:
+                raise ContinuityError(f"Scene {i}: {exc}") from exc
+        if (not s.get("reset_state") and previous and previous.get("exit_state") and previous["background"] == s["background"]
                 and previous["screen_positions"] == sides):
             s.setdefault("entry_continuity", previous["exit_state"])
-        s["public_names"] = {k: dna[k]["public_name"] for k in cast}
-        if previous and (previous["cast"] != cast or previous["background"] != s["background"]):
+        if previous and (previous["cast"] != cast or previous["background"] != s["background"]
+                         or s.get("reset_state") or s.get("state_transitions")):
             axis = {}
-        words, pauses = _speech(s, voices)
-        camera_scene = dict(s, shot_type=_camera_shot(s), action_type=s["action_type"] if s["action_type"] in ACTIONS else "reaction")
+        shot = _camera_shot(s)
+        if strict:
+            shot = s["_shot"] = staging(s, previous, shot, m["warnings"])
+        camera_scene = dict(s, shot_type=shot, action_type=s["action_type"] if s["action_type"] in ACTIONS else "reaction")
         validate_camera(camera_scene, previous, axis)
         action = s["action_type"]
         if action in ('run', 'chase', 'running', 'chase_run'):
             require(not previous or previous['action_type'] not in ('run', 'chase', 'running', 'chase_run'), 'Consecutive chase/run clips prohibited')
-        if action == "chase":
+        if action == "chase" and not strict:
             require(s.get("runner") == cast[-1] and s.get("travel_direction") == "left_to_right",
                     "The right-hand runner must lead left-to-right")
-        if 'speed_multiplier' in s:
+        if 'speed_multiplier' in s and not strict:
             require(type(s['speed_multiplier']) in (int, float) and math.isfinite(s['speed_multiplier']), 'Invalid speed multiplier')
             s['speed_multiplier'] = max(.5, min(2., s['speed_multiplier']))
         if type(s.get('bgm_freeze_drop')) is bool:
@@ -169,22 +189,31 @@ def prepare(manifest):
         if isinstance(fx, dict): fx = [fx]
         require(isinstance(fx, list), 'Invalid camera FX')
         aliases = {'zoom_reaction': 'dramatic_zoom', 'slow_zoom_in': 'dramatic_zoom'}
+        if strict:
+            require(all(isinstance(c, dict) and isinstance(c.get("type"), str)
+                        and aliases.get(c["type"], c["type"]) in FX for c in fx),
+                    "Unsupported camera effect")
         s['camera_fx'] = [{**cue, 'type': aliases.get(cue.get('type'), cue.get('type'))} for cue in fx if isinstance(cue, dict) and aliases.get(cue.get('type'), cue.get('type')) in ('punch_in', 'dramatic_zoom', 'impact_shake', 'whip_cut')]
         s['_omni_inline_props'] = True
         lint_scene(s, locks)
-        auto_seconds = clip_seconds(words, s.get("action_seconds", 3), pauses=pauses)
-        if len(s.get("dialogue_turns", [])) == 2:
-            auto_seconds = max(8, auto_seconds)
-        duration = s.get('duration_sec', auto_seconds)
-        require(type(duration) is int and 3 <= duration <= 15, 'Duration must be 3–15 integer seconds')
-        require(pauses + .15 + .75 < duration, "Turn pauses leave no time for speech")
-        recommended = _speech_seconds(words, pauses)
-        if words and recommended > duration:
-            advice = (f"Allow about {recommended}s or shorten the dialogue." if recommended <= 15
-                      else "Shorten the dialogue or move part of it to the next shot.")
-            m["warnings"].append(
-                f"Scene {i} word budget is tight ({words} words, {pauses:g}s pauses in {duration}s). {advice}")
-        s["seconds"] = duration
+        if strict:
+            plan_timing(s, profiles, m["warnings"])
+            validate_events(s, m["warnings"])
+        else:
+            auto_seconds = clip_seconds(words, s.get("action_seconds", 3), pauses=pauses)
+            if len(s.get("dialogue_turns", [])) == 2:
+                auto_seconds = max(8, auto_seconds)
+            duration = s.get('duration_sec', auto_seconds)
+            require(type(duration) is int and 3 <= duration <= 15, 'Duration must be 3–15 integer seconds')
+            require(pauses + .15 + .75 < duration, "Turn pauses leave no time for speech")
+            recommended = _speech_seconds(words, pauses)
+            s["_recommended"] = recommended if words else 3
+            if words and recommended > duration:
+                advice = (f"Allow about {recommended}s or shorten the dialogue." if recommended <= 15
+                          else "Shorten the dialogue or move part of it to the next shot.")
+                m["warnings"].append(
+                    f"Scene {i} word budget is tight ({words} words, {pauses:g}s pauses in {duration}s). {advice}")
+            s["seconds"] = duration
         s["acting"] = emotions.get(s["emotion"], {}).get('visual_acting', s['emotion']).replace("for later lip-sync", "between words")
         bg = "backgrounds/" + s["background"]
         refs = [(bg, bgs[bg])]
@@ -200,10 +229,12 @@ def prepare(manifest):
                 require(file_hash(ref) == digest, "Reference hash mismatch")
                 checked.add(path)
             s["references"].append(ref)
-        s["_directed"] = (m["schema_version"] == "omni-2.3" or "dialogue_turns" in s
+        s["_directed"] = (strict or m["schema_version"] == "omni-2.3" or "dialogue_turns" in s
                           or "vocal_direction" in s or any(field in s for field in CONTINUITY))
         s["prompt"] = compile_prompt(s, m["lighting_lock"], dna)
         previous = s
+    if strict:
+        m["comedy_review"] = comedy_review(m["scenes"], m["warnings"])
     if location_changes:
         m["warnings"].append("Background changes at scenes " + ", ".join(location_changes)
                              + ". Keep one location or set allow_location_changes to true for deliberate cuts.")
@@ -252,6 +283,8 @@ def _performance(s, dna):
 
 
 def compile_prompt(s, lighting, dna):
+    if s.get("_v231"):
+        return compile_directed(s, lighting, dna, DRY_AUDIO, NO_TEXT)
     cast, speaker = s["cast"], s.get("speaker")
     turns = s.get("dialogue_turns")
     state = [f"{key}: {s[key]}" for key in CONTINUITY if key in s]

@@ -40,7 +40,7 @@ EXTRAS = {"lipsync_mode", "visual_beat", "chain_from_prev_last_frame", "camera_f
 FINAL = BUILD / "final.mp4"
 REGISTRY = ROOT / "config/voices.json"
 TEMPLATE = "reels/template_seedance_reel.json"
-RULES_BLOB = "c23a7cae087e613a2e107b150f65e879f8c9a586"
+RULES_BLOB = "e97b8ded197138b8f4b9b3efa47ebc48dd1e4588"
 MODELS = ("bytedance/seedance-2.0/reference-to-video",
           "bytedance/seedance-2.0/fast/reference-to-video")
 SYNCS = ("fal-ai/sync-lipsync/v3", "fal-ai/sync-lipsync/v2/pro")

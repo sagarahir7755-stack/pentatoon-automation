@@ -1,4 +1,4 @@
-name: PentaToon Studio v2.3 — Google Omni
+name: PentaToon Studio v2.3.1 — Google Omni
 
 on:
   workflow_dispatch:
@@ -128,7 +128,7 @@ jobs:
       REGENERATE_SCENES: ${{ inputs.regenerate_scenes }}
       MAX_COST_USD: ${{ inputs.max_cost_usd }}
       OMNI_MODEL_ID: ${{ vars.OMNI_MODEL_ID }}
-      RULES_BLOB: c23a7cae087e613a2e107b150f65e879f8c9a586
+      RULES_BLOB: e97b8ded197138b8f4b9b3efa47ebc48dd1e4588
     steps:
       - uses: actions/checkout@v4
         with:
@@ -140,7 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/omni
-          echo "Checking v2.3 rules and assets" > build/omni/preflight.log
+          echo "Checking v2.3.1 rules and assets" > build/omni/preflight.log
           test "$(git hash-object PRODUCTION_RULES.md)" = "$RULES_BLOB"
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core

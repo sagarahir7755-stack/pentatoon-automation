@@ -144,3 +144,7 @@ The v2.1 additive cinema lock in `PRODUCTION_RULES.md` governs new studio produc
 Edge trim retains a 60ms tail margin; match individual speech stems to -16 LUFS before mixing. Dialogue drives smooth BGM and ambience sidechains. BGM freeze-drop is still an exact hard mute, while a continuous -32 dB outdoor breeze survives the pause. Apply 15ms audio-only join fades and optional explicit opening stinger. `cinema_finish: true` adds subtle grain/vignette/color/sharpness; captions stay disabled. The optional logo moves to the top-left safe corner.
 
 Reusable SFX are prompt/parameter cached across manual runs with verified receipts and no paid retries. QA now reports frozen-span duration and A/V duration/start deltas, with limits 0.70s and 0.08s. Artifacts include guided contact sheets and a locally selected 1080x1920 cover. These are technical checks plus visual-review aids, not a guarantee of first-attempt semantic quality.
+
+## Direct Omni 2.3.1 alignment (2026-12-26 IST)
+
+The current READ-ONLY production rules blob is `e97b8ded197138b8f4b9b3efa47ebc48dd1e4588`. This replaces earlier pin references in this document. For new Direct Omni manifests follow the 2.3.1 addendum in [the production rules](PRODUCTION_RULES.md) and the [authoring guide](docs/OMNI_V231_MANIFEST_GUIDE.md). Existing 2.2 and 2.3 generation inputs and recovery remain compatible.

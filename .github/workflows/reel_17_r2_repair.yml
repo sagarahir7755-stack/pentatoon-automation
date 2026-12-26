@@ -29,7 +29,7 @@ jobs:
           python -m pip install -r requirements.txt pillow
       - name: Credential-free story preflight
         run: |
-          test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "e97b8ded197138b8f4b9b3efa47ebc48dd1e4588"
           python -m unittest test_pentatoon_v2_extensions -v
           python artifact_cleanup.py --self-test
           python generate_reel_pro.py --validate-only --manifest reels/reel_17_toli_ka_dhoka_r2.json

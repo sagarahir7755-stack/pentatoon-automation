@@ -94,6 +94,19 @@ def lint_scene(scene, locks):
             _lint_direction(source["vocal_direction"], "vocal_direction")
             directions.append(source["vocal_direction"])
 
+    if scene.get("_v231"):
+        directions.extend(scene.get("_state_lines", []))
+        for source in (scene, *turns):
+            for key in ("emotion_from", "emotion_to", "breathing_style", "reaction_action"):
+                if key in source:
+                    _lint_direction(source[key], key)
+                    directions.append(source[key])
+        cues = scene.get("reaction_cues", [])
+        require(isinstance(cues, list), "Invalid reaction cues")
+        for cue in cues:
+            require(isinstance(cue, dict), "Invalid listener cue")
+            _lint_direction(cue.get("reaction"), "reaction")
+            directions.append(cue["reaction"])
     # Feed only author copy to the shared validator. Its visual beat slot checks
     # extra directions for quoted/copied lines and props outside the shot word limit.
     # Each turn has its own speech check but contributes to one set of prop locks.

@@ -54,7 +54,18 @@ class OmniCache(SceneCache):
         if scene.get("continuity_from_prev"):
             require(previous and previous.is_file(), "A validated predecessor is required for continuity")
             anchor = previous.with_name("last.png")
-            ff("-sseof", "-1", "-i", previous, "-vf", "reverse", "-frames:v", "1", anchor)
+            if scene.get("_v231"):
+                from core.omni_master import _cut
+                from core.omni_edit import write_anchor
+                sid = scene["scene_id"] - 1
+                prior = getattr(self, "_planned", {}).get(sid)
+                require(prior and previous == self.raw(sid), "Plan the matching predecessor before anchoring")
+                stage = self.data["stages"].get(self.name(previous))
+                require(stage and stage["status"] == "done" and stage["sha256"] == file_hash(previous),
+                        "Unverified continuity predecessor")
+                scene["_anchor"] = write_anchor(previous, _cut(prior, previous), anchor)
+            else:
+                ff("-sseof", "-1", "-i", previous, "-vf", "reverse", "-frames:v", "1", anchor)
             refs.append(anchor)
         key = input_hash({"model": model, "resolution": resolution, "aspect_ratio": "9:16",
                           "seconds": scene["seconds"], "prompt": scene["prompt"],
@@ -63,6 +74,7 @@ class OmniCache(SceneCache):
 
     def plan(self, scenes, selected, model, resolution):
         """Resolve every cache conflict before the first charge, including linked repairs."""
+        self._planned = {s["scene_id"]: s for s in scenes}
         needed = set(selected)
         for s in reversed(scenes):
             if s["scene_id"] in needed and s.get("continuity_from_prev"):
@@ -77,7 +89,7 @@ class OmniCache(SceneCache):
             (path.parent / "prompt.txt").write_text(s["prompt"] + "\n", encoding="utf-8")
             if s.get("continuity_from_prev") and sid - 1 in misses:
                 require(self.name(path) not in self.data["stages"] or sid in self.regenerate,
-                        "Select linked successor in regenerate_scenes")
+                        f"Select linked successor in regenerate_scenes (scene {sid}, follows {sid-1})")
                 # The real frame hash is not known until the previous shot exists.
                 if self.name(path) in self.data["stages"]:
                     self.lookup(path, self.data["stages"][self.name(path)]["key"])

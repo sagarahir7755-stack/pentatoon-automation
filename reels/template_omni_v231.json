@@ -1,0 +1,221 @@
+{
+  "schema_version": "omni-2.3.1",
+  "reel_id": "poori_thaali_ki_daud",
+  "brand": "@pentatoon7",
+  "lighting_lock": "midday",
+  "mid_action_hook": true,
+  "watermark": false,
+  "max_retries_per_scene": 1,
+  "telegram_titles": [
+    "पूरी थाली के लिए दौड़ पड़े कोडीभाई",
+    "रोमनभाऊ ने इनाम में क्या दे दिया?",
+    "दौड़ जीतकर भी भूखे रह गए कोडीभाई"
+  ],
+  "prop_locks": {
+    "steel_plate": "One empty round silver steel plate, a thumb-sized shallow dent in its rim, always the same size. Romanbhau carries it until the visible handoff to Kodibhai at the finish."
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "beat": "hook",
+      "action_type": "dialogue",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "speaker": "romanbhau",
+      "dialogue": "Kodi, thaali bajte hi daudna!",
+      "tts_text": "कोडी, थाली बजते ही दौड़ना!",
+      "vocal_direction": "Project a brisk challenge with a mischievous upward lift at the end.",
+      "emotion": "confident",
+      "props": ["steel_plate"],
+      "prop_focus": true,
+      "prop_state": {
+        "steel_plate": {"owner": "romanbhau", "position": "left hip", "orientation": "upright", "visible": true, "condition": "dented rim"}
+      },
+      "character_state": {
+        "romanbhau": {"gaze_target": "kodibhai", "left_hand": "grips the rim", "held_props": ["steel_plate"]},
+        "kodibhai": {"gaze_target": "romanbhau", "emotion": "curious"}
+      },
+      "visual_prompt": "On a sunny village dirt lane Romanbhau swings the plate up to his left hip and raises his free knuckles just short of its rim. Kodibhai dips into a starting crouch but raises one questioning eyebrow.",
+      "exit_state": "Romanbhau holds the rim at his left hip with right knuckles poised. Kodibhai crouches and looks up.",
+      "stable_camera": true,
+      "camera_fx": "none"
+    },
+    {
+      "scene_id": 2,
+      "beat": "setup",
+      "action_type": "dialogue",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "continuity_from_prev": true,
+      "shot_type": "medium_two_shot",
+      "emotion": "playful",
+      "dialogue_turns": [
+        {"speaker": "kodibhai", "dialogue": "जीतने पर का मिलेगा, भाऊ?", "vocal_direction": "Curious, almost bargaining.", "emotion_from": "curious", "emotion_to": "hopeful"},
+        {"speaker": "romanbhau", "dialogue": "पूरी थाली, बबुआ!", "pause_before_sec": 0.35, "emphasis_words": ["पूरी"], "vocal_direction": "Stretch the first word with solemn pride."}
+      ],
+      "reaction_cues": [
+        {"character": "kodibhai", "speaker": "romanbhau", "trigger_phrase": "पूरी थाली", "delay_sec": 0.15, "reaction": "His eyebrows spring up and his weight shifts onto his toes.", "intensity": 0.8}
+      ],
+      "props": ["steel_plate"],
+      "prop_focus": true,
+      "visual_prompt": "Kodibhai holds his crouch, eyes fixed on Romanbhau. Romanbhau keeps his right knuckles poised while answering, then gives the dented rim a single light tap as a starting signal. Let the bright metallic ring decay naturally.",
+      "post_speech_action": true,
+      "action_seconds": 1.4,
+      "camera_fx": [
+        {"type": "punch_in", "trigger": "dialogue_phrase", "speaker": "romanbhau", "phrase": "पूरी थाली", "target_character": "kodibhai", "delay_sec": 0.15, "intensity": 0.07}
+      ]
+    },
+    {
+      "scene_id": 3,
+      "beat": "chase",
+      "action_type": "chase",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "side_profile_track",
+      "runner": "kodibhai",
+      "travel_direction": "left_to_right",
+      "emotion": "urgent",
+      "props": ["steel_plate"],
+      "character_state": {
+        "romanbhau": {"gaze_target": "kodibhai", "right_hand": "swings with each stride"},
+        "kodibhai": {"gaze_target": "ahead"}
+      },
+      "visual_prompt": "Kodibhai races rightward with wide eyes, desperate to stay ahead. Romanbhau gives chase a stride behind with the steel plate secure at his left hip. Dust trails their footfalls along the same village lane.",
+      "action_seconds": 3,
+      "camera_fx": "none",
+      "bgm_mood": "tense"
+    },
+    {
+      "scene_id": 4,
+      "beat": "escalation",
+      "action_type": "running_dialogue",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "diagonal_tracking",
+      "runner": "kodibhai",
+      "travel_direction": "left_to_right",
+      "emotion": "urgent",
+      "speed_multiplier": 1.0,
+      "props": ["steel_plate"],
+      "dialogue_turns": [
+        {"speaker": "kodibhai", "dialogue": "गरमागरम मिलेगी ना, भाऊ?", "breathing_style": "one quick breath", "vocal_direction": "An anxious rising question on the run."},
+        {"speaker": "romanbhau", "dialogue": "हाँ, धूप में रखी थी!", "pause_before_sec": 0.25, "vocal_direction": "Short and matter-of-fact between strides."}
+      ],
+      "visual_prompt": "Still sprinting to the right, Kodibhai flicks a worried glance over his shoulder. Romanbhau keeps pace just behind with the plate against his left hip. The same dusty path streams past their moving feet.",
+      "camera_fx": "none"
+    },
+    {
+      "scene_id": 5,
+      "beat": "response",
+      "action_type": "reaction",
+      "cast": ["kodibhai"],
+      "screen_positions": {"kodibhai": "CENTER"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "triumphant",
+      "speaker": "kodibhai",
+      "dialogue": "जीत गया! लाओ इनाम!",
+      "breathing_style": "short breath between phrases",
+      "emotion_from": "panicked",
+      "emotion_to": "triumphant",
+      "character_state": {"kodibhai": {"gaze_target": "away"}},
+      "props": [],
+      "visual_prompt": "Kodibhai crosses the tree shadow marking the finish, slows to a stop in a puff of dust and turns left with both palms held out expectantly at waist level.",
+      "camera_fx": "none"
+    },
+    {
+      "scene_id": 6,
+      "beat": "reveal",
+      "action_type": "dialogue",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "deadpan",
+      "speaker": "romanbhau",
+      "dialogue": "लो बबुआ, पूरी की पूरी!",
+      "delivery_style": "reveal",
+      "props": ["steel_plate"],
+      "prop_focus": true,
+      "character_state": {
+        "romanbhau": {"held_props": [], "left_hand": "withdraws after release", "right_hand": "gestures toward the prize"},
+        "kodibhai": {"held_props": ["steel_plate"], "gaze_target": "steel_plate", "emotion_to": "confused", "breathing_style": "catching his breath"}
+      },
+      "prop_state": {
+        "steel_plate": {"owner": "kodibhai", "position": "waist height in both hands", "orientation": "face up"}
+      },
+      "state_transitions": {
+        "romanbhau": "Slow to a stop beside the winner, then extend the plate.",
+        "steel_plate": "Romanbhau moves it from his left hip to the open palms of Kodibhai and releases only after the new grip is secure."
+      },
+      "visual_prompt": "Romanbhau catches up from the left by the same tree shadow. He turns the plate face up and ceremoniously places it into both waiting hands. Kodibhai looks down at its completely empty surface.",
+      "reaction_action": "Kodibhai blinks twice, staring down at the dented rim.",
+      "stable_camera": true,
+      "camera_fx": "none",
+      "bgm_mood": "emotional_drop"
+    },
+    {
+      "scene_id": 7,
+      "beat": "slapstick",
+      "action_type": "slapstick",
+      "actor": "kodibhai",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "startled",
+      "character_state": {"kodibhai": {"gaze_target": "romanbhau"}},
+      "props": ["steel_plate"],
+      "prop_focus": true,
+      "action_seconds": 3,
+      "event_times": {"prop_contact": 1.2},
+      "visual_prompt": "At the finish Kodibhai curls his right thumb over the rim while his fingers still support the plate. At 1.2 seconds he flicks the rim once with his thumb. A bright ping makes his shoulders jump. He steadies the plate and glares left.",
+      "camera_fx": [{"type": "impact_shake", "trigger": "prop_contact"}]
+    },
+    {
+      "scene_id": 8,
+      "beat": "punchline",
+      "action_type": "dialogue",
+      "cast": ["romanbhau", "kodibhai"],
+      "screen_positions": {"romanbhau": "LEFT", "kodibhai": "RIGHT"},
+      "background": "village_bg.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "deadpan",
+      "props": ["steel_plate"],
+      "prop_focus": true,
+      "character_state": {"kodibhai": {"gaze_target": "romanbhau", "breathing_style": "steady"}},
+      "dialogue_turns": [
+        {"speaker": "kodibhai", "dialogue": "अरे, खाना कहाँ है?", "emotion_to": "bewildered", "vocal_direction": "A disbelieving squeak on the question."},
+        {"speaker": "romanbhau", "dialogue": "थाली का वादा था, बबुआ। दावत का नहीं!", "pause_before_sec": 0.45, "vocal_direction": "Perfectly serious. Let the final three words land softly."}
+      ],
+      "duration_sec": 9,
+      "visual_prompt": "Kodibhai stares at Romanbhau over the empty steel plate held in both hands at waist height. Romanbhau indicates the tiny dent with a solemn nod, keeping a perfectly straight face.",
+      "reaction_hold_sec": 1.1,
+      "reaction_action": "Kodibhai silently lowers his gaze to the empty plate as his shoulders sag. Romanbhau blinks once.",
+      "stable_camera": true,
+      "camera_fx": "none",
+      "bgm_freeze_drop": {"trigger": "dialogue_word", "turn": 2, "phrase": "दावत", "duration_sec": 1.2}
+    }
+  ]
+}

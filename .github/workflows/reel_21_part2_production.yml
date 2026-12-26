@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e output_production_v2
-          test "$(git hash-object PRODUCTION_RULES.md)" = "c23a7cae087e613a2e107b150f65e879f8c9a586"
+          test "$(git hash-object PRODUCTION_RULES.md)" = "e97b8ded197138b8f4b9b3efa47ebc48dd1e4588"
           python -m py_compile generate_reel_pro.py generate_reel_pro_engine.py telegram_delivery_v21.py reel_16_speed.py reel_17_polish.py reel_17_audio.py reel_17_retention.py cinematic_continuity.py pentatoon_v2_extensions.py prompt_hash_cache.py artifact_cleanup.py
           python asset_integrity.py --check
           python telegram_delivery_v21.py --self-test
@@ -60,7 +60,7 @@ jobs:
           import generate_reel_pro as pro
           require = pro.cin.require
           path = Path('reels/reel_21_part2_chugli_climax.json')
-          require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == 'c23a7cae087e613a2e107b150f65e879f8c9a586', 'Rules changed')
+          require(pro.cin.git_blob(Path('PRODUCTION_RULES.md')) == 'e97b8ded197138b8f4b9b3efa47ebc48dd1e4588', 'Rules changed')
           story = json.loads(path.read_text(encoding='utf-8'))
           require(story['reel'] == 21 and story['revision'] == 1 and story['build_id'] == 'reel_21_part2_chugli_climax_r1' and len(story['scenes']) == 12 and story['production_hold']['active'] is False, 'Part 2 manifest lock')
           require([s['number'] for s in story['scenes'] if s['pacing_kind'] == 'chase'] == [2, 8, 10, 12], 'Chase selection')

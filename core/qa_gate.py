@@ -150,15 +150,21 @@ def cover_frame(scenes,clips,final,dest):
 
 def run_qa(scenes,clips,final,folder,*,storyboard=False,light=None,
            scene_lufs=-14,trailing_limit=.65+1/FPS):
+    def allowed_tail(scene):
+        # Only an explicitly planned reaction may extend the silence allowance.
+        # The independent decoded-frame freeze and audible stream gates still run.
+        if scene.get('_v231') and (scene.get('dialogue_turns') or scene.get('speaker')):
+            return max(trailing_limit, scene['_timing']['hold_sec'] + 2/FPS)
+        return trailing_limit
     rows=[dict(inspect_clip(p,storyboard=storyboard,target_lufs=scene_lufs,
-                           trailing_limit=trailing_limit),
+                           trailing_limit=allowed_tail(s)),
                scene_id=s['scene_id'],shot_type=s['shot_type']) for s,p in zip(scenes,clips)]
-    master=inspect_clip(final,storyboard=storyboard,trailing_limit=trailing_limit)
+    master=inspect_clip(final,storyboard=storyboard,trailing_limit=allowed_tail(scenes[-1]))
     report={'schema_version':2,'cinema_version':'2.1','scenes':rows,'master':master,'safe_zone_guides':SAFE_ZONE,
             'semantic_review_required':['identity/cast/prop geometry','actual lip-sync and pronunciation','comedy/contact/loop quality','faces/props inside safe zones and unobstructed mouths'],
             'pass':all(x['pass'] for x in rows) and master['pass']}
     if light:
-        report['lightweight']=inspect_clip(light,expected_dimensions=(720,1280),storyboard=storyboard,trailing_limit=trailing_limit)
+        report['lightweight']=inspect_clip(light,expected_dimensions=(720,1280),storyboard=storyboard,trailing_limit=allowed_tail(scenes[-1]))
         report['pass'] &= report['lightweight']['pass']
     contact_sheet(scenes,clips,folder/'qa_contact_sheet.jpg')
     report['cover_frame']=cover_frame(scenes,clips,final,folder/'cover_frame.jpg')
