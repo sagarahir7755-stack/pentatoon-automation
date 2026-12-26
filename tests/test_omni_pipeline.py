@@ -278,7 +278,7 @@ class TestRun(unittest.TestCase):
                 self.assertEqual(list(events), ["workflow_dispatch"])
                 inputs = events["workflow_dispatch"]["inputs"]
                 self.assertEqual(set(inputs), required_inputs)
-                self.assertEqual(inputs["manifest_path"]["default"], "reels/steel_thaali_kushti.json")
+                self.assertEqual(inputs["manifest_path"]["default"], "reels/hawa_lagi_hai_bhau.json")
                 self.assertEqual(inputs["resolution"]["default"], "720p")
                 self.assertEqual(inputs["max_cost_usd"]["default"], "8.00")
                 job = workflow["jobs"]["run"]
