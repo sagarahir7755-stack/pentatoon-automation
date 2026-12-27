@@ -75,23 +75,15 @@
         "ताज़ा"
       ],
       "tts_text": "दूध ले लोऽऽऽ! रे भइया, दूध आया, दूध ले लोऽऽऽ! एकदम ताज़ा और मीठा दूध ले लोऽऽऽ!",
-      "visual_prompt": "Already on foot alongside his rolling bicycle, Pankwa moves briskly rightward. His right foot presses the near pedal while his left foot steps along the earth, propelling the cycle without mounting it. Keep the saddle empty. The wheels turn and the striped can swings under the handlebar, nearly brushing his knee. He dodges it with a springy sidestep and projects down the lane. With the last call he spots something ahead and reaches for the brake.",
-      "exit_state": "Pankwa moves right beside the empty saddle, fingers poised at the brake, can swinging back toward the fork.",
+      "visual_prompt": "Pankwa walks along the village lane toward the right, gently pushing his bicycle beside him with ordinary alternating steps. His left hand rests on the saddle and his right hand guides the handlebar. The saddle stays empty, the wheels roll smoothly and the striped milk can hangs upright with a slight natural sway. He calls cheerfully down the lane, glances ahead and keeps his fingers ready at the brake. A steady eye-level wide view keeps his face and the complete bicycle visible.",
+      "exit_state": "Pankwa continues walking right beside the empty saddle, right fingers poised at the brake and the can hanging upright with a gentle sway.",
       "bgm_mood": "normal",
-      "camera_fx": [
-        {
-          "type": "punch_in",
-          "trigger": "dialogue_phrase",
-          "turn": 1,
-          "phrase": "दूध आया",
-          "target_character": "pankwa",
-          "intensity": 0.045
-        }
-      ],
+      "camera_fx": "none",
       "travel_direction": "left_to_right",
       "speed_multiplier": 1.06,
       "prop_focus": true,
-      "duration_sec": 10
+      "duration_sec": 10,
+      "stable_camera": true
     },
     {
       "scene_id": 2,
