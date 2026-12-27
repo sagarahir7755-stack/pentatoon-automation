@@ -1,0 +1,2338 @@
+{
+  "schema_version": "omni-2.3.1",
+  "reel_id": "doodh_peena_mehnga_pad_gaya",
+  "brand": "@pentatoon7",
+  "pacing_profile": "viral_engaging",
+  "lighting_lock": "midday",
+  "allow_location_changes": false,
+  "mid_action_hook": true,
+  "watermark": false,
+  "max_retries_per_scene": 1,
+  "telegram_titles": [
+    "पंकवा का दूध पीना ओबाडोबा को महँगा पड़ गया!",
+    "बकरे का दूध सुनते ही ओबाडोबा के होश उड़ गए",
+    "रोमनभाऊ का दूध किसने पिया? पंकवा की एक चुटकी ने पलटी बाज़ी"
+  ],
+  "prop_locks": {
+    "roadster": "One dark green village roadster bicycle, thin black tyres, silver handlebar with a right hook, brown saddle and twin leg stand.",
+    "milk_can": "One small cylindrical silver milk can with a cobalt stripe, round wire bail, rolled rim and attached hinged lid. White milk inside.",
+    "wooden_bench": "One low backless bench, honey brown plank with a pale knot and four square legs, at the right end of this lane.",
+    "straw_pad": "One long low bed of soft golden straw spread at ground level across the front of the lane, just ahead of the parked cycle."
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "beat": "hook",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa"
+      ],
+      "screen_positions": {
+        "pankwa": "CENTER"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "exuberant",
+      "props": [
+        "roadster",
+        "milk_can"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": "pankwa",
+          "position": "beside the walking vendor",
+          "orientation": "rolling right",
+          "condition": "stand folded",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "bail on the handlebar hook",
+          "orientation": "upright",
+          "condition": "full and latched",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "ahead",
+          "posture": "standing beside the rolling frame",
+          "emotion": "cheerful",
+          "left_hand": "on the back of the saddle",
+          "right_hand": "steers, poised to brake",
+          "held_props": [
+            "roadster"
+          ]
+        }
+      },
+      "speaker": "pankwa",
+      "dialogue": "दूध ले लोऽऽऽ! रे भइया, दूध आया, दूध ले लोऽऽऽ! एकदम ताज़ा और मीठा दूध ले लोऽऽऽ!",
+      "delivery_style": "natural",
+      "vocal_direction": "Loud joyful milk vendor call in three distinct waves. Stretch the final vowel of each call, punch the last two adjectives and keep moving.",
+      "emphasis_words": [
+        "ताज़ा"
+      ],
+      "tts_text": "दूध ले लोऽऽऽ! रे भइया, दूध आया, दूध ले लोऽऽऽ! एकदम ताज़ा और मीठा दूध ले लोऽऽऽ!",
+      "visual_prompt": "Already on foot alongside his rolling bicycle, Pankwa moves briskly rightward. His right foot presses the near pedal while his left foot steps along the earth, propelling the cycle without mounting it. Keep the saddle empty. The wheels turn and the striped can swings under the handlebar, nearly brushing his knee. He dodges it with a springy sidestep and projects down the lane. With the last call he spots something ahead and reaches for the brake.",
+      "exit_state": "Pankwa moves right beside the empty saddle, fingers poised at the brake, can swinging back toward the fork.",
+      "bgm_mood": "normal",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "trigger": "dialogue_phrase",
+          "turn": 1,
+          "phrase": "दूध आया",
+          "target_character": "pankwa",
+          "intensity": 0.045
+        }
+      ],
+      "travel_direction": "left_to_right",
+      "speed_multiplier": 1.06,
+      "prop_focus": true,
+      "duration_sec": 10
+    },
+    {
+      "scene_id": 2,
+      "beat": "setup",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "suspicious",
+      "entry_continuity": "Pankwa rolls in on foot from the left, fingers at the brake. Obadoba stands in his path on the right beside the banyan.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "bail on the handlebar hook",
+          "orientation": "upright",
+          "condition": "full and latched",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "leaning away beside the rear wheel",
+          "emotion": "nervous",
+          "left_hand": "leaves saddle after parking",
+          "right_hand": "releases bar once parked",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "planted across the path",
+          "emotion": "suspicious",
+          "left_hand": "palm out to stop cycle",
+          "right_hand": "points at the stripe",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "roadster": "Pankwa brakes, plants the stand and takes both hands away.",
+        "pankwa": "Stop on the left, leaving the cycle just behind the straw."
+      },
+      "speaker": "obadoba",
+      "dialogue": "ए बुडबक पंकवा! हम सुने, तू ससुर के नाती, दूध में पानी बहुत मिलाता है!",
+      "delivery_style": "argument",
+      "vocal_direction": "Abrupt booming interruption. Punch the nickname with mock authority, turning the accusation into a stern village inspection.",
+      "emphasis_words": [
+        "बुडबक",
+        "पानी"
+      ],
+      "tts_text": "ए बुडबक पंकवा! हम सुने, तू ससुर के नाती, दूध में पानी बहुत मिलाता है!",
+      "reaction_cues": [
+        {
+          "character": "pankwa",
+          "speaker": "obadoba",
+          "trigger_phrase": "पानी",
+          "reaction": "His sales grin disappears. He swallows and his knees wobble.",
+          "delay_sec": 0.12,
+          "intensity": 0.85,
+          "occurrence": 1
+        }
+      ],
+      "visual_prompt": "Obadoba on the right raises a broad palm in the path. Pankwa brakes on the left, rocks the cycle onto its stand and lets go. The can swings once and settles. Obadoba inspects the stripe with one eye squeezed shut, then turns his suspicious squint on the vendor.",
+      "exit_state": "Pankwa leans back empty handed on the left. Obadoba points down from the right. The can hangs still.",
+      "bgm_mood": "tense",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "pankwa",
+          "trigger": "dialogue_phrase",
+          "phrase": "पानी",
+          "turn": 1,
+          "delay_sec": 0.13,
+          "intensity": 0.07,
+          "occurrence": 1
+        }
+      ],
+      "duration_sec": 8
+    },
+    {
+      "scene_id": 3,
+      "beat": "escalation",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "over_the_shoulder",
+      "emotion": "impatient",
+      "entry_continuity": "Pankwa leans back empty handed on the left. Obadoba points down from the right. The can hangs still.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "bail on the handlebar hook",
+          "orientation": "upright",
+          "condition": "full and latched",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "knees visibly wobbling",
+          "emotion": "panicked",
+          "left_hand": "open by hip",
+          "right_hand": "pinches shirt hem",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "leaning forward",
+          "emotion": "impatient",
+          "left_hand": "beckons",
+          "right_hand": "poised by the hook",
+          "held_props": []
+        }
+      },
+      "speaker": "obadoba",
+      "dialogue": "ला, हल्का दूध का कैन ला, हमका दूध टेस्ट करना है! अगर दूध में पानी निकला तो तोहरी खैर नहीं आज!",
+      "delivery_style": "argument",
+      "vocal_direction": "Fast self important inspector bark, stretching the demand for a test before the stern final warning.",
+      "emphasis_words": [
+        "टेस्ट",
+        "खैर"
+      ],
+      "tts_text": "ला, हल्का दूध का कैन ला, हमका दूध टेस्ट करना है! अगर दूध में पानी निकला तो तोहरी खैर नहीं आज!",
+      "reaction_cues": [
+        {
+          "character": "pankwa",
+          "speaker": "obadoba",
+          "trigger_phrase": "खैर",
+          "reaction": "Pankwa gives a startled shoulder twitch and pulls his empty hand back.",
+          "delay_sec": 0.12,
+          "intensity": 0.92
+        }
+      ],
+      "visual_prompt": "Past Pankwa's trembling shoulder, Obadoba curls two fingers impatiently for the can. Pankwa starts to comply but his fingers wobble so hard he misses the bail. Obadoba bends closer, tilting his head to inspect the trembling hand. The striped can stays hooked.",
+      "exit_state": "Pankwa trembles with his right fist on his shirt hem. Obadoba reaches toward the hook himself.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "duration_sec": 10
+    },
+    {
+      "scene_id": 4,
+      "beat": "response",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "bossy",
+      "continuity_from_prev": true,
+      "entry_continuity": "Pankwa trembles with his right fist on his shirt hem. Obadoba reaches toward the hook himself.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": "obadoba",
+          "position": "in both hands at chest level",
+          "orientation": "upright",
+          "condition": "full and latched",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "one step back left",
+          "emotion": "anxious",
+          "left_hand": "raised",
+          "right_hand": "raised",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "milk_can",
+          "posture": "bent toward the cycle",
+          "emotion": "determined",
+          "left_hand": "supports base",
+          "right_hand": "lifts bail",
+          "held_props": [
+            "milk_can"
+          ]
+        }
+      },
+      "state_transitions": {
+        "milk_can": "Obadoba alone unhooks the can, right hand on the bail and left beneath.",
+        "pankwa": "Retreat left with hands clear."
+      },
+      "speaker": "obadoba",
+      "dialogue": "चल, बाजू हट रे!",
+      "delivery_style": "argument",
+      "vocal_direction": "Short loud impatient command, clipped on the first word and sharp on the last.",
+      "emphasis_words": [
+        "हट"
+      ],
+      "tts_text": "चल, बाजू हट रे!",
+      "visual_prompt": "Obadoba waves Pankwa one step aside. Pankwa jerks both palms clear. As the command ends, Obadoba himself slips the wire bail free with his right hand and supports the base with his left. The bicycle stays balanced.",
+      "exit_state": "Obadoba holds the full can upright below his chin, Pankwa watches with both palms raised.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "post_speech_action": true,
+      "action_seconds": 1.45,
+      "prop_focus": true,
+      "reaction_action": "Obadoba completes the lift and steadies the can below his chin with both hands.",
+      "duration_sec": 4
+    },
+    {
+      "scene_id": 5,
+      "beat": "reaction",
+      "action_type": "reaction",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "curious",
+      "continuity_from_prev": true,
+      "entry_continuity": "Obadoba holds the full can upright below his chin, Pankwa watches with both palms raised.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": "obadoba",
+          "position": "below chin in both hands",
+          "orientation": "upright again",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "milk_can",
+          "posture": "neck craned forward",
+          "emotion": "worried",
+          "left_hand": "raised",
+          "right_hand": "raised",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "milk_can",
+          "posture": "leaning back a little",
+          "emotion": "puzzled",
+          "left_hand": "supports base",
+          "right_hand": "holds bail",
+          "held_props": [
+            "milk_can"
+          ]
+        }
+      },
+      "state_transitions": {
+        "milk_can": "Lid folds back. Tilt for a small taste and return upright."
+      },
+      "visual_prompt": "Obadoba flips the hinged lid back with a thumb and lifts the rim. He takes exactly two small quick gulps, one soft glug per swallow near one and two seconds. He lowers the can with plenty of milk still inside. Pankwa follows the rim with his eyes.",
+      "exit_state": "Obadoba holds the open can below his chin, narrowing his eyes at the milk. Pankwa watches the rim.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "action_seconds": 3,
+      "prop_focus": true,
+      "stable_camera": true,
+      "duration_sec": 3,
+      "event_times": {
+        "prop_contact": 0.75,
+        "action_peak": 1.75
+      }
+    },
+    {
+      "scene_id": 6,
+      "beat": "misunderstanding",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "indignant",
+      "entry_continuity": "Obadoba holds the open can below his chin, narrowing his eyes at the milk. Pankwa watches the rim.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "shrinking on the left",
+          "emotion": "worried",
+          "left_hand": "clasps wrist",
+          "right_hand": "quivers at chest",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "straightening up",
+          "emotion": "indignant",
+          "left_hand": "opens after setting down",
+          "right_hand": "points after releasing the bail",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "milk_can": "Obadoba lowers the open can onto firm earth and lets go.",
+        "obadoba": "Lower it with both hands, release it and point."
+      },
+      "speaker": "obadoba",
+      "dialogue": "अरे पंकवा, ई दूध में तो पूरा पानी मिला हुआ है रे!",
+      "delivery_style": "argument",
+      "vocal_direction": "Loud scandalized disbelief. Climb in pitch and stretch the watery verdict.",
+      "emphasis_words": [
+        "पानी"
+      ],
+      "tts_text": "अरे पंकवा, ई दूध में तो पूरा पानी मिला हुआ है रे!",
+      "reaction_cues": [
+        {
+          "character": "pankwa",
+          "speaker": "obadoba",
+          "trigger_phrase": "पानी",
+          "reaction": "He recoils with rapidly blinking eyes, shoulders trembling.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        }
+      ],
+      "visual_prompt": "Obadoba peers at the milk, purses his lips and raises an incredulous eyebrow at Pankwa. He sets the open can upright behind the straw on firm earth, plenty of milk left inside. He points at it. Pankwa clasps his own trembling wrist.",
+      "exit_state": "Both are empty handed facing each other. The open can stands in front of the parked cycle behind the straw.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "prop_focus": true,
+      "duration_sec": 7
+    },
+    {
+      "scene_id": 7,
+      "beat": "reveal",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "flustered",
+      "continuity_from_prev": true,
+      "entry_continuity": "Both are empty handed facing each other. The open can stands in front of the parked cycle behind the straw.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "leaning back with chin tucked",
+          "emotion": "panicked",
+          "left_hand": "open",
+          "right_hand": "drops from horn mime into open protest",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "heels planted, eyebrows down",
+          "emotion": "outraged",
+          "left_hand": "open",
+          "right_hand": "open at side",
+          "held_props": []
+        }
+      },
+      "speaker": "pankwa",
+      "dialogue": "नहीं ओबाडोबा भइया! हमने ई दूध में ज़रा भी पानी नहीं मिलाया भाऊ। ई बकरे का दूध है, इसलिए इतना गाढ़ा है!",
+      "delivery_style": "argument",
+      "vocal_direction": "Trembling fast denial. The nervous voice cracks, then offers the goat explanation with complete sincerity.",
+      "emphasis_words": [
+        "बकरे",
+        "गाढ़ा"
+      ],
+      "tts_text": "नहीं ओबाडोबा भइया! हमने ई दूध में ज़रा भी पानी नहीं मिलाया भाऊ। ई बकरे का दूध है, इसलिए इतना गाढ़ा है!",
+      "reaction_cues": [
+        {
+          "character": "obadoba",
+          "speaker": "pankwa",
+          "trigger_phrase": "पानी नहीं मिलाया",
+          "delay_sec": 0.12,
+          "intensity": 0.6,
+          "reaction": "One skeptical eyebrow rises as he watches the pinched fingers."
+        },
+        {
+          "character": "obadoba",
+          "speaker": "pankwa",
+          "trigger_phrase": "बकरे",
+          "reaction": "His eyebrows fly up, then fold sharply into an outraged V.",
+          "delay_sec": 0.12,
+          "intensity": 0.98
+        }
+      ],
+      "visual_prompt": "Pankwa shakes his head, lips quivering. He pinches thumb and forefinger together to show that he added no water at all. Only at the goat reveal do his fingers mimic two small horns above his brow. Obadoba reacts a beat later. The can stays put.",
+      "exit_state": "Obadoba plants his feet with palms free. Pankwa leans back with one hand raised.",
+      "bgm_mood": "tense",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "obadoba",
+          "trigger": "dialogue_phrase",
+          "phrase": "बकरे",
+          "turn": 1,
+          "delay_sec": 0.13,
+          "intensity": 0.07
+        }
+      ],
+      "bgm_freeze_drop": {
+        "trigger": "dialogue_phrase",
+        "turn": 1,
+        "phrase": "बकरे",
+        "duration_sec": 1
+      },
+      "duration_sec": 11
+    },
+    {
+      "scene_id": 8,
+      "beat": "escalation",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "low_angle_hero",
+      "emotion": "outraged",
+      "continuity_from_prev": true,
+      "entry_continuity": "Obadoba plants his feet with palms free. Pankwa leans back with one hand raised.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "chin tucked over springy knees",
+          "emotion": "panicked",
+          "left_hand": "open",
+          "right_hand": "raised in protest",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "heels planted, eyebrows down",
+          "emotion": "outraged",
+          "left_hand": "open",
+          "right_hand": "open at side",
+          "held_props": []
+        }
+      },
+      "speaker": "obadoba",
+      "dialogue": "ओए! तू हमका बकरे का दूध पिला दिया? रुक, अभी बताता हूँ तुझे!",
+      "delivery_style": "argument",
+      "vocal_direction": "Explosive squeak of disbelief on the goat, dropping into a booming comic challenge.",
+      "emphasis_words": [
+        "रुक"
+      ],
+      "tts_text": "ओए! तू हमका बकरे का दूध पिला दिया? रुक, अभी बताता हूँ तुझे!",
+      "reaction_cues": [
+        {
+          "character": "pankwa",
+          "speaker": "obadoba",
+          "trigger_phrase": "रुक",
+          "reaction": "He ducks his chin and scrunches his cheeks in anticipation.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        }
+      ],
+      "visual_prompt": "Obadoba looks from the can to Pankwa and back with huge round eyes. He briefly echoes the two little horns in disbelief. He draws himself up to full height as Pankwa folds inward over springy knees.",
+      "exit_state": "Obadoba squares his feet on the right with both hands open. Pankwa bends his knees on the left.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "duration_sec": 7
+    },
+    {
+      "scene_id": 9,
+      "beat": "slapstick",
+      "action_type": "slapstick",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "startled",
+      "entry_continuity": "Obadoba squares his feet on the right with both hands open. Pankwa bends his knees on the left.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "reclined on straw at ground level",
+          "emotion": "dazed",
+          "left_hand": "braced on straw",
+          "right_hand": "cups cheek",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "bent forward over the landing",
+          "emotion": "huffy",
+          "left_hand": "free",
+          "right_hand": "free",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "obadoba": "Bend at the knees for one supported show lift, guide the descent and release.",
+        "pankwa": "Follow the lift into one soft ground level bounce and stay down."
+      },
+      "visual_prompt": "On the right Obadoba winds up for one theatrical cheek swat with a single crisp CHATAAK at 0.65 seconds. Pankwa gives a huge elastic cheek wobble and one spinning recoil. Obadoba scoops him up with both arms, briefly hoists him sideways in a playful show pose and guides a fast cushioned flop onto the straw at left. At 2.95 seconds one soft thump and a tiny straw puff. Keep the wheel and open can safely behind the action. Hold the full bodies and landing in view.",
+      "exit_state": "Pankwa reclines on his left elbow at ground level, right hand cupping his cheek. Obadoba bends forward on the right.",
+      "bgm_mood": "normal",
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "trigger": "action_peak",
+          "intensity": 0.045
+        }
+      ],
+      "actor": "obadoba",
+      "action_seconds": 4,
+      "speed_multiplier": 1.15,
+      "event_times": {
+        "action_peak": 2.95,
+        "reaction_start": 0.65
+      },
+      "duration_sec": 4,
+      "bgm_freeze_drop": {
+        "trigger": "reaction_start",
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "scene_id": 10,
+      "beat": "response",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "dazed",
+      "continuity_from_prev": true,
+      "entry_continuity": "Pankwa reclines on his left elbow at ground level, right hand cupping his cheek. Obadoba bends forward on the right.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "propped on left elbow",
+          "emotion": "mischievous",
+          "left_hand": "braced on straw",
+          "right_hand": "moves from cheek to raised index",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "leaning over him",
+          "emotion": "puzzled",
+          "left_hand": "on knee",
+          "right_hand": "on hip",
+          "held_props": []
+        }
+      },
+      "speaker": "pankwa",
+      "dialogue": "हाय दइया रे! लग गई रे!",
+      "delivery_style": "emotional",
+      "vocal_direction": "Exaggerated comic wail with a squeaky upward curl, stopping cleanly as the idea arrives.",
+      "emphasis_words": [
+        "दइया"
+      ],
+      "tts_text": "हाय दइया रे! लग गई रे!",
+      "visual_prompt": "Still down on his left elbow, Pankwa cups his cheek and winces through the last syllable. His eyes light up only when the wail ends. He lifts his right hand, snaps his fingers exactly once with one dry click and lets a tiny knowing smile grow. Obadoba leans in.",
+      "exit_state": "Pankwa stays down with a small smile and the right index finger raised. Obadoba leans in.",
+      "bgm_mood": "emotional_drop",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "trigger": "realization",
+          "target_character": "pankwa",
+          "intensity": 0.07
+        }
+      ],
+      "post_speech_action": true,
+      "action_seconds": 1.35,
+      "event_times": {
+        "realization": 3.55
+      },
+      "reaction_cues": [
+        {
+          "character": "obadoba",
+          "speaker": "pankwa",
+          "trigger_phrase": "लग गई",
+          "delay_sec": 0.12,
+          "intensity": 0.7,
+          "reaction": "He props a palm on his knee and peers down, still huffy."
+        }
+      ],
+      "reaction_action": "Let the idea change Pankwa's expression. Finish with his index finger raised and the small smile intact.",
+      "duration_sec": 5
+    },
+    {
+      "scene_id": 11,
+      "beat": "reveal",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "low_angle_hero",
+      "emotion": "mischievous",
+      "entry_continuity": "Pankwa stays down with a small smile and the right index finger raised. Obadoba leans in.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "propped on left elbow",
+          "emotion": "mischievous",
+          "left_hand": "braced on straw",
+          "right_hand": "points down lane",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "stiffening mid bend",
+          "emotion": "alarmed",
+          "left_hand": "stuck on knee",
+          "right_hand": "drops from hip",
+          "held_props": []
+        }
+      },
+      "speaker": "pankwa",
+      "dialogue": "ए ओबाडोबा! ई दूध हम खास रोमनभाऊ के लिए लाए थे!",
+      "delivery_style": "reveal",
+      "vocal_direction": "A low mischievous reveal. Pause briefly after the name and let a smile creep into the voice.",
+      "emphasis_words": [
+        "खास",
+        "रोमनभाऊ"
+      ],
+      "tts_text": "ए ओबाडोबा! ई दूध हम खास रोमनभाऊ के लिए लाए थे!",
+      "reaction_cues": [
+        {
+          "character": "obadoba",
+          "speaker": "pankwa",
+          "trigger_phrase": "रोमनभाऊ",
+          "reaction": "His confident brow collapses, both knees quiver and he gulps.",
+          "delay_sec": 0.12,
+          "intensity": 0.97,
+          "occurrence": 1
+        }
+      ],
+      "visual_prompt": "From ground level, Pankwa lets his small smile grow as he points from the can toward the far end of the lane. He remains propped on his elbow. Only on hearing the name does Obadoba shrink, his chin sinking between his shoulders.",
+      "exit_state": "Pankwa stays down looking pleased. Obadoba bends forward with wide eyes and shaking knees.",
+      "bgm_mood": "tense",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "obadoba",
+          "trigger": "dialogue_phrase",
+          "phrase": "रोमनभाऊ",
+          "turn": 1,
+          "delay_sec": 0.13,
+          "intensity": 0.07,
+          "occurrence": 1
+        }
+      ],
+      "bgm_freeze_drop": {
+        "trigger": "dialogue_phrase",
+        "turn": 1,
+        "phrase": "रोमनभाऊ",
+        "duration_sec": 0.95,
+        "occurrence": 1
+      },
+      "speed_multiplier": 1.07,
+      "duration_sec": 7
+    },
+    {
+      "scene_id": 12,
+      "beat": "response",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "flustered",
+      "continuity_from_prev": true,
+      "entry_continuity": "Pankwa stays down looking pleased. Obadoba bends forward with wide eyes and shaking knees.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "obadoba",
+          "posture": "starting to sit up",
+          "emotion": "pleased",
+          "left_hand": "braced on straw",
+          "right_hand": "points then rests on knee",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "pankwa",
+          "posture": "bending apologetically",
+          "emotion": "anxious",
+          "left_hand": "joined to right",
+          "right_hand": "wipes upper lip then meets left palm",
+          "held_props": []
+        }
+      },
+      "reaction_cues": [
+        {
+          "character": "obadoba",
+          "speaker": "pankwa",
+          "trigger_phrase": "पी लिए",
+          "delay_sec": 0.12,
+          "intensity": 0.8,
+          "reaction": "His hand darts under his nose to wipe away imaginary evidence."
+        },
+        {
+          "character": "pankwa",
+          "speaker": "obadoba",
+          "trigger_phrase": "भाई",
+          "reaction": "Pankwa raises one eyebrow at the sudden politeness.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        }
+      ],
+      "visual_prompt": "Pankwa points at the striped can, then at Obadoba. The big fellow sneaks a glance at the milk and wipes his upper lip in alarm. He joins both palms and dips into a comically deep apology. Pankwa plants a heel, pushes himself up to sitting and watches with a knowing half smile.",
+      "exit_state": "Pankwa sits up with one foot planted to rise. Obadoba bends over him with palms together.",
+      "bgm_mood": "normal",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "pankwa",
+          "trigger": "dialogue_phrase",
+          "phrase": "भाई",
+          "turn": 2,
+          "delay_sec": 0.14,
+          "intensity": 0.06
+        }
+      ],
+      "dialogue_turns": [
+        {
+          "speaker": "pankwa",
+          "dialogue": "अब उका पता चलेगा कि दूध तुम पी लिए, तो रोमनभाऊ तुहार क्लास ले लेगा!",
+          "vocal_direction": "Triumphant, brisk teasing warning. Savour the last two words.",
+          "delivery_style": "argument",
+          "emphasis_words": [
+            "क्लास"
+          ]
+        },
+        {
+          "speaker": "obadoba",
+          "dialogue": "का बात कर रहे पंकवा भाई! पहले काहे नहीं बताया?",
+          "vocal_direction": "Abrupt switch to squeaky earnest politeness, fast and apologetic, almost begging.",
+          "delivery_style": "argument",
+          "emphasis_words": [
+            "भाई",
+            "पहले"
+          ],
+          "pause_before_sec": 0.35
+        }
+      ],
+      "duration_sec": 12
+    },
+    {
+      "scene_id": 13,
+      "beat": "reaction",
+      "action_type": "reaction",
+      "cast": [
+        "solocholo"
+      ],
+      "screen_positions": {
+        "solocholo": "CENTER"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "tight_closeup_reaction",
+      "emotion": "mischievous",
+      "entry_continuity": "Around the same banyan, Solocholo has just overheard the exchange from cover.",
+      "props": [],
+      "character_state": {
+        "solocholo": {
+          "gaze_target": "ahead",
+          "posture": "peeking around banyan trunk",
+          "emotion": "eager",
+          "left_hand": "on bark",
+          "right_hand": "finishes snap by ear",
+          "held_props": []
+        }
+      },
+      "visual_prompt": "Solocholo peeks from behind the banyan, one ear turned toward the commotion. His eyebrows shoot up with an idea. He mirrors the earlier idea gesture, snapping his right fingers exactly once with a single crisp click. His eyes dart right and his shoulders tip into his first stride. His grin gives way to urgency.",
+      "exit_state": "Solocholo pushes off to the right, his grin gone and eyebrows lifted with urgency.",
+      "bgm_mood": "normal",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "trigger": "realization",
+          "target_character": "solocholo",
+          "intensity": 0.11
+        }
+      ],
+      "action_seconds": 3,
+      "event_times": {
+        "realization": 1.35
+      },
+      "duration_sec": 3
+    },
+    {
+      "scene_id": 14,
+      "beat": "chase",
+      "action_type": "running_dialogue",
+      "cast": [
+        "solocholo"
+      ],
+      "screen_positions": {
+        "solocholo": "CENTER"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "diagonal_tracking",
+      "emotion": "urgent",
+      "entry_continuity": "Solocholo pushes off to the right, his grin gone and eyebrows lifted with urgency.",
+      "props": [],
+      "character_state": {
+        "solocholo": {
+          "gaze_target": "ahead",
+          "posture": "leaning into a fast stride",
+          "emotion": "urgent",
+          "left_hand": "pumps forward",
+          "right_hand": "drives back",
+          "held_props": [],
+          "movement": "running"
+        }
+      },
+      "speaker": "solocholo",
+      "dialogue": "रोमनभाऊ, सुनो रे! अरे ओ रोमनभाऊ!",
+      "delivery_style": "breathless",
+      "vocal_direction": "Urgent double call, gasping lightly between bursts, with the second call pitched higher.",
+      "emphasis_words": [
+        "सुनो"
+      ],
+      "tts_text": "रोमनभाऊ, सुनो रे! अरे ओ रोमनभाऊ!",
+      "visual_prompt": "Solocholo launches rightward from the tree and races along the sunny lane. He lifts his chin to send the second call farther, keeps his lips fully visible, and drives his elbows with each footfall. The shade slides behind his shoulders.",
+      "exit_state": "Solocholo is still striding to the right and running out of breath.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "runner": "solocholo",
+      "travel_direction": "left_to_right",
+      "speed_multiplier": 1.09,
+      "duration_sec": 5
+    },
+    {
+      "scene_id": 15,
+      "beat": "setup",
+      "action_type": "dialogue",
+      "cast": [
+        "solocholo",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "solocholo": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "hungry",
+      "entry_continuity": "At the right end of the same lane Romanbhau is already seated. Solocholo is approaching from deep left.",
+      "props": [
+        "wooden_bench"
+      ],
+      "prop_state": {
+        "wooden_bench": {
+          "owner": null,
+          "position": "right verge under the branches",
+          "orientation": "lengthwise along lane",
+          "condition": "dry wood",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "solocholo": {
+          "gaze_target": "romanbhau",
+          "posture": "bent over catching breath",
+          "emotion": "winded",
+          "left_hand": "on left knee",
+          "right_hand": "on right knee",
+          "held_props": [],
+          "movement": "braking and bending at the knees"
+        },
+        "romanbhau": {
+          "gaze_target": "solocholo",
+          "posture": "seated, turning left",
+          "emotion": "curious",
+          "left_hand": "rubs belly, then rests on it",
+          "right_hand": "on bench",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "solocholo": "Decelerate from the left and bend at the knees.",
+        "romanbhau": "Turn from the belly to the arriving messenger."
+      },
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "dialogue": "पेटवा में बाजे ढोल, दूधवा कहाँ बा?",
+          "delivery_style": "natural",
+          "vocal_direction": "Expressive, dramatic comic bass. Sing this original Bhojpuri hunger couplet a cappella, bouncing on the drum and falling wistfully on the question.",
+          "emphasis_words": [
+            "ढोल"
+          ]
+        },
+        {
+          "speaker": "solocholo",
+          "dialogue": "रोमनभाऊ, सुनो रे!",
+          "delivery_style": "breathless",
+          "vocal_direction": "Urgent wheezy call between gulps of air, audibly winded after sprinting.",
+          "emphasis_words": [
+            "सुनो"
+          ],
+          "pause_before_sec": 0.25
+        }
+      ],
+      "reaction_cues": [
+        {
+          "character": "romanbhau",
+          "speaker": "solocholo",
+          "trigger_phrase": "सुनो",
+          "reaction": "He opens one eye and stops circling his stomach.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        }
+      ],
+      "visual_prompt": "Romanbhau sits on the right rubbing his hungry belly in a circle, eyes half shut, rocking to his little tune. Solocholo approaches from deep left and reaches the bench as the last note ends. He doubles over for breath. Romanbhau keeps rubbing until the call, then turns left.",
+      "exit_state": "Romanbhau remains seated, hand still on belly. Solocholo braces both hands on his knees at the left.",
+      "bgm_mood": "normal",
+      "camera_fx": "none",
+      "speed_multiplier": 1.06,
+      "duration_sec": 7,
+      "reaction_action": "Romanbhau raises a questioning eyebrow at the breathless messenger."
+    },
+    {
+      "scene_id": 16,
+      "beat": "response",
+      "action_type": "dialogue",
+      "cast": [
+        "solocholo",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "solocholo": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "curious",
+      "continuity_from_prev": true,
+      "entry_continuity": "Romanbhau remains seated, hand still on belly. Solocholo braces both hands on his knees at the left.",
+      "props": [
+        "wooden_bench"
+      ],
+      "prop_state": {
+        "wooden_bench": {
+          "owner": null,
+          "position": "right verge under the branches",
+          "orientation": "lengthwise along lane",
+          "condition": "dry wood",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "solocholo": {
+          "gaze_target": "romanbhau",
+          "posture": "bent over catching breath",
+          "emotion": "winded",
+          "left_hand": "on left knee",
+          "right_hand": "points back along lane",
+          "held_props": [],
+          "movement": "leaning forward"
+        },
+        "romanbhau": {
+          "gaze_target": "solocholo",
+          "posture": "leaning forward from seat",
+          "emotion": "hopeful",
+          "left_hand": "on belly",
+          "right_hand": "on bench",
+          "held_props": []
+        }
+      },
+      "reaction_cues": [
+        {
+          "character": "solocholo",
+          "speaker": "romanbhau",
+          "trigger_phrase": "काहे",
+          "reaction": "His shoulders rise on one deep inhale.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        },
+        {
+          "character": "romanbhau",
+          "speaker": "solocholo",
+          "trigger_phrase": "आपके लिए दूध",
+          "delay_sec": 0.12,
+          "intensity": 0.86,
+          "reaction": "His eyes sparkle and he pats his empty belly in anticipation."
+        }
+      ],
+      "visual_prompt": "Romanbhau leans forward to hear better. Solocholo draws a quick breath and points back along the lane with one hand still on his knee. Romanbhau brightens at the prospect of fresh milk, shifting his weight toward the pointing hand.",
+      "exit_state": "Solocholo points down the lane while catching his breath. Romanbhau leans forward hopefully, left palm on his belly.",
+      "bgm_mood": "normal",
+      "camera_fx": "none",
+      "dialogue_turns": [
+        {
+          "speaker": "romanbhau",
+          "dialogue": "का हुआ सोलोचोलो? इतना काहे चिल्ला रहा?",
+          "delivery_style": "natural",
+          "vocal_direction": "Deep, mildly startled village drawl, curious at first and briskly puzzled at the end.",
+          "emphasis_words": [
+            "काहे"
+          ]
+        },
+        {
+          "speaker": "solocholo",
+          "dialogue": "रोमनभाऊ, उधर वो पंकवा आपके लिए दूध लेके आ रहा था",
+          "delivery_style": "breathless",
+          "vocal_direction": "Urgent excited news, just enough breath to explain where the milk was headed.",
+          "emphasis_words": [
+            "आपके",
+            "दूध"
+          ],
+          "pause_before_sec": 0.28
+        }
+      ],
+      "duration_sec": 11
+    },
+    {
+      "scene_id": 17,
+      "beat": "escalation",
+      "action_type": "dialogue",
+      "cast": [
+        "solocholo",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "solocholo": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "urgent",
+      "continuity_from_prev": true,
+      "entry_continuity": "Solocholo points down the lane while catching his breath. Romanbhau leans forward hopefully, left palm on his belly.",
+      "props": [
+        "wooden_bench"
+      ],
+      "prop_state": {
+        "wooden_bench": {
+          "owner": null,
+          "position": "right verge under the branches",
+          "orientation": "lengthwise along lane",
+          "condition": "dry wood",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "solocholo": {
+          "gaze_target": "romanbhau",
+          "posture": "still leaning forward",
+          "emotion": "insistent",
+          "left_hand": "on knee",
+          "right_hand": "gestures down lane",
+          "held_props": [],
+          "movement": "straightening to mime the interception"
+        },
+        "romanbhau": {
+          "gaze_target": "solocholo",
+          "posture": "seated on bench edge",
+          "emotion": "indignant",
+          "left_hand": "on thigh",
+          "right_hand": "presses seat",
+          "held_props": []
+        }
+      },
+      "speaker": "solocholo",
+      "dialogue": "और बीच में ओबाडोबा ने उसे रोक लिया और आपका सारा दूध पी लिया वो!",
+      "delivery_style": "breathless",
+      "vocal_direction": "Urgent breathless village gossip. Take a tiny breath before exaggerating the quantity with absolute conviction.",
+      "emphasis_words": [
+        "सारा"
+      ],
+      "tts_text": "और बीच में ओबाडोबा ने उसे रोक लिया और आपका सारा दूध पी लिया वो!",
+      "reaction_cues": [
+        {
+          "character": "romanbhau",
+          "speaker": "solocholo",
+          "trigger_phrase": "रोक लिया",
+          "delay_sec": 0.12,
+          "intensity": 0.8,
+          "reaction": "His hopeful smile fades. He takes his hand off his belly and leans closer."
+        },
+        {
+          "character": "romanbhau",
+          "speaker": "solocholo",
+          "trigger_phrase": "सारा",
+          "reaction": "His eyes bulge in disbelief and his jaw sets.",
+          "delay_sec": 0.12,
+          "intensity": 0.95
+        }
+      ],
+      "visual_prompt": "Solocholo turns his pointing hand into a stop sign and spreads his fingers wide to exaggerate the quantity. Romanbhau follows his hand with mounting suspicion. Only on hearing how much, he plants his feet, sets his jaw and slides to the edge of the bench.",
+      "exit_state": "Romanbhau is poised on the seat edge, both feet planted. Solocholo points back to the left.",
+      "bgm_mood": "tense",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "romanbhau",
+          "trigger": "dialogue_phrase",
+          "phrase": "सारा",
+          "turn": 1,
+          "delay_sec": 0.13,
+          "intensity": 0.07
+        }
+      ],
+      "bgm_freeze_drop": {
+        "trigger": "dialogue_phrase",
+        "turn": 1,
+        "phrase": "सारा",
+        "duration_sec": 0.8
+      },
+      "duration_sec": 9
+    },
+    {
+      "scene_id": 18,
+      "beat": "response",
+      "action_type": "dialogue",
+      "cast": [
+        "solocholo",
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "solocholo": "LEFT",
+        "romanbhau": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "low_angle_hero",
+      "emotion": "angry",
+      "continuity_from_prev": true,
+      "entry_continuity": "Romanbhau is poised on the seat edge, both feet planted. Solocholo points back to the left.",
+      "props": [
+        "wooden_bench"
+      ],
+      "prop_state": {
+        "wooden_bench": {
+          "owner": null,
+          "position": "right verge under the branches",
+          "orientation": "lengthwise along lane",
+          "condition": "dry wood",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "solocholo": {
+          "gaze_target": "romanbhau",
+          "posture": "leaning aside",
+          "emotion": "startled",
+          "left_hand": "drawn back",
+          "right_hand": "drawn back",
+          "held_props": [],
+          "movement": "stepping back"
+        },
+        "romanbhau": {
+          "gaze_target": "ahead",
+          "posture": "rising and driving left",
+          "emotion": "angry",
+          "left_hand": "clenched",
+          "right_hand": "pushes off seat",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "romanbhau": "Push off the seat, stand and turn toward the lane."
+      },
+      "speaker": "romanbhau",
+      "dialogue": "ओबाडोबा, आज तुझे नहीं छोड़ूँगा!",
+      "delivery_style": "argument",
+      "vocal_direction": "Booming comic outrage. Start low on the name and build to a bass roar with a clean ending.",
+      "emphasis_words": [
+        "आज"
+      ],
+      "tts_text": "ओबाडोबा, आज तुझे नहीं छोड़ूँगा!",
+      "reaction_cues": [
+        {
+          "character": "solocholo",
+          "speaker": "romanbhau",
+          "trigger_phrase": "आज",
+          "reaction": "He pulls back his elbows and steps out of the way.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        }
+      ],
+      "visual_prompt": "Romanbhau springs up from the bench to his full height. Solocholo straightens in surprise and makes room by stepping back into the verge. Romanbhau pivots toward the left with a deep scowl, planting a foot for takeoff.",
+      "exit_state": "Romanbhau has cleared the bench, body pitched left for his first stride. Solocholo stays behind.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "reaction_action": "Romanbhau leans hard into the first step, eyes fixed down the path.",
+      "reaction_hold_sec": 0.55,
+      "duration_sec": 4
+    },
+    {
+      "scene_id": 19,
+      "beat": "chase",
+      "action_type": "running_dialogue",
+      "cast": [
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "romanbhau": "CENTER"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "diagonal_tracking",
+      "emotion": "determined",
+      "entry_continuity": "Already mid-stride going back left from the bench, Romanbhau gathers speed.",
+      "props": [],
+      "character_state": {
+        "romanbhau": {
+          "gaze_target": "ahead",
+          "posture": "running hard to the left",
+          "emotion": "angry urgency",
+          "left_hand": "pumps forward",
+          "right_hand": "beckons down the lane",
+          "held_props": [],
+          "movement": "running"
+        }
+      },
+      "speaker": "romanbhau",
+      "dialogue": "भाइयो, सब्सक्राइब लाइक कर दो!",
+      "delivery_style": "breathless",
+      "vocal_direction": "Breathless rallying call down the lane. Give each request its own sharp accent.",
+      "emphasis_words": [
+        "सब्सक्राइब",
+        "लाइक"
+      ],
+      "tts_text": "भाइयो, सब्सक्राइब लाइक कर दो!",
+      "visual_prompt": "Romanbhau bounds back left along the same route, brows knitted. He makes a quick rallying gesture down the lane, still looking toward the tree, and pumps his fist as the rhythm of his footfalls builds. Keep his face turned three quarters toward the path.",
+      "exit_state": "Romanbhau is mid stride going left, just drawing breath.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "runner": "romanbhau",
+      "travel_direction": "right_to_left",
+      "duration_sec": 5
+    },
+    {
+      "scene_id": 20,
+      "beat": "reaction",
+      "action_type": "reaction",
+      "cast": [
+        "pankwa",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "startled",
+      "entry_continuity": "By the tree, Pankwa is sitting with one heel planted. Obadoba is still stooped with palms joined.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "posture": "now standing beside the cycle",
+          "gaze_target": "ahead",
+          "left_hand": "brushes sleeve",
+          "right_hand": "free",
+          "emotion": "alert",
+          "held_props": []
+        },
+        "obadoba": {
+          "posture": "upright with bent knees",
+          "gaze_target": "ahead",
+          "left_hand": "joined",
+          "right_hand": "joined",
+          "emotion": "worried",
+          "held_props": []
+        }
+      },
+      "visual_prompt": "With quick footfalls growing louder, Pankwa pushes up off his palm to stand beside the bicycle, brushing straw from his sleeve. Obadoba straightens from the apology. Both turn sharply to the right. Obadoba glances at the can, then joins his palms again in a panic.",
+      "exit_state": "On the left Pankwa stands brushing off straw. Obadoba shakes on the right, palms joined. Both look along the lane.",
+      "bgm_mood": "tense",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "obadoba",
+          "trigger": "realization",
+          "intensity": 0.06
+        }
+      ],
+      "action_seconds": 3,
+      "duration_sec": 3,
+      "state_transitions": {
+        "pankwa": "Push up from the ground, releasing the straw.",
+        "obadoba": "Unfold from the bow and turn toward the footfalls."
+      },
+      "event_times": {
+        "realization": 1.55
+      }
+    },
+    {
+      "scene_id": 21,
+      "beat": "chase",
+      "action_type": "running_dialogue",
+      "cast": [
+        "romanbhau"
+      ],
+      "screen_positions": {
+        "romanbhau": "CENTER"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "diagonal_tracking",
+      "emotion": "determined",
+      "entry_continuity": "Romanbhau is mid stride going left, just drawing breath.",
+      "props": [],
+      "character_state": {
+        "romanbhau": {
+          "gaze_target": "ahead",
+          "posture": "running hard to the left",
+          "emotion": "angry urgency",
+          "left_hand": "pumping forward",
+          "right_hand": "driving backwards",
+          "held_props": [],
+          "movement": "running"
+        }
+      },
+      "speaker": "romanbhau",
+      "dialogue": "ताकि मैं ओबाडोबा से अपने दूध का बदला ले सकूँ!",
+      "delivery_style": "breathless",
+      "vocal_direction": "Pick up the urgent breathless appeal in the same deep register, with a big indignant finish.",
+      "emphasis_words": [
+        "दूध",
+        "बदला"
+      ],
+      "tts_text": "ताकि मैं ओबाडोबा से अपने दूध का बदला ले सकूँ!",
+      "visual_prompt": "Romanbhau gains speed heading left toward the tree. He punctuates the second half of his rallying call with two wide arm swings, eyes fixed on the banyan ahead. His feet kick up small alternating puffs of dust.",
+      "exit_state": "Romanbhau races left toward the banyan, eyes fixed ahead, both arms driving.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "runner": "romanbhau",
+      "travel_direction": "right_to_left",
+      "duration_sec": 7
+    },
+    {
+      "scene_id": 22,
+      "beat": "escalation",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "romanbhau": "CENTER",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "angry",
+      "entry_continuity": "Back by the tree, Pankwa is up on the left and Obadoba stands on the right. Romanbhau arrives from the depth between them.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "romanbhau",
+          "posture": "standing beside the parked cycle",
+          "emotion": "hopeful",
+          "left_hand": "brushes sleeve",
+          "right_hand": "at chest",
+          "held_props": []
+        },
+        "romanbhau": {
+          "gaze_target": "obadoba",
+          "posture": "braking in the middle",
+          "emotion": "indignant",
+          "left_hand": "open",
+          "right_hand": "raises finger toward the right",
+          "held_props": [],
+          "movement": "braking to a stop"
+        },
+        "obadoba": {
+          "gaze_target": "romanbhau",
+          "posture": "standing with shaking knees",
+          "emotion": "alarmed",
+          "left_hand": "clasps right",
+          "right_hand": "clasps left",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "pankwa": "Turn toward the arrival, with one hand still brushing straw away.",
+        "romanbhau": "Brake in the space between the two men and pivot to the right.",
+        "obadoba": "Shrink back on the right as the figure arrives."
+      },
+      "speaker": "romanbhau",
+      "dialogue": "ओए ओबाडोबा, तू हमरा दूध पी लिया, ससुर के नाती!",
+      "delivery_style": "argument",
+      "vocal_direction": "A booming accusation, indignant bass rising on the stolen milk and curling down into comic exasperation.",
+      "emphasis_words": [
+        "दूध"
+      ],
+      "tts_text": "ओए ओबाडोबा, तू हमरा दूध पी लिया, ससुर के नाती!",
+      "reaction_cues": [
+        {
+          "character": "obadoba",
+          "speaker": "romanbhau",
+          "trigger_phrase": "दूध",
+          "reaction": "His shoulders jerk and the wobble travels from his knees to his cheeks.",
+          "delay_sec": 0.12,
+          "intensity": 0.93
+        }
+      ],
+      "visual_prompt": "Pankwa and Obadoba are standing on either side of the same strip of straw. Romanbhau races in from the right rear, brakes between them and swings round to face Obadoba. Obadoba stiffens, knees jittering as his clasped hands rattle. Pankwa straightens eagerly.",
+      "exit_state": "Romanbhau stands between the pair with one finger raised toward shaking Obadoba on the right. Pankwa waits on the left.",
+      "bgm_mood": "tense",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "obadoba",
+          "trigger": "dialogue_phrase",
+          "phrase": "दूध",
+          "turn": 1,
+          "delay_sec": 0.13,
+          "intensity": 0.07
+        }
+      ],
+      "duration_sec": 6
+    },
+    {
+      "scene_id": 23,
+      "beat": "reveal",
+      "action_type": "dialogue",
+      "cast": [
+        "pankwa",
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "pankwa": "LEFT",
+        "romanbhau": "CENTER",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_b",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "insistent",
+      "entry_continuity": "Romanbhau stands between the pair with one finger raised toward shaking Obadoba on the right. Pankwa waits on the left.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "pankwa": {
+          "gaze_target": "romanbhau",
+          "posture": "edging left",
+          "emotion": "vindicated",
+          "left_hand": "open",
+          "right_hand": "points, then lowers",
+          "held_props": []
+        },
+        "romanbhau": {
+          "gaze_target": "obadoba",
+          "posture": "feet set in the middle",
+          "emotion": "outraged",
+          "left_hand": "open",
+          "right_hand": "lowers finger",
+          "held_props": []
+        },
+        "obadoba": {
+          "gaze_target": "romanbhau",
+          "posture": "quaking in place",
+          "emotion": "panicked",
+          "left_hand": "against chest",
+          "right_hand": "against chest",
+          "held_props": []
+        }
+      },
+      "speaker": "pankwa",
+      "dialogue": "हाँ रोमनभाऊ, हम आपके लिए दूध लेके आ ही रहे थे, उतने में ई ओबाडोबा आपका दूध हमसे छीन के पी लिया!",
+      "delivery_style": "argument",
+      "vocal_direction": "Fast earnest confirmation with a cheeky little stress on the snatching. Finish clearly before moving away.",
+      "emphasis_words": [
+        "छीन"
+      ],
+      "tts_text": "हाँ रोमनभाऊ, हम आपके लिए दूध लेके आ ही रहे थे, उतने में ई ओबाडोबा आपका दूध हमसे छीन के पी लिया!",
+      "reaction_cues": [
+        {
+          "character": "obadoba",
+          "speaker": "pankwa",
+          "trigger_phrase": "छीन",
+          "reaction": "He flattens both palms to his chest in a silent plea.",
+          "delay_sec": 0.12,
+          "intensity": 0.95
+        },
+        {
+          "character": "romanbhau",
+          "speaker": "pankwa",
+          "trigger_phrase": "पी",
+          "reaction": "His eyes narrow and he plants his feet.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        }
+      ],
+      "visual_prompt": "Pankwa nods eagerly at Romanbhau, points first at the open can and then at Obadoba, miming a snatch with empty fingers. Obadoba trembles faster, lips sealed. Romanbhau follows the pointing finger. Pankwa lowers his arm near the cycle.",
+      "exit_state": "Pankwa clears the far left. Romanbhau faces quivering Obadoba with both hands free. The can stays upright.",
+      "bgm_mood": "tense",
+      "camera_fx": "none",
+      "reaction_action": "Pankwa steps clear on the left, out of the tighter framing that follows.",
+      "bgm_freeze_drop": {
+        "trigger": "dialogue_phrase",
+        "turn": 1,
+        "phrase": "छीन",
+        "duration_sec": 0.8
+      },
+      "reaction_hold_sec": 0.9,
+      "duration_sec": 11
+    },
+    {
+      "scene_id": 24,
+      "beat": "slapstick",
+      "action_type": "slapstick",
+      "cast": [
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "establishing_wide",
+      "emotion": "startled",
+      "entry_continuity": "The action stays on the same axis. Romanbhau at left faces Obadoba at right, hands free. Keep the other side of the lane out of frame.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": null,
+          "position": "on firm dirt between the wheel and straw",
+          "orientation": "upright",
+          "condition": "open and nearly full",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "romanbhau": {
+          "gaze_target": "obadoba",
+          "posture": "bent over the landing",
+          "emotion": "stern",
+          "left_hand": "free",
+          "right_hand": "free",
+          "held_props": [],
+          "movement": "bending low"
+        },
+        "obadoba": {
+          "gaze_target": "romanbhau",
+          "posture": "reclined at ground level",
+          "emotion": "dazed",
+          "left_hand": "cups cheek",
+          "right_hand": "braced on straw",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "romanbhau": "Step into the left side of the reframed pair, bend at the knees, lift and guide the landing.",
+        "obadoba": "Follow the lift into one soft ground level bounce and stay down."
+      },
+      "visual_prompt": "Romanbhau mirrors the earlier routine from the left. One theatrical cheek swat with a single crisp CHATAAK at 0.65 seconds sends a ripple through Obadoba's cheeks and one spinning recoil. Romanbhau supports him in both arms for a brief sideways show lift and a fast cushioned flop onto the right end of the straw. At 2.95 seconds one soft thump, one tiny straw puff. Keep the wheel and open can safely behind the action. Hold the full bodies and landing in view.",
+      "exit_state": "Obadoba is down on his right elbow, left hand on cheek. Romanbhau bends over him on the left, hands open near the can.",
+      "bgm_mood": "normal",
+      "camera_fx": [
+        {
+          "type": "impact_shake",
+          "trigger": "action_peak",
+          "intensity": 0.045
+        }
+      ],
+      "actor": "romanbhau",
+      "action_seconds": 4,
+      "speed_multiplier": 1.15,
+      "event_times": {
+        "action_peak": 2.95,
+        "reaction_start": 0.65
+      },
+      "duration_sec": 4,
+      "bgm_freeze_drop": {
+        "trigger": "reaction_start",
+        "duration_sec": 0.65
+      }
+    },
+    {
+      "scene_id": 25,
+      "beat": "reaction",
+      "action_type": "reaction",
+      "cast": [
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "satisfied",
+      "continuity_from_prev": true,
+      "entry_continuity": "Obadoba is down on his right elbow, left hand on cheek. Romanbhau bends over him on the left, hands open near the can.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": "romanbhau",
+          "position": "below chin in both hands",
+          "orientation": "tilting back to upright",
+          "condition": "open with milk left",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "romanbhau": {
+          "gaze_target": "milk_can",
+          "posture": "crouching beside the straw",
+          "emotion": "satisfied",
+          "left_hand": "supports base",
+          "right_hand": "holds bail",
+          "held_props": [
+            "milk_can"
+          ],
+          "movement": "lifting and lowering the can"
+        },
+        "obadoba": {
+          "gaze_target": "romanbhau",
+          "posture": "reclined on right elbow",
+          "emotion": "woeful",
+          "left_hand": "cups cheek",
+          "right_hand": "braced on straw",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "milk_can": "Romanbhau alone lifts it from the dirt by the bail and tips the rim.",
+        "romanbhau": "Bend toward the wheel and steady the can with both hands."
+      },
+      "visual_prompt": "Romanbhau reaches behind the straw, lifts the very same can by its wire bail, supports the base with his other palm and takes a satisfied drink. Obadoba watches from his right elbow, eyes widening at the remaining milk. Romanbhau lowers the rim below his chin.",
+      "exit_state": "Romanbhau has just taken his drink, the can still tilting back to upright below his chin. Obadoba stares up from his right elbow.",
+      "bgm_mood": "normal",
+      "camera_fx": "none",
+      "action_seconds": 3,
+      "prop_focus": true,
+      "duration_sec": 3
+    },
+    {
+      "scene_id": 26,
+      "beat": "loop_exit",
+      "action_type": "dialogue",
+      "cast": [
+        "romanbhau",
+        "obadoba"
+      ],
+      "screen_positions": {
+        "romanbhau": "LEFT",
+        "obadoba": "RIGHT"
+      },
+      "background": "village_bg4.png",
+      "background_crop_mode": "crop_a",
+      "allow_fourth_wall": false,
+      "shot_type": "medium_two_shot",
+      "emotion": "woeful",
+      "continuity_from_prev": true,
+      "entry_continuity": "Romanbhau has just taken his drink, the can still tilting back to upright below his chin. Obadoba stares up from his right elbow.",
+      "props": [
+        "roadster",
+        "milk_can",
+        "straw_pad"
+      ],
+      "prop_state": {
+        "roadster": {
+          "owner": null,
+          "position": "left rear beside the banyan",
+          "orientation": "front wheel right",
+          "condition": "parked on twin stand",
+          "visible": true
+        },
+        "milk_can": {
+          "owner": "romanbhau",
+          "position": "at chest level in both hands",
+          "orientation": "upright",
+          "condition": "open with some milk remaining",
+          "visible": true
+        },
+        "straw_pad": {
+          "owner": null,
+          "position": "on the ground ahead of the parked cycle",
+          "orientation": "flat",
+          "condition": "fluffy",
+          "visible": true
+        }
+      },
+      "character_state": {
+        "romanbhau": {
+          "gaze_target": "obadoba",
+          "posture": "crouched with can below chin",
+          "emotion": "content",
+          "left_hand": "under base",
+          "right_hand": "on bail",
+          "held_props": [
+            "milk_can"
+          ],
+          "movement": "cradling the can"
+        },
+        "obadoba": {
+          "gaze_target": "away",
+          "posture": "still reclined on straw",
+          "emotion": "pleading",
+          "left_hand": "reaches out down lane",
+          "right_hand": "braced on straw",
+          "held_props": []
+        }
+      },
+      "state_transitions": {
+        "milk_can": "Settle it upright against the chest without changing hands."
+      },
+      "speaker": "obadoba",
+      "dialogue": "हाय दइया, लग गई रे! ई दूध पीना हमका महँगा पड़ गया रे! तुम लोग सब्सक्राइब करो रे, हमका जल्दी रिकवर होना है!",
+      "delivery_style": "emotional",
+      "vocal_direction": "An exaggerated comic wail matching the earlier cry, a rueful dip on the cost of milk, then a breathless appeal down the lane. Land the recovery joke clearly.",
+      "emphasis_words": [
+        "महँगा",
+        "रिकवर"
+      ],
+      "tts_text": "हाय दइया, लग गई रे! ई दूध पीना हमका महँगा पड़ गया रे! तुम लोग सब्सक्राइब करो रे, हमका जल्दी रिकवर होना है!",
+      "reaction_cues": [
+        {
+          "character": "romanbhau",
+          "speaker": "obadoba",
+          "trigger_phrase": "महँगा",
+          "reaction": "He tips his head, raising one amused eyebrow over the milk can.",
+          "delay_sec": 0.12,
+          "intensity": 0.85
+        },
+        {
+          "character": "romanbhau",
+          "speaker": "obadoba",
+          "trigger_phrase": "रिकवर",
+          "delay_sec": 0.12,
+          "intensity": 0.72,
+          "reaction": "He hugs the can a little closer and leans away with a satisfied squint."
+        }
+      ],
+      "reaction_hold_sec": 1.05,
+      "visual_prompt": "Romanbhau settles the can against his chest. On the ground, Obadoba copies the exact cheek rub and comic wince from the first tumble. He eyes the milk with deep regret and extends one pleading palm down the empty lane. Romanbhau cradles the can, one eyebrow raised. Obadoba shifts his weight as if to sit up.",
+      "exit_state": "Obadoba stays down on his right elbow with a comic grimace. Romanbhau, crouched left, holds the single striped can upright.",
+      "bgm_mood": "emotional_drop",
+      "camera_fx": [
+        {
+          "type": "punch_in",
+          "target_character": "obadoba",
+          "trigger": "dialogue_phrase",
+          "phrase": "महँगा",
+          "turn": 1,
+          "delay_sec": 0.13,
+          "intensity": 0.085
+        }
+      ],
+      "reaction_action": "Obadoba tries to sit up once and sags back onto his elbow with a final long blink.",
+      "bgm_freeze_drop": {
+        "trigger": "dialogue_phrase",
+        "turn": 1,
+        "phrase": "महँगा",
+        "duration_sec": 0.85
+      },
+      "speed_multiplier": 1.09,
+      "duration_sec": 13
+    }
+  ],
+  "delivery_rates": {
+    "reveal": 2.2,
+    "emotional": 2.05
+  }
+}

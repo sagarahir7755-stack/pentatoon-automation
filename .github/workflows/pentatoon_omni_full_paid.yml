@@ -7,7 +7,7 @@ on:
         description: Committed Omni manifest
         type: string
         required: true
-        default: reels/hawa_lagi_hai_bhau.json
+        default: reels/doodh_peena_mehnga_pad_gaya.json
       resolution:
         description: Native Omni resolution
         type: choice
