@@ -1,10 +1,10 @@
-name: PentaToon Flow Reel — FFmpeg Cinema Master
+name: PentaToon Flow Reel — Ultra-Pro Cinema Master
 
 on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: GitHub Release with scenes 01 through 13
+        description: Release with 13 scenes (raw-doodh-reel-01 automatically plays 12 before 11)
         type: string
         required: true
         default: raw-doodh-reel-01
@@ -35,6 +35,20 @@ jobs:
             bgm_manifest.json
             assets/logo.png
             bgm/cartoon_comedy_1.mp3
+            bgm/cartoon_comedy_2.mp3
+            bgm/cartoon_chase_1.mp3
+            assets/sfx/whoosh.mp3
+            assets/sfx/slap_pop.mp3
+            assets/sfx/boing.mp3
+            assets/sfx/bonk.mp3
+            assets/sfx/pop.mp3
+            assets/sfx/slip.mp3
+            assets/sfx/spin_whistle.mp3
+            assets/sfx/whistle_up.mp3
+            assets/sfx/whistle_down.mp3
+            assets/sfx/vine_boom.mp3
+            assets/sfx/record_scratch.mp3
+            assets/sfx/comic_stinger.mp3
           sparse-checkout-cone-mode: false
 
       - name: Validate inputs and install FFmpeg
@@ -57,9 +71,10 @@ jobs:
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --pattern 'scene_*.mp4' --dir "$RUNNER_TEMP/flow-scenes"
 
-      - name: Master and verify picture, sync and loudness offline
+      - name: Verify assets, master offline and check picture, sync and loudness
         run: |
-          python3 -u core/master_flow_reel.py --input-dir "$RUNNER_TEMP/flow-scenes" --reel-id "$REEL_ID"
+          python3 -u core/master_flow_reel.py --input-dir "$RUNNER_TEMP/flow-scenes" \
+            --release-tag "$RELEASE_TAG" --reel-id "$REEL_ID"
 
       - name: Upload verified master without artifact compression
         uses: actions/upload-artifact@v4
