@@ -1,0 +1,105 @@
+name: PentaToon Flow Reel — FFmpeg Cinema Master
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub Release with scenes 01 through 13
+        type: string
+        required: true
+        default: raw-doodh-reel-01
+      reel_id:
+        description: Output name (lowercase letters, digits and underscores)
+        type: string
+        required: true
+        default: doodh_ka_badla_01
+
+permissions:
+  contents: read
+
+jobs:
+  master:
+    if: github.repository == 'sagarahir7755-stack/pentatoon-automation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      REEL_ID: ${{ inputs.reel_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            core/master_flow_reel.py
+            logo_manifest.json
+            bgm_manifest.json
+            assets/logo.png
+            bgm/cartoon_comedy_1.mp3
+          sparse-checkout-cone-mode: false
+
+      - name: Validate inputs and install FFmpeg
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,127}$ ]]
+          git check-ref-format "refs/tags/$RELEASE_TAG"
+          [[ "$REEL_ID" =~ ^[a-z0-9_]{1,64}$ ]]
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 -m py_compile core/master_flow_reel.py
+
+      - name: Download only the released scene MP4s
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'scene_*.mp4' --dir "$RUNNER_TEMP/flow-scenes"
+
+      - name: Master and verify picture, sync and loudness offline
+        run: |
+          python3 -u core/master_flow_reel.py --input-dir "$RUNNER_TEMP/flow-scenes" --reel-id "$REEL_ID"
+
+      - name: Upload verified master without artifact compression
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-master-reel
+          path: build/flow/${{ inputs.reel_id }}.mp4
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Send three plain titles and the run URL to Telegram
+        if: success() && github.run_attempt == 1
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.request import Request, urlopen
+
+          token = os.environ["TELEGRAM_TOKEN"]
+          chat = os.environ["TELEGRAM_CHAT_ID"]
+          if not token or not chat:
+              raise SystemExit("Telegram secrets missing. The verified master remains in Actions.")
+          messages = (
+              "रोमनभाऊ का दूध पीकर फंस गया ओबाडोबा!",
+              "पंकवा की चालाकी और रोमनभाऊ का असली बदला",
+              "दूध के चक्कर में ओबाडोबा का हो गया हाल बेहाल",
+              f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+          )
+          for number, text in enumerate(messages, 1):
+              payload = {"chat_id": chat, "text": text, "link_preview_options": {"is_disabled": True}}
+              try:
+                  request = Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                    data=json.dumps(payload).encode(),
+                                    headers={"Content-Type": "application/json"})
+                  with urlopen(request, timeout=30) as response:
+                      result = json.load(response)
+                      if not result.get("ok") or not result["result"].get("message_id"):
+                          raise ValueError("Unconfirmed message")
+              except Exception:
+                  raise SystemExit(f"Telegram item {number} unconfirmed. Check chat before resending.") from None
+          PY
