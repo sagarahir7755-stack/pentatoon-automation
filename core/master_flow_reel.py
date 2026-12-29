@@ -16,6 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 FPS, HZ = 30, 48_000
 SPF = HZ // FPS
 DOODH_TAG = "raw-doodh-reel-01"
+LADDU_TAG = "raw-shahi-laddu-reel-01"
+# Source in/out (exclusive) and pitch-preserving playback rate.
+LADDU_EDITS = ((0, 9.35, 1), (0.15, 17.55, 1.06), (0.15, 17.35, 1.05),
+               (0.45, 8.95, 1), (0, 9.15, 1))
+# All creative events use local seconds on the paced shot.
+LADDU_SFX = {
+    1: ((0.05, "whoosh.mp3", -13), (5.25, "slip.mp3", -14), (7.20, "pop.mp3", -13)),
+    2: ((9.90, "vine_boom.mp3", -18),),
+    3: ((3.70, "whistle_up.mp3", -14), (13.50, "record_scratch.mp3", -13),
+        (13.50, "vine_boom.mp3", -18)),
+    4: ((4.80, "pop.mp3", -13),),
+    5: ((0.15, "slap_pop.mp3", -12), (0.85, "spin_whistle.mp3", -14),
+        (1.60, "whoosh.mp3", -13), (8.85, "comic_stinger.mp3", -13)),
+}
+LADDU_BRIDGE = round(0.18 * HZ)
+LADDU_MASTER = "loudnorm=I=-14:TP=-1.0:LRA=11"
 BRIDGE = round(0.15 * HZ)  # 7,200 samples, not rounded to a whole video frame
 SIX_CARRY = 11 * SPF
 PAD = 0.12
@@ -96,6 +112,11 @@ def ordered(directory, release_tag=None):
         number = int(match[1])
         check(number not in scenes, f"Duplicate scene {number}")
         scenes[number] = path
+    if release_tag == LADDU_TAG:
+        check(sorted(scenes) == list(range(1, 6)) and
+              all(path.name == f"scene_{n:02}.mp4" for n, path in scenes.items()),
+              "Expected exactly scene_01.mp4 through scene_05.mp4")
+        return [scenes[n] for n in sorted(scenes)]
     check(sorted(scenes) == list(range(1, 14)), "Expected exactly scenes 01 through 13")
     order = sorted(scenes)
     if release_tag == DOODH_TAG:
@@ -111,6 +132,8 @@ class Cut:
     stop: int    # exclusive
     offset: int  # first output frame
     audio_samples: int
+
+    edit: tuple | None = None  # explicit source trim for Shahi Laddu
 
     @property
     def frames(self):
@@ -146,6 +169,7 @@ def silence_edges(log, length):
 def plan(directory, release_tag=None):
     cuts = []
     offset = 0
+    elapsed = 0.0
     for path in ordered(directory, release_tag):
         n = int(path.stem.split("_")[1])
         video, audio = streams(path)
@@ -153,6 +177,17 @@ def plan(directory, release_tag=None):
         sound = float(audio["duration"])
         check(abs(sound - duration) < 0.15 and abs(float(audio["start_time"])
               - float(video["start_time"])) < 1 / FPS, f"{path.name}: source A/V mismatch")
+        if release_tag == LADDU_TAG:
+            edit = LADDU_EDITS[n-1]
+            begin, end, rate = edit
+            check(min(duration, sound) >= end, f"{path.name} too short for {end}s trim")
+            elapsed += (end - begin) / rate
+            # Round cumulative boundaries once to keep total error below half a frame.
+            stop = round(elapsed * FPS)
+            cuts.append(Cut(path, n, 0, stop-offset, offset, round(sound*HZ), edit))
+            print(f"{path.name} {begin:.2f}–{end:.2f} at {rate}x -> {offset/FPS:.3f}s")
+            offset = stop
+            continue
         log = ff("-i", path, "-vn", "-af", "silencedetect=n=-42dB:d=0.15", "-f", "null", "-")
         lead, tail = silence_edges(log, sound)
         first = max(0, math.floor((lead - PAD) * FPS))
@@ -222,10 +257,11 @@ def inputs(cuts):
     return [arg for cut in cuts for arg in ("-threads", "1", "-i", cut.path)]
 
 
-def audio_assets():
+def audio_assets(laddu=False):
     """Decode every mandatory asset, including on a dry run. No silent substitutes."""
     tracks = json.loads((ROOT / "bgm_manifest.json").read_text())["tracks"]
-    music = {name: pinned(name, tracks) for name in (COMEDY, ALTERNATE, CHASE)}
+    names = (COMEDY, CHASE) if laddu else (COMEDY, ALTERNATE, CHASE)
+    music = {name: pinned(name, tracks) for name in names}
     for name, path in music.items():
         try:
             ff("-i", path, "-map", "0:a:0", "-f", "null", "-")
@@ -233,7 +269,8 @@ def audio_assets():
             raise ValueError(f"Cannot decode BGM {name}: {exc}") from exc
 
     effects = {}
-    for name in sorted({name for rows in SFX.values() for _, name, _ in rows}):
+    sheet = LADDU_SFX if laddu else SFX
+    for name in sorted({name for rows in sheet.values() for _, name, _ in rows}):
         path = ROOT / "assets" / "sfx" / name
         check(path.is_file() and not path.is_symlink(), f"Missing required SFX: assets/sfx/{name}")
         try:
@@ -257,6 +294,13 @@ def music_for(cut):
 
 
 def music_spans(cuts):
+    if cuts[0].edit:
+        switch = round(5.30 * HZ)
+        last = cuts[-1].offset * SPF
+        yield CHASE, 0, switch
+        yield COMEDY, switch, last - switch
+        yield CHASE, last + round(1.20 * HZ), round((9.15 - 1.20) * HZ)
+        return
     # Crossfade only when the score changes, never restart on every dialogue cut.
     for name, group in groupby(cuts, key=music_for):
         shots = list(group)
@@ -265,26 +309,63 @@ def music_spans(cuts):
 
 def effect_cues(cuts):
     for cut in cuts:
-        for seconds, name, relative_db in SFX.get(cut.number, ()):
+        for seconds, name, relative_db in (LADDU_SFX if cut.edit else SFX).get(cut.number, ()):
             yield cut.sample_at(seconds), name, relative_db
+
+
+def laddu_voice(cut, left, right):
+    begin, end, rate = cut.edit
+    # Independent handles keep sync. Scene 04 audio ends by 9.04, before the pop.
+    # Scene 05 starts at source zero, so pad its missing pre-roll only.
+    lo = max(0, round(begin * HZ + left * rate))
+    hi = min(cut.audio_samples, round(end * HZ + right * rate))
+    pad = max(0, -left - round(begin * HZ / rate))
+    size = cut.frames * SPF - left + right
+    source = (f"{STEREO},atrim=start_sample={lo}:end_sample={hi},asetpts=N/SR/TB,"
+              f"atempo={rate},{POLISH}")
+    levels = stats(ff("-i", cut.path, "-vn", "-af",
+                      f"{source},{VOICE}:print_format=json", "-f", "null", "-"))
+    return (f"{source},{second_pass(VOICE, levels)},adelay={pad}S:all=1,"
+            f"apad=whole_len={size},atrim=end_sample={size},asetpts=N/SR/TB")
+
+
+def ambience():
+    for path in sorted((ROOT / "assets/ambience").glob("*")):
+        if (path.is_file() and not path.is_symlink() and
+                path.suffix.lower() in {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac", ".opus"}):
+            try:
+                ff("-i", path, "-map", "0:a:0", "-f", "null", "-")
+                return path
+            except RuntimeError:
+                print(f"Skipping unreadable ambience {path.name}")
+    print("No usable ambience, skipping optional bed")
 
 
 def mix(cuts, music, effects, samples, work):
     graph = []
     current = "a0"
-    joins = [bridge_start(c.number) for c in cuts[:-1]]
+    laddu = bool(cuts[0].edit)
+    bridge = LADDU_BRIDGE if laddu else BRIDGE
+    joins = [-bridge // 2 if laddu else bridge_start(c.number) for c in cuts[:-1]]
+    voice = laddu_voice if laddu else voice_filter
     for i, cut in enumerate(cuts):
         left = joins[i - 1] if i else 0
-        right = joins[i] + BRIDGE if i < len(joins) else 0
-        graph.append(f"[{i}:a]{voice_filter(cut, left, right)}[a{i}]")
+        right = joins[i] + bridge if i < len(joins) else 0
+        graph.append(f"[{i}:a]{voice(cut, left, right)}[a{i}]")
         if i:
-            graph.append(f"[{current}][a{i}]acrossfade=ns={BRIDGE}:c1=qsin:c2=qsin[j{i}]")
+            graph.append(f"[{current}][a{i}]acrossfade=ns={bridge}:c1=qsin:c2=qsin[j{i}]")
             current = f"j{i}"
 
     args = inputs(cuts)
     spans = list(music_spans(cuts))
     bed = "b0"
     for i, (name, start, length) in enumerate(spans):
+        if laddu:
+            args.extend(["-stream_loop", "-1", "-i", music[name]])
+            graph.append(f"[{len(cuts)+i}:a]{STEREO},atrim=end_sample={length},asetpts=N/SR/TB,"
+                         f"afade=t=in:d=0.03,afade=t=out:st={length/HZ-0.03}:d=0.03,"
+                         f"adelay={start}S:all=1[b{i}]")
+            continue
         # 150 ms handles on each side keep the music change centred on the cut.
         # Read at the reel playhead so a returning track doesn't repeat its intro.
         lo = start - (BRIDGE if i else 0)
@@ -297,6 +378,9 @@ def mix(cuts, music, effects, samples, work):
             graph.append(f"[{bed}][b{i}]acrossfade=ns={2*BRIDGE}:c1=qsin:c2=qsin[score{i}]")
             bed = f"score{i}"
 
+    if laddu:
+        graph.append(f"[b0][b1][b2]amix=inputs=3:normalize=0,apad=whole_len={samples+bridge}[score]")
+        bed = "score"
     # Half dry / half compressed bounds the bed near -26 dB under dialogue.
     # It returns to -20 dB in pauses. Only dialogue drives the detector.
     graph += [
@@ -309,6 +393,12 @@ def mix(cuts, music, effects, samples, work):
     ]
     gates = []
     for cut in cuts:
+        if laddu:
+            if cut.number == 3:
+                start = cut.sample_at(13.40, 0.90)
+                stop = cut.sample_at(14.30)
+                gates.append(f"clip(max({start}-n,n-{stop-1})/1920,0,1)")
+            continue
         if cut.number in DROPS:
             start = cut.sample_at(DROPS[cut.number], DROP_SAMPLES / HZ)
             # Exactly 38,400 muted samples. The 40 ms ramps sit outside the drop.
@@ -326,16 +416,47 @@ def mix(cuts, music, effects, samples, work):
         graph.append(f"[{len(cuts)+len(spans)+i}:a]{STEREO},asetpts=N/SR/TB,"
                      f"volume={gain:.2f}dB,adelay={start}S:all=1{label}")
         layers.append(label)
+    if laddu:
+        path = ambience()
+        if path:
+            args.extend(["-stream_loop", "-1", "-i", path])
+            graph.append(f"[{len(cuts)+len(spans)+len(layers)-2}:a]{STEREO},"
+                         f"atrim=end_sample={samples},volume=-34dB[ambient]")
+            layers.append("[ambient]")
     # Avoid amix's default level reduction. The voice timeline sets the exact end.
-    graph.append(f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0[mix]")
+    fade = f",afade=t=out:st={samples/HZ-0.20}:d=0.20" if laddu else ""
+    graph.append(f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0{fade}[mix]")
     wav = work / "mix.wav"
     ff(*args, "-filter_complex", ";".join(graph), "-map", "[mix]",
        "-c:a", "pcm_f32le", "-ar", str(HZ), wav)
-    measured = stats(ff("-i", wav, "-af", f"{MASTER}:print_format=json", "-f", "null", "-"))
-    return wav, second_pass(MASTER, measured)
+    target = LADDU_MASTER if laddu else MASTER
+    measured = stats(ff("-i", wav, "-af", f"{target}:print_format=json", "-f", "null", "-"))
+    return wav, second_pass(target, measured)
+
+
+def laddu_picture(cut):
+    begin, end, rate = cut.edit
+    chain = (f"trim=start={begin}:end={end},settb=AVTB,setpts=(PTS-STARTPTS)/{rate},"
+             f"fps={FPS},tpad=stop_mode=clone:stop_duration=0.15,trim=end_frame={cut.frames},"
+             "scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,"
+             "pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,"
+             "eq=contrast=1.04:saturation=1.08,unsharp=5:5:0.5")
+    if cut.number in (3, 4):
+        start, stop, amount = (13.50, 15.00, 0.10) if cut.number == 3 else (4.80, 6.20, 0.08)
+        zoom = f"1+{amount}*pow(sin(PI*clip((t-{start})/{stop-start:.3f},0,1)),2)"
+        chain += (f",scale=w='2*floor(540*({zoom}))':h='2*floor(960*({zoom}))':"
+                  "eval=frame:flags=lanczos,crop=1080:1920,setsar=1")
+    elif cut.number == 5:
+        decay = "between(t,0.15,0.55)*(0.55-t)/0.4"
+        chain += (",pad=1096:1936:8:8,fillborders=left=8:right=8:top=8:bottom=8:mode=mirror,"
+                  f"crop=1080:1920:x='8+5*{decay}*sin(61*(t-0.15))':"
+                  f"y='8+7*{decay}*cos(73*(t-0.15))':exact=1")
+    return chain
 
 
 def picture(cut):
+    if cut.edit:
+        return laddu_picture(cut)
     chain = (f"fps={FPS},trim=start_frame={cut.start}:end_frame={cut.stop},setpts=PTS-STARTPTS,"
              "scale=1080:1920:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,"
              "pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,"
@@ -370,7 +491,7 @@ def render(cuts, logo, wav, audio_filter, samples, output):
        "-movflags", "+faststart", "-metadata", "artist=@pentatoon7", output)
 
 
-def verify(output, frames):
+def verify(output, frames, peak_limit=-1.5):
     v, a = streams(output)
     check((v["codec_name"], v["width"], v["height"], v["pix_fmt"], v["avg_frame_rate"])
           == ("h264", 1080, 1920, "yuv420p", "30/1"), "Wrong video format")
@@ -381,7 +502,7 @@ def verify(output, frames):
     levels = stats(ff("-i", output, "-af", f"{MASTER}:print_format=json", "-f", "null", "-"))
     print(f"Master {frames} frames, {frames/FPS:.3f}s, {levels['input_i']} LUFS, "
           f"{levels['input_tp']} dBTP")
-    check(abs(float(levels["input_i"]) + 14) <= 0.6 and float(levels["input_tp"]) <= -1.5,
+    check(abs(float(levels["input_i"]) + 14) <= 0.6 and float(levels["input_tp"]) <= peak_limit,
           "Check decoded master loudness or peak before delivery")
 
 
@@ -394,14 +515,16 @@ def main():
     args = parser.parse_args()
     check(re.fullmatch("[a-z0-9_]{1,64}", args.reel_id), "Invalid reel_id")
     logo = pinned("assets/logo.png", [json.loads((ROOT / "logo_manifest.json").read_text())["logo"]])
-    music, effects = audio_assets()
+    laddu = args.release_tag == LADDU_TAG
+    music, effects = audio_assets(laddu)
     cuts = plan(args.input_dir.resolve(), args.release_tag)
     frames = sum(c.frames for c in cuts)
     for name, start, length in music_spans(cuts):
         print(f"BGM {name} {start/HZ:.3f}–{(start+length)/HZ:.3f}s")
     for start, name, relative_db in effect_cues(cuts):
         print(f"SFX {name} at {start/HZ:.3f}s, {relative_db} dB relative to voice")
-    print(f"Plan: {frames} frames, {frames/FPS:.3f}s, {len(cuts)-1} bridges at {BRIDGE/HZ:.3f}s")
+    bridge = LADDU_BRIDGE if laddu else BRIDGE
+    print(f"Plan: {frames} frames, {frames/FPS:.3f}s, {len(cuts)-1} bridges at {bridge/HZ:.3f}s")
     if args.dry_run:
         return
     output = ROOT / "build" / "flow" / f"{args.reel_id}.mp4"
@@ -411,7 +534,7 @@ def main():
         wav, audio_filter = mix(cuts, music, effects, frames * SPF, work)
         candidate = work / output.name
         render(cuts, logo, wav, audio_filter, frames * SPF, candidate)
-        verify(candidate, frames)
+        verify(candidate, frames, -1.0 if laddu else -1.5)
         candidate.replace(output)
     print(f"PASS {output.relative_to(ROOT)}")
 

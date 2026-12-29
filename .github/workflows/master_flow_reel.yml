@@ -4,15 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Release with 13 scenes (raw-doodh-reel-01 automatically plays 12 before 11)
-        type: string
+        description: Shahi Laddu (5 scenes) or legacy Doodh (13 scenes)
+        type: choice
+        options: [raw-shahi-laddu-reel-01, raw-doodh-reel-01]
         required: true
-        default: raw-doodh-reel-01
+        default: raw-shahi-laddu-reel-01
       reel_id:
         description: Output name (lowercase letters, digits and underscores)
         type: string
         required: true
-        default: doodh_ka_badla_01
+        default: shahi_laddu_01
 
 permissions:
   contents: read
@@ -34,6 +35,7 @@ jobs:
             logo_manifest.json
             bgm_manifest.json
             assets/logo.png
+            /assets/ambience/
             bgm/cartoon_comedy_1.mp3
             bgm/cartoon_comedy_2.mp3
             bgm/cartoon_chase_1.mp3
@@ -77,6 +79,7 @@ jobs:
             --release-tag "$RELEASE_TAG" --reel-id "$REEL_ID"
 
       - name: Upload verified master without artifact compression
+        id: master_upload
         uses: actions/upload-artifact@v4
         with:
           name: final-master-reel
@@ -84,9 +87,10 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
-      - name: Send three plain titles and the run URL to Telegram
+      - name: Send one Telegram message with three titles and the artifact URL
         if: success() && github.run_attempt == 1
         env:
+          ARTIFACT_URL: ${{ steps.master_upload.outputs.artifact-url }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
@@ -99,22 +103,31 @@ jobs:
           chat = os.environ["TELEGRAM_CHAT_ID"]
           if not token or not chat:
               raise SystemExit("Telegram secrets missing. The verified master remains in Actions.")
-          messages = (
-              "रोमनभाऊ का दूध पीकर फंस गया ओबाडोबा!",
-              "पंकवा की चालाकी और रोमनभाऊ का असली बदला",
-              "दूध के चक्कर में ओबाडोबा का हो गया हाल बेहाल",
-              f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
-          )
-          for number, text in enumerate(messages, 1):
-              payload = {"chat_id": chat, "text": text, "link_preview_options": {"is_disabled": True}}
-              try:
-                  request = Request(f"https://api.telegram.org/bot{token}/sendMessage",
-                                    data=json.dumps(payload).encode(),
-                                    headers={"Content-Type": "application/json"})
-                  with urlopen(request, timeout=30) as response:
-                      result = json.load(response)
-                      if not result.get("ok") or not result["result"].get("message_id"):
-                          raise ValueError("Unconfirmed message")
-              except Exception:
-                  raise SystemExit(f"Telegram item {number} unconfirmed. Check chat before resending.") from None
+          titles = {
+              "raw-shahi-laddu-reel-01": (
+                  "पेंटाब्रो ने बंबगा से चुराए बादशाह के शाही लड्डू 😂",
+                  "चालाकी पड़ी भारी! पेंटाब्रो ने बंबगा को लगाया चूना 😂",
+                  "बादशाह के शाही लड्डू किसने खाए? बंबगा का पोपट हो गया 😂",
+              ),
+              "raw-doodh-reel-01": (
+                  "रोमनभाऊ का दूध पीकर फंस गया ओबाडोबा!",
+                  "पंकवा की चालाकी और रोमनभाऊ का असली बदला",
+                  "दूध के चक्कर में ओबाडोबा का हो गया हाल बेहाल",
+              ),
+          }[os.environ["RELEASE_TAG"]]
+          url = os.environ["ARTIFACT_URL"]
+          if not url:
+              raise SystemExit("Missing artifact URL")
+          payload = {"chat_id": chat, "text": "\n".join((*titles, url)),
+                     "link_preview_options": {"is_disabled": True}}
+          try:
+              request = Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                data=json.dumps(payload).encode(),
+                                headers={"Content-Type": "application/json"})
+              with urlopen(request, timeout=30) as response:
+                  result = json.load(response)
+                  if not result.get("ok") or not result["result"].get("message_id"):
+                      raise ValueError("Unconfirmed message")
+          except Exception:
+              raise SystemExit("Telegram message unconfirmed. Check chat before resending.") from None
           PY
