@@ -31,6 +31,7 @@ LADDU_SFX = {
         (1.60, "whoosh.mp3", -13), (8.85, "comic_stinger.mp3", -13)),
 }
 LADDU_BRIDGE = round(0.18 * HZ)
+LADDU_CROSSFADE = 0.18
 LADDU_MASTER = "loudnorm=I=-14:TP=-1.0:LRA=11"
 BRIDGE = round(0.15 * HZ)  # 7,200 samples, not rounded to a whole video frame
 SIX_CARRY = 11 * SPF
@@ -146,6 +147,11 @@ class Cut:
         return local
 
     def sample_at(self, source_sec, length=0):
+        if self.edit:
+            # Laddu timestamps are on the trimmed, speed-adjusted clip, not source media.
+            check(0 <= source_sec <= self.frames / FPS - length + 1/FPS,
+                  f'{self.path.name}: local cue {source_sec}s exceeds shot')
+            return self.offset * SPF + round(source_sec * HZ)
         return self.offset * SPF + round(self.cue(source_sec, length) * HZ)
 
 
@@ -317,9 +323,12 @@ def laddu_voice(cut, left, right):
     begin, end, rate = cut.edit
     # Independent handles keep sync. Scene 04 audio ends by 9.04, before the pop.
     # Scene 05 starts at source zero, so pad its missing pre-roll only.
-    lo = max(0, round(begin * HZ + left * rate))
-    hi = min(cut.audio_samples, round(end * HZ + right * rate))
-    pad = max(0, -left - round(begin * HZ / rate))
+    desired_lo = round(begin * HZ + left * rate)
+    desired_hi = round(end * HZ + right * rate)
+    lo = max(0, desired_lo)
+    hi = min(cut.audio_samples, desired_hi)
+    check(hi > lo, f'{cut.path.name}: empty handled audio')
+    pad = max(0, round(-desired_lo / rate))
     size = cut.frames * SPF - left + right
     source = (f"{STEREO},atrim=start_sample={lo}:end_sample={hi},asetpts=N/SR/TB,"
               f"atempo={rate},{POLISH}")
@@ -379,8 +388,17 @@ def mix(cuts, music, effects, samples, work):
             bed = f"score{i}"
 
     if laddu:
-        graph.append(f"[b0][b1][b2]amix=inputs=3:normalize=0,apad=whole_len={samples+bridge}[score]")
-        bed = "score"
+        # Overlap score regions by 180 ms with equal-power ramps rather than
+        # cutting between independently faded tracks at the same instant.
+        switch_1 = spans[0][2] / HZ
+        switch_2 = spans[2][1] / HZ
+        graph.append(f'[b0]afade=t=out:st={switch_1-0.09:.6f}:d=0.18[score0]')
+        graph.append(f'[b1]afade=t=in:st={switch_1-0.09:.6f}:d=0.18,'
+                     f'afade=t=out:st={switch_2-0.09:.6f}:d=0.18[score1]')
+        graph.append(f'[b2]afade=t=in:st={switch_2-0.09:.6f}:d=0.18[score2]')
+        graph.append(f'[score0][score1][score2]amix=inputs=3:normalize=0:'
+                     f'duration=longest,atrim=end_sample={samples}[score]')
+        bed = 'score'
     # Half dry / half compressed bounds the bed near -26 dB under dialogue.
     # It returns to -20 dB in pauses. Only dialogue drives the detector.
     graph += [
@@ -398,13 +416,15 @@ def mix(cuts, music, effects, samples, work):
                 start = cut.sample_at(13.40, 0.90)
                 stop = cut.sample_at(14.30)
                 gates.append(f"clip(max({start}-n,n-{stop-1})/1920,0,1)")
+                print(f'Scene 03 bgm_freeze_drop {start/HZ:.3f}s for 0.900s')
             continue
         if cut.number in DROPS:
             start = cut.sample_at(DROPS[cut.number], DROP_SAMPLES / HZ)
             # Exactly 38,400 muted samples. The 40 ms ramps sit outside the drop.
             gates.append(f"clip(max({start}-n,n-{start+DROP_SAMPLES-1})/1920,0,1)")
             print(f"Scene {cut.number:02} bgm_freeze_drop {start/HZ:.3f}s for 0.8s")
-    graph.append(f"[duck]aeval=exprs='val(ch)*{'*'.join(gates)}':c=same,"
+    gate_expr = '*'.join(gates) if gates else '1'
+    graph.append(f"[duck]aeval=exprs='val(ch)*{gate_expr}':c=same,"
                  f"afade=t=in:d=0.12,afade=t=out:st={samples/HZ-0.4}:d=0.4[music]")
 
     layers = ["[voice]", "[music]"]
