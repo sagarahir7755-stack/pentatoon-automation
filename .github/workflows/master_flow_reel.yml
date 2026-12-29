@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Shahi Laddu (5 scenes) or legacy Doodh (13 scenes)
+        description: Shahi Laddu five-scene master (manual run only)
         type: choice
-        options: [raw-shahi-laddu-reel-01, raw-doodh-reel-01]
+        options: [raw-shahi-laddu-reel-01]
         required: true
         default: raw-shahi-laddu-reel-01
       reel_id:
@@ -103,22 +103,15 @@ jobs:
           chat = os.environ["TELEGRAM_CHAT_ID"]
           if not token or not chat:
               raise SystemExit("Telegram secrets missing. The verified master remains in Actions.")
-          titles = {
-              "raw-shahi-laddu-reel-01": (
-                  "पेंटाब्रो ने बंबगा से चुराए बादशाह के शाही लड्डू 😂",
-                  "चालाकी पड़ी भारी! पेंटाब्रो ने बंबगा को लगाया चूना 😂",
-                  "बादशाह के शाही लड्डू किसने खाए? बंबगा का पोपट हो गया 😂",
-              ),
-              "raw-doodh-reel-01": (
-                  "रोमनभाऊ का दूध पीकर फंस गया ओबाडोबा!",
-                  "पंकवा की चालाकी और रोमनभाऊ का असली बदला",
-                  "दूध के चक्कर में ओबाडोबा का हो गया हाल बेहाल",
-              ),
-          }[os.environ["RELEASE_TAG"]]
+          titles = (
+              "पेंटाब्रो ने बंबगा से चुराए बादशाह के शाही लड्डू 😂",
+              "चालाकी पड़ी भारी! पेंटाब्रो ने बंबगा को लगाया चूना 😂",
+              "बादशाह के शाही लड्डू किसने खाए? बंबगा का पोपट हो गया 😂",
+          )
           url = os.environ["ARTIFACT_URL"]
           if not url:
               raise SystemExit("Missing artifact URL")
-          payload = {"chat_id": chat, "text": "\n".join((*titles, url)),
+          payload = {"chat_id": chat, "text": "\n".join((url, *titles)),
                      "link_preview_options": {"is_disabled": True}}
           try:
               request = Request(f"https://api.telegram.org/bot{token}/sendMessage",
